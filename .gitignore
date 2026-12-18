@@ -1,13 +1,20 @@
+# This starter is a built, ready-to-run copy of the Exponential Platform DXP
+# skeleton. It commits vendor/, the published and built public/ assets and the
+# SQLite demo database var/data_dev.db. Rebuild it with the "Rebuild the
+# starter" workflow; do not edit vendor/ by hand.
 
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
 /var/cache/
 /var/log/
 /var/logs/
+/var/share/
+/var/sessions/
+/var/*.html
+/var/*.log
 ###< symfony/framework-bundle ###
 
 ###> liip/imagine-bundle ###
@@ -16,7 +23,6 @@
 
 ###> symfony/webpack-encore-bundle ###
 /node_modules/
-/public/build/
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
