@@ -1,0 +1,1 @@
+(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([[105],{866(){var e,o;e=window,(o=document).querySelector(".ibexa-welcome-header__go-down").addEventListener("click",function(){var r=o.querySelector(".ibexa-welcome-header");e.scrollTo({top:r.offsetHeight,behavior:"smooth"})})}},e=>{e(866)}]);

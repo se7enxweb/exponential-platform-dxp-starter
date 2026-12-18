@@ -11,7 +11,10 @@
 
 namespace Symfony\Component\Security\Http\Firewall;
 
+use Doctrine\Persistence\Proxy;
+use ProxyManager\Proxy\LazyLoadingInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -31,7 +34,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 use Symfony\Component\Security\Http\Event\TokenDeauthenticatedEvent;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\VarExporter\LazyObjectInterface;
 
 /**
  * ContextListener manages the SecurityContext persistence through a session.
@@ -47,6 +50,8 @@ class ContextListener extends AbstractListener
     private bool $registered = false;
     private AuthenticationTrustResolverInterface $trustResolver;
     private ?\Closure $sessionTrackerEnabler;
+    private ?TokenInterface $tokenFromSession = null;
+    private ?string $tokenSessionId = null;
 
     /**
      * @param iterable<mixed, UserProviderInterface> $userProviders
@@ -86,6 +91,7 @@ class ContextListener extends AbstractListener
 
         $request = $event->getRequest();
         $session = $request->hasPreviousSession() ? $request->getSession() : null;
+        $this->tokenFromSession = $this->tokenSessionId = null;
 
         $request->attributes->set('_security_firewall_run', $this->sessionKey);
 
@@ -134,13 +140,18 @@ class ContextListener extends AbstractListener
                 $this->dispatcher?->dispatch(new TokenDeauthenticatedEvent($originalToken, $request));
             }
         } elseif (null !== $token) {
-            $this->logger?->warning('Expected a security token from the session, got something else.', ['key' => $this->sessionKey, 'received' => $token]);
+            $this->logger?->warning('Expected a security token from the session, got something else.', ['key' => $this->sessionKey, 'received' => get_debug_type($token)]);
 
             $token = null;
         }
 
         if ($this->sessionTrackerEnabler) {
             ($this->sessionTrackerEnabler)();
+        }
+
+        if (null !== $token) {
+            $this->tokenFromSession = $token;
+            $this->tokenSessionId = $session->getId();
         }
 
         $this->tokenStorage->setToken($token);
@@ -168,12 +179,31 @@ class ContextListener extends AbstractListener
         $usageIndexValue = $session instanceof Session ? $usageIndexReference = &$session->getUsageIndex() : null;
         $usageIndexReference = \PHP_INT_MIN;
         $token = $this->tokenStorage->getToken();
+        $tokenFromSession = $this->tokenFromSession;
+        $tokenSessionId = $this->tokenSessionId;
+        $this->tokenFromSession = $this->tokenSessionId = null;
 
         if (!$this->trustResolver->isAuthenticated($token)) {
             if ($request->hasPreviousSession()) {
                 $session->remove($this->sessionKey);
             }
+        } elseif ($token === $tokenFromSession && !$session->has($this->sessionKey) && $session->getId() !== $tokenSessionId) {
+            if (null !== $this->logger) {
+                $this->logger->debug('Did not store the security token in the session because the session it was read from has been destroyed.', ['key' => $this->sessionKey]);
+            }
         } else {
+            if ($user = $token?->getUser()) {
+                if (\PHP_VERSION_ID >= 80400 && ($reflector = new \ReflectionClass($user))->isUninitializedLazyObject($user)) {
+                    $reflector->initializeLazyObject($user);
+                } elseif ($user instanceof Proxy && !$user->__isInitialized()) {
+                    $user->__load();
+                } elseif ($user instanceof LazyObjectInterface && !$user->isLazyObjectInitialized()) {
+                    $user->initializeLazyObject();
+                } elseif ($user instanceof LazyLoadingInterface && !$user->isProxyInitialized()) {
+                    $user->initializeProxy();
+                }
+            }
+
             $session->set($this->sessionKey, serialize($token));
 
             $this->logger?->debug('Stored the security token in the session.', ['key' => $this->sessionKey]);
@@ -193,6 +223,10 @@ class ContextListener extends AbstractListener
      */
     private function refreshUser(TokenInterface $token): ?TokenInterface
     {
+        if ($token instanceof SwitchUserToken && $token->getOriginalToken()->getUser() && !$this->refreshUser($token->getOriginalToken())) {
+            return null;
+        }
+
         $user = $token->getUser();
 
         $userNotFoundByProvider = false;
@@ -210,11 +244,9 @@ class ContextListener extends AbstractListener
 
             try {
                 $refreshedUser = $provider->refreshUser($user);
-                $newToken = clone $token;
-                $newToken->setUser($refreshedUser, false);
 
                 // tokens can be deauthenticated if the user has been changed.
-                if ($token instanceof AbstractToken && self::hasUserChanged($user, $newToken)) {
+                if ($token instanceof AbstractToken && self::hasUserChanged($token, $user, $refreshedUser)) {
                     $userDeauthenticated = true;
 
                     $this->logger?->debug('Cannot refresh token because user has changed.', ['username' => $refreshedUser->getUserIdentifier(), 'provider' => $provider::class]);
@@ -269,12 +301,12 @@ class ContextListener extends AbstractListener
         });
 
         try {
-            $token = unserialize($serializedToken);
+            $token = unserialize($serializedToken, ['allowed_classes' => true]);
         } catch (\ErrorException $e) {
             if (0x37313BC !== $e->getCode()) {
                 throw $e;
             }
-            $this->logger?->warning('Failed to unserialize the security token from the session.', ['key' => $this->sessionKey, 'received' => $serializedToken, 'exception' => $e]);
+            $this->logger?->warning('Failed to unserialize the security token from the session.', ['key' => $this->sessionKey, 'exception' => $e]);
         } finally {
             restore_error_handler();
             ini_set('unserialize_callback_func', $prevUnserializeHandler);
@@ -283,10 +315,8 @@ class ContextListener extends AbstractListener
         return $token;
     }
 
-    private static function hasUserChanged(UserInterface $originalUser, TokenInterface $refreshedToken): bool
+    private static function hasUserChanged(AbstractToken $token, UserInterface $originalUser, UserInterface $refreshedUser): bool
     {
-        $refreshedUser = $refreshedToken->getUser();
-
         if ($originalUser instanceof EquatableInterface) {
             return !$originalUser->isEqualTo($refreshedUser);
         }
@@ -301,7 +331,7 @@ class ContextListener extends AbstractListener
 
             if (null !== $originalPassword
                 && $refreshedPassword !== $originalPassword
-                && (8 !== \strlen($originalPassword) || hash('crc32c', $refreshedPassword ?? $originalPassword) !== $originalPassword)
+                && (8 !== \strlen($originalPassword) || hash('crc32c', $refreshedPassword ?? '') !== $originalPassword)
             ) {
                 return true;
             }
@@ -315,12 +345,12 @@ class ContextListener extends AbstractListener
             }
         }
 
-        $refreshedRoles = array_map('strval', $refreshedUser->getRoles());
-        $originalRoles = $refreshedToken->getRoleNames(); // This comes from cloning the original token, so it still contains the roles of the original user
+        $userRoles = array_map('strval', (array) $refreshedUser->getRoles());
+        $tokenRoleNames = $token->getRoleNames();
 
         if (
-            \count($refreshedRoles) !== \count($originalRoles)
-            || \count($refreshedRoles) !== \count(array_intersect($refreshedRoles, $originalRoles))
+            \count($userRoles) !== \count($tokenRoleNames)
+            || \count($userRoles) !== \count(array_intersect($userRoles, $tokenRoleNames))
         ) {
             return true;
         }

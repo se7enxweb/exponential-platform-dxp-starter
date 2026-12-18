@@ -34,6 +34,8 @@ class NormalizerFormatter implements FormatterInterface
 
     protected string $basePath = '';
 
+    protected bool $useRfc5424Level = false;
+
     /**
      * @param string|null $dateFormat The format of the timestamp: one supported by DateTime::format
      */
@@ -158,6 +160,23 @@ class NormalizerFormatter implements FormatterInterface
     }
 
     /**
+     * Write the RFC 5424 severity (0-7) in the record's `level` field
+     * instead of the internal Monolog value (100-600).
+     *
+     * Off by default. Internal Level values and handler filtering are unchanged.
+     * Subclasses that do not output the `level` field (e.g. HtmlFormatter) ignore it.
+     * SyslogFormatter and GelfMessageFormatter already emit RFC 5424 severities.
+     *
+     * @return $this
+     */
+    public function useRfc5424Level(bool $use = true): self
+    {
+        $this->useRfc5424Level = $use;
+
+        return $this;
+    }
+
+    /**
      * Setting a base path will hide the base path from exception and stack trace file names to shorten them
      * @return $this
      */
@@ -185,6 +204,10 @@ class NormalizerFormatter implements FormatterInterface
         /** @var array<mixed[]|scalar|null> $normalized */
         $normalized = $this->normalize($record->toArray());
 
+        if ($this->useRfc5424Level) {
+            $normalized['level'] = $record->level->toRFC5424Level();
+        }
+
         return $normalized;
     }
 
@@ -193,10 +216,6 @@ class NormalizerFormatter implements FormatterInterface
      */
     protected function normalize(mixed $data, int $depth = 0): mixed
     {
-        if ($depth > $this->maxNormalizeDepth) {
-            return 'Over ' . $this->maxNormalizeDepth . ' levels deep, aborting normalization';
-        }
-
         if (null === $data || \is_scalar($data)) {
             if (\is_float($data)) {
                 if (is_infinite($data)) {
@@ -208,6 +227,10 @@ class NormalizerFormatter implements FormatterInterface
             }
 
             return $data;
+        }
+
+        if ($depth > $this->maxNormalizeDepth) {
+            return 'Over ' . $this->maxNormalizeDepth . ' levels deep, aborting normalization';
         }
 
         if (\is_array($data)) {
@@ -238,9 +261,11 @@ class NormalizerFormatter implements FormatterInterface
             if ($data instanceof \JsonSerializable) {
                 /** @var null|scalar|array<mixed[]|scalar|null> $value */
                 $value = $data->jsonSerialize();
+            } elseif ($data instanceof \UnitEnum && !$data instanceof \BackedEnum) {
+                // json_encode() fails on enums without a backing value, use the case name like PsrLogMessageProcessor
+                $value = $data->name;
             } elseif (\get_class($data) === '__PHP_Incomplete_Class') {
-                $accessor = new \ArrayObject($data);
-                $value = (string) $accessor['__PHP_Incomplete_Class_Name'];
+                $value = (string) get_object_vars($data)['__PHP_Incomplete_Class_Name'];
             } elseif (method_exists($data, '__toString')) {
                 try {
                     /** @var string $value */
@@ -311,12 +336,34 @@ class NormalizerFormatter implements FormatterInterface
 
         $trace = array_slice($e->getTrace(), 0, $this->maxTraceLength);
         foreach ($trace as $frame) {
-            if (isset($frame['file'], $frame['line'])) {
+            if (isset($frame['file'])) {
                 $file = $frame['file'];
                 if ($this->basePath !== '') {
-                    $file = preg_replace('{^'.preg_quote($this->basePath).'}', '', $file);
+                    $file = preg_replace('{^'.preg_quote($this->basePath).'}', '', $file) ?? $file;
                 }
-                $data['trace'][] = $file.':'.$frame['line'];
+                $data['trace'][] = $file.':'.($frame['line'] ?? 0);
+            } else {
+                // Frames called by the engine itself have no file/line: shutdown functions,
+                // callbacks run by internal functions, destructors. Skipping them made traces
+                // look shorter than they were, and entirely empty for fatal errors caught in a
+                // shutdown function, so they are reported by name instead.
+                $call = $frame['function'];
+                // since PHP 8.4 a closure is named after its declaring scope, which already
+                // includes the class, so prefixing it again would just repeat it
+                if (isset($frame['class']) && !str_starts_with($call, '{closure:')) {
+                    // before 8.4 the name is <namespace>\{closure}, and the class has the namespace
+                    $call = str_ends_with($call, '\{closure}') ? '{closure}' : $call;
+                    $call = Utils::getClassName($frame['class']).($frame['type'] ?? '::').$call;
+                }
+                // anonymous classes carry their declaration site after a NUL byte, which truncates
+                // syslog lines and is not valid JSON; PHP 8.4 embeds it in closure names too
+                $call = preg_replace('{@anonymous\x00.*?\$[0-9a-f]++(?=::|$)}s', '@anonymous', $call) ?? $call;
+                if ($this->basePath !== '') {
+                    // closure names embed the file they were declared in since PHP 8.4, so the
+                    // pattern cannot be anchored; limit it or a recurring base path is stripped twice
+                    $call = preg_replace('{'.preg_quote($this->basePath).'}', '', $call, 1) ?? $call;
+                }
+                $data['trace'][] = 'internal['.$call.']:0';
             }
         }
 

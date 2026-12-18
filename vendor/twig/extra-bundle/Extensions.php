@@ -12,6 +12,7 @@
 namespace Twig\Extra\TwigExtraBundle;
 
 use Twig\Extra\Cache\CacheExtension;
+use Twig\Extra\Clock\ClockExtension;
 use Twig\Extra\CssInliner\CssInlinerExtension;
 use Twig\Extra\Html\HtmlExtension;
 use Twig\Extra\Inky\InkyExtension;
@@ -31,13 +32,22 @@ final class Extensions
             'functions' => [],
             'tags' => ['cache'],
         ],
+        'clock' => [
+            'name' => 'clock',
+            'class' => ClockExtension::class,
+            'class_name' => 'ClockExtension',
+            'package' => 'twig/clock-extra',
+            'filters' => [],
+            'functions' => ['now', 'today'],
+            'tags' => [],
+        ],
         'html' => [
             'name' => 'html',
             'class' => HtmlExtension::class,
             'class_name' => 'HtmlExtension',
             'package' => 'twig/html-extra',
-            'filters' => ['data_uri'],
-            'functions' => ['html_classes'],
+            'filters' => ['data_uri', 'html_attr_merge', 'html_attr_type'],
+            'functions' => ['html_classes', 'html_cva', 'html_attr'],
             'tags' => [],
         ],
         'markdown' => [
@@ -57,9 +67,11 @@ final class Extensions
             'filters' => ['country_name', 'currency_name', 'currency_symbol', 'language_name', 'locale_name', 'timezone_name',
                 'format_currency', 'format_number', 'format_decimal_number', 'format_currency_number',
                 'format_percent_number', 'format_scientific_number', 'format_spellout_number', 'format_ordinal_number',
-                'format_duration_number', 'format_date', 'format_datetime', 'format_time',
+                'format_duration_number', 'format_date', 'format_datetime', 'format_time', 'format_list',
             ],
-            'functions' => ['country_timezones'],
+            'functions' => ['country_timezones', 'language_names', 'script_names', 'country_names',
+                'locale_names', 'currency_names', 'timezone_names', 'collate',
+            ],
             'tags' => [],
         ],
         'cssinliner' => [
@@ -85,7 +97,7 @@ final class Extensions
             'class' => StringExtension::class,
             'class_name' => 'StringExtension',
             'package' => 'twig/string-extra',
-            'filters' => ['u'],
+            'filters' => ['u', 'slug', 'plural', 'singular'],
             'functions' => [],
             'tags' => [],
         ],

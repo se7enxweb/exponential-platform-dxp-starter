@@ -70,6 +70,13 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
     {
         [$url, $options] = self::prepareRequest($method, $url, $options, $this->defaultOptions);
 
+        $preConnect = $options['extra']['pre_connect'] ?? null;
+
+        if ($preConnect && null === self::getProxyUrl($options['proxy'], ['scheme' => 'https:'])) {
+            // Without any proxy (the one for "https:" defaults to the one for "http:"), each connection is checked, so redirects can be followed up to the limit that comes with "pre_connect"
+            $options['max_redirects'] = $options['extra']['pre_connect_max_redirects'] ?? $options['max_redirects'];
+        }
+
         if ($options['bindto']) {
             if (file_exists($options['bindto'])) {
                 throw new TransportException(__CLASS__.' cannot bind to local Unix sockets, use e.g. CurlHttpClient instead.');
@@ -255,7 +262,7 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
 
         $context = stream_context_create($context, ['notification' => $notification]);
 
-        $resolver = static function ($multi) use ($context, $options, $url, &$info, $onProgress) {
+        $resolver = static function ($multi) use ($context, $options, $url, &$info, $onProgress, $preConnect) {
             $authority = $url['authority'];
             [$host, $port] = self::parseHostPort($url, $info);
 
@@ -266,11 +273,18 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             $proxy = self::getProxy($options['proxy'], $url, $options['no_proxy']);
 
             if (!self::configureHeadersAndProxy($context, $host, $options['headers'], $proxy, 'https:' === $url['scheme'])) {
-                $ip = self::dnsResolve($host, $multi, $info, $onProgress);
+                $ip = self::dnsResolve($host, $multi, $info, $onProgress, $preConnect);
                 $url['authority'] = substr_replace($url['authority'], $ip, -\strlen($host) - \strlen($port), \strlen($host));
+            } elseif ($preConnect) {
+                // A proxy resolves the host itself, so the IP that is checked is the one that the host has from here
+                self::dnsResolve($host, $multi, $info, null, $preConnect);
+                self::dnsResolve(parse_url($proxy['url'], \PHP_URL_HOST), $multi, $info, $onProgress, $preConnect, parse_url($proxy['url'], \PHP_URL_PORT));
             }
 
-            return [self::createRedirectResolver($options, $authority, $proxy, $info, $onProgress), implode('', $url)];
+            // the fragment is for the client only, but the full URL is sent to proxies
+            unset($url['fragment']);
+
+            return [self::createRedirectResolver($options, $url['scheme'], $authority, $proxy, $info, $onProgress), implode('', $url)];
         };
 
         return new NativeResponse($this->multi, $context, implode('', $url), $options, $info, $resolver, $onProgress, $this->logger);
@@ -330,43 +344,30 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
 
     /**
      * Resolves the IP of the host using the local DNS cache if possible.
+     *
+     * @param int|null $proxyPort The port of the proxy, when $host is the host of a proxy
      */
-    private static function dnsResolve(string $host, NativeClientState $multi, array &$info, ?\Closure $onProgress): string
+    private static function dnsResolve(string $host, NativeClientState $multi, array &$info, ?\Closure $onProgress, ?callable $preConnect = null, ?int $proxyPort = null): string
     {
         $flag = '' !== $host && '[' === $host[0] && ']' === $host[-1] && str_contains($host, ':') ? \FILTER_FLAG_IPV6 : \FILTER_FLAG_IPV4;
         $ip = \FILTER_FLAG_IPV6 === $flag ? substr($host, 1, -1) : $host;
         $now = microtime(true);
+        $port = $proxyPort ?? (int) $info['primary_port'];
+        $url = implode('', $info['url']);
+        $accept = $preConnect ? static fn (string $ip) => $preConnect($ip, $host, $port, $url) : null;
 
         if (filter_var($ip, \FILTER_VALIDATE_IP, $flag)) {
             // The host is already an IP address
+            $accept && $accept($ip);
         } elseif (null === $ip = $multi->dnsCache[$host] ?? null) {
             $info['debug'] .= "* Hostname was NOT found in DNS cache\n";
-
-            if ($ip = gethostbynamel($host)) {
-                $ip = $ip[0];
-            } elseif (!\defined('STREAM_PF_INET6')) {
-                throw new TransportException(\sprintf('Could not resolve host "%s".', $host));
-            } elseif ($ip = dns_get_record($host, \DNS_AAAA)) {
-                $ip = $ip[0]['ipv6'];
-            } elseif (\extension_loaded('sockets')) {
-                if (!$addrInfo = socket_addrinfo_lookup($host, 0, ['ai_socktype' => \SOCK_STREAM, 'ai_family' => \AF_INET6])) {
-                    throw new TransportException(\sprintf('Could not resolve host "%s".', $host));
-                }
-
-                $ip = socket_addrinfo_explain($addrInfo[0])['ai_addr']['sin6_addr'];
-            } elseif ('localhost' === $host || 'localhost.' === $host) {
-                $ip = '::1';
-            } else {
-                throw new TransportException(\sprintf('Could not resolve host "%s".', $host));
-            }
-
-            $multi->dnsCache[$host] = $ip;
+            $multi->dnsCache[$host] = $ip = self::dnsLookup($host, $accept);
             $info['debug'] .= "* Added {$host}:0:{$ip} to DNS cache\n";
         } else {
             $info['debug'] .= "* Hostname was found in DNS cache\n";
+            $accept && $accept($ip);
         }
 
-        $host = str_contains($ip, ':') ? "[$ip]" : $ip;
         $info['namelookup_time'] = microtime(true) - ($info['start_time'] ?: $now);
         $info['primary_ip'] = $ip;
 
@@ -375,17 +376,17 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             $onProgress();
         }
 
-        return $host;
+        return str_contains($ip, ':') ? "[$ip]" : $ip;
     }
 
     /**
      * Handles redirects - the native logic is too buggy to be used.
      */
-    private static function createRedirectResolver(array $options, string $authority, ?array $proxy, array &$info, ?\Closure $onProgress): \Closure
+    private static function createRedirectResolver(array $options, string $scheme, string $authority, ?array $proxy, array &$info, ?\Closure $onProgress): \Closure
     {
         $redirectHeaders = [];
         if (0 < $maxRedirects = $options['max_redirects']) {
-            $redirectHeaders = ['authority' => $authority];
+            $redirectHeaders = ['scheme' => $scheme, 'authority' => $authority];
             $redirectHeaders['with_auth'] = $redirectHeaders['no_auth'] = array_filter($options['headers'], static fn ($h) => 0 !== stripos($h, 'Host:'));
 
             if (isset($options['normalized_headers']['authorization']) || isset($options['normalized_headers']['cookie'])) {
@@ -393,7 +394,9 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             }
         }
 
-        return static function (NativeClientState $multi, ?string $location, $context) use (&$redirectHeaders, $proxy, &$info, $maxRedirects, $onProgress): ?string {
+        $preConnect = $options['extra']['pre_connect'] ?? null;
+
+        return static function (NativeClientState $multi, ?string $location, $context) use (&$redirectHeaders, $proxy, &$info, $maxRedirects, $onProgress, $preConnect): ?string {
             if (null === $location || $info['http_code'] < 300 || 400 <= $info['http_code']) {
                 $info['redirect_url'] = null;
 
@@ -443,8 +446,8 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             [$host, $port] = self::parseHostPort($url, $info);
 
             if ($locationHasHost) {
-                // Authorization and Cookie headers MUST NOT follow except for the initial authority name
-                $requestHeaders = $redirectHeaders['authority'] === $url['authority'] ? $redirectHeaders['with_auth'] : $redirectHeaders['no_auth'];
+                // Authorization and Cookie headers MUST NOT follow except for the initial scheme and authority
+                $requestHeaders = $redirectHeaders['scheme'] === $url['scheme'] && $redirectHeaders['authority'] === $url['authority'] ? $redirectHeaders['with_auth'] : $redirectHeaders['no_auth'];
                 $requestHeaders[] = 'Host: '.$host.$port;
                 $dnsResolve = !self::configureHeadersAndProxy($context, $host, $requestHeaders, $proxy, 'https:' === $url['scheme']);
             } else {
@@ -452,9 +455,15 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             }
 
             if ($dnsResolve) {
-                $ip = self::dnsResolve($host, $multi, $info, $onProgress);
+                $ip = self::dnsResolve($host, $multi, $info, $onProgress, $preConnect);
                 $url['authority'] = substr_replace($url['authority'], $ip, -\strlen($host) - \strlen($port), \strlen($host));
+            } elseif ($preConnect) {
+                // A proxy resolves the host itself, so the IP that is checked is the one that the host has from here
+                self::dnsResolve($host, $multi, $info, null, $preConnect);
+                self::dnsResolve(parse_url($proxy['url'], \PHP_URL_HOST), $multi, $info, $onProgress, $preConnect, parse_url($proxy['url'], \PHP_URL_PORT));
             }
+
+            unset($url['fragment']);
 
             return implode('', $url);
         };
@@ -484,8 +493,18 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             }
         }
 
-        if (null !== $proxy['auth']) {
-            $requestHeaders[] = 'Proxy-Authorization: '.$proxy['auth'];
+        // PHP removes Proxy-Authorization from requests sent through a tunnel only when no other header contains this name before it
+        $proxyAuth = null;
+
+        foreach ($requestHeaders as $i => $h) {
+            if (0 === stripos($h, 'Proxy-Authorization:')) {
+                $proxyAuth = $proxyAuth ?? $h;
+                unset($requestHeaders[$i]);
+            }
+        }
+
+        if (null !== $proxyAuth || null !== $proxy['auth']) {
+            array_unshift($requestHeaders, $proxyAuth ?? 'Proxy-Authorization: '.$proxy['auth']);
         }
 
         stream_context_set_option($context, 'http', 'proxy', $proxy['url']);

@@ -125,8 +125,8 @@ trait FilesystemCommonTrait
 
     private function getFile(string $id, bool $mkdir = false, ?string $directory = null): string
     {
-        // Use xxh128 to favor speed over security, which is not an issue here
-        $hash = str_replace('/', '-', base64_encode(hash('xxh128', static::class.$id, true)));
+        // The hash must resist collisions, or two ids could share the same file
+        $hash = str_replace('/', '-', base64_encode(hash('sha256', static::class.$id, true)));
         $dir = ($directory ?? $this->directory).strtoupper($hash[0].\DIRECTORY_SEPARATOR.$hash[1].\DIRECTORY_SEPARATOR);
 
         if ($mkdir && !is_dir($dir)) {
@@ -180,9 +180,7 @@ trait FilesystemCommonTrait
 
     public function __destruct()
     {
-        if (method_exists(parent::class, '__destruct')) {
-            parent::__destruct();
-        }
+        parent::__destruct();
         if (isset($this->tmpSuffix) && is_file($this->directory.$this->tmpSuffix)) {
             unlink($this->directory.$this->tmpSuffix);
         }

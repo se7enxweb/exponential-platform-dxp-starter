@@ -1,20 +1,19 @@
 {
     "api-platform/core": {
-        "version": "4.1",
+        "version": "4.4",
         "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "4.0",
-            "ref": "cb9e6b8ceb9b62f32d41fc8ad72a25d5bd674c6d"
+            "repo": "github.com/ibexa/recipes",
+            "branch": "master",
+            "version": "4.2",
+            "ref": "da63f57e40a0eb398f3654091c97ac2008128d16"
         },
         "files": [
             "config/packages/api_platform.yaml",
-            "config/routes/api_platform.yaml",
-            "src/ApiResource/.gitignore"
+            "config/routes/api_platform.yaml"
         ]
     },
     "babdev/pagerfanta-bundle": {
-        "version": "4.x-dev"
+        "version": "v4.6.0"
     },
     "doctrine/annotations": {
         "version": "2.0",
@@ -121,6 +120,9 @@
             "ref": "575fa895eb28f9d0b7e65e02ba9e3bcb16782094"
         }
     },
+    "ibexa/doctrine-migrations": {
+        "version": "5.0.x-dev"
+    },
     "ibexa/doctrine-schema": {
         "version": "5.0",
         "recipe": {
@@ -140,15 +142,6 @@
         }
     },
     "ibexa/fieldtype-query": {
-        "version": "5.0",
-        "recipe": {
-            "repo": "github.com/ibexa/recipes",
-            "branch": "master",
-            "version": "5.0",
-            "ref": "575fa895eb28f9d0b7e65e02ba9e3bcb16782094"
-        }
-    },
-    "ibexa/fieldtype-richtext": {
         "version": "5.0",
         "recipe": {
             "repo": "github.com/ibexa/recipes",
@@ -179,18 +172,9 @@
         "version": "2.x-dev"
     },
     "ibexa/messenger": {
-        "version": "dev-main"
+        "version": "5.0.x-dev"
     },
     "ibexa/notifications": {
-        "version": "5.0",
-        "recipe": {
-            "repo": "github.com/ibexa/recipes",
-            "branch": "master",
-            "version": "5.0",
-            "ref": "575fa895eb28f9d0b7e65e02ba9e3bcb16782094"
-        }
-    },
-    "ibexa/rest": {
         "version": "5.0",
         "recipe": {
             "repo": "github.com/ibexa/recipes",
@@ -227,7 +211,7 @@
         }
     },
     "ibexa/templated-uri-bundle": {
-        "version": "dev-main"
+        "version": "4.0.x-dev"
     },
     "ibexa/twig-components": {
         "version": "5.0",
@@ -350,7 +334,7 @@
             "repo": "github.com/se7enxweb/sevenx-recipes",
             "branch": "master",
             "version": "1.3",
-            "ref": "12dcd26089f45d450073213efbb6d8e2a0f98e7f"
+            "ref": "ea04c0e2f46197299b09bde9a8d729b0f6df5a93"
         },
         "files": [
             "config/packages/cache_pool/cache.memcached.yaml",
@@ -430,6 +414,12 @@
     "se7enxweb/exponential-platform-dxp-core": {
         "version": "dev-main"
     },
+    "se7enxweb/fieldtype-richtext": {
+        "version": "dev-main"
+    },
+    "se7enxweb/rest": {
+        "version": "dev-main"
+    },
     "se7enxweb/system-info": {
         "version": "dev-main"
     },
@@ -488,7 +478,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "7.4",
-            "ref": "d5dcd308c8becd725c9d8b91e31aab1ff0bbc30b"
+            "ref": "5ea2ed9cd29ca8fc2cb9bca9cb7b7e0a8d2be1dc"
         },
         "files": [
             "config/packages/cache.yaml",
@@ -520,7 +510,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "4.3",
-            "ref": "09051cfde49476e3c12cd3a0e44289ace1c75a4f"
+            "ref": "710cae90ab3e5d3f4a747e9ce6ae33299d7ae83b"
         },
         "files": [
             "config/packages/mailer.yaml"
@@ -544,7 +534,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "3.7",
-            "ref": "1b9efb10c54cb51c713a9391c9300ff8bceda459"
+            "ref": "feb8fd9520b5694c7d0d2ba17fd4b4d33f9dd9cf"
         },
         "files": [
             "config/packages/monolog.yaml"
@@ -556,7 +546,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "5.0",
-            "ref": "178877daf79d2dbd62129dd03612cb1a2cb407cc"
+            "ref": "b912054fd9639f5fad62493cc24439048c2fd045"
         },
         "files": [
             "config/packages/notifier.yaml"
@@ -593,7 +583,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "7.4",
-            "ref": "c42fee7802181cdd50f61b8622715829f5d2335c"
+            "ref": "02d47835088cd548c827e5d53b3c4b361bca3390"
         },
         "files": [
             "config/packages/security.yaml",
@@ -619,7 +609,7 @@
             "repo": "github.com/symfony/recipes",
             "branch": "main",
             "version": "6.4",
-            "ref": "f250159ebe99153d0c640a3e7742876fc7453f2c"
+            "ref": "06dacf16872358cb1f2494e089070ff2d045233a"
         },
         "files": [
             "config/packages/twig.yaml",
@@ -668,8 +658,8 @@
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
-            "version": "2.1",
-            "ref": "b346dae458e64a1921ded2125993d94bd719a8dd"
+            "version": "2.2",
+            "ref": "b618bf5f17ed61f523da7153025bf58ec9502f65"
         },
         "files": [
             "assets/app.js",

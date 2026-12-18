@@ -1,0 +1,22 @@
+{
+  "build/welcome-page-css.css": "/build/welcome-page-css.css",
+  "build/welcome-page-css.js": "/build/welcome-page-css.js",
+  "build/welcome-page-js.js": "/build/welcome-page-js.js",
+  "build/app.css": "/build/app.css",
+  "build/app.js": "/build/app.js",
+  "build/runtime.js": "/build/runtime.js",
+  "build/images/header-background.png": "/build/images/header-background.png",
+  "build/images/support-background.png": "/build/images/support-background.png",
+  "build/images/oss.png": "/build/images/oss.png",
+  "build/images/training-background.png": "/build/images/training-background.png",
+  "build/images/tutorials.svg": "/build/images/tutorials.svg",
+  "build/images/support.png": "/build/images/support.png",
+  "build/images/rest-api.svg": "/build/images/rest-api.svg",
+  "build/images/training.svg": "/build/images/training.svg",
+  "build/images/tutorials-icon.svg": "/build/images/tutorials-icon.svg",
+  "build/images/documentation.svg": "/build/images/documentation.svg",
+  "build/images/php-api.svg": "/build/images/php-api.svg",
+  "build/images/user.svg": "/build/images/user.svg",
+  "build/images/caret-down.svg": "/build/images/caret-down.svg",
+  "build/images/development.svg": "/build/images/development.svg"
+}
