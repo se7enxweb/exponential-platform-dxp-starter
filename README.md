@@ -13,15 +13,15 @@ This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Op
 
 ---
 
-## This Starter: Release 1.0.0.1
+## This Starter: Release 1.0.0.2
 
 This repository is the **ready-to-run starter** of Exponential Platform DXP. It is a built copy of
 a project, not the skeleton itself: everything a fresh installation produces is committed, so a
 clone runs with PHP alone, without Composer, Yarn, Node.js or a database server.
 
-Release **1.0.0.1** is built with `composer create-project` from
-**se7enxweb/exponential-platform-dxp-skeleton 2.0.0.6** on
-**se7enxweb/exponential-platform-dxp v0.0.0.5** (Platform core 5.1.2, `se7enxweb/rest` 5.0.11.0),
+Release **1.0.0.2** is built with `composer create-project` from
+**se7enxweb/exponential-platform-dxp-skeleton 2.0.0.7** on
+**se7enxweb/exponential-platform-dxp v0.0.0.6** (the 5.x line, `5.x-dev`; Platform core 5.1.2, `se7enxweb/rest` 5.0.11.0),
 installed on PHP 8.3, so it runs on PHP 8.3 to 8.6. Exponential Layouts needs PHP 8.4 and is not
 part of this build; add it with `php bin/add-netgen-layouts` on PHP 8.4 or later.
 
