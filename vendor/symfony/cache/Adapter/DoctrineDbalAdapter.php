@@ -22,11 +22,13 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\OraclePlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Platforms\SQLServerPlatform;
+use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
 use Doctrine\DBAL\Schema\Name\Identifier;
 use Doctrine\DBAL\Schema\Name\UnqualifiedName;
 use Doctrine\DBAL\Schema\PrimaryKeyConstraint;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Tools\DsnParser;
 use Symfony\Component\Cache\Exception\InvalidArgumentException;
 use Symfony\Component\Cache\Marshaller\DefaultMarshaller;
@@ -36,8 +38,6 @@ use Symfony\Component\Cache\PruneableInterface;
 class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
 {
     private const MAX_KEY_LENGTH = 255;
-
-    private static int $savepointCounter = 0;
 
     private MarshallerInterface $marshaller;
     private Connection $conn;
@@ -65,7 +65,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
      * @throws InvalidArgumentException When namespace contains invalid characters
      */
     public function __construct(
-        Connection|string $connOrDsn,
+        #[\SensitiveParameter] Connection|string $connOrDsn,
         private string $namespace = '',
         int $defaultLifetime = 0,
         array $options = [],
@@ -120,30 +120,32 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
      */
     public function createTable(): void
     {
-        $schema = new Schema();
-        $this->addTableToSchema($schema);
+        $schema = $this->addTableToSchema(new Schema());
 
         foreach ($schema->toSql($this->conn->getDatabasePlatform()) as $sql) {
             $this->conn->executeStatement($sql);
         }
     }
 
-    public function configureSchema(Schema $schema, Connection $forConnection, \Closure $isSameDatabase): void
+    /**
+     * @return Schema The (possibly new) schema with the table added
+     */
+    public function configureSchema(Schema $schema, Connection $forConnection, \Closure $isSameDatabase)
     {
         if ($schema->hasTable($this->table)) {
-            return;
+            return $schema;
         }
 
         if ($forConnection !== $this->conn && !$isSameDatabase($this->conn->executeStatement(...))) {
-            return;
+            return $schema;
         }
 
-        $this->addTableToSchema($schema);
+        return $this->addTableToSchema($schema);
     }
 
     public function prune(): bool
     {
-        $deleteSql = "DELETE FROM $this->table WHERE $this->lifetimeCol + $this->timeCol <= ?";
+        $deleteSql = "DELETE FROM $this->table WHERE ".$this->compareLifetime('<=');
         $params = [time()];
         $paramTypes = [ParameterType::INTEGER];
 
@@ -154,7 +156,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
         }
 
         try {
-            $this->conn->executeStatement($deleteSql, $params, $paramTypes);
+            $this->executeInSavepoint(fn () => $this->conn->executeStatement($deleteSql, $params, $paramTypes));
         } catch (TableNotFoundException) {
         }
 
@@ -166,14 +168,14 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
         $now = time();
         $expired = [];
 
-        $sql = "SELECT $this->idCol, CASE WHEN $this->lifetimeCol IS NULL OR $this->lifetimeCol + $this->timeCol > ? THEN $this->dataCol ELSE NULL END FROM $this->table WHERE $this->idCol IN (?)";
-        $result = $this->conn->executeQuery($sql, [
+        $sql = "SELECT $this->idCol, CASE WHEN $this->lifetimeCol IS NULL OR ".$this->compareLifetime('>')." THEN $this->dataCol ELSE NULL END FROM $this->table WHERE $this->idCol IN (?)";
+        $result = $this->executeInSavepoint(fn () => $this->conn->executeQuery($sql, [
             $now,
             $ids,
         ], [
             ParameterType::INTEGER,
             ArrayParameterType::STRING,
-        ])->iterateNumeric();
+        ])->fetchAllNumeric());
 
         foreach ($result as $row) {
             if (null === $row[1]) {
@@ -184,41 +186,50 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
         }
 
         if ($expired) {
-            $sql = "DELETE FROM $this->table WHERE $this->lifetimeCol + $this->timeCol <= ? AND $this->idCol IN (?)";
-            $this->conn->executeStatement($sql, [
+            $sql = "DELETE FROM $this->table WHERE ".$this->compareLifetime('<=')." AND $this->idCol IN (?)";
+            $this->executeInSavepoint(fn () => $this->conn->executeStatement($sql, [
                 $now,
                 $expired,
             ], [
                 ParameterType::INTEGER,
                 ArrayParameterType::STRING,
-            ]);
+            ]));
         }
     }
 
     protected function doHave(string $id): bool
     {
-        $sql = "SELECT 1 FROM $this->table WHERE $this->idCol = ? AND ($this->lifetimeCol IS NULL OR $this->lifetimeCol + $this->timeCol > ?)";
-        $result = $this->conn->executeQuery($sql, [
+        $sql = "SELECT 1 FROM $this->table WHERE $this->idCol = ? AND ($this->lifetimeCol IS NULL OR ".$this->compareLifetime('>').')';
+        $result = $this->executeInSavepoint(fn () => $this->conn->executeQuery($sql, [
             $id,
             time(),
         ], [
             ParameterType::STRING,
             ParameterType::INTEGER,
-        ]);
+        ])->fetchOne());
 
-        return (bool) $result->fetchOne();
+        return (bool) $result;
     }
 
     protected function doClear(string $namespace): bool
     {
         if ('' === $namespace) {
-            $sql = $this->conn->getDatabasePlatform()->getTruncateTableSQL($this->table);
+            // In a transaction, TRUNCATE would commit it on MySQL, or lock the table until its end on PostgreSQL
+            if ($this->conn->isTransactionActive()) {
+                $sql = "DELETE FROM $this->table";
+            } else {
+                $sql = $this->conn->getDatabasePlatform()->getTruncateTableSQL($this->table);
+            }
+            $params = [];
         } else {
-            $sql = "DELETE FROM $this->table WHERE $this->idCol LIKE '$namespace%'";
+            // SQL Server also treats [ as a wildcard, while Oracle rejects an escape character followed by it
+            $namespace = preg_replace('sqlsrv' === $this->getPlatformName() ? '/[!%_[]/' : '/[!%_]/', '!$0', $namespace);
+            $sql = "DELETE FROM $this->table WHERE $this->idCol LIKE ? ESCAPE '!'";
+            $params = [$namespace.'%'];
         }
 
         try {
-            $this->conn->executeStatement($sql);
+            $this->executeInSavepoint(fn () => $this->conn->executeStatement($sql, $params));
         } catch (TableNotFoundException) {
         }
 
@@ -229,7 +240,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
     {
         $sql = "DELETE FROM $this->table WHERE $this->idCol IN (?)";
         try {
-            $this->conn->executeStatement($sql, [array_values($ids)], [ArrayParameterType::STRING]);
+            $this->executeInSavepoint(fn () => $this->conn->executeStatement($sql, [array_values($ids)], [ArrayParameterType::STRING]));
         } catch (TableNotFoundException) {
         }
 
@@ -242,22 +253,15 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
             return $failed;
         }
 
-        if ($this->conn->isTransactionActive() && $this->conn->getDatabasePlatform()->supportsSavepoints()) {
-            $savepoint = 'cache_save_'.++self::$savepointCounter;
-            try {
-                $this->conn->createSavepoint($savepoint);
-                $failed = $this->doSaveInner($values, $lifetime, $failed);
-                $this->conn->releaseSavepoint($savepoint);
-
-                return $failed;
-            } catch (\Throwable $e) {
-                $this->conn->rollbackSavepoint($savepoint);
-
-                throw $e;
+        try {
+            return $this->executeInSavepoint(fn () => $this->doSaveInner($values, $lifetime, $failed));
+        } catch (TableNotFoundException) {
+            if (!$this->conn->isTransactionActive() || \in_array($this->getPlatformName(), ['pgsql', 'sqlite', 'sqlsrv'], true)) {
+                $this->createTable();
             }
-        }
 
-        return $this->doSaveInner($values, $lifetime, $failed);
+            return $this->executeInSavepoint(fn () => $this->doSaveInner($values, $lifetime, $failed));
+        }
     }
 
     private function doSaveInner(array $values, int $lifetime, array $failed): array|bool
@@ -296,14 +300,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
 
         $now = time();
         $lifetime = $lifetime ?: null;
-        try {
-            $stmt = $this->conn->prepare($sql);
-        } catch (TableNotFoundException) {
-            if (!$this->conn->isTransactionActive() || \in_array($platformName, ['pgsql', 'sqlite', 'sqlsrv'], true)) {
-                $this->createTable();
-            }
-            $stmt = $this->conn->prepare($sql);
-        }
+        $stmt = $this->conn->prepare($sql);
 
         if ('sqlsrv' === $platformName || 'oci' === $platformName) {
             $bind = static function ($id, $data) use ($stmt) {
@@ -341,14 +338,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
 
         foreach ($values as $id => $data) {
             $bind($id, $data);
-            try {
-                $rowCount = $stmt->executeStatement();
-            } catch (TableNotFoundException) {
-                if (!$this->conn->isTransactionActive() || \in_array($platformName, ['pgsql', 'sqlite', 'sqlsrv'], true)) {
-                    $this->createTable();
-                }
-                $rowCount = $stmt->executeStatement();
-            }
+            $rowCount = $stmt->executeStatement();
             if (null === $platformName && 0 === $rowCount) {
                 try {
                     $insertStmt->executeStatement();
@@ -402,14 +392,56 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
         };
     }
 
-    private function addTableToSchema(Schema $schema): void
+    /**
+     * Subtracting avoids overflowing 32-bit integer columns, but MySQL fails when an unsigned subtraction is negative.
+     */
+    private function compareLifetime(string $operator): string
+    {
+        if ('mysql' === $this->getPlatformName()) {
+            return "$this->lifetimeCol + $this->timeCol $operator ?";
+        }
+
+        return "$this->lifetimeCol $operator ? - $this->timeCol";
+    }
+
+    private function addTableToSchema(Schema $schema): Schema
+    {
+        if (method_exists($schema, 'edit')) {
+            return $schema->edit()->addTable($this->buildSchemaTable())->create();
+        }
+
+        $this->configureSchemaTable($schema->createTable($this->table));
+
+        return $schema;
+    }
+
+    private function buildSchemaTable(): Table
     {
         $types = [
             'mysql' => 'binary',
             'sqlite' => 'text',
         ];
 
-        $table = $schema->createTable($this->table);
+        return Table::editor()
+            ->setUnquotedName($this->table)
+            ->addColumn(Column::editor()->setUnquotedName($this->idCol)->setTypeName($types[$this->getPlatformName()] ?? 'string')->setLength(255)->create())
+            ->addColumn(Column::editor()->setUnquotedName($this->dataCol)->setTypeName('blob')->setLength(16777215)->create())
+            ->addColumn(Column::editor()->setUnquotedName($this->lifetimeCol)->setTypeName('integer')->setUnsigned(true)->setNotNull(false)->create())
+            ->addColumn(Column::editor()->setUnquotedName($this->timeCol)->setTypeName('integer')->setUnsigned(true)->create())
+            ->addPrimaryKeyConstraint(new PrimaryKeyConstraint(null, [new UnqualifiedName(Identifier::unquoted($this->idCol))], true))
+            ->create();
+    }
+
+    /**
+     * To be removed when doctrine/dbal minimum is bumped to ^4.5.
+     */
+    private function configureSchemaTable(Table $table): void
+    {
+        $types = [
+            'mysql' => 'binary',
+            'sqlite' => 'text',
+        ];
+
         $table->addColumn($this->idCol, $types[$this->getPlatformName()] ?? 'string', ['length' => 255]);
         $table->addColumn($this->dataCol, 'blob', ['length' => 16777215]);
         $table->addColumn($this->lifetimeCol, 'integer', ['unsigned' => true, 'notnull' => false]);
@@ -420,5 +452,29 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
         } else {
             $table->setPrimaryKey([$this->idCol]);
         }
+    }
+
+    /**
+     * Runs the callback in a savepoint when a transaction is active, since a failed statement aborts the whole transaction on PostgreSQL.
+     */
+    private function executeInSavepoint(\Closure $execute): mixed
+    {
+        if ('pgsql' !== $this->getPlatformName() || !$this->conn->isTransactionActive()) {
+            return $execute();
+        }
+
+        $this->conn->createSavepoint('cache_save');
+
+        try {
+            $result = $execute();
+        } catch (\Throwable $e) {
+            $this->conn->rollbackSavepoint('cache_save');
+
+            throw $e;
+        }
+
+        $this->conn->releaseSavepoint('cache_save');
+
+        return $result;
     }
 }

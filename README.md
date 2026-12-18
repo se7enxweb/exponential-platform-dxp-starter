@@ -13,6 +13,48 @@ This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Op
 
 ---
 
+## This Starter: Release 1.0.0.1
+
+This repository is the **ready-to-run starter** of Exponential Platform DXP. It is a built copy of
+a project, not the skeleton itself: everything a fresh installation produces is committed, so a
+clone runs with PHP alone, without Composer, Yarn, Node.js or a database server.
+
+Release **1.0.0.1** is built with `composer create-project` from
+**se7enxweb/exponential-platform-dxp-skeleton 2.0.0.6** on
+**se7enxweb/exponential-platform-dxp v0.0.0.5** (Platform core 5.1.2, `se7enxweb/rest` 5.0.11.0),
+installed on PHP 8.3, so it runs on PHP 8.3 to 8.6. Exponential Layouts needs PHP 8.4 and is not
+part of this build; add it with `php bin/add-netgen-layouts` on PHP 8.4 or later.
+
+What is committed:
+
+| Path | Contents |
+|------|----------|
+| `vendor/` | Every Composer package, installed on PHP 8.3 |
+| `public/` | Published bundle assets (relative symlinks) and the built Admin UI and front-end assets |
+| `var/data_dev.db` | The `exponential-oss` install on SQLite |
+
+Run it:
+
+```bash
+git clone --depth 1 https://github.com/se7enxweb/exponential-platform-dxp-starter.git
+cd exponential-platform-dxp-starter
+php bin/console cache:clear
+php -S 127.0.0.1:8000 -t public public/index.php   # quick check: every request goes through Symfony
+```
+
+For the full site with its static assets, serve `public/` with the Symfony CLI (`symfony server:start`) or a web server.
+
+Then open `http://127.0.0.1:8000/` (front page) and `http://127.0.0.1:8000/admin/login` (admin).
+Change the administrator's password before exposing the site. The extensions gd, curl, intl, xsl,
+xml, mbstring, pdo_sqlite and zip are required.
+
+The tree is rebuilt by the **Rebuild the starter** workflow (`.github/workflows/rebuild.yml`) in
+GitHub Actions, and every pull request is booted from the committed tree on PHP 8.3, 8.4, 8.5 and
+8.6 by the **Starter check** workflow. To start a project you will develop further, use
+`composer create-project se7enxweb/exponential-platform-dxp-skeleton` instead.
+
+---
+
 ## Table of Contents
 
 1. [Project Notice](#exponential-platform-dxp-project-notice)

@@ -80,7 +80,7 @@ class UrlPackage extends Package
             return $url;
         }
 
-        if ($url && '/' != $url[0]) {
+        if ('' !== $url && '/' !== $url[0]) {
             $url = '/'.$url;
         }
 
@@ -96,7 +96,7 @@ class UrlPackage extends Package
             return $this->baseUrls[0];
         }
 
-        return $this->baseUrls[$this->chooseBaseUrl($path)];
+        return $this->baseUrls[$this->chooseBaseUrl(explode('#', $path, 2)[0])];
     }
 
     /**

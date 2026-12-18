@@ -87,6 +87,15 @@ class Exporter
             $sleep = null;
             $proto = Registry::$prototypes[$class];
 
+            if (null === $proto && !$value instanceof \Serializable && method_exists($class, '__unserialize')) {
+                // The class cannot be instantiated empty; let serialize()/unserialize()
+                // deal with reconstructing the whole value.
+                ++$objectsCount;
+                $objectsPool[$value] = [$id = \count($objectsPool), serialize($value), [], 0];
+                $value = new Reference($id);
+                goto handle_value;
+            }
+
             if ($reflector->hasMethod('__serialize')) {
                 if (!$reflector->getMethod('__serialize')->isPublic()) {
                     throw new \Error(\sprintf('Call to %s method "%s::__serialize()".', $reflector->getMethod('__serialize')->isProtected() ? 'protected' : 'private', $class));
@@ -270,14 +279,14 @@ class Exporter
         }
 
         if (\is_array($value)) {
-            $j = -1;
+            $j = null;
             $code = '';
             foreach ($value as $k => $v) {
                 $code .= $subIndent;
-                if (!\is_int($k) || 1 !== $k - $j) {
+                if (!\is_int($k) || 0 > $k || 1 !== $k - ($j ?? -1)) {
                     $code .= self::export($k, $subIndent).' => ';
                 }
-                if (\is_int($k) && $k > $j) {
+                if (\is_int($k) && (null === $j || $k > $j)) {
                     $j = $k;
                 }
                 $code .= self::export($v, $subIndent).",\n";

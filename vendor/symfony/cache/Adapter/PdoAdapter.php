@@ -54,7 +54,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
      * @throws InvalidArgumentException When PDO error mode is not PDO::ERRMODE_EXCEPTION
      * @throws InvalidArgumentException When namespace contains invalid characters
      */
-    public function __construct(#[\SensitiveParameter] \PDO|string $connOrDsn, string $namespace = '', int $defaultLifetime = 0, array $options = [], ?MarshallerInterface $marshaller = null)
+    public function __construct(#[\SensitiveParameter] \PDO|string $connOrDsn, string $namespace = '', int $defaultLifetime = 0, #[\SensitiveParameter] array $options = [], ?MarshallerInterface $marshaller = null)
     {
         if (\is_string($connOrDsn) && str_contains($connOrDsn, '://')) {
             throw new InvalidArgumentException(\sprintf('Usage of Doctrine DBAL URL with "%s" is not supported. Use a PDO DSN or "%s" instead.', __CLASS__, DoctrineDbalAdapter::class));
@@ -131,7 +131,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
     public function prune(): bool
     {
-        $deleteSql = "DELETE FROM $this->table WHERE $this->lifetimeCol + $this->timeCol <= :time";
+        $deleteSql = "DELETE FROM $this->table WHERE ".$this->compareLifetime('<=', ':time');
 
         if ('' !== $this->namespace) {
             $deleteSql .= " AND $this->idCol LIKE :namespace";
@@ -150,7 +150,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
             $delete->bindValue(':namespace', \sprintf('%s%%', $this->namespace), \PDO::PARAM_STR);
         }
         try {
-            return $delete->execute();
+            return $this->executeInSavepoint($delete->execute(...));
         } catch (\PDOException) {
             return true;
         }
@@ -164,20 +164,17 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         $expired = [];
 
         $sql = str_pad('', (\count($ids) << 1) - 1, '?,');
-        $sql = "SELECT $this->idCol, CASE WHEN $this->lifetimeCol IS NULL OR $this->lifetimeCol + $this->timeCol > ? THEN $this->dataCol ELSE NULL END FROM $this->table WHERE $this->idCol IN ($sql)";
+        $sql = "SELECT $this->idCol, CASE WHEN $this->lifetimeCol IS NULL OR ".$this->compareLifetime('>', '?')." THEN $this->dataCol ELSE NULL END FROM $this->table WHERE $this->idCol IN ($sql)";
         $stmt = $connection->prepare($sql);
         $stmt->bindValue($i = 1, $now, \PDO::PARAM_INT);
         foreach ($ids as $id) {
             $stmt->bindValue(++$i, $id);
         }
-        $result = $stmt->execute();
+        $result = $this->executeInSavepoint(static function () use ($stmt) {
+            $stmt->execute();
 
-        if (\is_object($result)) {
-            $result = $result->iterateNumeric();
-        } else {
-            $stmt->setFetchMode(\PDO::FETCH_NUM);
-            $result = $stmt;
-        }
+            return $stmt->fetchAll(\PDO::FETCH_NUM);
+        });
 
         foreach ($result as $row) {
             if (null === $row[1]) {
@@ -189,13 +186,13 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
         if ($expired) {
             $sql = str_pad('', (\count($expired) << 1) - 1, '?,');
-            $sql = "DELETE FROM $this->table WHERE $this->lifetimeCol + $this->timeCol <= ? AND $this->idCol IN ($sql)";
+            $sql = "DELETE FROM $this->table WHERE ".$this->compareLifetime('<=', '?')." AND $this->idCol IN ($sql)";
             $stmt = $connection->prepare($sql);
             $stmt->bindValue($i = 1, $now, \PDO::PARAM_INT);
             foreach ($expired as $id) {
                 $stmt->bindValue(++$i, $id);
             }
-            $stmt->execute();
+            $this->executeInSavepoint($stmt->execute(...));
         }
     }
 
@@ -203,14 +200,17 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
     {
         $connection = $this->getConnection();
 
-        $sql = "SELECT 1 FROM $this->table WHERE $this->idCol = :id AND ($this->lifetimeCol IS NULL OR $this->lifetimeCol + $this->timeCol > :time)";
+        $sql = "SELECT 1 FROM $this->table WHERE $this->idCol = :id AND ($this->lifetimeCol IS NULL OR ".$this->compareLifetime('>', ':time').')';
         $stmt = $connection->prepare($sql);
 
         $stmt->bindValue(':id', $id);
         $stmt->bindValue(':time', time(), \PDO::PARAM_INT);
-        $stmt->execute();
 
-        return (bool) $stmt->fetchColumn();
+        return (bool) $this->executeInSavepoint(static function () use ($stmt) {
+            $stmt->execute();
+
+            return $stmt->fetchColumn();
+        });
     }
 
     protected function doClear(string $namespace): bool
@@ -218,17 +218,26 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         $conn = $this->getConnection();
 
         if ('' === $namespace) {
-            if ('sqlite' === $this->getDriver()) {
+            // In a transaction, TRUNCATE would commit it on MySQL, or lock the table until its end on PostgreSQL
+            if ('sqlite' === $this->getDriver() || $conn->inTransaction()) {
                 $sql = "DELETE FROM $this->table";
             } else {
                 $sql = "TRUNCATE TABLE $this->table";
             }
+            $params = [];
         } else {
-            $sql = "DELETE FROM $this->table WHERE $this->idCol LIKE '$namespace%'";
+            // SQL Server also treats [ as a wildcard, while Oracle rejects an escape character followed by it
+            $namespace = preg_replace('sqlsrv' === $this->getDriver() ? '/[!%_[]/' : '/[!%_]/', '!$0', $namespace);
+            $sql = "DELETE FROM $this->table WHERE $this->idCol LIKE ? ESCAPE '!'";
+            $params = [$namespace.'%'];
         }
 
         try {
-            $conn->exec($sql);
+            if ($params) {
+                $this->executeInSavepoint(static fn () => $conn->prepare($sql)->execute($params));
+            } else {
+                $this->executeInSavepoint(static fn () => $conn->exec($sql));
+            }
         } catch (\PDOException) {
         }
 
@@ -241,7 +250,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         $sql = "DELETE FROM $this->table WHERE $this->idCol IN ($sql)";
         try {
             $stmt = $this->getConnection()->prepare($sql);
-            $stmt->execute(array_values($ids));
+            $this->executeInSavepoint(static fn () => $stmt->execute(array_values($ids)));
         } catch (\PDOException) {
         }
 
@@ -336,12 +345,12 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
                 $data = $dataStream;
             }
             try {
-                $stmt->execute();
+                $this->executeInSavepoint($stmt->execute(...));
             } catch (\PDOException $e) {
                 if ($this->isTableMissing($e) && (!$conn->inTransaction() || \in_array($driver, ['pgsql', 'sqlite', 'sqlsrv'], true))) {
                     $this->createTable();
                 }
-                $stmt->execute();
+                $this->executeInSavepoint($stmt->execute(...));
             }
             if (null === $driver && !$stmt->rowCount()) {
                 try {
@@ -391,6 +400,18 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         return $this->serverVersion ??= $this->getConnection()->getAttribute(\PDO::ATTR_SERVER_VERSION);
     }
 
+    /**
+     * Subtracting avoids overflowing 32-bit integer columns, but MySQL fails when an unsigned subtraction is negative.
+     */
+    private function compareLifetime(string $operator, string $now): string
+    {
+        if ('mysql' === $this->getDriver()) {
+            return "$this->lifetimeCol + $this->timeCol $operator $now";
+        }
+
+        return "$this->lifetimeCol $operator $now - $this->timeCol";
+    }
+
     private function isTableMissing(\PDOException $exception): bool
     {
         $driver = $this->getDriver();
@@ -404,5 +425,31 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
             'mysql' => 1146 === $code,
             default => false,
         };
+    }
+
+    /**
+     * Runs the callback in a savepoint when a transaction is active, since a failed statement aborts the whole transaction on PostgreSQL.
+     */
+    private function executeInSavepoint(\Closure $execute): mixed
+    {
+        $conn = $this->getConnection();
+
+        if ('pgsql' !== $this->getDriver() || !$conn->inTransaction()) {
+            return $execute();
+        }
+
+        $conn->exec('SAVEPOINT cache_save');
+
+        try {
+            $result = $execute();
+        } catch (\PDOException $e) {
+            $conn->exec('ROLLBACK TO SAVEPOINT cache_save');
+
+            throw $e;
+        }
+
+        $conn->exec('RELEASE SAVEPOINT cache_save');
+
+        return $result;
     }
 }

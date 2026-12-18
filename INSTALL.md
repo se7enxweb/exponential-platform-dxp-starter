@@ -1,7 +1,7 @@
 # Exponential Platform DXP v5 (Platform v5; Open Source; Starter Skeleton)
 ## Installation & Operations Guide
 
-> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3+**.
+> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**.
 >
 > This guide uses numbered **Git Save Points** throughout. Commit at each one so you can return to any working checkpoint without redoing completed work.
 >
@@ -70,7 +70,7 @@
 
 ### PHP
 
-- **PHP 8.3+** (PHP 8.3 or 8.5 strongly recommended)
+- **PHP 8.3 to 8.6** (PHP 8.4 or later needed for Exponential Layouts)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
@@ -265,6 +265,21 @@ Composer will:
 3. Execute `post-install-cmd` scripts:
    - `assets:install` — publishes bundle `public/` assets to `public/bundles/`
    - `cache:clear` — warms up the initial cache
+4. Run `post-create-project-cmd`: `php bin/add-netgen-layouts` (see [Exponential Layouts](#exponential-layouts) below)
+
+#### Exponential Layouts
+
+Exponential Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or later**; the platform itself runs on PHP 8.3.
+`se7enxweb/exponential-platform-dxp` therefore does not require it. Instead, `composer create-project` runs
+`php bin/add-netgen-layouts`:
+
+- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:2.0.x-dev`, so Layouts is part of the
+  project by default (Symfony Flex registers its bundles);
+- on **PHP 8.3** it adds nothing and says so; the project is complete without Layouts.
+
+To create a project without Layouts on PHP 8.4+ as well, set `EXP_WITHOUT_NETGEN_LAYOUTS=1` for `composer
+create-project`. To add Layouts later (after moving to PHP 8.4+), run `php bin/add-netgen-layouts` in the project.
+If the script cannot add it, the project stays complete without it and the message says how to retry.
 
 > 💾 **Git Save Point 1 — Project created**
 > ```bash
@@ -2251,5 +2266,5 @@ For web server configuration templates see `doc/apache2/` and `doc/nginx/` (if p
 
 ---
 
-Copyright © 1998 – 2026 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright © 1998 – 2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 Exponential Platform DXP is Open Source software released under the GNU GPL v2 or any later version.

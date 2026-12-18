@@ -1,0 +1,180 @@
+name: Rebuild the starter
+
+# Rebuilds this starter from a released Exponential Platform DXP skeleton:
+# composer create-project on PHP 8.3 (vendor/ with the released
+# se7enxweb/exponential-platform-dxp), the exponential-oss install on SQLite
+# (var/data_dev.db), the project scripts and the front-end assets, a check that
+# the result serves the front page and the admin login, and a commit of the
+# tree to a branch with a pull request against main.
+#
+# On demand: pick the skeleton and DXP versions and the branch for the result.
+# A push to a rebuild/ branch that changes this file rebuilds that branch with
+# the defaults below.
+
+on:
+  workflow_dispatch:
+    inputs:
+      skeleton-version:
+        description: 'se7enxweb/exponential-platform-dxp-skeleton version to create the project from'
+        required: true
+        type: string
+        default: '2.0.0.6'
+      dxp-tag:
+        description: 'se7enxweb/exponential-platform-dxp tag the lock must resolve to'
+        required: true
+        type: string
+        default: 'v0.0.0.5'
+      branch:
+        description: 'Branch for the result (created from the branch the run starts from)'
+        required: true
+        type: string
+        default: 'rebuild/next'
+  push:
+    branches:
+      - 'rebuild/**'
+    paths:
+      - '.github/workflows/rebuild.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rebuild-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.6' }}
+  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.5' }}
+  TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
+  COMPOSER_NO_INTERACTION: '1'
+  COMPOSER_MEMORY_LIMIT: '-1'
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: starter
+          fetch-depth: 1
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, xsl, xml, pdo_sqlite, sqlite3, curl, mbstring, ctype, iconv, zip, sodium
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Create the project (composer create-project)
+        run: |
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          php -v | head -n 1
+          composer create-project "se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION" project --no-progress
+          cd project
+          composer show --self | head -n 6
+          for p in se7enxweb/exponential-platform-dxp se7enxweb/exponential-platform-dxp-core se7enxweb/rest se7enxweb/admin-ui; do
+            composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #" || true
+          done
+
+      - name: The lock resolves to the released DXP
+        working-directory: project
+        run: |
+          locked=$(jq -r '.packages[] | select(.name == "se7enxweb/exponential-platform-dxp") | .source.reference // .dist.reference' composer.lock)
+          tagged=$(git ls-remote https://github.com/se7enxweb/exponential-platform-dxp "refs/tags/$DXP_TAG^{}" "refs/tags/$DXP_TAG" | head -n 1 | cut -f1)
+          deref=$(git ls-remote https://github.com/se7enxweb/exponential-platform-dxp "refs/tags/$DXP_TAG^{}" | cut -f1)
+          [ -n "$deref" ] && tagged=$deref
+          echo "locked $locked, $DXP_TAG $tagged"
+          [ -n "$tagged" ] && [ "$locked" = "$tagged" ] || { echo "::error::se7enxweb/exponential-platform-dxp is locked at $locked, not $DXP_TAG ($tagged)"; exit 1; }
+          echo "DXP_SHA=$tagged" >> "$GITHUB_ENV"
+
+      - name: Configure the SQLite demo
+        working-directory: project
+        run: |
+          sed -i 's#^APP_ENV=.*#APP_ENV=dev#; s#^DATABASE_URL=.*#DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"#' .env
+          grep -E '^(APP_ENV|DATABASE_URL)=' .env
+
+      - name: Install the SQLite demo
+        working-directory: project
+        run: |
+          php bin/console exponential:install --no-interaction exponential-oss
+          ls -l var/data_dev.db
+
+      - name: Project scripts and front-end assets
+        working-directory: project
+        run: |
+          php bin/console assets:install --symlink --relative public
+          corepack enable || npm install -g yarn
+          yarn install --non-interactive --network-timeout 600000
+          if jq -e '.scripts["ibexa:build"]' package.json >/dev/null; then yarn ibexa:build; fi
+          if jq -e '.scripts.build' package.json >/dev/null; then yarn build; fi
+          php bin/console cache:clear
+
+      - name: Serve the result
+        working-directory: project
+        run: |
+          curl -sfo "$RUNNER_TEMP/router.php" https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+          php -S 127.0.0.1:8000 -t public "$RUNNER_TEMP/router.php" > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 2; done
+          fail=0
+          for path in / /admin/login; do
+            code=$(curl -s -L -o /dev/null -w '%{http_code}' "http://127.0.0.1:8000$path")
+            echo "$path: HTTP $code"
+            [ "$code" = 200 ] || fail=1
+          done
+          kill "$pid" || true
+          exit $fail
+
+      - name: Clean the tree
+        working-directory: project
+        run: |
+          rm -rf node_modules var/cache var/log var/logs var/share var/sessions .env.local
+          find vendor -name .git -prune -exec rm -rf {} +
+          echo "Largest files:"
+          find . -path ./.git -prune -o -type f -size +20M -print -exec ls -l {} \;
+          if find . -path ./.git -prune -o -type f -size +95M -print | grep -q .; then echo "::error::a file is too large for GitHub"; exit 1; fi
+
+      - name: Commit the result
+        run: |
+          cd starter
+          git config user.name "7x"
+          git config user.email "info@se7enx.com"
+          git checkout -B "$TARGET_BRANCH"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .gitignore -exec rm -rf {} +
+          tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore -cf - . | tar -xf -
+          git add -A .
+          # vendor/ packages carry their own .gitignore files; the tree is committed as installed.
+          git add -A -f vendor
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git diff --cached --shortstat
+          git commit -q -m "Updated: Rebuilt the starter from the Exponential Platform DXP skeleton $SKELETON_VERSION and Exponential Platform DXP $DXP_TAG on PHP 8.3" \
+            -m "Built with composer create-project se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION (se7enxweb/exponential-platform-dxp $DXP_TAG, $DXP_SHA), the exponential-oss install on SQLite, the project scripts and the front-end assets. The front page and the admin login answered HTTP 200 before the commit."
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+
+      - name: Pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd starter
+          if [ "$TARGET_BRANCH" = main ]; then exit 0; fi
+          if [ -n "$(gh pr list --head "$TARGET_BRANCH" --state open --json number -q '.[].number')" ]; then
+            echo "A pull request for $TARGET_BRANCH is open."
+            exit 0
+          fi
+          gh pr create --base main --head "$TARGET_BRANCH" \
+            --title "Updated: Rebuilt the starter from the Exponential Platform DXP skeleton $SKELETON_VERSION" \
+            --body "Rebuilt with composer create-project se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION (se7enxweb/exponential-platform-dxp $DXP_TAG) on PHP 8.3 by the Rebuild the starter workflow." \
+            || echo "::notice::The workflow token may not open pull requests here; open one for $TARGET_BRANCH by hand."
+
+      - name: Logs
+        if: failure()
+        run: |
+          tail -n 60 "$RUNNER_TEMP/server.log" || true
+          tail -n 60 project/var/log/dev.log 2>/dev/null | cut -c1-400 || true

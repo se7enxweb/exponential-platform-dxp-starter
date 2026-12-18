@@ -74,6 +74,9 @@ final class EnglishInflector implements InflectorInterface
         // services (service)
         ['secivres', 8, true, true, 'service'],
 
+        // dice (die)
+        ['ecid', 4, false, false, 'die'],
+
         // mice (mouse), lice (louse)
         ['eci', 3, false, true, 'ouse'],
 
@@ -97,6 +100,9 @@ final class EnglishInflector implements InflectorInterface
 
         // codes (code)
         ['sedoc', 5, false, true, 'code'],
+
+        // bookies (bookie), cookies (cookie), rookies (rookie)
+        ['seikoo', 6, true, true, 'ookie'],
 
         // selfies (selfie)
         ['seifles', 7, true, true, 'selfie'],
@@ -128,6 +134,12 @@ final class EnglishInflector implements InflectorInterface
         // series (series)
         ['seires', 6, true, true, 'series'],
 
+        // dies (die), lies (lie), pies (pie), ties (tie)
+        ['seid', 4, false, false, 'die'],
+        ['seil', 4, false, false, 'lie'],
+        ['seip', 4, false, false, 'pie'],
+        ['seit', 4, false, false, 'tie'],
+
         // babies (baby)
         ['sei', 3, false, true, 'y'],
 
@@ -152,8 +164,17 @@ final class EnglishInflector implements InflectorInterface
         // drives (drive)
         ['sevird', 6, false, true, 'drive'],
 
-        // lives (life), wives (wife)
-        ['sevi', 4, false, true, 'ife'],
+        // knives (knife), jackknives (jackknife)
+        ['sevink', 6, true, true, 'knife'],
+
+        // wives (wife), midwives (midwife)
+        ['seviw', 5, true, true, 'wife'],
+
+        // lives (life)
+        ['sevil', 5, false, true, 'life'],
+
+        // archives (archive), explosives (explosive), hives (hive), olives (olive)
+        ['sevi', 4, true, true, 'ive'],
 
         // moves (move)
         ['sevom', 5, true, true, 'move'],
@@ -181,6 +202,9 @@ final class EnglishInflector implements InflectorInterface
 
         // outages (outage) - specific fix to avoid 'outag'
         ['segatuo', 7, true, true, 'outage'],
+
+        // traces (trace), faces (face), places (place), pieces (piece)
+        ['sec', 3, true, true, 'ce'],
 
         // roses (rose), garages (garage), cassettes (cassette),
         // waltzes (waltz), heroes (hero), bushes (bush), arches (arch),
@@ -367,6 +391,9 @@ final class EnglishInflector implements InflectorInterface
         // news (news)
         ['swen', 4, true, true, 'news'],
 
+        // biases (bias), gases (gas), lenses (lens)
+        ['s', 1, true, true, 'ses'],
+
         // feet (foot)
         ['toof', 4, true, true, 'feet'],
 
@@ -380,7 +407,7 @@ final class EnglishInflector implements InflectorInterface
         ['xaoh', 4, true, false, 'hoaxes'],
 
         // indices (index)
-        ['xedni', 5, false, true, ['indicies', 'indexes']],
+        ['xedni', 5, false, true, ['indices', 'indexes']],
 
         // fax (faxes, faxxes)
         ['xaf', 3, true, true, ['faxes', 'faxxes']],

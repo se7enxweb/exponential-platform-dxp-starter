@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'se7enxweb/exponential-platform-dxp-skeleton',
-        'pretty_version' => 'v2.0.0.2',
-        'version' => '2.0.0.2',
+        'pretty_version' => 'v2.0.0.6',
+        'version' => '2.0.0.6',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'api-platform/core' => array(
-            'pretty_version' => '4.1.x-dev',
-            'version' => '4.1.9999999.9999999-dev',
-            'reference' => '89ca6f27928887bf3d513d36069111dae3f0c075',
+            'pretty_version' => '4.4.x-dev',
+            'version' => '4.4.9999999.9999999-dev',
+            'reference' => 'e390ce97c75edf493f7d94101a9c46675eeeb02c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../api-platform/core',
             'aliases' => array(),
@@ -22,133 +22,139 @@
         'api-platform/doctrine-common' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/doctrine-odm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/doctrine-orm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/documentation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/elasticsearch' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/graphql' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
+            ),
+        ),
+        'api-platform/hal' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/http-cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/hydra' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/json-api' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
-            ),
-        ),
-        'api-platform/json-hal' => array(
-            'dev_requirement' => false,
-            'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/json-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/jsonld' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/laravel' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
+            ),
+        ),
+        'api-platform/mcp' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/metadata' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/openapi' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/parameter-validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/ramsey-uuid' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/serializer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/state' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/symfony' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'api-platform/validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '4.1.x-dev',
+                0 => '4.4.x-dev',
             ),
         ),
         'babdev/pagerfanta-bundle' => array(
-            'pretty_version' => '4.x-dev',
-            'version' => '4.9999999.9999999.9999999-dev',
-            'reference' => 'dceac086fa5e0600c62c194536c5fd661a6787a0',
+            'pretty_version' => 'v4.6.0',
+            'version' => '4.6.0.0',
+            'reference' => 'ea3eb6a3f9d838de73254683b1a57014877d2ff3',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../babdev/pagerfanta-bundle',
             'aliases' => array(),
@@ -158,13 +164,12 @@
             'dev_requirement' => false,
             'replaced' => array(
                 0 => '5.0.x-dev',
-                1 => 'dev-main',
             ),
         ),
         'clue/stream-filter' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '8527ee7bff89d310c3c97a35d58e534f2c5e1465',
+            'reference' => '17b3f0eb6e8afc8068721597bf3258e5a2f612a0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../clue/stream-filter',
             'aliases' => array(),
@@ -184,7 +189,7 @@
         'composer/semver' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '09af5e85b5f1380e4e098dde28950e2549cba4ed',
+            'reference' => 'b3f93f75858c53e9f064d1eacc6a8a00949ea643',
             'type' => 'library',
             'install_path' => __DIR__ . '/./semver',
             'aliases' => array(
@@ -204,7 +209,7 @@
         'doctrine/annotations' => array(
             'pretty_version' => '2.0.x-dev',
             'version' => '2.0.9999999.9999999-dev',
-            'reference' => '17815fb6b2f4c3c701ba2abdf2c6c97b219fb2e4',
+            'reference' => '45f2374ff09d53153af3588f45555d9a6b406ece',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/annotations',
             'aliases' => array(),
@@ -222,7 +227,7 @@
         'doctrine/collections' => array(
             'pretty_version' => '2.6.x-dev',
             'version' => '2.6.9999999.9999999-dev',
-            'reference' => '4f773d59833308641bf263cdcb5f9955b5af20f7',
+            'reference' => 'bef29a8d07439788e6dfd36e76a9f5358408a2a2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/collections',
             'aliases' => array(),
@@ -240,7 +245,7 @@
         'doctrine/dbal' => array(
             'pretty_version' => '3.10.x-dev',
             'version' => '3.10.9999999.9999999-dev',
-            'reference' => '2d41a7755ed3502e0b20a3dc8df2c2bace47eed1',
+            'reference' => '52e6cfc0789232bc96609fb772ee6b0847970efe',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/dbal',
             'aliases' => array(),
@@ -249,7 +254,7 @@
         'doctrine/deprecations' => array(
             'pretty_version' => '1.2.x-dev',
             'version' => '1.2.9999999.9999999-dev',
-            'reference' => 'a2d13f1c09db71b0688cbdbcd17e569ec489c44b',
+            'reference' => 'd24f3d830756c97ba21a0e26c1bed1c875ea3846',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/deprecations',
             'aliases' => array(),
@@ -258,7 +263,7 @@
         'doctrine/doctrine-bundle' => array(
             'pretty_version' => '2.19.x-dev',
             'version' => '2.19.9999999.9999999-dev',
-            'reference' => 'a4d78840e5f422200fa49fe70ee99e15aca660fb',
+            'reference' => '215c4f45e072ec63b788f542d3fb0d4db3ff5c41',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../doctrine/doctrine-bundle',
             'aliases' => array(),
@@ -267,7 +272,7 @@
         'doctrine/doctrine-migrations-bundle' => array(
             'pretty_version' => '3.8.x-dev',
             'version' => '3.8.9999999.9999999-dev',
-            'reference' => 'd07a351e775ac1d8a66b31b64de2b761d10737b3',
+            'reference' => 'a3a34d153b2f87e3a00196a53569ff5531482b83',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../doctrine/doctrine-migrations-bundle',
             'aliases' => array(),
@@ -276,7 +281,7 @@
         'doctrine/event-manager' => array(
             'pretty_version' => '2.1.x-dev',
             'version' => '2.1.9999999.9999999-dev',
-            'reference' => 'b103b9de45c69c93d55318785e704e32e46478e6',
+            'reference' => '42837b3776b25e06d8b7553b98c18089699eca4d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/event-manager',
             'aliases' => array(),
@@ -285,16 +290,16 @@
         'doctrine/inflector' => array(
             'pretty_version' => '2.2.x-dev',
             'version' => '2.2.9999999.9999999-dev',
-            'reference' => '65c8fca3df76f968506fb30f83e8352223f829cd',
+            'reference' => 'ce08f010d8258d4b49e8cade3f244d85c9cf15d0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/inflector',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'doctrine/instantiator' => array(
-            'pretty_version' => '2.2.x-dev',
-            'version' => '2.2.9999999.9999999-dev',
-            'reference' => 'c795a176780bcada3d008d07eef0c2b1b298665c',
+            'pretty_version' => '2.0.0',
+            'version' => '2.0.0.0',
+            'reference' => 'c6222283fa3f4ac679f8b9ced9a4e23f163e80d0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/instantiator',
             'aliases' => array(),
@@ -303,25 +308,25 @@
         'doctrine/lexer' => array(
             'pretty_version' => '3.1.x-dev',
             'version' => '3.1.9999999.9999999-dev',
-            'reference' => '200aa4fbd2df429ad49fcee637f05d44c32c2d17',
+            'reference' => '107956f30b869ca67653b3f5074b72267264b0f1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/lexer',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'doctrine/migrations' => array(
-            'pretty_version' => '3.10.x-dev',
-            'version' => '3.10.9999999.9999999-dev',
-            'reference' => '2aabf6d7cd4f7b4d6adf9cff0413df4f43a48e11',
+            'pretty_version' => '3.11.x-dev',
+            'version' => '3.11.9999999.9999999-dev',
+            'reference' => 'e03a467a4bfa0053c657c684ce1e253075a7f1e2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/migrations',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'doctrine/orm' => array(
-            'pretty_version' => '2.21.x-dev',
-            'version' => '2.21.9999999.9999999-dev',
-            'reference' => '4796b890b1eccff6543fb479ef9145362db77a40',
+            'pretty_version' => '2.20.x-dev',
+            'version' => '2.20.9999999.9999999-dev',
+            'reference' => '2348f285ac4075a0bed9c4980041300ec4bf005f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/orm',
             'aliases' => array(),
@@ -330,7 +335,7 @@
         'doctrine/persistence' => array(
             'pretty_version' => '3.4.x-dev',
             'version' => '3.4.9999999.9999999-dev',
-            'reference' => '5785dc79a0553ba41b0dda8a7ee792053e6186c8',
+            'reference' => 'bff3e34538594fc170d5a0810d5330d27436639a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/persistence',
             'aliases' => array(),
@@ -339,7 +344,7 @@
         'doctrine/sql-formatter' => array(
             'pretty_version' => '1.5.x-dev',
             'version' => '1.5.9999999.9999999-dev',
-            'reference' => 'ac883dbe36e22a391e39c42ba2c39e40e91a473e',
+            'reference' => 'dfbfc07ab2d0fe0056abdc977788a1e0a0926917',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doctrine/sql-formatter',
             'aliases' => array(),
@@ -348,7 +353,7 @@
         'egulias/email-validator' => array(
             'pretty_version' => '4.x-dev',
             'version' => '4.9999999.9999999.9999999-dev',
-            'reference' => 'd42c8731f0624ad6bdc8d3e5e9a4524f68801cfa',
+            'reference' => '185c76c28d0bb991cee86a046a6e34a725fc8fc8',
             'type' => 'library',
             'install_path' => __DIR__ . '/../egulias/email-validator',
             'aliases' => array(),
@@ -483,7 +488,7 @@
         'friendsofsymfony/http-cache' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '72f27f95f0113407df9a4ef4ce29e01a4a8298e3',
+            'reference' => '94d90e050e47d097ff44a7c82c527e393b88c588',
             'type' => 'library',
             'install_path' => __DIR__ . '/../friendsofsymfony/http-cache',
             'aliases' => array(),
@@ -492,7 +497,7 @@
         'friendsofsymfony/http-cache-bundle' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '84dff2979cb5b4e07ae3803904bbcd5888a91950',
+            'reference' => 'd26bc720c0d338a4988d581cf58863f77fd56642',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../friendsofsymfony/http-cache-bundle',
             'aliases' => array(),
@@ -501,7 +506,7 @@
         'friendsofsymfony/jsrouting-bundle' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'c8af953b1a305e9d8d201f489023dc4ba6be053d',
+            'reference' => 'b40eb0c74bb5806f13237d1221911be89c779b9b',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../friendsofsymfony/jsrouting-bundle',
             'aliases' => array(
@@ -513,14 +518,12 @@
             'dev_requirement' => false,
             'replaced' => array(
                 0 => '4.0.x-dev',
-                1 => 'dev-main',
             ),
         ),
         'hautelook/templated-uri-router' => array(
             'dev_requirement' => false,
             'replaced' => array(
                 0 => '5.0.x-dev',
-                1 => 'dev-main',
             ),
         ),
         'ibexa/admin-ui' => array(
@@ -536,14 +539,12 @@
             ),
         ),
         'ibexa/content-forms' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '4ace482f32261eb9b52491ac40563b824c2deae0',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '75142042f5739ee5ccb30c0363d167441d6e42a4',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/content-forms',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/core' => array(
@@ -553,219 +554,187 @@
             ),
         ),
         'ibexa/core-persistence' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '2f8e54d11747b8e6a975ad6446d8840ae8f62c6b',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'd462d16be70f825cdc54a6ea33e91e92339212d0',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/core-persistence',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/core-search' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '1f39cca3787399802686ecd84a5a1718dc34dac8',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '3ca6f575b9d008f496fa02afeb35388a99d117ca',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/core-search',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/cron' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '5ab2b85a27d491a5de7bba347a4063cd0bedcd30',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '5c2860ac9d51fb26ed7357af164e6386cfcffc19',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/cron',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/design-engine' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'e549df73fe095ae0bdcb7d404fa68b8f2f3eea58',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'a7a4648e5397551355b961ce5308465db054e890',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/design-engine',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'ibexa/doctrine-migrations' => array(
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '36a34f111363f9933fe68fe331d914f2da8998b9',
+            'type' => 'ibexa-bundle',
+            'install_path' => __DIR__ . '/../ibexa/doctrine-migrations',
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/doctrine-schema' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'df745447379e8be45cd0933b1074b410e87b6b84',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '2ba6011c0c5c7bf437d623b4c6fc84aaae3cf236',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/doctrine-schema',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/fieldtype-matrix' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '1181cb4a09ced63fa427a5c44a4387475d04cc8a',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'b64c833a65adc4e78aaa4127b2aad33d7ba07643',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ibexa/fieldtype-matrix',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/fieldtype-query' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '9dba453e883b370f394c06654adaa655c9bfe339',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'bf70e5dedab1503e3a9edda890a50c95c6060e26',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/fieldtype-query',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/fieldtype-richtext' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'e59f26c9b319c9c75d3ec02998d4515b50588cf2',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../ibexa/fieldtype-richtext',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
             'dev_requirement' => false,
+            'replaced' => array(
+                0 => '5.0.x-dev',
+                1 => 'dev-main',
+            ),
         ),
         'ibexa/graphql' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '858692a6eff13e87750c32672c61be4694c47dc6',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '05cb6a6869713e3a3e3510cf560f35fab020d5a7',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/graphql',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/http-cache' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '80ed21707a6d6614b32e7dc6f6c29eb57e17869d',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '694efd4fd9fae0230a5b3a221ceaac2b91c4113c',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/http-cache',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/i18n' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'bcda4584ae77cdd576b89408c60c0f0af43db532',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'b3f606f0f5bf7e77092aea9b2a62c0c494d8c829',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ibexa/i18n',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/jms-translation-bundle' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '0a0cfe626dcaa4652190fe7c020122e4bfedd0c5',
+            'reference' => 'f492f98280033551078e02871888ccd262699cc0',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../ibexa/jms-translation-bundle',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/messenger' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '2d40f601b6ce4e07d97503ae718d92a8b545e56d',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '875e2ab895d145263c213ca57ccd682a3ef5ec9e',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/messenger',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/notifications' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '203678a9a3bae63f447ad55929cd96aa38128eda',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '790b59312af6ff8dbefc1ee215015c6a5ce2c41d',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/notifications',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/polyfill-php82' => array(
-            'pretty_version' => 'v1.0.1',
-            'version' => '1.0.1.0',
-            'reference' => 'aec6ebb7c380fb0c081d02abc81c8535656080c9',
+            'pretty_version' => 'v1.0.3',
+            'version' => '1.0.3.0',
+            'reference' => '352be9187f4e708a548ada2ee8969eca3a1afe41',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ibexa/polyfill-php82',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/post-install' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '4018c34ac78b0dce1d4b0fd360eb47887321eccf',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '62497bfdcc3d1db887bf099504ff81f8fbabd038',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../ibexa/post-install',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/rest' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'deea649efe4b3f78f070ffc80c0efa161fb2e227',
-            'type' => 'ibexa-bundle',
-            'install_path' => __DIR__ . '/../ibexa/rest',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
             'dev_requirement' => false,
+            'replaced' => array(
+                0 => '*',
+            ),
         ),
         'ibexa/search' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'ddcafc88e7655974ce154348c043287485593224',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'ca2c15f9f6786aa73f39326545bf405a9861efc1',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/search',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/solr' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '01c77c5be2abf84abc54aff310338975f17e133d',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'c144da3a07317baac94aa2143db37855b4967571',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/solr',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/standard-design' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '91c421e312598392e977388fba228cc5a1585ef0',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '6435d90cc17993cee50576a0b53f9cd5be7894de',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/standard-design',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/system-info' => array(
@@ -775,53 +744,45 @@
             ),
         ),
         'ibexa/templated-uri-bundle' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'e4ea3838bf2270d2b5ee8d3d84c17cca349740e8',
+            'pretty_version' => '4.0.x-dev',
+            'version' => '4.0.9999999.9999999-dev',
+            'reference' => 'c2c6e7cc6aeededa49735e483981b8524a9cf56f',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../ibexa/templated-uri-bundle',
-            'aliases' => array(
-                0 => '4.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/templated-uri-router' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '21a3a8958dc655b5d05234349736cd3bb07eaad7',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'e51d2e5d7d6e742a9a019af4dbd42cac83c12ed6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ibexa/templated-uri-router',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/twig-components' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'b25060ca343dec175bf3dfd1be22b8a2e6ea94a6',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => '930c1fb9d1f7998f5cb1f44894cd18f2b1350989',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/twig-components',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'ibexa/user' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '1297c239796351ae0077e52526f528b6d5377325',
+            'pretty_version' => '5.0.x-dev',
+            'version' => '5.0.9999999.9999999-dev',
+            'reference' => 'f49d17509017a1bd62a5d1ccd521926caa4ed65a',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../ibexa/user',
-            'aliases' => array(
-                0 => '5.0.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'imagine/imagine' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'c1c890dcd4b013799be44570fe49826ab52ca465',
+            'reference' => '4593f430e0a37e17cc9698e01e352fda39f2dd40',
             'type' => 'library',
             'install_path' => __DIR__ . '/../imagine/imagine',
             'aliases' => array(
@@ -838,7 +799,7 @@
         'knplabs/knp-menu' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f6b86e67cbbca542294f1934d566690348e8b593',
+            'reference' => 'ce017bb5af7c402ee063b17d01e12e45d49d130e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../knplabs/knp-menu',
             'aliases' => array(
@@ -849,7 +810,7 @@
         'knplabs/knp-menu-bundle' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '53962a4d7cf5afebe0cf9eff7b55ba162b57107e',
+            'reference' => 'a9619bdfd7e11c5c316e5b63b5d3b0a31e2d725b',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../knplabs/knp-menu-bundle',
             'aliases' => array(
@@ -858,18 +819,18 @@
             'dev_requirement' => false,
         ),
         'laminas/laminas-code' => array(
-            'pretty_version' => '4.18.x-dev',
-            'version' => '4.18.9999999.9999999-dev',
-            'reference' => '40d61e2899ec17c5d08bbc0a2d586b3ca17ab9bd',
+            'pretty_version' => '4.21.x-dev',
+            'version' => '4.21.9999999.9999999-dev',
+            'reference' => '0c5c11d61a7f917bd6df8932a4394405cf79c6da',
             'type' => 'library',
             'install_path' => __DIR__ . '/../laminas/laminas-code',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'lcobucci/clock' => array(
-            'pretty_version' => '3.7.x-dev',
-            'version' => '3.7.9999999.9999999-dev',
-            'reference' => 'd11d50e816394c6f4f268f328b2e92ffc240a18c',
+            'pretty_version' => '3.5.x-dev',
+            'version' => '3.5.9999999.9999999-dev',
+            'reference' => 'a3139d9e97d47826f27e6a17bb63f13621f86058',
             'type' => 'library',
             'install_path' => __DIR__ . '/../lcobucci/clock',
             'aliases' => array(),
@@ -878,34 +839,43 @@
         'lcobucci/jwt' => array(
             'pretty_version' => '5.6.x-dev',
             'version' => '5.6.9999999.9999999-dev',
-            'reference' => 'bb3e9f21e4196e8afc41def81ef649c164bca25e',
+            'reference' => '5e82acfd2b5944dd9a43c59690fb3dc3563d1c87',
             'type' => 'library',
             'install_path' => __DIR__ . '/../lcobucci/jwt',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'league/flysystem' => array(
-            'pretty_version' => '2.x-dev',
-            'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '8aaffb653c5777781b0f7f69a5d937baf7ab6cdb',
+            'pretty_version' => '3.x-dev',
+            'version' => '3.9999999.9999999.9999999-dev',
+            'reference' => '53fd5d4aa1946d00b12406ad21743146b952aa79',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/flysystem',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'league/flysystem-local' => array(
+            'pretty_version' => '3.x-dev',
+            'version' => '3.9999999.9999999.9999999-dev',
+            'reference' => 'a099b24dce160f3b2239043d13d47c4a1a214ea4',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../league/flysystem-local',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'league/flysystem-memory' => array(
-            'pretty_version' => '2.x-dev',
-            'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => 'f644026c705b8a501543f38cb8b745a603aa4952',
+            'pretty_version' => '3.x-dev',
+            'version' => '3.9999999.9999999.9999999-dev',
+            'reference' => 'b2d1700ed1215684e7276e55bcacf350e0e06ff9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/flysystem-memory',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'league/mime-type-detection' => array(
-            'pretty_version' => '1.16.0',
-            'version' => '1.16.0.0',
-            'reference' => '2d6702ff215bf922936ccc1ad31007edc76451b9',
+            'pretty_version' => '1.17.0',
+            'version' => '1.17.0.0',
+            'reference' => 'f5f47eff7c48ed1003069a2ca67f316fb4021c76',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/mime-type-detection',
             'aliases' => array(),
@@ -923,7 +893,7 @@
         'liip/imagine-bundle' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '69d2df3c6606495d1878fa190d6c3dc4bc5623b6',
+            'reference' => 'f227c509aa977d42caf15c7a96ec81643636e6a4',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../liip/imagine-bundle',
             'aliases' => array(),
@@ -941,18 +911,18 @@
         'mck89/peast' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'ef2568c9cff0c84d3f024ec85b267a3c9ad2afa1',
+            'reference' => '2fd11feda82a8ba9af6fb5723f1da1c3f5792eac',
             'type' => 'library',
             'install_path' => __DIR__ . '/../mck89/peast',
             'aliases' => array(
-                0 => '1.17.5.x-dev',
+                0 => '1.18.4.x-dev',
             ),
             'dev_requirement' => false,
         ),
         'monolog/monolog' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '68b974809baff3f071893de61447212e9e688ee7',
+            'reference' => 'b68d165f6e9fe355967ea5d59da48cb0985b25bd',
             'type' => 'library',
             'install_path' => __DIR__ . '/../monolog/monolog',
             'aliases' => array(
@@ -1001,7 +971,7 @@
         'nikic/php-parser' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '50f0d9c9d0e3cff1163c959c50aaaaa4a7115f08',
+            'reference' => 'de4244d3d60edae5f385335541c455da9335fefd',
             'type' => 'library',
             'install_path' => __DIR__ . '/../nikic/php-parser',
             'aliases' => array(
@@ -1012,7 +982,7 @@
         'nyholm/psr7' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '889d890ba25e4264ad92ce56b18ef8218611ca51',
+            'reference' => '26c1581611614447a5ff753a450390a23f3e323e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../nyholm/psr7',
             'aliases' => array(
@@ -1104,7 +1074,7 @@
         'pagerfanta/pagerfanta' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '87f4424816b69790797a021da9281a5d5d1c8845',
+            'reference' => 'b79276ccf62267dcc727a689978d2dab54256b25',
             'type' => 'library',
             'install_path' => __DIR__ . '/../pagerfanta/pagerfanta',
             'aliases' => array(),
@@ -1132,7 +1102,7 @@
         'php-http/client-common' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => 'dcc6de29c90dd74faab55f71b79d89409c4bf0c1',
+            'reference' => '12a0b12f164115c7b80e16a7a257a1cb578dd2b3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/client-common',
             'aliases' => array(),
@@ -1148,7 +1118,7 @@
         'php-http/curl-client' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => 'a286136432827f7fca94982d970c5f215d655158',
+            'reference' => '68dcce90ca06cf1fc8090dc3cb4dd080c1e92f9b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/curl-client',
             'aliases' => array(),
@@ -1157,7 +1127,7 @@
         'php-http/discovery' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '82fe4c73ef3363caed49ff8dd1539ba06044910d',
+            'reference' => '0bae2ca62f00b1602c8d9d02f5e4eb330c5512c8',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../php-http/discovery',
             'aliases' => array(),
@@ -1166,7 +1136,7 @@
         'php-http/httplug' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '37819ce3c78ed2e7d001de68b38e697bbd525f89',
+            'reference' => '4b64f2bd00880aa3387239524c4120287cd9513a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/httplug',
             'aliases' => array(),
@@ -1175,7 +1145,7 @@
         'php-http/message' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '4ecf21ea277c8a86f8b1ff8dc76fff961411abd3',
+            'reference' => '17d4d8faf6fc4a40328c741e668b23cb6b0ec518',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/message',
             'aliases' => array(),
@@ -1190,7 +1160,7 @@
         'php-http/promise' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '139f40d45c25fd4192489c199df598421440821f',
+            'reference' => '1673ae24f18769b468f0ee1576bceb25a95e87e2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/promise',
             'aliases' => array(),
@@ -1226,9 +1196,9 @@
             'dev_requirement' => false,
         ),
         'phpstan/phpdoc-parser' => array(
-            'pretty_version' => '2.3.x-dev',
-            'version' => '2.3.9999999.9999999-dev',
-            'reference' => '4d4ad14907af751b3f924d6083492c2f22a76c00',
+            'pretty_version' => '2.6.x-dev',
+            'version' => '2.6.9999999.9999999-dev',
+            'reference' => '1828a1da28608bac8db534397b886ff610fd4e10',
             'type' => 'library',
             'install_path' => __DIR__ . '/../phpstan/phpdoc-parser',
             'aliases' => array(),
@@ -1396,7 +1366,7 @@
         'se7enxweb/admin-ui' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '69fc077c3c4238dc97a92c952b99628de8d5ba24',
+            'reference' => 'd03710f8bc6f3f6eca90d844697bbdc3085f5659',
             'type' => 'project',
             'install_path' => __DIR__ . '/../se7enxweb/admin-ui',
             'aliases' => array(
@@ -1407,7 +1377,7 @@
         'se7enxweb/admin-ui-assets' => array(
             'pretty_version' => '5.0.0.x-dev',
             'version' => '5.0.0.9999999-dev',
-            'reference' => 'a937849de8663413ad503fbbb1ecb4ecfa34042c',
+            'reference' => 'de277a2d6c1e5462e727586012afcf39483ab062',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/admin-ui-assets',
             'aliases' => array(),
@@ -1416,7 +1386,7 @@
         'se7enxweb/exponential-platform-dxp' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '596c019961bd6d2da1f438d1660216afa8689fd6',
+            'reference' => 'c00fbdab858f86535ae7c95f39ce632bb0704471',
             'type' => 'metapackage',
             'install_path' => null,
             'aliases' => array(
@@ -1427,21 +1397,43 @@
         'se7enxweb/exponential-platform-dxp-core' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'fa681acdaae0ad5825eaebbc86f6aef4954a7c31',
+            'reference' => 'e870164f1ad0172b8127c2c2316201a83258f90e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
+            'aliases' => array(
+                0 => '5.1.x-dev',
+            ),
+            'dev_requirement' => false,
+        ),
+        'se7enxweb/exponential-platform-dxp-skeleton' => array(
+            'pretty_version' => 'v2.0.0.6',
+            'version' => '2.0.0.6',
+            'reference' => null,
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'se7enxweb/fieldtype-richtext' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '0782852a5b3a4d0ac1b12f3199f5f74efbcec8ec',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../se7enxweb/fieldtype-richtext',
             'aliases' => array(
                 0 => '5.0.x-dev',
             ),
             'dev_requirement' => false,
         ),
-        'se7enxweb/exponential-platform-dxp-skeleton' => array(
-            'pretty_version' => 'v2.0.0.2',
-            'version' => '2.0.0.2',
-            'reference' => null,
-            'type' => 'project',
-            'install_path' => __DIR__ . '/../../',
-            'aliases' => array(),
+        'se7enxweb/rest' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'f31ceb18191aa832a600a9a43a8fc0d5713ac872',
+            'type' => 'ibexa-bundle',
+            'install_path' => __DIR__ . '/../se7enxweb/rest',
+            'aliases' => array(
+                0 => '5.0.x-dev',
+            ),
             'dev_requirement' => false,
         ),
         'se7enxweb/system-info' => array(
@@ -1458,7 +1450,7 @@
         'symfony-cmf/routing' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '649d6dfdf72ed26d1414b506019efbe90432670e',
+            'reference' => '8c8bc62ada877845c6c43e422894a5085d4002d6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony-cmf/routing',
             'aliases' => array(),
@@ -1467,7 +1459,7 @@
         'symfony/asset' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '5ebfb46ff972de1c70cf8b46d1d58a0d831e0ecc',
+            'reference' => '636a07c8493c45b79833eeb811f19ccf4f5e67b9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/asset',
             'aliases' => array(),
@@ -1476,7 +1468,7 @@
         'symfony/cache' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'e3b3e08cb2e7237f6a6f0425650607393ed9ce17',
+            'reference' => '1f2eaf5d2d77dc81dd4ee1170e6867964fb3a7e7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/cache',
             'aliases' => array(),
@@ -1485,11 +1477,11 @@
         'symfony/cache-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'e89f84c0277b46f2ad55328e1f4137517e11bd30',
+            'reference' => '066b3f05cbaff72fc237d058782533e76f297ebf',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/cache-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
@@ -1502,7 +1494,7 @@
         'symfony/clock' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '0c02b40c70639303a0a5cbe058beb6e73349b871',
+            'reference' => '7affa3edee44aea22594b46ddc530b490403e6f3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/clock',
             'aliases' => array(),
@@ -1511,7 +1503,7 @@
         'symfony/config' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '7d70f8583d77ecf845eb65df1859f5b2c4148623',
+            'reference' => 'f922dd137fff06af4727d3eb21135d5cae712b4c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/config',
             'aliases' => array(),
@@ -1520,7 +1512,7 @@
         'symfony/console' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'f9f8ca824967b8543fba4906ce9d0f172edcb04d',
+            'reference' => '799981a8eb491fa8dda3ba1c72394ec03ec2675b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/console',
             'aliases' => array(),
@@ -1529,7 +1521,7 @@
         'symfony/css-selector' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '867777cd273536f663dda18d3d9b2aa89e29e9a9',
+            'reference' => 'f96c0c3d1624d7217a837b8b1abf5d830f387c15',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/css-selector',
             'aliases' => array(),
@@ -1538,7 +1530,7 @@
         'symfony/debug-bundle' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'a13be125b598c564011de29516cdb34a9668a2b2',
+            'reference' => '5b514ad9ccf925b1e002183416a62c6c39232fcb',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/debug-bundle',
             'aliases' => array(),
@@ -1547,7 +1539,7 @@
         'symfony/dependency-injection' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '148910cfcece28703c523146fa65b294f5d4df6e',
+            'reference' => 'c80ad85acc23479715f56ddc106a77ebb365ac09',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/dependency-injection',
             'aliases' => array(),
@@ -1556,18 +1548,18 @@
         'symfony/deprecation-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '50f59d1f3ca46d41ac911f97a78626b6756af35b',
+            'reference' => '7e56e1ffaf1cf1e989d55abfc47e122b330139f1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/deprecation-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
         'symfony/doctrine-bridge' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '06a7ca93112e22b76a317a417abf5b067cb8b6e4',
+            'reference' => 'eece188f9b0d0e960f76138c5b398e797951e723',
             'type' => 'symfony-bridge',
             'install_path' => __DIR__ . '/../symfony/doctrine-bridge',
             'aliases' => array(),
@@ -1576,7 +1568,7 @@
         'symfony/doctrine-messenger' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'cfacfa534b420833289991dc21ff69501078c1cd',
+            'reference' => '7191c0d37f4a0523e4fee5d8929170726c28327b',
             'type' => 'symfony-messenger-bridge',
             'install_path' => __DIR__ . '/../symfony/doctrine-messenger',
             'aliases' => array(),
@@ -1585,7 +1577,7 @@
         'symfony/dotenv' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'dab514cf52d8da0ae8248c2fc2645307ecd09222',
+            'reference' => 'f5c11ad60360133f64f8940e672ea348f23776ff',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/dotenv',
             'aliases' => array(),
@@ -1594,7 +1586,7 @@
         'symfony/error-handler' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '9c5afccc685ed398fafc11e38c8531ad6cfd7725',
+            'reference' => '8843fadc135442a4e5a18a707a7c6b758d491e1f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/error-handler',
             'aliases' => array(),
@@ -1603,7 +1595,7 @@
         'symfony/event-dispatcher' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '41b7995693ad6f9f96012cda911bfee4992b8488',
+            'reference' => 'd269974ee93c61d03620ffee358355bfdb471d66',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/event-dispatcher',
             'aliases' => array(),
@@ -1612,11 +1604,11 @@
         'symfony/event-dispatcher-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'ccba7060602b7fed0b03c85bf025257f76d9ef32',
+            'reference' => '7a98fb5a026d8f4f101f2b5e7ec88ddbfe1cd0a1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/event-dispatcher-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
@@ -1629,7 +1621,7 @@
         'symfony/expression-language' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '0f034c372971681991b5e0180bc33f454ccfcb5b',
+            'reference' => '0e7dbf9f478e4d9925c849f771283e5373ff67f9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/expression-language',
             'aliases' => array(),
@@ -1638,7 +1630,7 @@
         'symfony/filesystem' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'd230a8e0f06a0aacc031c6153ed23b0b84921b1c',
+            'reference' => '39d3a585abdcb367d8e10b5369493761fb43762f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/filesystem',
             'aliases' => array(),
@@ -1647,7 +1639,7 @@
         'symfony/finder' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '172cf94b669f3c6e26d1526ac8919a4105664f5a',
+            'reference' => '96a6702a7a52b7c6d90788eb601f3741bbc494f3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/finder',
             'aliases' => array(),
@@ -1656,7 +1648,7 @@
         'symfony/flex' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '2929328f55270af8dec0d76e6e85733c9deea501',
+            'reference' => '3d37e8597c2290c095433b4260563986f857a274',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../symfony/flex',
             'aliases' => array(),
@@ -1665,7 +1657,7 @@
         'symfony/form' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'b7a469e11eafcd636f4a4a8d511fb76fb076dcf0',
+            'reference' => '3e0a3855a4614170ef855bf6b80d5b14c0b4c649',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/form',
             'aliases' => array(),
@@ -1674,7 +1666,7 @@
         'symfony/framework-bundle' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '093b137079dbaa71ae00c71be1d7c904c1c41bfd',
+            'reference' => '35a94dd47ab4db804d7b77888c67d9c0acc9a059',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/framework-bundle',
             'aliases' => array(),
@@ -1683,7 +1675,7 @@
         'symfony/http-client' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'b6b33a8f331ea276da762d6485646f9be6f15a43',
+            'reference' => '18a9a4171d49a0790718412bba5e35794095d5c7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-client',
             'aliases' => array(),
@@ -1692,11 +1684,11 @@
         'symfony/http-client-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4a2d00c37651c0bdc2b9e1c773487a8bf4edb12d',
+            'reference' => 'feb42d99d171a5380da21cf5ceb2ec45a9a761d0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-client-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
@@ -1709,7 +1701,7 @@
         'symfony/http-foundation' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'aa41a9f517203bdccbf70c4af96358d1b2d74a07',
+            'reference' => '81fc2908d25a5cb9427b19c87a3509f0d319edd2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-foundation',
             'aliases' => array(),
@@ -1718,7 +1710,7 @@
         'symfony/http-kernel' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '43af9e4c05ffb6c948be5acd490e5b0c8fcf4420',
+            'reference' => '43045089755b007d8cfa434320628b8621d1e7ee',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-kernel',
             'aliases' => array(),
@@ -1727,7 +1719,7 @@
         'symfony/intl' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '25aa579542094219b91f913e53c39840b6959942',
+            'reference' => '1e0880e69824a548755be4e9af295eaf75bb55d7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/intl',
             'aliases' => array(),
@@ -1736,7 +1728,7 @@
         'symfony/lock' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '872ad51c7535ba1e6d67606a442fa122259f096b',
+            'reference' => 'c5090badef95fa76eed7b57df3a8a3415263ce31',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/lock',
             'aliases' => array(),
@@ -1745,7 +1737,7 @@
         'symfony/mailer' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '2c39419b2aa2f463ef5801d6e66fa06dcca0fefe',
+            'reference' => 'e3d9a05f226a1359a1b711f5dd886572b058e5e5',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/mailer',
             'aliases' => array(),
@@ -1754,7 +1746,7 @@
         'symfony/messenger' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '2d0e9bf125fbbdd03f74e941dc940bece34d43fa',
+            'reference' => 'f54a9a625b7c92060ac834e918549dd3b4721924',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/messenger',
             'aliases' => array(),
@@ -1763,7 +1755,7 @@
         'symfony/mime' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '3051ba5688ddbc56b24f66d7cf069f9e090914b3',
+            'reference' => 'c9198287bf986609e8b8248c3f66f920128cf66f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/mime',
             'aliases' => array(),
@@ -1772,7 +1764,7 @@
         'symfony/monolog-bridge' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'b1c390587e8bacb7d1ad76ad7b32812fa40985a6',
+            'reference' => '090630ff73599884908b3548f103cefc064caa1f',
             'type' => 'symfony-bridge',
             'install_path' => __DIR__ . '/../symfony/monolog-bridge',
             'aliases' => array(),
@@ -1781,7 +1773,7 @@
         'symfony/monolog-bundle' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '4ec31fb852d1f25f3e66ac484d111e406ca7db8e',
+            'reference' => 'e6c5b2b9d9d7a0c989ee2e0d305dadf54bf05e06',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/monolog-bundle',
             'aliases' => array(),
@@ -1790,7 +1782,7 @@
         'symfony/notifier' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '0ddb060983f8f5511a6b4d857d534d7e1dfbd7e4',
+            'reference' => '25101ce46e5acfd33393415684ca3d5d7eb387e4',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/notifier',
             'aliases' => array(),
@@ -1799,7 +1791,7 @@
         'symfony/options-resolver' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '95f8ee7ae47e6aa83c910217e38e104c329d41f4',
+            'reference' => 'd48bc35e809214e9309e1d89edff3d3e3b786c4f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/options-resolver',
             'aliases' => array(),
@@ -1808,7 +1800,7 @@
         'symfony/password-hasher' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '7ae4167f680728d612209a9ec7ab27e1f52f0875',
+            'reference' => 'cc016602beb0b451dda4c9bc9ee688c0cdf47ace',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/password-hasher',
             'aliases' => array(),
@@ -1829,7 +1821,7 @@
         'symfony/polyfill-intl-grapheme' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => 'ad1b7b9092976d6c948b8a187cec9faaea9ec1df',
+            'reference' => '68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-intl-grapheme',
             'aliases' => array(),
@@ -1838,7 +1830,7 @@
         'symfony/polyfill-intl-icu' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '3510b63d07376b04e57e27e82607d468bb134f78',
+            'reference' => 'db3908fddc18608cda2443a800ec8b0d1549ce06',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-intl-icu',
             'aliases' => array(),
@@ -1847,7 +1839,7 @@
         'symfony/polyfill-intl-idn' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '9614ac4d8061dc257ecc64cba1b140873dce8ad3',
+            'reference' => '533d68cf99c8f8ee2e8893c59ed59192e92cfd74',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-intl-idn',
             'aliases' => array(),
@@ -1856,7 +1848,7 @@
         'symfony/polyfill-intl-normalizer' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '3833d7255cc303546435cb650316bff708a1c75c',
+            'reference' => 'ebd57ccc7edb93d632e184efbe7693d2517bab3b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-intl-normalizer',
             'aliases' => array(),
@@ -1865,7 +1857,7 @@
         'symfony/polyfill-mbstring' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '6a21eb99c6973357967f6ce3708cd55a6bec6315',
+            'reference' => '405fab322b57b5de45db8af1b1ef00d2190c8637',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-mbstring',
             'aliases' => array(),
@@ -1889,7 +1881,7 @@
         'symfony/polyfill-php80' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => 'dfb55726c3a76ea3b6459fcfda1ec2d80a682411',
+            'reference' => '9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-php80',
             'aliases' => array(),
@@ -1898,7 +1890,7 @@
         'symfony/polyfill-php83' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '3600c2cb22399e25bb226e4a135ce91eeb2a6149',
+            'reference' => '8d93f651f4021e21a5f4bf8d993062bd7665d1b0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-php83',
             'aliases' => array(),
@@ -1907,7 +1899,7 @@
         'symfony/polyfill-php84' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '88486db2c389b290bf87ff1de7ebc1e13e42bb06',
+            'reference' => '22c6548499cbe5c5bb072fc0c42312dff062a015',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-php84',
             'aliases' => array(),
@@ -1916,7 +1908,7 @@
         'symfony/polyfill-php85' => array(
             'pretty_version' => '1.x-dev',
             'version' => '1.9999999.9999999.9999999-dev',
-            'reference' => '2c408a6bb0313e6001a83628dc5506100474254e',
+            'reference' => '94c794cb5ba51784bc259f11e9f128593297d8dc',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/polyfill-php85',
             'aliases' => array(),
@@ -1925,7 +1917,7 @@
         'symfony/process' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'e79d4458ee6f2610a35365136713d55e8e8c859a',
+            'reference' => '349a42298da3a10baf511a5777f33a672ef8d6b4',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/process',
             'aliases' => array(),
@@ -1934,7 +1926,7 @@
         'symfony/property-access' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '49cb21fafcce5f993c3169d33c657ece1987d0c3',
+            'reference' => '68d575d42255d83eefc5abf3aa3e7e6d91ce1ae7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/property-access',
             'aliases' => array(),
@@ -1943,7 +1935,7 @@
         'symfony/property-info' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '32ef1d45b3c12e84e64a11a6acc66dc2518f3e03',
+            'reference' => '000615cef2e84f78e59865010f58c2bb66424356',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/property-info',
             'aliases' => array(),
@@ -1952,7 +1944,7 @@
         'symfony/routing' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '7501462f6ae4dcf4a464c3b4fe3fc8920b49ed23',
+            'reference' => 'f5de694a5956e8cb52e65a348c2b9ad57aaba5a7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/routing',
             'aliases' => array(),
@@ -1961,7 +1953,7 @@
         'symfony/runtime' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '6d6d583285cd17b2e986d6796ba3e0bbe90064f0',
+            'reference' => 'd81475bdaf53720a6de08c0359ac055f36097cfc',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../symfony/runtime',
             'aliases' => array(),
@@ -1970,7 +1962,7 @@
         'symfony/security-bundle' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '7c01cc76aa3733a38a1f19051d9942c59997c60e',
+            'reference' => '546151cbee19600ca598c0a80e51e4508b632df9',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/security-bundle',
             'aliases' => array(),
@@ -1979,7 +1971,7 @@
         'symfony/security-core' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '436fcc8ef9dafe4086ba423c1d516d01c3f1d916',
+            'reference' => '07f91f100e1402b1a652e9e434293a0bcd9607ff',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/security-core',
             'aliases' => array(),
@@ -1988,7 +1980,7 @@
         'symfony/security-csrf' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'e1afaa8da84de1cfdca854be3eb6179492a2ca20',
+            'reference' => '5f21eda04b2c50c6d2e63d0c93c519d8f837bd8f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/security-csrf',
             'aliases' => array(),
@@ -1997,7 +1989,7 @@
         'symfony/security-http' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '5835d0d3f023bce509f56a8a2c5d3a2157cd3eb2',
+            'reference' => '171ec2b13030d9c674fd679d83ea2bf12778f564',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/security-http',
             'aliases' => array(),
@@ -2006,7 +1998,7 @@
         'symfony/serializer' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'a3dfe93e42a556a20bf433364b5d16329e43f627',
+            'reference' => '6eb97b21b432d514f126c10b6b16cfa09be78d51',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/serializer',
             'aliases' => array(),
@@ -2024,11 +2016,11 @@
         'symfony/service-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'd25d82433a80eba6aa0e6c24b61d7370d99e444a',
+            'reference' => '85109fcb00d30a12551a77cc4a0e04ed3f41bc7c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/service-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
@@ -2041,7 +2033,7 @@
         'symfony/stopwatch' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '9222d2d892fdb3036f141b67c73477001f0fc495',
+            'reference' => '206e421a5e353b3bdf78b1b88b9225b3017f3f1c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/stopwatch',
             'aliases' => array(),
@@ -2050,7 +2042,7 @@
         'symfony/string' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'ab94c34ee6384ab82326cbf0c5d67c650864cb3e',
+            'reference' => '100e7141b3e7f9b4908a8a1906bfa4b42e63af94',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/string',
             'aliases' => array(),
@@ -2059,7 +2051,7 @@
         'symfony/templating' => array(
             'pretty_version' => '6.4.x-dev',
             'version' => '6.4.9999999.9999999-dev',
-            'reference' => 'e631daeaf56662b77d815cdc31b51abc43050ff5',
+            'reference' => '6c32ead6970ec3d8b70f664b5c3f9fc5c200030d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/templating',
             'aliases' => array(),
@@ -2068,7 +2060,7 @@
         'symfony/translation' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '350eb0b8e6334e5cc46a36121bd2ede5571f3f40',
+            'reference' => '9b295ef42b957acb26bab4608cccaa04e572bdb6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/translation',
             'aliases' => array(),
@@ -2077,11 +2069,11 @@
         'symfony/translation-contracts' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '0ab302977a952b42fd51475c4ebac81f8da0a95d',
+            'reference' => 'e928929a1eec5e1c304576fa3953a9eaab76c815',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/translation-contracts',
             'aliases' => array(
-                0 => '3.7.x-dev',
+                0 => '3.9.x-dev',
             ),
             'dev_requirement' => false,
         ),
@@ -2094,7 +2086,7 @@
         'symfony/twig-bridge' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '82d4187a7617a800c8eae07888c07ddab2504652',
+            'reference' => '6c1a04e0273b91941ca398c916b9f13964232f71',
             'type' => 'symfony-bridge',
             'install_path' => __DIR__ . '/../symfony/twig-bridge',
             'aliases' => array(),
@@ -2103,7 +2095,7 @@
         'symfony/twig-bundle' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '6b92609f32c366f4571591bc6e2aaa9849e83859',
+            'reference' => '3a6e8da086ddf7fd7bcd6e5a5839b73caf91a61d',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/twig-bundle',
             'aliases' => array(),
@@ -2112,7 +2104,7 @@
         'symfony/type-info' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '251c471d73e0043a75ac1b46dfc71143e94d34c5',
+            'reference' => 'e51298d6e8b3351462aee5adc94eaba77e22673f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/type-info',
             'aliases' => array(),
@@ -2121,7 +2113,7 @@
         'symfony/ux-twig-component' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => 'd64b068d8339e905cd48974bdd6e9ba54dc8f247',
+            'reference' => '7442c80a9413ccfc922b2428645c3a8ec0a18bee',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/ux-twig-component',
             'aliases' => array(),
@@ -2130,7 +2122,7 @@
         'symfony/validator' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '1b7ce1ef0a5e288075504e60fa15d4af197e6761',
+            'reference' => '765691942cc0b3e196a7a3a8c709bcf1571ca473',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/validator',
             'aliases' => array(),
@@ -2139,7 +2131,7 @@
         'symfony/var-dumper' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => 'e08ac46ec18482ed92b454d390a83e10c5767a9a',
+            'reference' => 'cc4c28bb5d033c5d1cfe3a222e30546cc0218e7b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/var-dumper',
             'aliases' => array(),
@@ -2148,7 +2140,7 @@
         'symfony/var-exporter' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '8c34c501daaf383a7d4c13cea4cb1ef9c2f4254e',
+            'reference' => '67c9ec64f5a4a7afe4fca10c5629b1861ade2407',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/var-exporter',
             'aliases' => array(),
@@ -2157,7 +2149,7 @@
         'symfony/web-link' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '4bb6a0ef5639e4ab968f3c5f238fcd1444d29ea2',
+            'reference' => '94187f853dc74e1e45c04ddb2d22084a3ecf04f0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/web-link',
             'aliases' => array(),
@@ -2166,7 +2158,7 @@
         'symfony/web-profiler-bundle' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '242094c35def147d8d9aded1d46e548a4e08c80c',
+            'reference' => '27a0500fe6fab03ca57578bfaa578210bb790763',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/web-profiler-bundle',
             'aliases' => array(),
@@ -2175,7 +2167,7 @@
         'symfony/webpack-encore-bundle' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => '5b932e0feddd81aaf0ecd7d5fcd2e450e5a7817e',
+            'reference' => '2061c2843688ab4b55029234c289d58985d58ef7',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../symfony/webpack-encore-bundle',
             'aliases' => array(),
@@ -2184,7 +2176,7 @@
         'symfony/yaml' => array(
             'pretty_version' => '7.4.x-dev',
             'version' => '7.4.9999999.9999999-dev',
-            'reference' => '3750da161cfc25687c25bc2a87b0ca5e92e0697c',
+            'reference' => '09fac57c2801ec36c6782ada9784b716798018f9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/yaml',
             'aliases' => array(),
@@ -2204,7 +2196,7 @@
         'toflar/psr6-symfony-http-cache-store' => array(
             'pretty_version' => '4.x-dev',
             'version' => '4.9999999.9999999.9999999-dev',
-            'reference' => '9d4c4b49df283c0f8cca7e5c5f6a798c6debd215',
+            'reference' => '2e4d32b874ee32a9ee40261a236962287a9db1a4',
             'type' => 'library',
             'install_path' => __DIR__ . '/../toflar/psr6-symfony-http-cache-store',
             'aliases' => array(),
@@ -2213,7 +2205,7 @@
         'twig/cssinliner-extra' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => 'c25fa18b09a418e4d1454ec291f9406f630675ba',
+            'reference' => 'bfe1c66c728ee5339c41ad7e2f5dc2d2d538c935',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/cssinliner-extra',
             'aliases' => array(),
@@ -2222,7 +2214,7 @@
         'twig/extra-bundle' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '6a621fcb1f28aa9ea7b34a99047ae0cdf5b834c9',
+            'reference' => 'f50ab065d4b2c68b037ba598206b3685b4f4d271',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../twig/extra-bundle',
             'aliases' => array(),
@@ -2231,7 +2223,7 @@
         'twig/inky-extra' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '6bdca65a38167f7bd0ad7ea04819098d465a5cc4',
+            'reference' => '80fb767b35df96bba8c445c6a03cbec0d5b78fc6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/inky-extra',
             'aliases' => array(),
@@ -2240,7 +2232,7 @@
         'twig/intl-extra' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '32f15a38d45a8d0ec11bc8a3d97d3ac2a261499f',
+            'reference' => 'dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/intl-extra',
             'aliases' => array(),
@@ -2249,7 +2241,7 @@
         'twig/string-extra' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => '6ec8f2e8ca9b2193221a02cb599dc92c36384368',
+            'reference' => '9b51b4f29805ce3c180f914fa7b4e5136a66cf68',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/string-extra',
             'aliases' => array(),
@@ -2258,25 +2250,25 @@
         'twig/twig' => array(
             'pretty_version' => '3.x-dev',
             'version' => '3.9999999.9999999.9999999-dev',
-            'reference' => 'ecb310e129f549daa3424f6565520bcc807d16f3',
+            'reference' => 'c7a9e141452aac46d7dabc7afabc5e2c00f63ad0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/twig',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'webmozart/assert' => array(
-            'pretty_version' => '1.12.1',
-            'version' => '1.12.1.0',
-            'reference' => '9be6926d8b485f55b9229203f962b51ed377ba68',
+            'pretty_version' => '2.6.0',
+            'version' => '2.6.0.0',
+            'reference' => 'b0d359fa709f74e89a1bd1e83c502aed6209f4eb',
             'type' => 'library',
             'install_path' => __DIR__ . '/../webmozart/assert',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'webonyx/graphql-php' => array(
-            'pretty_version' => 'v15.31.5',
-            'version' => '15.31.5.0',
-            'reference' => '089c4ef7e112df85788cfe06596278a8f99f4aa9',
+            'pretty_version' => 'v15.54.6',
+            'version' => '15.54.6.0',
+            'reference' => '870d7bc33ddcf11f1bd91d1a45a5548fa5f2b86b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../webonyx/graphql-php',
             'aliases' => array(),

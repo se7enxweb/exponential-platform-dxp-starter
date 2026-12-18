@@ -51,22 +51,20 @@ class Deprecation
     private const TYPE_PSR_LOGGER         = 4;
 
     /** @var int-mask-of<self::TYPE_*>|null */
-    private static $type;
+    private static ?int $type = null;
 
-    /** @var LoggerInterface|null */
-    private static $logger;
+    private static ?LoggerInterface $logger = null;
 
     /** @var array<string,bool> */
-    private static $ignoredPackages = [];
+    private static array $ignoredPackages = [];
 
     /** @var array<string,int> */
-    private static $triggeredDeprecations = [];
+    private static array $triggeredDeprecations = [];
 
     /** @var array<string,bool> */
-    private static $ignoredLinks = [];
+    private static array $ignoredLinks = [];
 
-    /** @var bool */
-    private static $deduplication = true;
+    private static ?bool $deduplication = null;
 
     /**
      * Trigger a deprecation for the given package and identfier.
@@ -95,7 +93,7 @@ class Deprecation
             self::$triggeredDeprecations[$link] = 1;
         }
 
-        if (self::$deduplication === true && self::$triggeredDeprecations[$link] > 1) {
+        if ((self::$deduplication ?? self::getDeduplicationFromEnv()) === true && self::$triggeredDeprecations[$link] > 1) {
             return;
         }
 
@@ -162,7 +160,7 @@ class Deprecation
             self::$triggeredDeprecations[$link] = 1;
         }
 
-        if (self::$deduplication === true && self::$triggeredDeprecations[$link] > 1) {
+        if ((self::$deduplication ?? self::getDeduplicationFromEnv()) === true && self::$triggeredDeprecations[$link] > 1) {
             return;
         }
 
@@ -181,9 +179,12 @@ class Deprecation
         $type = self::$type ?? self::getTypeFromEnv();
 
         if (($type & self::TYPE_PSR_LOGGER) > 0) {
+            // The first frame is the deprecated code that calls this method.
+            // The second frame is the code that uses the deprecated API, which
+            // is the code the logger should point to.
             $context = [
-                'file' => $backtrace[0]['file'] ?? null,
-                'line' => $backtrace[0]['line'] ?? null,
+                'file' => $backtrace[1]['file'] ?? null,
+                'line' => $backtrace[1]['line'] ?? null,
                 'package' => $package,
                 'link' => $link,
             ];
@@ -204,7 +205,7 @@ class Deprecation
             self::basename($backtrace[1]['file'] ?? 'native code'),
             $backtrace[1]['line'] ?? 0,
             $link,
-            $package
+            $package,
         );
 
         @trigger_error($message, E_USER_DEPRECATED);
@@ -226,19 +227,19 @@ class Deprecation
 
     public static function enableTrackingDeprecations(): void
     {
-        self::$type  = self::$type ?? self::getTypeFromEnv();
-        self::$type |= self::TYPE_TRACK_DEPRECATIONS;
+        self::$type ??= self::getTypeFromEnv();
+        self::$type  |= self::TYPE_TRACK_DEPRECATIONS;
     }
 
     public static function enableWithTriggerError(): void
     {
-        self::$type  = self::$type ?? self::getTypeFromEnv();
-        self::$type |= self::TYPE_TRIGGER_ERROR;
+        self::$type ??= self::getTypeFromEnv();
+        self::$type  |= self::TYPE_TRIGGER_ERROR;
     }
 
     public static function enableWithPsrLogger(LoggerInterface $logger): void
     {
-        self::$type   = self::$type ?? self::getTypeFromEnv();
+        self::$type ??= self::getTypeFromEnv();
         self::$type  |= self::TYPE_PSR_LOGGER;
         self::$logger = $logger;
     }
@@ -252,7 +253,7 @@ class Deprecation
     {
         self::$type          = self::TYPE_NONE;
         self::$logger        = null;
-        self::$deduplication = true;
+        self::$deduplication = null;
         self::$ignoredLinks  = [];
 
         foreach (self::$triggeredDeprecations as $link => $count) {
@@ -307,5 +308,16 @@ class Deprecation
         }
 
         return self::$type;
+    }
+
+    private static function getDeduplicationFromEnv(): bool
+    {
+        $envValue = $_SERVER['DOCTRINE_DEPRECATIONS_DEDUPLICATION'] ?? $_ENV['DOCTRINE_DEPRECATIONS_DEDUPLICATION'] ?? null;
+
+        if ($envValue === 'false' || $envValue === '0') {
+            return self::$deduplication = false;
+        }
+
+        return self::$deduplication = true;
     }
 }
