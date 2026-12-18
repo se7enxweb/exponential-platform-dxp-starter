@@ -5080,12 +5080,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/liip/LiipImagineBundle.git",
-                "reference": "f227c509aa977d42caf15c7a96ec81643636e6a4"
+                "reference": "54b2ea9c0f7265b2e999d68029ff49be749ae922"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liip/LiipImagineBundle/zipball/f227c509aa977d42caf15c7a96ec81643636e6a4",
-                "reference": "f227c509aa977d42caf15c7a96ec81643636e6a4",
+                "url": "https://api.github.com/repos/liip/LiipImagineBundle/zipball/54b2ea9c0f7265b2e999d68029ff49be749ae922",
+                "reference": "54b2ea9c0f7265b2e999d68029ff49be749ae922",
                 "shasum": ""
             },
             "require": {
@@ -5144,8 +5144,8 @@
                 "symfony/messenger": "If you like to process images in background",
                 "symfony/templating": "required to use deprecated Templating component instead of Twig"
             },
-            "time": "2026-11-18T20:57:27+00:00",
-            "published-time": "2026-11-18T20:57:35+00:00",
+            "time": "2026-12-18T14:55:15+00:00",
+            "published-time": "2026-12-18T14:55:21+00:00",
             "default-branch": true,
             "type": "symfony-bundle",
             "installation-source": "dist",
@@ -7559,17 +7559,17 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
+            "version": "5.x-dev",
+            "version_normalized": "5.9999999.9999999.9999999-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-platform-dxp.git",
-                "reference": "c00fbdab858f86535ae7c95f39ce632bb0704471"
+                "reference": "d7b3e226e4ee35badf8a5241e922948be5709288"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/c00fbdab858f86535ae7c95f39ce632bb0704471",
-                "reference": "c00fbdab858f86535ae7c95f39ce632bb0704471",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/d7b3e226e4ee35badf8a5241e922948be5709288",
+                "reference": "d7b3e226e4ee35badf8a5241e922948be5709288",
                 "shasum": ""
             },
             "require": {
@@ -7638,15 +7638,10 @@
                 "lexik/jwt-authentication-bundle": "2.12.0 || 2.18.0",
                 "symfony/webpack-encore-bundle": "1.14.0"
             },
-            "time": "2026-12-18T11:47:21+00:00",
-            "published-time": "2026-12-18T11:47:25+00:00",
+            "time": "2026-12-18T15:50:24+00:00",
+            "published-time": "2026-12-18T15:50:29+00:00",
             "default-branch": true,
             "type": "metapackage",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.3.x-dev"
-                }
-            },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "(GPL-2.0-or-later or proprietary)"
@@ -7654,7 +7649,7 @@
             "description": "A meta package for installing 7x Exponential Platform DXP (Stable; Open Source; PHP 8.3 to 8.6)",
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-platform-dxp/issues",
-                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/master"
+                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x"
             },
             "funding": [
                 {

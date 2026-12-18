@@ -284,7 +284,7 @@ If the script cannot add it, the project stays complete without it and the messa
 > 💾 **Git Save Point 1 — Project created**
 > ```bash
 > git init && git add -A
-> git commit -m "chore(init): composer create-project exponential-platform-dxp dev-master"
+> git commit -m "chore(init): composer create-project exponential-platform-dxp 5.x-dev"
 > ```
 
 Continue from Section 4.
@@ -294,7 +294,7 @@ Continue from Section 4.
 ```bash
 git clone git@github.com:se7enxweb/exponential-platform-dxp-skeleton.git
 cd exponential-platform-dxp-skeleton
-git checkout master
+git checkout 5.x
 ```
 
 #### Step 1 — Install PHP dependencies
@@ -2245,7 +2245,7 @@ symfony php bin/console <cmd>           # run console through Symfony CLI's PHP 
 ```bash
 # ── Branching ──────────────────────────────────────────────────────────────
 git checkout -b feature/my-feature          # new feature branch off current
-git checkout master                         # switch to the stable branch
+git checkout 5.x                            # switch to the 5.x line branch
 
 # ── Save Points ────────────────────────────────────────────────────────────
 git add -A && git commit -m "chore: <description>"

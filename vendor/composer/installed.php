@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'se7enxweb/exponential-platform-dxp-skeleton',
-        'pretty_version' => 'v2.0.0.6',
-        'version' => '2.0.0.6',
+        'pretty_version' => 'v2.0.0.7',
+        'version' => '2.0.0.7',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
@@ -893,7 +893,7 @@
         'liip/imagine-bundle' => array(
             'pretty_version' => '2.x-dev',
             'version' => '2.9999999.9999999.9999999-dev',
-            'reference' => 'f227c509aa977d42caf15c7a96ec81643636e6a4',
+            'reference' => '54b2ea9c0f7265b2e999d68029ff49be749ae922',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../liip/imagine-bundle',
             'aliases' => array(),
@@ -1384,14 +1384,12 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'c00fbdab858f86535ae7c95f39ce632bb0704471',
+            'pretty_version' => '5.x-dev',
+            'version' => '5.9999999.9999999.9999999-dev',
+            'reference' => 'd7b3e226e4ee35badf8a5241e922948be5709288',
             'type' => 'metapackage',
             'install_path' => null,
-            'aliases' => array(
-                0 => '1.3.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
@@ -1406,8 +1404,8 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-skeleton' => array(
-            'pretty_version' => 'v2.0.0.6',
-            'version' => '2.0.0.6',
+            'pretty_version' => 'v2.0.0.7',
+            'version' => '2.0.0.7',
             'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
