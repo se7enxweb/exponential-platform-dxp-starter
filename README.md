@@ -1,4 +1,4 @@
-# Exponential Platform DXP Starter Distribution (Stable; Platform v5; Open Source)
+# Exponential Platform DXP Starter Distribution (2.x line: Development; Platform 6.0; Symfony 8; Open Source)
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
@@ -12,6 +12,15 @@
 This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
 
 ---
+
+> **This is the 2.x line** (branch `2.x`): the starter for Exponential Platform DXP v3.0 (the 6.0 line, Symfony 8), built from the skeleton's 6.x line. It has no release and no build of its own yet: until the first rebuild, the tree on this branch is the 1.x build described below. The 2.x rebuild needs `exponential:install` on the 6.0 line for its SQLite demo, which the 6.0 forks are adding. The first 2.x release, 2.0.0.0, is proposed together with DXP v3.0 and skeleton 3.0.0.0. See CHANGELOG.md.
+
+## Release Lines
+
+| Line | Branch | Exponential Platform DXP | Skeleton | Stack | Releases |
+|------|--------|--------------------------|----------|-------|----------|
+| **1.x** | [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) | DXP 5 (`se7enxweb/exponential-platform-dxp` 5.x line, v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | Symfony 7.4 LTS, PHP 8.3 to 8.6 | 1.0.0.x |
+| **2.x** | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line) | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | Symfony 8, PHP 8.3 to 8.7 (target) | none yet; 2.0.0.0 is proposed together with DXP v3.0 and skeleton 3.0.0.0 |
 
 ## This Starter: Release 1.0.0.2
 

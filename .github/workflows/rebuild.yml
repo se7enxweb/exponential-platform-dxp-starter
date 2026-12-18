@@ -1,11 +1,13 @@
 name: Rebuild the starter
 
 # Rebuilds this starter from a released Exponential Platform DXP skeleton:
-# composer create-project on PHP 8.3 (vendor/ with the released
+# 2.x line (Platform 6.0, Symfony 8): composer create-project of the skeleton's
+# 6.x line on PHP 8.5 (vendor/ with
 # se7enxweb/exponential-platform-dxp), the exponential-oss install on SQLite
 # (var/data_dev.db), the project scripts and the front-end assets, a check that
 # the result serves the front page and the admin login, and a commit of the
-# tree to a branch with a pull request against main.
+# tree to a branch with a pull request against 2.x. PHP 8.5 builds it: the
+# upstream 6.0 packages still need PHP 8.5; the target range is PHP 8.3 to 8.7.
 #
 # On demand: pick the skeleton and DXP versions and the branch for the result.
 # A push to a rebuild/ branch that changes this file rebuilds that branch with
@@ -18,12 +20,12 @@ on:
         description: 'se7enxweb/exponential-platform-dxp-skeleton version to create the project from'
         required: true
         type: string
-        default: '2.0.0.6'
+        default: '6.x-dev'
       dxp-tag:
-        description: 'se7enxweb/exponential-platform-dxp tag the lock must resolve to'
+        description: 'se7enxweb/exponential-platform-dxp tag or branch the lock must resolve to'
         required: true
         type: string
-        default: 'v0.0.0.5'
+        default: '6.0'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -44,8 +46,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.6' }}
-  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.5' }}
+  SKELETON_VERSION: ${{ inputs.skeleton-version || '6.x-dev' }}
+  DXP_TAG: ${{ inputs.dxp-tag || '6.0' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   COMPOSER_NO_INTERACTION: '1'
   COMPOSER_MEMORY_LIMIT: '-1'
@@ -62,7 +64,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           extensions: gd, intl, xsl, xml, pdo_sqlite, sqlite3, curl, mbstring, ctype, iconv, zip, sodium
           ini-values: memory_limit=-1, date.timezone=UTC
           coverage: none
@@ -70,7 +72,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Create the project (composer create-project)
         run: |
@@ -90,6 +92,8 @@ jobs:
           tagged=$(git ls-remote https://github.com/se7enxweb/exponential-platform-dxp "refs/tags/$DXP_TAG^{}" "refs/tags/$DXP_TAG" | head -n 1 | cut -f1)
           deref=$(git ls-remote https://github.com/se7enxweb/exponential-platform-dxp "refs/tags/$DXP_TAG^{}" | cut -f1)
           [ -n "$deref" ] && tagged=$deref
+          # The 2.x line builds from a development branch until its first release.
+          [ -z "$tagged" ] && tagged=$(git ls-remote https://github.com/se7enxweb/exponential-platform-dxp "refs/heads/$DXP_TAG" | cut -f1)
           echo "locked $locked, $DXP_TAG $tagged"
           [ -n "$tagged" ] && [ "$locked" = "$tagged" ] || { echo "::error::se7enxweb/exponential-platform-dxp is locked at $locked, not $DXP_TAG ($tagged)"; exit 1; }
           echo "DXP_SHA=$tagged" >> "$GITHUB_ENV"
@@ -103,6 +107,10 @@ jobs:
       - name: Install the SQLite demo
         working-directory: project
         run: |
+          if ! php bin/console list exponential 2>/dev/null | grep -q 'exponential:install'; then
+            echo "::error::exponential:install is not available on this line yet; the SQLite demo needs it (the upstream ibexa:install cannot create an SQLite database)."
+            exit 1
+          fi
           php bin/console exponential:install --no-interaction exponential-oss
           ls -l var/data_dev.db
 
@@ -154,7 +162,7 @@ jobs:
           git add -A -f vendor
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git diff --cached --shortstat
-          git commit -q -m "Updated: Rebuilt the starter from the Exponential Platform DXP skeleton $SKELETON_VERSION and Exponential Platform DXP $DXP_TAG on PHP 8.3" \
+          git commit -q -m "Updated: Rebuilt the starter from the Exponential Platform DXP skeleton $SKELETON_VERSION and Exponential Platform DXP $DXP_TAG on PHP 8.5" \
             -m "Built with composer create-project se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION (se7enxweb/exponential-platform-dxp $DXP_TAG, $DXP_SHA), the exponential-oss install on SQLite, the project scripts and the front-end assets. The front page and the admin login answered HTTP 200 before the commit."
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"
 
@@ -163,14 +171,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd starter
-          if [ "$TARGET_BRANCH" = main ]; then exit 0; fi
+          if [ "$TARGET_BRANCH" = 2.x ]; then exit 0; fi
           if [ -n "$(gh pr list --head "$TARGET_BRANCH" --state open --json number -q '.[].number')" ]; then
             echo "A pull request for $TARGET_BRANCH is open."
             exit 0
           fi
-          gh pr create --base main --head "$TARGET_BRANCH" \
+          gh pr create --base 2.x --head "$TARGET_BRANCH" \
             --title "Updated: Rebuilt the starter from the Exponential Platform DXP skeleton $SKELETON_VERSION" \
-            --body "Rebuilt with composer create-project se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION (se7enxweb/exponential-platform-dxp $DXP_TAG) on PHP 8.3 by the Rebuild the starter workflow." \
+            --body "Rebuilt with composer create-project se7enxweb/exponential-platform-dxp-skeleton:$SKELETON_VERSION (se7enxweb/exponential-platform-dxp $DXP_TAG) on PHP 8.5 by the Rebuild the starter workflow." \
             || echo "::notice::The workflow token may not open pull requests here; open one for $TARGET_BRANCH by hand."
 
       - name: Logs
