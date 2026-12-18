@@ -13,6 +13,13 @@ This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Op
 
 ---
 
+## Release Lines
+
+| Line | Branch | Exponential Platform DXP | Skeleton | Stack | Releases |
+|------|--------|--------------------------|----------|-------|----------|
+| **1.x** | [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) | DXP 5 (`se7enxweb/exponential-platform-dxp` 5.x line, v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | Symfony 7.4 LTS, PHP 8.3 to 8.6 | 1.0.0.x |
+| **2.x** | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line) | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | Symfony 8, PHP 8.3 to 8.7 (target) | none yet; 2.0.0.0 is proposed together with DXP v3.0 and skeleton 3.0.0.0 |
+
 ## This Starter: Release 1.0.0.2
 
 This repository is the **ready-to-run starter** of Exponential Platform DXP. It is a built copy of
