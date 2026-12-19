@@ -49,7 +49,7 @@ php -S 127.0.0.1:8000 -t public public/index.php   # quick check: every request 
 For the full site with its static assets, serve `public/` with the Symfony CLI (`symfony server:start`) or a web server.
 
 Then open `http://127.0.0.1:8000/` (front page) and `http://127.0.0.1:8000/admin/login` (admin).
-Change the administrator's password before exposing the site. The extensions gd, curl, intl, xsl,
+Before exposing the site, change the administrator's password and set your own `APP_SECRET` and `JWT_PASSPHRASE` in `.env.local` (the committed values come from the build and are the same in every clone), then generate the JWT key pair with `php bin/console lexik:jwt:generate-keypair`; no JWT keys are committed. The extensions gd, curl, intl, xsl,
 xml, mbstring, pdo_sqlite and zip are required.
 
 The tree is rebuilt by the **Rebuild the starter** workflow (`.github/workflows/rebuild.yml`) in
