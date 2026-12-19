@@ -27,8 +27,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 2.x targets PHP 8.3 to 8.7; the checks run on the versions it installs on today.
-        php: ['8.5', '8.6']
+        # The 2.x line supports PHP 8.4 to 8.7; the checks run on 8.4, 8.5 and 8.6.
+        php: ['8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
         with:
