@@ -1,1 +1,1 @@
-(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([[1290],{1634(){document.getElementById("url_wildcard_list_type").addEventListener("change",function(){this.form.submit()})}},e=>{e(1634)}]);
+(self.webpackChunk=self.webpackChunk||[]).push([[1290],{1634(){document.getElementById("url_wildcard_list_type").addEventListener("change",function(){this.form.submit()})}},e=>{e(1634)}]);

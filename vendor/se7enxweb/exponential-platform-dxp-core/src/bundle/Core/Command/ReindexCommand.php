@@ -8,8 +8,6 @@
 namespace Ibexa\Bundle\Core\Command;
 
 use DateTime;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Ibexa\Bundle\Core\Command\Indexer\ContentIdListGeneratorStrategyInterface;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler;
@@ -17,7 +15,6 @@ use Ibexa\Contracts\Core\Search\Content\IndexerGateway;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Search\Common\IncrementalIndexer;
 use Ibexa\Core\Search\Common\Indexer;
-use Ibexa\Core\Search\Legacy\Content\Indexer as LegacySearchIndexer;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -35,7 +32,7 @@ use function count;
 use const DIRECTORY_SEPARATOR;
 
 #[AsCommand(
-    name: 'exponential:reindex',
+    name: 'ibexa:reindex',
     description: 'Recreates or refreshes the search engine index'
 )]
 class ReindexCommand extends Command
@@ -83,8 +80,7 @@ class ReindexCommand extends Command
         string $projectDir,
         ContentIdListGeneratorStrategyInterface $contentIdListGeneratorStrategy,
         private readonly RepositoryConfigurationProviderInterface $repositoryConfigurationProvider,
-        ?string $phpPath = null,
-        private readonly ?Connection $connection = null
+        ?string $phpPath = null
     ) {
         $this->gateway = $gateway;
         $this->searchIndexer = $searchIndexer;
@@ -176,18 +172,18 @@ class ReindexCommand extends Command
                     
                     Example usage:
                     - Refresh (add/update) index changes since yesterday:
-                      <comment>exponential:reindex --since=yesterday</comment>
+                      <comment>ibexa:reindex --since=yesterday</comment>
                       See: http://php.net/manual/en/datetime.formats.php
                     
                     - Refresh (add/update/remove) index on a set of content ID's:
-                      <comment>exponential:reindex --content-ids=2,34,68</comment>
+                      <comment>ibexa:reindex --content-ids=2,34,68</comment>
                     
                     - Refresh (add/update) index of a subtree for a single Location ID:
-                      <comment>exponential:reindex --subtree=45</comment>
+                      <comment>ibexa:reindex --subtree=45</comment>
                     
                     - Refresh (add/update) index, disabling the use of child proccesses and initial purging,
                       and let search engine handle commits using auto commit:
-                      <comment>exponential:reindex --no-purge --no-commit --processes=0</comment>
+                      <comment>ibexa:reindex --no-purge --no-commit --processes=0</comment>
                 
                 EOT
             );
@@ -289,12 +285,6 @@ class ReindexCommand extends Command
         $processes = $input->getOption('processes');
         $processCount = $processes === 'auto' ? $this->getNumberOfCPUCores() - 1 : (int) $processes;
         $processCount = min($iterations, $processCount);
-        if ($processCount > 1 && $this->writesIndexToSqlite()) {
-            // SQLite takes one writer at a time: parallel children writing the legacy search index
-            // fail with "database is locked", and the indexer only logs each failed content item.
-            $output->writeln('<comment>The legacy search index is stored in SQLite, which takes one writer at a time: indexing in a single process.</comment>');
-            $processCount = 1;
-        }
         $processMessage = $processCount > 1 ? "using $processCount parallel child processes" : 'using a single (current) process';
 
         if ($purge) {
@@ -314,9 +304,8 @@ class ReindexCommand extends Command
         $progress->setFormat('very_verbose');
         $progress->start($iterations);
 
-        $failedProcesses = 0;
         if ($processCount > 1) {
-            $failedProcesses = $this->runParallelProcess(
+            $this->runParallelProcess(
                 $progress,
                 $batchList,
                 (int)$processCount,
@@ -337,24 +326,7 @@ class ReindexCommand extends Command
         // clear leftover progress bar parts
         $progress->clear();
 
-        if ($failedProcesses > 0) {
-            $output->writeln(sprintf(
-                '<error>%d of %d iteration(s) failed in a child indexer process; the index is incomplete. See the log for the errors.</error>',
-                $failedProcesses,
-                $iterations
-            ));
-
-            return self::FAILURE;
-        }
-
         return self::SUCCESS;
-    }
-
-    private function writesIndexToSqlite(): bool
-    {
-        return $this->searchIndexer instanceof LegacySearchIndexer
-            && $this->connection !== null
-            && $this->connection->getDatabasePlatform() instanceof SqlitePlatform;
     }
 
     /**
@@ -370,8 +342,6 @@ class ReindexCommand extends Command
     /**
      * @param iterable<int, array<int>> $batchList
      *
-     * @return int the number of child processes that did not exit successfully
-     *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
     private function runParallelProcess(
@@ -379,8 +349,7 @@ class ReindexCommand extends Command
         iterable $batchList,
         int $processCount,
         bool $commit
-    ): int {
-        $failed = 0;
+    ): void {
         $generator = $this->buildGenerator($batchList);
         /** @var Process[]|null[] $processes */
         $processes = array_fill(0, $processCount, null);
@@ -396,7 +365,6 @@ class ReindexCommand extends Command
                     $progress->advance(1);
 
                     if (!$process->isSuccessful()) {
-                        ++$failed;
                         $this->logger->error(
                             sprintf(
                                 'Child indexer process returned: %s - %s',
@@ -421,8 +389,6 @@ class ReindexCommand extends Command
                 sleep(1);
             }
         } while (!empty($processes));
-
-        return $failed;
     }
 
     /**
@@ -442,7 +408,7 @@ class ReindexCommand extends Command
         $subProcessArgs = [
             $this->getPhpPath(),
             $consolePath,
-            'exponential:reindex',
+            'ibexa:reindex',
             '--content-ids=' . implode(',', $contentIds),
             '--env=' . $this->env,
         ];

@@ -1,1 +1,1 @@
-(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([[5233],{2725(){document.getElementById("search_data_status").addEventListener("change",function(){this.form.submit()})}},e=>{e(2725)}]);
+(self.webpackChunk=self.webpackChunk||[]).push([[5233],{2725(){document.getElementById("search_data_status").addEventListener("change",function(){this.form.submit()})}},e=>{e(2725)}]);

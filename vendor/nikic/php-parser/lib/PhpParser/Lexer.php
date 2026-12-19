@@ -26,8 +26,14 @@ class Lexer {
             $errorHandler = new ErrorHandler\Throwing();
         }
 
+        $scream = ini_set('xdebug.scream', '0');
+
         $tokens = @Token::tokenize($code);
         $this->postprocessTokens($tokens, $errorHandler);
+
+        if (false !== $scream) {
+            ini_set('xdebug.scream', $scream);
+        }
 
         return $tokens;
     }

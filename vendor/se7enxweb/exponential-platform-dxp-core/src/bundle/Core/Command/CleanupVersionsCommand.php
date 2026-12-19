@@ -7,6 +7,7 @@
 
 namespace Ibexa\Bundle\Core\Command;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Exception;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
@@ -23,7 +24,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(
-    name: 'exponential:content:cleanup-versions',
+    name: 'ibexa:content:cleanup-versions',
     description: 'Removes unwanted content versions. Keeps the published version untouched. By default, also keeps the last archived/draft version.'
 )]
 class CleanupVersionsCommand extends Command
@@ -277,7 +278,7 @@ EOT
                         'cl.identifier',
                         ':contentTypes'
                     )
-                )->setParameter('contentTypes', $excludedContentTypes, Connection::PARAM_STR_ARRAY);
+                )->setParameter('contentTypes', $excludedContentTypes, ArrayParameterType::STRING);
         }
 
         $stmt = $query->executeQuery();

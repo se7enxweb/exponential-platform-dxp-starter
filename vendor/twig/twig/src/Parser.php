@@ -30,7 +30,6 @@ use Twig\Node\MacroNode;
 use Twig\Node\MacrosNode;
 use Twig\Node\ModuleNode;
 use Twig\Node\Node;
-use Twig\Node\NodeCaptureInterface;
 use Twig\Node\NodeDocumentation;
 use Twig\Node\Nodes;
 use Twig\Node\PrintNode;
@@ -623,12 +622,6 @@ class Parser
         if ($body instanceof TextNode && $body->isBlank()) {
             return new EmptyNode();
         }
-        if (!$body instanceof Nodes && Node::class !== $body::class) {
-            // a single root node (see CorrectnessNodeVisitor::getRootNodes())
-            $this->suppressNestedBlankTextNodes($body);
-
-            return $body;
-        }
 
         foreach ($body as $k => $node) {
             if ($node instanceof BlockReferenceNode) {
@@ -637,27 +630,10 @@ class Parser
             } elseif ($node instanceof TextNode && $node->isBlank()) {
                 // remove nodes considered as "empty"
                 $body->removeNode($k);
-            } else {
-                $this->suppressNestedBlankTextNodes($node);
             }
         }
 
         return $body;
-    }
-
-    private function suppressNestedBlankTextNodes(Node $node): void
-    {
-        if ($node instanceof NodeCaptureInterface || $node instanceof BlockReferenceNode) {
-            return;
-        }
-
-        foreach ($node as $n) {
-            if ($n instanceof TextNode && $n->isBlank()) {
-                $n->setAttribute('is_output_suppressed', true);
-            } else {
-                $this->suppressNestedBlankTextNodes($n);
-            }
-        }
     }
 
     private function checkPrecedenceDeprecations(ExpressionParserInterface $expressionParser, AbstractExpression $expr): void

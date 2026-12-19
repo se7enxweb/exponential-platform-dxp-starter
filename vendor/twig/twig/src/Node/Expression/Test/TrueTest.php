@@ -18,7 +18,9 @@ use Twig\Node\Node;
 use Twig\TwigTest;
 
 /**
- * Evaluates an expression the way boolean contexts (`if`, `and`, `or`, `not`, `?:`) see it.
+ * Checks that an expression is true.
+ *
+ *  {{ var is true }}
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */

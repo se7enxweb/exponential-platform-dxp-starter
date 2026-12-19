@@ -19,9 +19,9 @@ use Symfony\Component\VarDumper\Cloner\VarCloner;
 use Symfony\Component\VarDumper\Dumper\CliDumper;
 
 #[AsCommand(
-    name: 'exponential:debug:config-resolver',
+    name: 'ibexa:debug:config-resolver',
     description: 'Debugs / Retrieves a parameter from the Config Resolver',
-    aliases: ['exponential:debug:config']
+    aliases: ['ibexa:debug:config']
 )]
 class DebugConfigResolverCommand extends Command
 {

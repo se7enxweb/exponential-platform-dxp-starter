@@ -19,7 +19,7 @@ namespace Twig\Extension;
 interface GlobalsInterface
 {
     /**
-     * @return array<array-key, mixed>
+     * @return array<string, mixed>
      */
     public function getGlobals(): array;
 }

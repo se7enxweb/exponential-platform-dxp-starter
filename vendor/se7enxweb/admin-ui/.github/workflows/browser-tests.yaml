@@ -1,24 +1,33 @@
 name: Browser tests
 
-# Installs an Exponential Platform DXP project (se7enxweb skeleton, SQLite)
-# with this package from the checkout and checks the front page and the
-# admin login in Chromium.
-
 on:
     push:
         branches:
-            - main
             - '[0-9]+.[0-9]+'
     pull_request: ~
-    workflow_dispatch: ~
-
-permissions:
-    contents: read
 
 jobs:
-    admin-ui:
-        name: "AdminUI browser tests"
-        uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
-        with:
-            project-edition: 'oss'
+    admin-ui-cohesivo:
+        if: github.repository_owner == 'ibexa'
+        name: "AdminUI-Cohesivo"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            setup-phase-1: '--profile=setup --suite=personas --mode=standard'
+            setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
+            test-suite: '--profile=browser --suite=admin-ui-full --tags=@IbexaExperience,@IbexaCommerce'
+            job-count: 2
+    page-builder:
+        if: github.repository_owner == 'ibexa'
+        name: "Basic Page Builder tests"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            setup-phase-1: '--profile=setup --suite=personas --tags=@setup --mode=standard'
+            test-suite: '--profile=browser --suite=personas'

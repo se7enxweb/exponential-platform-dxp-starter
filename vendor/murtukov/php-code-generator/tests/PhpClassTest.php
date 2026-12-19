@@ -19,7 +19,6 @@ class PhpClassTest extends TestCase
         $code = <<<CODE
         class Stringifier
         {
-        
         }
         CODE;
 
@@ -38,7 +37,6 @@ class PhpClassTest extends TestCase
         $code = <<<CODE
         class Stringifier extends SplStack
         {
-        
         }
         CODE;
 
@@ -57,7 +55,6 @@ class PhpClassTest extends TestCase
         $code = <<<CODE
         class Stringifier extends SplStack implements JsonSerializable, ArrayAccess
         {
-        
         }
         CODE;
 
@@ -182,7 +179,6 @@ class PhpClassTest extends TestCase
         $this->expectOutputString(<<<CODE
         class Stringifier
         {
-        
         }
         CODE);
 
@@ -218,7 +214,6 @@ class PhpClassTest extends TestCase
         {
             public function myCustomMethod()
             {
-            
             }
         }
         CODE);

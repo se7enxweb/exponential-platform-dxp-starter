@@ -15,15 +15,15 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\Filter\Filter;
 use Ibexa\Tests\Integration\Core\Repository\Filtering\Fixtures\LegacyLocationSortClause;
 use Ibexa\Tests\Integration\Core\RepositoryTestCase;
+use PHPUnit\Framework\Attributes\Group;
 
 use function array_map;
 use function iterator_to_array;
 
 /**
  * Integration BC check for legacy location sort clauses wired through the container.
- *
- * @group repository
  */
+#[Group('repository')]
 final class LegacyContentFilteringTest extends RepositoryTestCase
 {
     public function testLegacyLocationSortClause(): void
