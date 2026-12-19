@@ -478,7 +478,7 @@ Every contribution — from a one-time thank-you donation to an ongoing support 
 
 ## COPYRIGHT
 
-Copyright (C) 1998-2026 7x (formerly Brookins Consulting). All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
@@ -499,5 +499,5 @@ B - GNU General Public License, version 2
 Grants an copyleft open source license with ABSOLUTELY NO WARRANTY. For the full GPL license text, please see:
 https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Copyright © 1998 – 2026 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright © 1998 – 2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 Exponential Platform DXP is Open Source software released under the GNU GPL v2 or any later version.
