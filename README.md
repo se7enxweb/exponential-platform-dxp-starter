@@ -27,7 +27,7 @@ clone runs with PHP alone, without Composer, Yarn, Node.js or a database server.
 Release **2.0.0.0** is built with `composer create-project` from
 **se7enxweb/exponential-platform-dxp-skeleton 3.0.0.0** on
 **se7enxweb/exponential-platform-dxp v6.0.0.1** (Exponential Platform DXP v3.0: the se7enxweb 6.0.0.x packages on 7x Synergy 8.2),
-installed on PHP 8.4, so it runs on PHP 8.4 to 8.7. Exponential Layouts is not part of this line yet.
+installed on PHP 8.4, so it runs on PHP 8.4 to 8.7. Exponential Platform Layouts is not part of this line yet.
 
 What is committed:
 
@@ -97,7 +97,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 Active work on this line:
 
 - A rebuild for each skeleton 3.0.0.x and Exponential Platform DXP 6.0.0.x release
-- Exponential Layouts on Symfony 8, added with its Symfony 8 release
+- Exponential Platform Layouts on Symfony 8, added with its Symfony 8 release
 - Documentation of the starter
 
 Other lines:

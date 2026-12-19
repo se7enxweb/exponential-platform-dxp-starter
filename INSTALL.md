@@ -70,7 +70,7 @@
 
 ### PHP
 
-- **PHP 8.3 to 8.6** (PHP 8.4 or later needed for Exponential Layouts)
+- **PHP 8.3 to 8.6** (PHP 8.4 or later needed for Exponential Platform Layouts)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
@@ -265,11 +265,11 @@ Composer will:
 3. Execute `post-install-cmd` scripts:
    - `assets:install` — publishes bundle `public/` assets to `public/bundles/`
    - `cache:clear` — warms up the initial cache
-4. Run `post-create-project-cmd`: `php bin/add-netgen-layouts` (see [Exponential Layouts](#exponential-layouts) below)
+4. Run `post-create-project-cmd`: `php bin/add-netgen-layouts` (see [Exponential Platform Layouts](#exponential-platform-layouts) below)
 
-#### Exponential Layouts
+#### Exponential Platform Layouts
 
-Exponential Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or later**; the platform itself runs on PHP 8.3.
+Exponential Platform Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or later**; the platform itself runs on PHP 8.3.
 `se7enxweb/exponential-platform-dxp` therefore does not require it. Instead, `composer create-project` runs
 `php bin/add-netgen-layouts`:
 
