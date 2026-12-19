@@ -147,9 +147,10 @@ jobs:
           git config user.name "7x"
           git config user.email "info@se7enx.com"
           git checkout -B "$TARGET_BRANCH"
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name LICENSE ! -name .gitignore -exec rm -rf {} +
-          # LICENSE carries the 7x copyright line: keep the branch's copy, take the source's only when the branch has none.
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name LICENSE ! -name COPYRIGHT ! -name .gitignore -exec rm -rf {} +
+          # LICENSE and COPYRIGHT carry the 7x copyright lines: keep the branch's copies, take the source's only when the branch has none.
           keep_license=; [ -f LICENSE ] && keep_license=--exclude=./LICENSE
+          [ -f COPYRIGHT ] && keep_license="$keep_license --exclude=./COPYRIGHT"
           tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore $keep_license -cf - . | tar -xf -
           git add -A .
           # vendor/ packages carry their own .gitignore files; the tree is committed as installed.
