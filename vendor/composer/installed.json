@@ -6801,17 +6801,17 @@
         },
         {
             "name": "se7enxweb/post-install",
-            "version": "v6.0.0.2",
-            "version_normalized": "6.0.0.2",
+            "version": "v6.0.0.3",
+            "version_normalized": "6.0.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/post-install.git",
-                "reference": "556af682cde8526606063dfcaac9bcdf54e3f609"
+                "reference": "b5da2a8b2f87489beb4f4e38f17d24000986aa97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/post-install/zipball/556af682cde8526606063dfcaac9bcdf54e3f609",
-                "reference": "556af682cde8526606063dfcaac9bcdf54e3f609",
+                "url": "https://api.github.com/repos/se7enxweb/post-install/zipball/b5da2a8b2f87489beb4f4e38f17d24000986aa97",
+                "reference": "b5da2a8b2f87489beb4f4e38f17d24000986aa97",
                 "shasum": ""
             },
             "require": {
@@ -6836,8 +6836,8 @@
                 "symfony/phpunit-bridge": "^8.1",
                 "symfony/process": "^8.1"
             },
-            "time": "2026-12-19T02:11:37+00:00",
-            "published-time": "2026-12-19T02:12:18+00:00",
+            "time": "2026-12-19T03:49:52+00:00",
+            "published-time": "2026-12-19T03:51:11+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Ibexa\\PostInstall\\PostInstall",
@@ -6864,7 +6864,7 @@
             ],
             "description": "Post Installation Tool for Ibexa products",
             "support": {
-                "source": "https://github.com/se7enxweb/post-install/tree/v6.0.0.2"
+                "source": "https://github.com/se7enxweb/post-install/tree/v6.0.0.3"
             },
             "install-path": "../se7enxweb/post-install"
         },

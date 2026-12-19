@@ -1370,9 +1370,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/post-install' => array(
-            'pretty_version' => 'v6.0.0.2',
-            'version' => '6.0.0.2',
-            'reference' => '556af682cde8526606063dfcaac9bcdf54e3f609',
+            'pretty_version' => 'v6.0.0.3',
+            'version' => '6.0.0.3',
+            'reference' => 'b5da2a8b2f87489beb4f4e38f17d24000986aa97',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../se7enxweb/post-install',
             'aliases' => array(),

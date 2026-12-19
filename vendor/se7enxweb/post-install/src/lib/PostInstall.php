@@ -11,6 +11,7 @@ namespace Ibexa\PostInstall;
 use Composer\Composer;
 use Composer\EventDispatcher\EventSubscriberInterface;
 use Composer\IO\IOInterface;
+use Composer\Package\PackageInterface;
 use Composer\Plugin\PluginInterface;
 use Composer\Script\Event;
 use Composer\Script\ScriptEvents;
@@ -22,6 +23,11 @@ class PostInstall implements PluginInterface, EventSubscriberInterface
      * which look for packages under vendor/ibexa.
      */
     private const PRIORITY = 1000;
+
+    /**
+     * A Composer package name, vendor/name, as Composer itself validates it.
+     */
+    private const PACKAGE_NAME_PATTERN = '{^[a-z0-9]([_.-]?[a-z0-9]+)*/[a-z0-9](([_.]?|-{0,2})[a-z0-9]+)*$}iD';
 
     public function activate(
         Composer $composer,
@@ -80,11 +86,7 @@ class PostInstall implements PluginInterface, EventSubscriberInterface
                 continue;
             }
 
-            foreach (array_keys($package->getReplaces()) as $replacedName) {
-                if (!str_starts_with($replacedName, 'ibexa/')) {
-                    continue;
-                }
-
+            foreach (self::getReplacedIbexaPackageNames($package) as $replacedName) {
                 $linkPath = $vendorDir . '/' . $replacedName;
                 if (file_exists($linkPath) || is_link($linkPath)) {
                     continue;
@@ -102,6 +104,39 @@ class PostInstall implements PluginInterface, EventSubscriberInterface
                 }
             }
         }
+    }
+
+    /**
+     * The ibexa/* names a package replaces, as strings.
+     *
+     * The replace map is keyed by package name, and PHP turns a numeric-string array key
+     * into an integer, so the name is read from the link's target as a string. Anything
+     * that is not a valid vendor/name package name is skipped, because the name becomes a
+     * path under the vendor directory.
+     *
+     * @internal
+     *
+     * @return list<string>
+     */
+    public static function getReplacedIbexaPackageNames(PackageInterface $package): array
+    {
+        $names = [];
+        foreach ($package->getReplaces() as $link) {
+            // The key holds the same name, but PHP stores a numeric-string key as an integer.
+            $replacedName = $link->getTarget();
+
+            if (!str_starts_with($replacedName, 'ibexa/')) {
+                continue;
+            }
+
+            if (preg_match(self::PACKAGE_NAME_PATTERN, $replacedName) !== 1) {
+                continue;
+            }
+
+            $names[] = $replacedName;
+        }
+
+        return $names;
     }
 
     private function relativePath(
