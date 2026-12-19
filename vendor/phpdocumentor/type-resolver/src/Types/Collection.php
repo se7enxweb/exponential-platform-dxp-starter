@@ -58,12 +58,11 @@ final class Collection extends AbstractList
     public function __toString(): string
     {
         $objectType = (string) ($this->fqsen ?? 'object');
-        $valueType = $this->getValueType();
 
         if ($this->keyType === null) {
-            return $objectType . '<' . $valueType . '>';
+            return $objectType . '<' . $this->valueType . '>';
         }
 
-        return $objectType . '<' . $this->keyType . ',' . $valueType . '>';
+        return $objectType . '<' . $this->keyType . ',' . $this->valueType . '>';
     }
 }

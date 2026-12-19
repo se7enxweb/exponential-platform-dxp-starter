@@ -1,46 +1,41 @@
-# Exponential Platform DXP Starter Distribution (2.x line: Development; Platform 6.0; Symfony 8; Open Source)
+# Exponential Platform DXP Starter Distribution (2.x line: Exponential Platform DXP v3.0; 7x Synergy 8; Open Source)
 
-[![PHP](https://img.shields.io/badge/PHP-8.3%2B-8892BF?logo=php&logoColor=white)](https://php.net)
-[![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
-[![Platform](https://img.shields.io/badge/Platform-5.0%20OSS-orange)](https://github.com/se7enxweb)
+[![PHP](https://img.shields.io/badge/PHP-8.4%20→%208.7-8892BF?logo=php&logoColor=white)](https://php.net)
+[![Symfony](https://img.shields.io/badge/Synergy%208%20(Symfony%208)-000000?logo=symfony&logoColor=white)](https://symfony.com)
+[![Platform](https://img.shields.io/badge/DXP-v3.0-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/exponential-platform-dxp-skeleton)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/issues)
 [![GitHub stars](https://img.shields.io/github/stars/se7enxweb/exponential-platform-dxp-skeleton?style=social)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton)
 
-> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **Symfony 7.4 LTS** with **PHP 8.3+**. This is the **DXP v5 Starter Skeleton** — the ready-to-deploy project template for Exponential Platform DXP v5.
-
-This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
+> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS). This is the **2.x line of the ready-to-run starter**: a built project of **Exponential Platform DXP v3.0** on **7x Synergy 8.x** (a drop-in for Symfony 8) with **PHP 8.4 to 8.7**. The 1.x line on `main` is the starter for Exponential Platform DXP 5.
 
 ---
-
-> **This is the 2.x line** (branch `2.x`): the starter for Exponential Platform DXP v3.0 (the 6.0 line, Symfony 8), built from the skeleton's 6.x line. It has no release and no build of its own yet: until the first rebuild, the tree on this branch is the 1.x build described below. The 2.x rebuild needs `exponential:install` on the 6.0 line for its SQLite demo, which the 6.0 forks are adding. The first 2.x release, 2.0.0.0, is proposed together with DXP v3.0 and skeleton 3.0.0.0. See CHANGELOG.md.
 
 ## Release Lines
 
 | Line | Branch | Exponential Platform DXP | Skeleton | Stack | Releases |
 |------|--------|--------------------------|----------|-------|----------|
 | **1.x** | [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) | DXP 5 (`se7enxweb/exponential-platform-dxp` 5.x line, v0.0.0.x) | skeleton 2.x ([`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x)) | Symfony 7.4 LTS, PHP 8.3 to 8.6 | 1.0.0.x |
-| **2.x** | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line) | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | Symfony 8, PHP 8.3 to 8.7 (target) | none yet; 2.0.0.0 is proposed together with DXP v3.0 and skeleton 3.0.0.0 |
+| **2.x** | [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line, v6.0.0.x) | skeleton 3.x ([`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x)) | 7x Synergy 8.x (Symfony 8), PHP 8.4 to 8.7 | 2.0.0.x |
 
-## This Starter: Release 1.0.0.2
+## This Starter: Release 2.0.0.0
 
 This repository is the **ready-to-run starter** of Exponential Platform DXP. It is a built copy of
 a project, not the skeleton itself: everything a fresh installation produces is committed, so a
 clone runs with PHP alone, without Composer, Yarn, Node.js or a database server.
 
-Release **1.0.0.2** is built with `composer create-project` from
-**se7enxweb/exponential-platform-dxp-skeleton 2.0.0.7** on
-**se7enxweb/exponential-platform-dxp v0.0.0.6** (the 5.x line, `5.x-dev`; Platform core 5.1.2, `se7enxweb/rest` 5.0.11.0),
-installed on PHP 8.3, so it runs on PHP 8.3 to 8.6. Exponential Layouts needs PHP 8.4 and is not
-part of this build; add it with `php bin/add-netgen-layouts` on PHP 8.4 or later.
+Release **2.0.0.0** is built with `composer create-project` from
+**se7enxweb/exponential-platform-dxp-skeleton 3.0.0.0** on
+**se7enxweb/exponential-platform-dxp v6.0.0.1** (Exponential Platform DXP v3.0: the se7enxweb 6.0.0.x packages on 7x Synergy 8.2),
+installed on PHP 8.4, so it runs on PHP 8.4 to 8.7. Exponential Layouts is not part of this line yet.
 
 What is committed:
 
 | Path | Contents |
 |------|----------|
-| `vendor/` | Every Composer package, installed on PHP 8.3 |
+| `vendor/` | Every Composer package, installed on PHP 8.4 |
 | `public/` | Published bundle assets (relative symlinks) and the built Admin UI and front-end assets |
-| `var/data_dev.db` | The `exponential-oss` install on SQLite |
+| `var/data_dev.db` | The platform install on SQLite |
 
 Run it:
 

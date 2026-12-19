@@ -9,7 +9,7 @@ class Method extends AbstractFunction implements BlockInterface
     use ScopedContentTrait;
     use DocBlockTrait;
 
-    public final function __construct(string $name, string $modifier = Modifier::PUBLIC, string $returnType = '')
+    final public function __construct(string $name, string $modifier = Modifier::PUBLIC, string $returnType = '')
     {
         $this->signature = new Signature($name, $modifier, $returnType);
         $this->dependencyAwareChildren = [$this->signature];
@@ -25,10 +25,13 @@ class Method extends AbstractFunction implements BlockInterface
 
     public function generate(): string
     {
+        if ($this->signature->isMultiline) {
+            return $this->buildDocBlock().$this->signature->generate(false)." {{$this->generateWrappedContent()}}";
+        }
+
         return <<<CODE
         {$this->buildDocBlock()}{$this->signature->generate(false)}
-        {
-        {$this->generateContent()}
+        {{$this->generateWrappedContent("\n", '')}
         }
         CODE;
     }

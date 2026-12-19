@@ -8,7 +8,7 @@
 namespace Ibexa\Bundle\RepositoryInstaller\Command;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\SqlitePlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Ibexa\Bundle\RepositoryInstaller\Installer\Installer;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentFieldValidationException;
@@ -28,7 +28,7 @@ use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 
-#[AsCommand(name: 'exponential:install')]
+#[AsCommand(name: 'ibexa:install')]
 final class InstallPlatformCommand extends Command
 {
     public const int EXIT_GENERAL_DATABASE_ERROR = 4;
@@ -79,7 +79,7 @@ final class InstallPlatformCommand extends Command
             'skip-indexing',
             null,
             InputOption::VALUE_NONE,
-            'Skip indexing (exponential:reindex)'
+            'Skip indexing (ibexa:reindex)'
         );
     }
 
@@ -92,8 +92,7 @@ final class InstallPlatformCommand extends Command
         $this->checkCreateDatabase($output);
 
         $io = new SymfonyStyle($input, $output);
-        $schemaManager = $this->connection->getSchemaManager();
-        if (!empty($schemaManager->listTables())) {
+        if (!empty($this->connection->createSchemaManager()->listTables())) {
             if (!$io->confirm('Running this command will delete data in all Ibexa generated tables. Continue?')) {
                 return self::SUCCESS;
             }
@@ -144,10 +143,10 @@ final class InstallPlatformCommand extends Command
 
     private function checkCreateDatabase(OutputInterface $output): void
     {
-        // SQLite: the .db file is created automatically on first connect; listDatabases()
-        // is not supported by SQLite so doctrine:database:create would fail.
-        if ($this->connection->getDatabasePlatform() instanceof SqlitePlatform) {
-            $output->writeln('SQLite detected — skipping doctrine:database:create (file will be created automatically).');
+        // SQLite creates the database file on the first connection; it has no
+        // CREATE DATABASE, so doctrine:database:create cannot be used for it.
+        if ($this->connection->getDatabasePlatform() instanceof SQLitePlatform) {
+            $output->writeln('SQLite detected, skipping doctrine:database:create (the file is created on the first connection).');
 
             return;
         }
@@ -171,7 +170,7 @@ final class InstallPlatformCommand extends Command
                     $exception->getMessage()
                 )
             );
-            $this->output->writeln('Please check DATABASE_URL in .env.local (or .env, or the environment) and the doctrine.dbal settings in config/packages/doctrine.yaml');
+            $this->output->writeln("Please check the database configuration in 'app/config/parameters.yml'");
             exit(self::EXIT_GENERAL_DATABASE_ERROR);
         }
     }
@@ -198,10 +197,10 @@ final class InstallPlatformCommand extends Command
         ?string $siteaccess = null
     ): void {
         $output->writeln(
-            sprintf('Search engine re-indexing, executing command exponential:reindex')
+            sprintf('Search engine re-indexing, executing command ibexa:reindex')
         );
 
-        $command = 'exponential:reindex';
+        $command = 'ibexa:reindex';
         if ($siteaccess) {
             $command .= sprintf(' --siteaccess=%s', $siteaccess);
         }
@@ -286,7 +285,7 @@ final class InstallPlatformCommand extends Command
         $process->run(static function (
             $type,
             $buffer
-        ) use ($output) {
+        ) use ($output): void {
             $output->write($buffer, false);
         });
         $exitCode = $process->getExitCode() ?? 0;

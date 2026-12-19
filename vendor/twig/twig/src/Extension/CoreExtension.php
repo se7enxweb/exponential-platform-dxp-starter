@@ -81,9 +81,8 @@ use Twig\Node\Expression\Test\EvenTest;
 use Twig\Node\Expression\Test\NonStringCoercingInputTest;
 use Twig\Node\Expression\Test\NullTest;
 use Twig\Node\Expression\Test\OddTest;
-use Twig\Node\Expression\Test\SameAsFalseTest;
 use Twig\Node\Expression\Test\SameasTest;
-use Twig\Node\Expression\Test\SameAsTrueTest;
+use Twig\Node\Expression\Test\TrueTest;
 use Twig\Node\Expression\Unary\NegUnary;
 use Twig\Node\Expression\Unary\NotUnary;
 use Twig\Node\Expression\Unary\PosUnary;
@@ -327,8 +326,7 @@ final class CoreExtension extends AbstractExtension
             new TwigTest('iterable', 'is_iterable', ['node_class' => NonStringCoercingInputTest::class, 'always_allowed_in_sandbox' => true]),
             new TwigTest('sequence', [self::class, 'testSequence'], ['node_class' => NonStringCoercingInputTest::class, 'always_allowed_in_sandbox' => true]),
             new TwigTest('mapping', [self::class, 'testMapping'], ['node_class' => NonStringCoercingInputTest::class, 'always_allowed_in_sandbox' => true]),
-            new TwigTest('true', null, ['node_class' => SameAsTrueTest::class, 'always_allowed_in_sandbox' => true]),
-            new TwigTest('false', null, ['node_class' => SameAsFalseTest::class, 'always_allowed_in_sandbox' => true]),
+            new TwigTest('true', null, ['node_class' => TrueTest::class, 'always_allowed_in_sandbox' => true]),
         ];
     }
 
@@ -517,9 +515,9 @@ final class CoreExtension extends AbstractExtension
      *
      *   {{ post.published_at|date("m/d/Y") }}
      *
-     * @param \DateTimeInterface|\DateInterval|string|int|float|null $date     A date, a timestamp or null to use the current time
-     * @param string|null                                            $format   The target format, null to use the default
-     * @param \DateTimeZone|string|false|null                        $timezone The target timezone, null to use the default, false to leave unchanged
+     * @param \DateTimeInterface|\DateInterval|string|int|null $date     A date, a timestamp or null to use the current time
+     * @param string|null                                      $format   The target format, null to use the default
+     * @param \DateTimeZone|string|false|null                  $timezone The target timezone, null to use the default, false to leave unchanged
      */
     public function formatDate($date, $format = null, $timezone = null): string
     {
@@ -540,8 +538,8 @@ final class CoreExtension extends AbstractExtension
      *
      *   {{ post.published_at|date_modify("-1day")|date("m/d/Y") }}
      *
-     * @param \DateTimeInterface|string|int|float|null $date     A date, a timestamp or null to use the current time
-     * @param string                                   $modifier A modifier string
+     * @param \DateTimeInterface|string|int|null $date     A date, a timestamp or null to use the current time
+     * @param string                             $modifier A modifier string
      *
      * @return \DateTime|\DateTimeImmutable
      *
@@ -579,8 +577,8 @@ final class CoreExtension extends AbstractExtension
      *      {# do something #}
      *    {% endif %}
      *
-     * @param \DateTimeInterface|string|int|float|null $date     A date, a timestamp or null to use the current time
-     * @param \DateTimeZone|string|false|null          $timezone The target timezone, null to use the default, false to leave unchanged
+     * @param \DateTimeInterface|string|int|null $date     A date, a timestamp or null to use the current time
+     * @param \DateTimeZone|string|false|null    $timezone The target timezone, null to use the default, false to leave unchanged
      *
      * @return \DateTime|\DateTimeImmutable
      */
@@ -618,9 +616,7 @@ final class CoreExtension extends AbstractExtension
         }
 
         $asString = (string) $date;
-        if (\is_float($date) && is_finite($date)) {
-            $date = new \DateTime('@'.number_format($date, 6, '.', ''));
-        } elseif (ctype_digit($asString) || ('' !== $asString && '-' === $asString[0] && ctype_digit(substr($asString, 1)))) {
+        if (ctype_digit($asString) || ('' !== $asString && '-' === $asString[0] && ctype_digit(substr($asString, 1)))) {
             $date = new \DateTime('@'.$date);
         } else {
             $date = new \DateTime($date);
@@ -856,7 +852,7 @@ final class CoreExtension extends AbstractExtension
         }
 
         if (1 === \count($value)) {
-            return (string) $value[0];
+            return $value[0];
         }
 
         return implode($glue, \array_slice($value, 0, -1)).$and.$value[\count($value) - 1];

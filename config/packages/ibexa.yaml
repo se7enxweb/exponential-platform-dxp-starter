@@ -4,9 +4,6 @@ parameters:
     # You can uncomment following parameters to override the setting.
     # Their values correspond to the defaults being used.
 
-    # One of `legacy` (default) or `solr`
-    #search_engine: '%env(SEARCH_ENGINE)%'
-
     # Session save path as used by symfony session handlers (eg. used for dsn with redis)
     #ibexa.session.save_path: '%kernel.project_dir%/var/sessions/%kernel.environment%'
 
@@ -49,14 +46,14 @@ ibexa:
         default:
             storage: ~
             search:
-                engine: '%search_engine%'
+                engine: "%env(string:SEARCH_ENGINE)%"
                 connection: default
 
     # Siteaccess configuration, with one siteaccess per default
     siteaccess:
-        list: [site, legacy_site, legacy_admin]
+        list: [site]
         groups:
-            site_group: [site, legacy_site, legacy_admin]
+            site_group: [site]
         default_siteaccess: site
         match:
             URIElement: 1
@@ -84,8 +81,7 @@ ibexa:
             assets:
                 icon_sets:
                     ids_icons: /bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg
-                    ibexa_icons: /bundles/ibexaadminui/img/ibexa-icons.svg
-                default_icon_set: ibexa_icons
+                default_icon_set: ids_icons
             notifier:
                 subscriptions:
                     Ibexa\Contracts\User\Notification\UserPasswordReset:
@@ -94,18 +90,7 @@ ibexa:
                     Ibexa\Contracts\User\Notification\UserInvitation:
                         channels:
                             - email
-            image_variations:
-                original:
-                    reference: ~
-                    filters: {}
-                reference:
-                    reference: ~
-                    filters: {}
         site:
-            languages: [eng-GB]
-        legacy_site:
-            languages: [eng-GB]
-        legacy_admin:
             languages: [eng-GB]
 
     url_alias:

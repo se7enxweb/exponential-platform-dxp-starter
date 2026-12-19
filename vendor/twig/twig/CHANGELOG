@@ -1,21 +1,3 @@
-# 3.32.0 (2026-XX-XX)
-
- * Fix loop metadata missing from parent blocks called from inside loops
- * Deprecate passing a different number of dynamic arguments than wildcards in a callable name
- * Add the `twig/clock-extra` package, with the `now` and `today` functions that read a PSR-20 clock
- * Deprecate using an integer name for a global as Twig might reindex it
- * Fix blank text nested in tags outside of blocks in a child template being rendered
- * Fix compiled template cache collisions between regular extensions and their attribute wrappers
- * Add the `true` and `false` tests
- * Fix `html_cva()` ignoring default variants when resolving compound variants
- * Add `BlockChain::getBlockSource()` to locate a block's definition
- * Fix compiled template cache collisions for the filters, functions, tests, tags and node visitors added to the environment
- * Fix the `join` filter throwing a `TypeError` for a single `null` element when a last-pair separator is given
- * Fix float timestamps being parsed as date strings when converting dates
- * Fix the `include` function not compiling in a `for` loop when its `with_context` argument is an expression
- * Fix PHP warnings when the targets of a `for` loop are used in its `else` clause or in a `with` tag with `only`
- * Fix the `loop` variable missing from `_context`, and `loop.parent.loop` missing from blocks, in `for` loops that don't use them directly
-
 # 3.31.1 (2026-11-24)
 
  * Fix a security issue in the sandbox mode allowing the `join` filter to expose the properties of non-iterable objects

@@ -194,10 +194,13 @@ class Error extends \Exception
                     continue;
                 }
 
-                if (null !== $templateLine = $template->getTemplateLineForCodeLine($trace['line'])) {
-                    $this->lineno = $templateLine;
+                foreach ($template->getDebugInfo() as $codeLine => $templateLine) {
+                    if ($codeLine <= $trace['line']) {
+                        // update template line
+                        $this->lineno = $templateLine;
 
-                    return;
+                        return;
+                    }
                 }
             }
         }

@@ -12,7 +12,6 @@
 namespace Twig\Extra\TwigExtraBundle;
 
 use Twig\Extra\Cache\CacheExtension;
-use Twig\Extra\Clock\ClockExtension;
 use Twig\Extra\CssInliner\CssInlinerExtension;
 use Twig\Extra\Html\HtmlExtension;
 use Twig\Extra\Inky\InkyExtension;
@@ -31,15 +30,6 @@ final class Extensions
             'filters' => [],
             'functions' => [],
             'tags' => ['cache'],
-        ],
-        'clock' => [
-            'name' => 'clock',
-            'class' => ClockExtension::class,
-            'class_name' => 'ClockExtension',
-            'package' => 'twig/clock-extra',
-            'filters' => [],
-            'functions' => ['now', 'today'],
-            'tags' => [],
         ],
         'html' => [
             'name' => 'html',

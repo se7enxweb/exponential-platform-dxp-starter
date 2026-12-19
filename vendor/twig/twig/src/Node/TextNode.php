@@ -30,10 +30,6 @@ class TextNode extends Node implements NodeOutputInterface
 
     public function compile(Compiler $compiler): void
     {
-        if ($this->hasAttribute('is_output_suppressed') && $this->getAttribute('is_output_suppressed')) {
-            return;
-        }
-
         $compiler->addDebugInfo($this);
 
         $compiler
