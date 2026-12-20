@@ -18,12 +18,12 @@ on:
         description: 'se7enxweb/exponential-platform-dxp-skeleton version to create the project from'
         required: true
         type: string
-        default: '2.0.0.6'
+        default: '2.0.0.10'
       dxp-tag:
         description: 'se7enxweb/exponential-platform-dxp tag the lock must resolve to'
         required: true
         type: string
-        default: 'v0.0.0.5'
+        default: 'v0.0.0.8'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -70,7 +70,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Create the project (composer create-project)
         run: |
