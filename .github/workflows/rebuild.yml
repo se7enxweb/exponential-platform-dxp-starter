@@ -18,12 +18,12 @@ on:
         description: 'se7enxweb/exponential-platform-dxp-skeleton version to create the project from'
         required: true
         type: string
-        default: '2.0.0.6'
+        default: '2.0.0.10'
       dxp-tag:
         description: 'se7enxweb/exponential-platform-dxp tag the lock must resolve to'
         required: true
         type: string
-        default: 'v0.0.0.5'
+        default: 'v0.0.0.8'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -44,8 +44,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.6' }}
-  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.5' }}
+  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.10' }}
+  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.8' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   COMPOSER_NO_INTERACTION: '1'
   COMPOSER_MEMORY_LIMIT: '-1'
@@ -70,7 +70,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Create the project (composer create-project)
         run: |
@@ -152,6 +152,16 @@ jobs:
           keep_license=; [ -f LICENSE ] && keep_license=--exclude=./LICENSE
           [ -f COPYRIGHT ] && keep_license="$keep_license --exclude=./COPYRIGHT"
           tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore $keep_license -cf - . | tar -xf -
+          # APP_SECRET and JWT_PASSPHRASE are development placeholders that every build generates anew.
+          # Keep the values the branch already carries, so a rebuild adds no new secret to the history.
+          for f in .env .env.dev .env.test; do
+            if [ -f "$f" ] && git cat-file -e "HEAD:$f" 2>/dev/null; then
+              for v in APP_SECRET JWT_PASSPHRASE; do
+                old=$(git show "HEAD:$f" | grep -m1 "^$v=" || true)
+                if [ -n "$old" ] && grep -q "^$v=" "$f"; then sed -i "s|^$v=.*|$old|" "$f"; fi
+              done
+            fi
+          done
           git add -A .
           # vendor/ packages carry their own .gitignore files; the tree is committed as installed.
           git add -A -f vendor
