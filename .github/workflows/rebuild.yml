@@ -44,8 +44,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.6' }}
-  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.5' }}
+  SKELETON_VERSION: ${{ inputs.skeleton-version || '2.0.0.10' }}
+  DXP_TAG: ${{ inputs.dxp-tag || 'v0.0.0.8' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   COMPOSER_NO_INTERACTION: '1'
   COMPOSER_MEMORY_LIMIT: '-1'
