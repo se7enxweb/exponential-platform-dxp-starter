@@ -2,7 +2,7 @@
     "type": "project",
     "license": "proprietary",
     "require": {
-        "php": ">=8.4.1",
+        "php": "^8.4.1 || ^8.5 || ^8.6 || ^8.7",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-gd": "*",
@@ -14,6 +14,7 @@
         "ext-mbstring": "*",
         "nyholm/psr7": "^1.0",
         "se7enxweb/exponential-platform-dxp": "~6.0.0.1",
+        "se7enxweb/synergy": "~8.2.4",
         "symfony/flex": "^2",
         "symfony/runtime": "^8.1"
     },
