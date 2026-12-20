@@ -8,16 +8,14 @@ class Block extends AbstractGenerator implements BlockInterface
 {
     use ScopedContentTrait;
 
-    public final function __construct()
+    final public function __construct()
     {
     }
 
     public function generate(): string
     {
         return <<<CODE
-        {
-        {$this->generateContent()}
-        }
+        {{$this->generateWrappedContent()}}
         CODE;
     }
 

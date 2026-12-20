@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Murtukov\PHPCodeGenerator\Argument;
 use Murtukov\PHPCodeGenerator\Closure;
-use Murtukov\PHPCodeGenerator\Exception\UnrecognizedValueTypeException;
 use Murtukov\PHPCodeGenerator\Loop;
 use PHPUnit\Framework\TestCase;
 
@@ -17,11 +16,7 @@ class ClosureTest extends TestCase
     {
         $closure = Closure::new('array');
 
-        $this->expectOutputString(<<<CODE
-        function (): array {
-        
-        }
-        CODE);
+        $this->expectOutputString('function (): array {}');
 
         echo $closure;
 
@@ -31,7 +26,6 @@ class ClosureTest extends TestCase
     /**
      * @test
      * @depends emptyBase
-     * @throws UnrecognizedValueTypeException
      */
     public function addArguments(CLosure $closure): Closure
     {
@@ -46,9 +40,7 @@ class ClosureTest extends TestCase
         $closure->add($arg);
 
         $this->expectOutputString(<<<'CODE'
-        function ($value, array $options = [], bool $filter = false): array {
-        
-        }
+        function ($value, array $options = [], bool $filter = false): array {}
         CODE);
 
         echo $closure;
@@ -66,9 +58,7 @@ class ClosureTest extends TestCase
         $closure->bindVar('global', true);
 
         $this->expectOutputString(<<<'CODE'
-        function ($value, array $options = [], bool $filter = false) use ($this, $name, &$global): array {
-        
-        }
+        function ($value, array $options = [], bool $filter = false) use ($this, $name, &$global): array {}
         CODE);
 
         echo $closure;
