@@ -503,7 +503,7 @@ final class CoreExtension extends AbstractExtension
             return $values;
         }
 
-        $values = self::toArray($values);
+        $values = self::toArray($values, false);
 
         if (0 === \count($values)) {
             throw new RuntimeError('The "random" function cannot pick from an empty sequence or mapping.');
@@ -744,7 +744,39 @@ final class CoreExtension extends AbstractExtension
                 throw new RuntimeError(\sprintf('The "merge" filter expects a sequence or a mapping, got "%s" for argument %d.', get_debug_type($array), $argNumber + 1));
             }
 
-            $result = array_merge($result, self::toArray($array));
+            $result = \is_array($array) ? array_merge($result, $array) : self::mergeTraversable($result, $array, 'merge');
+        }
+
+        return $result;
+    }
+
+    /**
+     * Appends the items of a traversable like array_merge() without losing the ones yielded under repeated integer keys.
+     */
+    private static function mergeTraversable(array $result, \Traversable $traversable, string $filter): array
+    {
+        $deprecated = false;
+        foreach ($traversable as $key => $value) {
+            if (\is_string($key)) {
+                $key = array_key_first([$key => null]);
+            } elseif (!\is_int($key)) {
+                if (!$deprecated) {
+                    trigger_deprecation('twig/twig', '3.32', 'Passing a traversable that yields a key of type "%s" to the "%s" filter is deprecated; only integer and string keys are supported in Twig 4.0.', get_debug_type($key), $filter);
+                    $deprecated = true;
+                }
+
+                $key = match (true) {
+                    null === $key => '',
+                    \is_bool($key), \is_float($key) => 0,
+                    default => $key,
+                };
+            }
+
+            if (\is_int($key)) {
+                $result[] = $value;
+            } else {
+                $result[$key] = $value;
+            }
         }
 
         return $result;
@@ -771,7 +803,23 @@ final class CoreExtension extends AbstractExtension
 
             if ($start >= 0 && $length >= 0 && $item instanceof \Iterator) {
                 try {
-                    return iterator_to_array(new \LimitIterator($item, $start, $length ?? -1), $preserveKeys);
+                    $iterator = new \LimitIterator($item, $start, $length ?? -1);
+                    $limit = (int) ($length ?? -1);
+                    if (0 === $limit) {
+                        return [];
+                    }
+
+                    $result = [];
+                    $i = 0;
+                    foreach ($iterator as $key => $value) {
+                        $result[$preserveKeys ? $key : $i] = $value;
+                        // Letting the iterator advance would fetch one more item from the source.
+                        if (++$i === $limit) {
+                            break;
+                        }
+                    }
+
+                    return $result;
                 } catch (\OutOfBoundsException $e) {
                     return [];
                 }
@@ -798,6 +846,14 @@ final class CoreExtension extends AbstractExtension
      */
     public static function first(string $charset, $item)
     {
+        if (\is_array($item)) {
+            if (!$item) {
+                return false;
+            }
+
+            return \PHP_VERSION_ID >= 80500 ? array_first($item) : $item[array_key_first($item)];
+        }
+
         $elements = self::slice($charset, $item, 0, 1, false);
 
         return \is_string($elements) ? $elements : current($elements);
@@ -814,6 +870,14 @@ final class CoreExtension extends AbstractExtension
      */
     public static function last(string $charset, $item)
     {
+        if (\is_array($item)) {
+            if (!$item) {
+                return false;
+            }
+
+            return \PHP_VERSION_ID >= 80500 ? array_last($item) : $item[array_key_last($item)];
+        }
+
         $elements = self::slice($charset, $item, -1, 1, false);
 
         return \is_string($elements) ? $elements : current($elements);
@@ -986,7 +1050,7 @@ final class CoreExtension extends AbstractExtension
     public static function reverse(string $charset, $item, $preserveKeys = false)
     {
         if ($item instanceof \Traversable) {
-            return array_reverse(iterator_to_array($item), $preserveKeys);
+            return array_reverse($preserveKeys ? iterator_to_array($item) : self::mergeTraversable([], $item, 'reverse'), $preserveKeys);
         }
 
         if (\is_array($item)) {
@@ -1472,7 +1536,8 @@ final class CoreExtension extends AbstractExtension
         }
 
         if ($value instanceof \Traversable) {
-            return !iterator_count($value);
+            // Stop at the first valid position so a generator can still be iterated.
+            return 0 === iterator_apply($value, static fn () => false);
         }
 
         if ($value instanceof \Stringable) {
@@ -2039,7 +2104,7 @@ final class CoreExtension extends AbstractExtension
         }
 
         if ($array instanceof \Traversable) {
-            $array = iterator_to_array($array);
+            $array = iterator_to_array($array, false);
         }
 
         if ($isSandboxed) {
