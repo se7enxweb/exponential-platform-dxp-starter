@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "287b09543c1c248ec4763566d6feac67",
+    "content-hash": "d33a8cbcdc9540281a2177ed311b51f7",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2836,6 +2836,191 @@
             ],
             "time": "2026-07-09T11:49:27+00:00",
             "published-time": "2026-07-09T11:50:09+00:00"
+        },
+        {
+            "name": "league/uri",
+            "version": "7.10.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thephpleague/uri.git",
+                "reference": "c376d3a2e99e6dee74708116fa8424dbec77021b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thephpleague/uri/zipball/c376d3a2e99e6dee74708116fa8424dbec77021b",
+                "reference": "c376d3a2e99e6dee74708116fa8424dbec77021b",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "league/uri-interfaces": "^7.10.1",
+                "php": "^8.1",
+                "psr/http-factory": "^1"
+            },
+            "conflict": {
+                "league/uri-schemes": "^1.0"
+            },
+            "suggest": {
+                "ext-bcmath": "to improve IPV4 host parsing",
+                "ext-dom": "to convert the URI into an HTML anchor tag",
+                "ext-fileinfo": "to create Data URI from file contennts",
+                "ext-gmp": "to improve IPV4 host parsing",
+                "ext-intl": "to handle IDN host with the best performance",
+                "ext-uri": "to use the PHP native URI class",
+                "jeremykendall/php-domain-parser": "to further parse the URI host and resolve its Public Suffix and Top Level Domain",
+                "league/uri-components": "to provide additional tools to manipulate URI objects components",
+                "league/uri-polyfill": "to backport the PHP URI extension for older versions of PHP",
+                "php-64bit": "to improve IPV4 host parsing",
+                "rowbot/url": "to handle URLs using the WHATWG URL Living Standard specification",
+                "symfony/polyfill-intl-idn": "to handle IDN host via the Symfony polyfill if ext-intl is not present"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "7.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "League\\Uri\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ignace Nyamagana Butera",
+                    "email": "nyamsprod@gmail.com",
+                    "homepage": "https://nyamsprod.com"
+                }
+            ],
+            "description": "URI manipulation library",
+            "homepage": "https://uri.thephpleague.com",
+            "keywords": [
+                "URN",
+                "data-uri",
+                "file-uri",
+                "ftp",
+                "hostname",
+                "http",
+                "https",
+                "middleware",
+                "parse_str",
+                "parse_url",
+                "psr-7",
+                "query-string",
+                "querystring",
+                "rfc2141",
+                "rfc3986",
+                "rfc3987",
+                "rfc6570",
+                "rfc8141",
+                "uri",
+                "uri-template",
+                "url",
+                "ws"
+            ],
+            "support": {
+                "docs": "https://uri.thephpleague.com",
+                "forum": "https://thephpleague.slack.com",
+                "issues": "https://github.com/thephpleague/uri-src/issues",
+                "source": "https://github.com/thephpleague/uri/tree/7.10.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/nyamsprod",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-28T14:19:41+00:00",
+            "published-time": "2026-11-28T14:27:14+00:00"
+        },
+        {
+            "name": "league/uri-interfaces",
+            "version": "7.10.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thephpleague/uri-interfaces.git",
+                "reference": "fc6586f439980add067357477e4f6d7be4209ab0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thephpleague/uri-interfaces/zipball/fc6586f439980add067357477e4f6d7be4209ab0",
+                "reference": "fc6586f439980add067357477e4f6d7be4209ab0",
+                "shasum": ""
+            },
+            "require": {
+                "ext-filter": "*",
+                "php": "^8.1",
+                "psr/http-message": "^1.1 || ^2.0"
+            },
+            "suggest": {
+                "ext-bcmath": "to improve IPV4 host parsing",
+                "ext-gmp": "to improve IPV4 host parsing",
+                "ext-intl": "to handle IDN host with the best performance",
+                "php-64bit": "to improve IPV4 host parsing",
+                "rowbot/url": "to handle URLs using the WHATWG URL Living Standard specification",
+                "symfony/polyfill-intl-idn": "to handle IDN host via the Symfony polyfill if ext-intl is not present"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "7.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "League\\Uri\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ignace Nyamagana Butera",
+                    "email": "nyamsprod@gmail.com",
+                    "homepage": "https://nyamsprod.com"
+                }
+            ],
+            "description": "Common tools for parsing and resolving RFC3987/RFC3986 URI",
+            "homepage": "https://uri.thephpleague.com",
+            "keywords": [
+                "data-uri",
+                "file-uri",
+                "ftp",
+                "hostname",
+                "http",
+                "https",
+                "parse_str",
+                "parse_url",
+                "psr-7",
+                "query-string",
+                "querystring",
+                "rfc3986",
+                "rfc3987",
+                "rfc6570",
+                "uri",
+                "url",
+                "ws"
+            ],
+            "support": {
+                "docs": "https://uri.thephpleague.com",
+                "forum": "https://thephpleague.slack.com",
+                "issues": "https://github.com/thephpleague/uri-src/issues",
+                "source": "https://github.com/thephpleague/uri-interfaces/tree/7.10.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/nyamsprod",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-28T14:18:10+00:00",
+            "published-time": "2026-11-28T14:27:18+00:00"
         },
         {
             "name": "lexik/jwt-authentication-bundle",
@@ -5702,16 +5887,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-platform-dxp.git",
-                "reference": "d3cb65792a91a4b96092e8d2ae040ef7b88c3676"
+                "reference": "0aedf2a4c61fb9da7a5e28921b7ca845fa280e48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/d3cb65792a91a4b96092e8d2ae040ef7b88c3676",
-                "reference": "d3cb65792a91a4b96092e8d2ae040ef7b88c3676",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/0aedf2a4c61fb9da7a5e28921b7ca845fa280e48",
+                "reference": "0aedf2a4c61fb9da7a5e28921b7ca845fa280e48",
                 "shasum": ""
             },
             "require": {
@@ -5723,7 +5908,7 @@
                 "knplabs/knp-menu-bundle": "^3.1",
                 "lexik/jwt-authentication-bundle": "^3.2",
                 "monolog/monolog": "^3.8",
-                "php": ">=8.4",
+                "php": "^8.4 || ^8.5 || ^8.6 || ^8.7",
                 "se7enxweb/admin-ui": "^6.0.0.1",
                 "se7enxweb/admin-ui-assets": "^6.0.0.1",
                 "se7enxweb/content-forms": "^6.0.0.1",
@@ -5748,30 +5933,15 @@
                 "se7enxweb/search": "^6.0.0.1",
                 "se7enxweb/solr": "^6.0.0.1",
                 "se7enxweb/standard-design": "^6.0.0.1",
-                "se7enxweb/synergy": "~8.2.3",
+                "se7enxweb/synergy": "~8.2.4",
                 "se7enxweb/system-info": "^6.0.0.1",
                 "se7enxweb/translations": "^6.0.0.1",
                 "se7enxweb/twig-components": "^6.0.0.1",
                 "se7enxweb/user": "^6.0.0.1",
-                "symfony/asset": "^8.1",
-                "symfony/cache": "^8.1",
-                "symfony/console": "^8.1",
-                "symfony/dotenv": "^8.1",
-                "symfony/expression-language": "^8.1",
                 "symfony/flex": "^2",
-                "symfony/form": "^8.1",
-                "symfony/framework-bundle": "^8.1",
-                "symfony/mailer": "^8.1",
                 "symfony/monolog-bundle": "^4.0",
-                "symfony/process": "^8.1",
-                "symfony/security-bundle": "^8.1",
                 "symfony/serializer-pack": "^1.0",
-                "symfony/translation": "^8.1",
-                "symfony/twig-bundle": "^8.1",
-                "symfony/validator": "^8.1",
-                "symfony/web-link": "^8.1",
                 "symfony/webpack-encore-bundle": "^2.2",
-                "symfony/yaml": "^8.1",
                 "twig/extra-bundle": "^3.1.1"
             },
             "conflict": {
@@ -5790,23 +5960,23 @@
             "description": "A meta package for installing 7x Exponential Platform DXP 6.0 (Open Source; Symfony 8; PHP 8.4 to 8.7)",
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-platform-dxp/issues",
-                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/v6.0.0.2"
             },
-            "time": "2026-12-19T03:34:51+00:00",
-            "published-time": "2026-12-19T03:37:52+00:00"
+            "time": "2026-12-19T11:50:06+00:00",
+            "published-time": "2026-12-19T12:12:59+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "b55d0031fd0d5aa70c4879a12dcb4182dd65c7ef"
+                "reference": "db59a83ee30de67b6e672e9743f7a9aa6b3f838b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/b55d0031fd0d5aa70c4879a12dcb4182dd65c7ef",
-                "reference": "b55d0031fd0d5aa70c4879a12dcb4182dd65c7ef",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/db59a83ee30de67b6e672e9743f7a9aa6b3f838b",
+                "reference": "db59a83ee30de67b6e672e9743f7a9aa6b3f838b",
                 "shasum": ""
             },
             "require": {
@@ -5931,10 +6101,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.4"
             },
-            "time": "2026-12-18T19:49:25+00:00",
-            "published-time": "2026-12-19T00:48:45+00:00"
+            "time": "2026-12-19T13:18:50+00:00",
+            "published-time": "2026-12-19T13:19:31+00:00"
         },
         {
             "name": "se7enxweb/fieldtype-matrix",
@@ -6898,16 +7068,16 @@
         },
         {
             "name": "se7enxweb/synergy",
-            "version": "v8.2.3",
+            "version": "v8.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/synergy.git",
-                "reference": "c73807f0c5b00d5349ef4395a9c5439f79792ae5"
+                "reference": "d732a1c626cd5d5c4b4181c09568947d92febf79"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/c73807f0c5b00d5349ef4395a9c5439f79792ae5",
-                "reference": "c73807f0c5b00d5349ef4395a9c5439f79792ae5",
+                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/d732a1c626cd5d5c4b4181c09568947d92febf79",
+                "reference": "d732a1c626cd5d5c4b4181c09568947d92febf79",
                 "shasum": ""
             },
             "require": {
@@ -6916,6 +7086,7 @@
                 "doctrine/event-manager": "^2",
                 "doctrine/persistence": "^3.1|^4",
                 "ext-xml": "*",
+                "league/uri": "^6.5|^7.0",
                 "php": ">=8.4.1",
                 "psr/cache": "^2.0|^3.0",
                 "psr/clock": "^1.0",
@@ -7007,6 +7178,7 @@
                 "symfony/finder": "self.version",
                 "symfony/form": "self.version",
                 "symfony/framework-bundle": "self.version",
+                "symfony/html-sanitizer": "self.version",
                 "symfony/http-client": "self.version",
                 "symfony/http-foundation": "self.version",
                 "symfony/http-kernel": "self.version",
@@ -7028,6 +7200,7 @@
                 "symfony/process": "self.version",
                 "symfony/property-access": "self.version",
                 "symfony/property-info": "self.version",
+                "symfony/psr-http-message-bridge": "self.version",
                 "symfony/rate-limiter": "self.version",
                 "symfony/remote-event": "self.version",
                 "symfony/routing": "self.version",
@@ -7083,7 +7256,6 @@
                 "league/commonmark": "^2.9",
                 "league/flysystem": "^3.0",
                 "league/html-to-markdown": "^5.0",
-                "league/uri": "^6.5|^7.0",
                 "masterminds/html5": "^2.7.2",
                 "monolog/monolog": "^3.0",
                 "nikic/php-parser": "^5.0",
@@ -7161,36 +7333,10 @@
                 "synergy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/synergy/tree/v8.2.3"
+                "source": "https://github.com/se7enxweb/synergy/tree/v8.2.5"
             },
-            "funding": [
-                {
-                    "url": "https://account.venmo.com/u/se7enxweb",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://cash.app/$7xweb",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://se7enx.com",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://www.paypal.me/7xweb",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/se7enxweb",
-                    "type": "github"
-                },
-                {
-                    "url": "https://www.patreon.com/7xweb",
-                    "type": "patreon"
-                }
-            ],
-            "time": "2026-12-19T00:49:27+00:00",
-            "published-time": "2026-12-19T00:49:51+00:00"
+            "time": "2026-12-19T12:01:41+00:00",
+            "published-time": "2026-12-19T12:05:37+00:00"
         },
         {
             "name": "se7enxweb/system-info",
@@ -9219,16 +9365,16 @@
         },
         {
             "name": "twig/extra-bundle",
-            "version": "v3.31.0",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/twig-extra-bundle.git",
-                "reference": "c97881570a39593c7aa78bdd6b5e9838fb081fbf"
+                "reference": "6e062c19896ef8f4976e0bce5e3fc052ca7d7590"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/twig-extra-bundle/zipball/c97881570a39593c7aa78bdd6b5e9838fb081fbf",
-                "reference": "c97881570a39593c7aa78bdd6b5e9838fb081fbf",
+                "url": "https://api.github.com/repos/twigphp/twig-extra-bundle/zipball/6e062c19896ef8f4976e0bce5e3fc052ca7d7590",
+                "reference": "6e062c19896ef8f4976e0bce5e3fc052ca7d7590",
                 "shasum": ""
             },
             "require": {
@@ -9241,6 +9387,7 @@
                 "league/commonmark": "^2.7",
                 "symfony/phpunit-bridge": "^7.4|^8.0",
                 "twig/cache-extra": "^3.0",
+                "twig/clock-extra": "^3.0",
                 "twig/cssinliner-extra": "^3.0",
                 "twig/html-extra": "^3.0",
                 "twig/inky-extra": "^3.0",
@@ -9277,7 +9424,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/twig-extra-bundle/tree/v3.31.0"
+                "source": "https://github.com/twigphp/twig-extra-bundle/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -9289,21 +9436,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T11:36:10+00:00",
-            "published-time": "2026-11-23T16:31:50+00:00"
+            "time": "2026-12-18T00:12:37+00:00",
+            "published-time": "2026-12-19T18:44:08+00:00"
         },
         {
             "name": "twig/html-extra",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/html-extra.git",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900"
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/e25770102c1447ba769fedb76552864a7c82d900",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900",
+                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/1831727b582e0e12f4bf57dd81a80735c8d887df",
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df",
                 "shasum": ""
             },
             "require": {
@@ -9346,7 +9493,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/html-extra/tree/v3.31.1"
+                "source": "https://github.com/twigphp/html-extra/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -9358,8 +9505,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T11:48:58+00:00",
-            "published-time": "2026-11-24T12:48:56+00:00"
+            "time": "2026-12-06T22:05:29+00:00",
+            "published-time": "2026-12-19T18:44:05+00:00"
         },
         {
             "name": "twig/inky-extra",
@@ -9434,16 +9581,16 @@
         },
         {
             "name": "twig/intl-extra",
-            "version": "v3.31.0",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/intl-extra.git",
-                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a"
+                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
-                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
+                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/a89c97f89676265df74a1a2ed83acac942a8af24",
+                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24",
                 "shasum": ""
             },
             "require": {
@@ -9482,7 +9629,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/intl-extra/tree/v3.31.0"
+                "source": "https://github.com/twigphp/intl-extra/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -9494,8 +9641,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T16:18:07+00:00",
-            "published-time": "2026-11-23T16:31:52+00:00"
+            "time": "2026-12-19T18:42:50+00:00",
+            "published-time": "2026-12-19T18:44:06+00:00"
         },
         {
             "name": "twig/string-extra",
@@ -9567,16 +9714,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
                 "shasum": ""
             },
             "require": {
@@ -9631,7 +9778,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -9643,8 +9790,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-19T18:43:43+00:00",
+            "published-time": "2026-12-19T18:43:57+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -10113,7 +10260,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4.1",
+        "php": "^8.4.1 || ^8.5 || ^8.6 || ^8.7",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-gd": "*",

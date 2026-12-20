@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
+class ComposerStaticInit5db4b01f54b2b4893049b73f7ebc369d
 {
     public static $files = array (
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
@@ -130,6 +130,7 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         array (
             'Liip\\ImagineBundle\\' => 19,
             'Lexik\\Bundle\\JWTAuthenticationBundle\\' => 37,
+            'League\\Uri\\' => 11,
             'League\\MimeTypeDetection\\' => 25,
             'League\\Flysystem\\Local\\' => 23,
             'League\\Flysystem\\' => 17,
@@ -570,6 +571,11 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Lexik\\Bundle\\JWTAuthenticationBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/lexik/jwt-authentication-bundle',
+        ),
+        'League\\Uri\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/league/uri',
+            1 => __DIR__ . '/..' . '/league/uri-interfaces',
         ),
         'League\\MimeTypeDetection\\' =>
         array (
@@ -4851,6 +4857,7 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Ibexa\\Bundle\\Core\\Command\\VirtualFieldDuplicateFixCommand' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/Command/VirtualFieldDuplicateFixCommand.php',
         'Ibexa\\Bundle\\Core\\Controller' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/Controller.php',
         'Ibexa\\Bundle\\Core\\ControllerArgumentResolver\\LocationArgumentResolver' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/ControllerArgumentResolver/LocationArgumentResolver.php',
+        'Ibexa\\Bundle\\Core\\DependencyInjection\\Compiler\\AllowFragmentControllersPass' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/DependencyInjection/Compiler/AllowFragmentControllersPass.php',
         'Ibexa\\Bundle\\Core\\DependencyInjection\\Compiler\\BinaryContentDownloadPass' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/DependencyInjection/Compiler/BinaryContentDownloadPass.php',
         'Ibexa\\Bundle\\Core\\DependencyInjection\\Compiler\\ChainConfigResolverPass' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/DependencyInjection/Compiler/ChainConfigResolverPass.php',
         'Ibexa\\Bundle\\Core\\DependencyInjection\\Compiler\\ChainRoutingPass' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/Core/DependencyInjection/Compiler/ChainRoutingPass.php',
@@ -5196,7 +5203,10 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Ibexa\\Bundle\\RepositoryInstaller\\IbexaRepositoryInstallerBundle' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/IbexaRepositoryInstallerBundle.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\CoreInstaller' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/CoreInstaller.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\DbBasedInstaller' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/DbBasedInstaller.php',
+        'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\ExponentialMediaInstaller' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/ExponentialMediaInstaller.php',
+        'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\ExponentialOssInstaller' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/ExponentialOssInstaller.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\Installer' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/Installer.php',
+        'Ibexa\\Bundle\\RepositoryInstaller\\Installer\\LegacySchemaImportTrait' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer/LegacySchemaImportTrait.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Migration\\AddContentVersionUniqueIndexMigration' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/AddContentVersionUniqueIndexMigration.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Migration\\AddUrlAliasMlLinkIndexMigration' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/AddUrlAliasMlLinkIndexMigration.php',
         'Ibexa\\Bundle\\RepositoryInstaller\\Migration\\ConvertMariaDbJsonColumnsMigration' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/ConvertMariaDbJsonColumnsMigration.php',
@@ -8824,9 +8834,12 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Ibexa\\Tests\\Bundle\\Core\\ApiLoader\\StorageEngineFactoryTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/ApiLoader/StorageEngineFactoryTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\Cache\\Warmer\\ProxyCacheWarmerTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Cache/Warmer/ProxyCacheWarmerTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\ChainConfigResolverTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/ChainConfigResolverTest.php',
+        'Ibexa\\Tests\\Bundle\\Core\\Command\\ExponentialCommandNamesTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Command/ExponentialCommandNamesTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\Command\\Indexer\\ContentIdList\\ContentTypeInputGeneratorStrategyTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Command/Indexer/ContentIdList/ContentTypeInputGeneratorStrategyTest.php',
+        'Ibexa\\Tests\\Bundle\\Core\\Command\\ReindexCommandProcessCountTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Command/ReindexCommandProcessCountTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\ControllerArgumentResolver\\LocationArgumentResolverTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/ControllerArgumentResolver/LocationArgumentResolverTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\DependencyInjection\\Compiler\\AggregateFieldValueMapperPassTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/DependencyInjection/Compiler/AggregateFieldValueMapperPassTest.php',
+        'Ibexa\\Tests\\Bundle\\Core\\DependencyInjection\\Compiler\\AllowFragmentControllersPassTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/DependencyInjection/Compiler/AllowFragmentControllersPassTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\DependencyInjection\\Compiler\\ChainConfigResolverPassTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/DependencyInjection/Compiler/ChainConfigResolverPassTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\DependencyInjection\\Compiler\\ChainRoutingPassTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/DependencyInjection/Compiler/ChainRoutingPassTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\DependencyInjection\\Compiler\\EntityManagerFactoryServiceLocatorPassTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/DependencyInjection/Compiler/EntityManagerFactoryServiceLocatorPassTest.php',
@@ -8908,6 +8921,7 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Ibexa\\Tests\\Bundle\\Core\\EventListener\\Stubs\\ViewProvider' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/EventListener/Stubs/ViewProvider.php',
         'Ibexa\\Tests\\Bundle\\Core\\EventListener\\ViewControllerListenerTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/EventListener/ViewControllerListenerTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\EventSubscriber\\CrowdinRequestLocaleSubscriberTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/EventSubscriber/CrowdinRequestLocaleSubscriberTest.php',
+        'Ibexa\\Tests\\Bundle\\Core\\Fragment\\ContentViewFragmentControllerTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Fragment/ContentViewFragmentControllerTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\Fragment\\DecoratedFragmentRendererTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Fragment/DecoratedFragmentRendererTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\Fragment\\DirectFragmentRendererTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Fragment/DirectFragmentRendererTest.php',
         'Ibexa\\Tests\\Bundle\\Core\\Fragment\\FragmentListenerFactoryTest' => __DIR__ . '/..' . '/se7enxweb/exponential-platform-dxp-core/tests/bundle/Core/Fragment/FragmentListenerFactoryTest.php',
@@ -10370,6 +10384,91 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'League\\MimeTypeDetection\\GeneratedExtensionToMimeTypeMap' => __DIR__ . '/..' . '/league/mime-type-detection/src/GeneratedExtensionToMimeTypeMap.php',
         'League\\MimeTypeDetection\\MimeTypeDetector' => __DIR__ . '/..' . '/league/mime-type-detection/src/MimeTypeDetector.php',
         'League\\MimeTypeDetection\\OverridingExtensionToMimeTypeMap' => __DIR__ . '/..' . '/league/mime-type-detection/src/OverridingExtensionToMimeTypeMap.php',
+        'League\\Uri\\BaseUri' => __DIR__ . '/..' . '/league/uri/BaseUri.php',
+        'League\\Uri\\Builder' => __DIR__ . '/..' . '/league/uri/Builder.php',
+        'League\\Uri\\Contracts\\AuthorityInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/AuthorityInterface.php',
+        'League\\Uri\\Contracts\\Conditionable' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/Conditionable.php',
+        'League\\Uri\\Contracts\\DataPathInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/DataPathInterface.php',
+        'League\\Uri\\Contracts\\DomainHostInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/DomainHostInterface.php',
+        'League\\Uri\\Contracts\\FragmentDirective' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/FragmentDirective.php',
+        'League\\Uri\\Contracts\\FragmentInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/FragmentInterface.php',
+        'League\\Uri\\Contracts\\HostInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/HostInterface.php',
+        'League\\Uri\\Contracts\\IpHostInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/IpHostInterface.php',
+        'League\\Uri\\Contracts\\PathInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/PathInterface.php',
+        'League\\Uri\\Contracts\\PortInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/PortInterface.php',
+        'League\\Uri\\Contracts\\QueryInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/QueryInterface.php',
+        'League\\Uri\\Contracts\\SegmentedPathInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/SegmentedPathInterface.php',
+        'League\\Uri\\Contracts\\Transformable' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/Transformable.php',
+        'League\\Uri\\Contracts\\UriAccess' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/UriAccess.php',
+        'League\\Uri\\Contracts\\UriComponentInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/UriComponentInterface.php',
+        'League\\Uri\\Contracts\\UriException' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/UriException.php',
+        'League\\Uri\\Contracts\\UriInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/UriInterface.php',
+        'League\\Uri\\Contracts\\UserInfoInterface' => __DIR__ . '/..' . '/league/uri-interfaces/Contracts/UserInfoInterface.php',
+        'League\\Uri\\Encoder' => __DIR__ . '/..' . '/league/uri-interfaces/Encoder.php',
+        'League\\Uri\\Exceptions\\ConversionFailed' => __DIR__ . '/..' . '/league/uri-interfaces/Exceptions/ConversionFailed.php',
+        'League\\Uri\\Exceptions\\MissingFeature' => __DIR__ . '/..' . '/league/uri-interfaces/Exceptions/MissingFeature.php',
+        'League\\Uri\\Exceptions\\OffsetOutOfBounds' => __DIR__ . '/..' . '/league/uri-interfaces/Exceptions/OffsetOutOfBounds.php',
+        'League\\Uri\\Exceptions\\SyntaxError' => __DIR__ . '/..' . '/league/uri-interfaces/Exceptions/SyntaxError.php',
+        'League\\Uri\\FeatureDetection' => __DIR__ . '/..' . '/league/uri-interfaces/FeatureDetection.php',
+        'League\\Uri\\HostFormat' => __DIR__ . '/..' . '/league/uri-interfaces/HostFormat.php',
+        'League\\Uri\\HostRecord' => __DIR__ . '/..' . '/league/uri-interfaces/HostRecord.php',
+        'League\\Uri\\HostType' => __DIR__ . '/..' . '/league/uri-interfaces/HostType.php',
+        'League\\Uri\\Http' => __DIR__ . '/..' . '/league/uri/Http.php',
+        'League\\Uri\\HttpFactory' => __DIR__ . '/..' . '/league/uri/HttpFactory.php',
+        'League\\Uri\\IPv4\\BCMathCalculator' => __DIR__ . '/..' . '/league/uri-interfaces/IPv4/BCMathCalculator.php',
+        'League\\Uri\\IPv4\\Calculator' => __DIR__ . '/..' . '/league/uri-interfaces/IPv4/Calculator.php',
+        'League\\Uri\\IPv4\\Converter' => __DIR__ . '/..' . '/league/uri-interfaces/IPv4/Converter.php',
+        'League\\Uri\\IPv4\\GMPCalculator' => __DIR__ . '/..' . '/league/uri-interfaces/IPv4/GMPCalculator.php',
+        'League\\Uri\\IPv4\\NativeCalculator' => __DIR__ . '/..' . '/league/uri-interfaces/IPv4/NativeCalculator.php',
+        'League\\Uri\\IPv6\\Converter' => __DIR__ . '/..' . '/league/uri-interfaces/IPv6/Converter.php',
+        'League\\Uri\\Idna\\Converter' => __DIR__ . '/..' . '/league/uri-interfaces/Idna/Converter.php',
+        'League\\Uri\\Idna\\Error' => __DIR__ . '/..' . '/league/uri-interfaces/Idna/Error.php',
+        'League\\Uri\\Idna\\Option' => __DIR__ . '/..' . '/league/uri-interfaces/Idna/Option.php',
+        'League\\Uri\\Idna\\Result' => __DIR__ . '/..' . '/league/uri-interfaces/Idna/Result.php',
+        'League\\Uri\\KeyValuePair\\Converter' => __DIR__ . '/..' . '/league/uri-interfaces/KeyValuePair/Converter.php',
+        'League\\Uri\\Occurrence' => __DIR__ . '/..' . '/league/uri-interfaces/Occurrence.php',
+        'League\\Uri\\QueryComposeMode' => __DIR__ . '/..' . '/league/uri-interfaces/QueryComposeMode.php',
+        'League\\Uri\\QueryExtractMode' => __DIR__ . '/..' . '/league/uri-interfaces/QueryExtractMode.php',
+        'League\\Uri\\QueryString' => __DIR__ . '/..' . '/league/uri-interfaces/QueryString.php',
+        'League\\Uri\\SchemeType' => __DIR__ . '/..' . '/league/uri/SchemeType.php',
+        'League\\Uri\\StringCoercionMode' => __DIR__ . '/..' . '/league/uri-interfaces/StringCoercionMode.php',
+        'League\\Uri\\TypeConverter' => __DIR__ . '/..' . '/league/uri/TypeConverter.php',
+        'League\\Uri\\Uri' => __DIR__ . '/..' . '/league/uri/Uri.php',
+        'League\\Uri\\UriComparisonMode' => __DIR__ . '/..' . '/league/uri-interfaces/UriComparisonMode.php',
+        'League\\Uri\\UriInfo' => __DIR__ . '/..' . '/league/uri/UriInfo.php',
+        'League\\Uri\\UriResolver' => __DIR__ . '/..' . '/league/uri/UriResolver.php',
+        'League\\Uri\\UriScheme' => __DIR__ . '/..' . '/league/uri/UriScheme.php',
+        'League\\Uri\\UriString' => __DIR__ . '/..' . '/league/uri-interfaces/UriString.php',
+        'League\\Uri\\UriTemplate' => __DIR__ . '/..' . '/league/uri/UriTemplate.php',
+        'League\\Uri\\UriTemplate\\Expression' => __DIR__ . '/..' . '/league/uri/UriTemplate/Expression.php',
+        'League\\Uri\\UriTemplate\\ExtractedValue' => __DIR__ . '/..' . '/league/uri/UriTemplate/ExtractedValue.php',
+        'League\\Uri\\UriTemplate\\ExtractionErrorReason' => __DIR__ . '/..' . '/league/uri/UriTemplate/ExtractionErrorReason.php',
+        'League\\Uri\\UriTemplate\\ExtractionResult' => __DIR__ . '/..' . '/league/uri/UriTemplate/ExtractionResult.php',
+        'League\\Uri\\UriTemplate\\Literal' => __DIR__ . '/..' . '/league/uri/UriTemplate/Literal.php',
+        'League\\Uri\\UriTemplate\\Operator' => __DIR__ . '/..' . '/league/uri/UriTemplate/Operator.php',
+        'League\\Uri\\UriTemplate\\Template' => __DIR__ . '/..' . '/league/uri/UriTemplate/Template.php',
+        'League\\Uri\\UriTemplate\\TemplateCanNotBeExpanded' => __DIR__ . '/..' . '/league/uri/UriTemplate/TemplateCanNotBeExpanded.php',
+        'League\\Uri\\UriTemplate\\VarSpecifier' => __DIR__ . '/..' . '/league/uri/UriTemplate/VarSpecifier.php',
+        'League\\Uri\\UriTemplate\\VariableBag' => __DIR__ . '/..' . '/league/uri/UriTemplate/VariableBag.php',
+        'League\\Uri\\UriTemplate\\VariableCanNotBeExtracted' => __DIR__ . '/..' . '/league/uri/UriTemplate/VariableCanNotBeExtracted.php',
+        'League\\Uri\\UrlPattern' => __DIR__ . '/..' . '/league/uri/UrlPattern.php',
+        'League\\Uri\\UrlPatternBuilder' => __DIR__ . '/..' . '/league/uri/UrlPatternBuilder.php',
+        'League\\Uri\\UrlPattern\\Component' => __DIR__ . '/..' . '/league/uri/UrlPattern/Component.php',
+        'League\\Uri\\UrlPattern\\ComponentName' => __DIR__ . '/..' . '/league/uri/UrlPattern/ComponentName.php',
+        'League\\Uri\\UrlPattern\\ComponentResult' => __DIR__ . '/..' . '/league/uri/UrlPattern/ComponentResult.php',
+        'League\\Uri\\UrlPattern\\MatchMode' => __DIR__ . '/..' . '/league/uri/UrlPattern/MatchMode.php',
+        'League\\Uri\\UrlPattern\\Modifier' => __DIR__ . '/..' . '/league/uri/UrlPattern/Modifier.php',
+        'League\\Uri\\UrlPattern\\Parser' => __DIR__ . '/..' . '/league/uri/UrlPattern/Parser.php',
+        'League\\Uri\\UrlPattern\\Part' => __DIR__ . '/..' . '/league/uri/UrlPattern/Part.php',
+        'League\\Uri\\UrlPattern\\PartType' => __DIR__ . '/..' . '/league/uri/UrlPattern/PartType.php',
+        'League\\Uri\\UrlPattern\\PathToRegexp' => __DIR__ . '/..' . '/league/uri/UrlPattern/PathToRegexp.php',
+        'League\\Uri\\UrlPattern\\PatternType' => __DIR__ . '/..' . '/league/uri/UrlPattern/PatternType.php',
+        'League\\Uri\\UrlPattern\\Result' => __DIR__ . '/..' . '/league/uri/UrlPattern/Result.php',
+        'League\\Uri\\UrlPattern\\State' => __DIR__ . '/..' . '/league/uri/UrlPattern/State.php',
+        'League\\Uri\\UrlPattern\\Token' => __DIR__ . '/..' . '/league/uri/UrlPattern/Token.php',
+        'League\\Uri\\UrlPattern\\TokenType' => __DIR__ . '/..' . '/league/uri/UrlPattern/TokenType.php',
+        'League\\Uri\\Urn' => __DIR__ . '/..' . '/league/uri/Urn.php',
+        'League\\Uri\\UrnComparisonMode' => __DIR__ . '/..' . '/league/uri-interfaces/UrnComparisonMode.php',
         'Lexik\\Bundle\\JWTAuthenticationBundle\\Command\\CheckConfigCommand' => __DIR__ . '/..' . '/lexik/jwt-authentication-bundle/Command/CheckConfigCommand.php',
         'Lexik\\Bundle\\JWTAuthenticationBundle\\Command\\EnableEncryptionConfigCommand' => __DIR__ . '/..' . '/lexik/jwt-authentication-bundle/Command/EnableEncryptionConfigCommand.php',
         'Lexik\\Bundle\\JWTAuthenticationBundle\\Command\\GenerateKeyPairCommand' => __DIR__ . '/..' . '/lexik/jwt-authentication-bundle/Command/GenerateKeyPairCommand.php',
@@ -16727,6 +16826,7 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Twig\\Node\\Expression\\Binary\\XorBinary' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Binary/XorBinary.php',
         'Twig\\Node\\Expression\\BlockReferenceExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/BlockReferenceExpression.php',
         'Twig\\Node\\Expression\\CallExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/CallExpression.php',
+        'Twig\\Node\\Expression\\CoalescedValueExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/CoalescedValueExpression.php',
         'Twig\\Node\\Expression\\ConditionalExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/ConditionalExpression.php',
         'Twig\\Node\\Expression\\ConstantExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/ConstantExpression.php',
         'Twig\\Node\\Expression\\EmptyExpression' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/EmptyExpression.php',
@@ -16765,6 +16865,8 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
         'Twig\\Node\\Expression\\Test\\NonStringCoercingInputTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/NonStringCoercingInputTest.php',
         'Twig\\Node\\Expression\\Test\\NullTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/NullTest.php',
         'Twig\\Node\\Expression\\Test\\OddTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/OddTest.php',
+        'Twig\\Node\\Expression\\Test\\SameAsFalseTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/SameAsFalseTest.php',
+        'Twig\\Node\\Expression\\Test\\SameAsTrueTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/SameAsTrueTest.php',
         'Twig\\Node\\Expression\\Test\\SameasTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/SameasTest.php',
         'Twig\\Node\\Expression\\Test\\TrueTest' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Test/TrueTest.php',
         'Twig\\Node\\Expression\\Unary\\AbstractUnary' => __DIR__ . '/..' . '/twig/twig/src/Node/Expression/Unary/AbstractUnary.php',
@@ -17069,10 +17171,10 @@ class ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit63eb3babc4fc5e6e37d66947dad4e2c7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5db4b01f54b2b4893049b73f7ebc369d::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5db4b01f54b2b4893049b73f7ebc369d::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit5db4b01f54b2b4893049b73f7ebc369d::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInit5db4b01f54b2b4893049b73f7ebc369d::$classMap;
 
         }, null, ClassLoader::class);
     }
