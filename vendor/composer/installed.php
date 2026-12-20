@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'se7enxweb/exponential-platform-dxp-skeleton',
-        'pretty_version' => 'v3.0.0.0',
-        'version' => '3.0.0.0',
+        'pretty_version' => 'v3.0.0.1',
+        'version' => '3.0.0.1',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
@@ -736,6 +736,24 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'league/uri' => array(
+            'pretty_version' => '7.10.1',
+            'version' => '7.10.1.0',
+            'reference' => 'c376d3a2e99e6dee74708116fa8424dbec77021b',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../league/uri',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'league/uri-interfaces' => array(
+            'pretty_version' => '7.10.1',
+            'version' => '7.10.1.0',
+            'reference' => 'fc6586f439980add067357477e4f6d7be4209ab0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../league/uri-interfaces',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'lexik/jwt-authentication-bundle' => array(
             'pretty_version' => 'v3.2.0',
             'version' => '3.2.0.0',
@@ -1271,26 +1289,26 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => 'd3cb65792a91a4b96092e8d2ae040ef7b88c3676',
+            'pretty_version' => 'v6.0.0.2',
+            'version' => '6.0.0.2',
+            'reference' => '0aedf2a4c61fb9da7a5e28921b7ca845fa280e48',
             'type' => 'metapackage',
             'install_path' => null,
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => 'b55d0031fd0d5aa70c4879a12dcb4182dd65c7ef',
+            'pretty_version' => 'v6.0.0.4',
+            'version' => '6.0.0.4',
+            'reference' => 'db59a83ee30de67b6e672e9743f7a9aa6b3f838b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-skeleton' => array(
-            'pretty_version' => 'v3.0.0.0',
-            'version' => '3.0.0.0',
+            'pretty_version' => 'v3.0.0.1',
+            'version' => '3.0.0.1',
             'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
@@ -1417,13 +1435,13 @@
         'se7enxweb/symfony' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'se7enxweb/synergy' => array(
-            'pretty_version' => 'v8.2.3',
-            'version' => '8.2.3.0',
-            'reference' => 'c73807f0c5b00d5349ef4395a9c5439f79792ae5',
+            'pretty_version' => 'v8.2.5',
+            'version' => '8.2.5.0',
+            'reference' => 'd732a1c626cd5d5c4b4181c09568947d92febf79',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/synergy',
             'aliases' => array(),
@@ -1477,25 +1495,25 @@
         'symfony/asset' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/asset-mapper' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/browser-kit' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/cache-contracts' => array(
@@ -1513,19 +1531,19 @@
         'symfony/clock' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/config' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/console' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/contracts' => array(
@@ -1540,19 +1558,19 @@
         'symfony/css-selector' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/debug-bundle' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/dependency-injection' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/deprecation-contracts' => array(
@@ -1564,7 +1582,7 @@
         'symfony/doctrine-bridge' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/doctrine-messenger' => array(
@@ -1579,31 +1597,31 @@
         'symfony/dom-crawler' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/dotenv' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/emoji' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/error-handler' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/event-dispatcher' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/event-dispatcher-contracts' => array(
@@ -1621,19 +1639,19 @@
         'symfony/expression-language' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/filesystem' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/finder' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/flex' => array(
@@ -1648,19 +1666,25 @@
         'symfony/form' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/framework-bundle' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
+            ),
+        ),
+        'symfony/html-sanitizer' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/http-client' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/http-client-contracts' => array(
@@ -1678,79 +1702,79 @@
         'symfony/http-foundation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/http-kernel' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/intl' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/json-path' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/json-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/json-streamer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/key-management' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/ldap' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/lock' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/mailer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/messenger' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/mime' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/monolog-bridge' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/monolog-bundle' => array(
@@ -1765,25 +1789,25 @@
         'symfony/notifier' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/object-mapper' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/options-resolver' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/password-hasher' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/polyfill-ctype' => array(
@@ -1897,37 +1921,43 @@
         'symfony/process' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/property-access' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/property-info' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
+            ),
+        ),
+        'symfony/psr-http-message-bridge' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/rate-limiter' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/remote-event' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/routing' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/runtime' => array(
@@ -1942,43 +1972,43 @@
         'symfony/scheduler' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/security-bundle' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/security-core' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/security-csrf' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/security-http' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/semaphore' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/serializer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/serializer-pack' => array(
@@ -2005,25 +2035,25 @@
         'symfony/stopwatch' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/string' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/symfony' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/translation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/translation-contracts' => array(
@@ -2041,31 +2071,31 @@
         'symfony/tui' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/twig-bridge' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/twig-bundle' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/type-info' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/uid' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/ux-twig-component' => array(
@@ -2080,37 +2110,37 @@
         'symfony/validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/var-dumper' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/var-exporter' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/web-link' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/web-profiler-bundle' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/webhook' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/webpack-encore-bundle' => array(
@@ -2125,13 +2155,13 @@
         'symfony/workflow' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'symfony/yaml' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v8.2.3',
+                0 => 'v8.2.5',
             ),
         ),
         'tijsverkoyen/css-to-inline-styles' => array(
@@ -2162,18 +2192,18 @@
             'dev_requirement' => false,
         ),
         'twig/extra-bundle' => array(
-            'pretty_version' => 'v3.31.0',
-            'version' => '3.31.0.0',
-            'reference' => 'c97881570a39593c7aa78bdd6b5e9838fb081fbf',
+            'pretty_version' => 'v3.32.0',
+            'version' => '3.32.0.0',
+            'reference' => '6e062c19896ef8f4976e0bce5e3fc052ca7d7590',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../twig/extra-bundle',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'twig/html-extra' => array(
-            'pretty_version' => 'v3.31.1',
-            'version' => '3.31.1.0',
-            'reference' => 'e25770102c1447ba769fedb76552864a7c82d900',
+            'pretty_version' => 'v3.32.0',
+            'version' => '3.32.0.0',
+            'reference' => '1831727b582e0e12f4bf57dd81a80735c8d887df',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/html-extra',
             'aliases' => array(),
@@ -2189,9 +2219,9 @@
             'dev_requirement' => false,
         ),
         'twig/intl-extra' => array(
-            'pretty_version' => 'v3.31.0',
-            'version' => '3.31.0.0',
-            'reference' => 'dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a',
+            'pretty_version' => 'v3.32.0',
+            'version' => '3.32.0.0',
+            'reference' => 'a89c97f89676265df74a1a2ed83acac942a8af24',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/intl-extra',
             'aliases' => array(),
@@ -2207,9 +2237,9 @@
             'dev_requirement' => false,
         ),
         'twig/twig' => array(
-            'pretty_version' => 'v3.31.1',
-            'version' => '3.31.1.0',
-            'reference' => '6f6ec372231b53d1d564567a78beb8844cafa132',
+            'pretty_version' => 'v3.32.0',
+            'version' => '3.32.0.0',
+            'reference' => '2b7fbfe19db684d368a8543aa6c36cca915a1c65',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/twig',
             'aliases' => array(),

@@ -8,6 +8,8 @@
 namespace Ibexa\Bundle\Core\Command;
 
 use DateTime;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Ibexa\Bundle\Core\Command\Indexer\ContentIdListGeneratorStrategyInterface;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler;
@@ -15,6 +17,7 @@ use Ibexa\Contracts\Core\Search\Content\IndexerGateway;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Search\Common\IncrementalIndexer;
 use Ibexa\Core\Search\Common\Indexer;
+use Ibexa\Core\Search\Legacy\Content\Indexer as LegacySearchIndexer;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -32,8 +35,9 @@ use function count;
 use const DIRECTORY_SEPARATOR;
 
 #[AsCommand(
-    name: 'ibexa:reindex',
-    description: 'Recreates or refreshes the search engine index'
+    name: 'exponential:reindex',
+    description: 'Recreates or refreshes the search engine index',
+    aliases: ['ibexa:reindex']
 )]
 class ReindexCommand extends Command
 {
@@ -80,7 +84,8 @@ class ReindexCommand extends Command
         string $projectDir,
         ContentIdListGeneratorStrategyInterface $contentIdListGeneratorStrategy,
         private readonly RepositoryConfigurationProviderInterface $repositoryConfigurationProvider,
-        ?string $phpPath = null
+        ?string $phpPath = null,
+        private readonly ?Connection $connection = null
     ) {
         $this->gateway = $gateway;
         $this->searchIndexer = $searchIndexer;
@@ -172,18 +177,18 @@ class ReindexCommand extends Command
                     
                     Example usage:
                     - Refresh (add/update) index changes since yesterday:
-                      <comment>ibexa:reindex --since=yesterday</comment>
+                      <comment>exponential:reindex --since=yesterday</comment>
                       See: http://php.net/manual/en/datetime.formats.php
                     
                     - Refresh (add/update/remove) index on a set of content ID's:
-                      <comment>ibexa:reindex --content-ids=2,34,68</comment>
+                      <comment>exponential:reindex --content-ids=2,34,68</comment>
                     
                     - Refresh (add/update) index of a subtree for a single Location ID:
-                      <comment>ibexa:reindex --subtree=45</comment>
+                      <comment>exponential:reindex --subtree=45</comment>
                     
                     - Refresh (add/update) index, disabling the use of child proccesses and initial purging,
                       and let search engine handle commits using auto commit:
-                      <comment>ibexa:reindex --no-purge --no-commit --processes=0</comment>
+                      <comment>exponential:reindex --no-purge --no-commit --processes=0</comment>
                 
                 EOT
             );
@@ -283,7 +288,7 @@ class ReindexCommand extends Command
 
         $iterations = ceil($count / $iterationCount);
         $processes = $input->getOption('processes');
-        $processCount = $processes === 'auto' ? $this->getNumberOfCPUCores() - 1 : (int) $processes;
+        $processCount = $processes === 'auto' ? $this->getAutoProcessCount() : (int) $processes;
         $processCount = min($iterations, $processCount);
         $processMessage = $processCount > 1 ? "using $processCount parallel child processes" : 'using a single (current) process';
 
@@ -408,7 +413,7 @@ class ReindexCommand extends Command
         $subProcessArgs = [
             $this->getPhpPath(),
             $consolePath,
-            'ibexa:reindex',
+            'exponential:reindex',
             '--content-ids=' . implode(',', $contentIds),
             '--env=' . $this->env,
         ];
@@ -489,6 +494,27 @@ class ReindexCommand extends Command
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
+    /**
+     * Number of child processes for --processes=auto: the number of CPU cores - 1.
+     *
+     * One process when the legacy search engine writes the index into an SQLite database. Every
+     * child process writes to the same database file, which takes one writer at a time, so the
+     * children spend their time waiting for each other's write lock (the media demo's 290 items
+     * took over two minutes with three children, and more than the installer's 300 second limit
+     * in a larger project, against seconds in one process). An explicit --processes is kept.
+     */
+    private function getAutoProcessCount(): int
+    {
+        if ($this->connection !== null
+            && $this->searchIndexer instanceof LegacySearchIndexer
+            && $this->connection->getDatabasePlatform() instanceof SQLitePlatform
+        ) {
+            return 1;
+        }
+
+        return $this->getNumberOfCPUCores() - 1;
+    }
+
     private function getSearchEngineAlias(): string
     {
         if ($this->searchIndexer instanceof IncrementalIndexer) {
