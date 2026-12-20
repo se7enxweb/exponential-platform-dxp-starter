@@ -20,7 +20,6 @@ class PhpInterfaceTest extends TestCase
         $code = <<<CODE
         interface StringifierInterface
         {
-        
         }
         CODE;
 
@@ -39,7 +38,6 @@ class PhpInterfaceTest extends TestCase
         $code = <<<CODE
         interface StringifierInterface extends BlockInterface, ConverterInterface
         {
-        
         }
         CODE;
 

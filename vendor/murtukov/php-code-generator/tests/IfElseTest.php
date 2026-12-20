@@ -15,7 +15,7 @@ class IfElseTest extends TestCase
 
         $expected = <<<CODE
         if ("name" === 15) {
-          
+        
         }
         CODE;
 
@@ -30,7 +30,7 @@ class IfElseTest extends TestCase
 
         $expected = <<<CODE
         if (true) {
-          
+        
         } else {
         
         }
@@ -48,7 +48,7 @@ class IfElseTest extends TestCase
 
         $expected = <<<CODE
         if (true) {
-          
+        
         } elseif (false) {
         
         } else {
@@ -78,7 +78,7 @@ class IfElseTest extends TestCase
 
         $expected = <<<'CODE'
         if ($name === 15) {
-            $names = ['name' => 'Timur'];  
+            $names = ['name' => 'Timur'];
         } elseif ('$name === 95') {
             return null;
         } elseif ($name === 95) {

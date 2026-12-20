@@ -22,7 +22,7 @@ use phpDocumentor\Reflection\Type;
  */
 abstract class AbstractList implements Type
 {
-    /** @var Type|null */
+    /** @var Type */
     protected $valueType;
 
     /** @var Type|null */
@@ -31,15 +31,15 @@ abstract class AbstractList implements Type
     /** @var Type */
     protected $defaultKeyType;
 
-    /** @var Type */
-    protected $defaultValueType;
-
     /**
      * Initializes this representation of an array with the given Type.
      */
     public function __construct(?Type $valueType = null, ?Type $keyType = null)
     {
-        $this->defaultValueType = new Mixed_();
+        if ($valueType === null) {
+            $valueType = new Mixed_();
+        }
+
         $this->valueType      = $valueType;
         $this->defaultKeyType = new Compound([new String_(), new Integer()]);
         $this->keyType        = $keyType;
@@ -48,11 +48,6 @@ abstract class AbstractList implements Type
     public function getOriginalKeyType(): ?Type
     {
         return $this->keyType;
-    }
-
-    public function getOriginalValueType(): ?Type
-    {
-        return $this->valueType;
     }
 
     /**
@@ -68,7 +63,7 @@ abstract class AbstractList implements Type
      */
     public function getValueType(): Type
     {
-        return $this->valueType ?? $this->defaultValueType;
+        return $this->valueType;
     }
 
     /**
@@ -76,12 +71,12 @@ abstract class AbstractList implements Type
      */
     public function __toString(): string
     {
-        if ($this->valueType === null) {
-            return 'array';
-        }
-
         if ($this->keyType) {
             return 'array<' . $this->keyType . ',' . $this->valueType . '>';
+        }
+
+        if ($this->valueType instanceof Mixed_) {
+            return 'array';
         }
 
         if ($this->valueType instanceof Compound) {
