@@ -20,12 +20,12 @@ on:
         description: 'se7enxweb/exponential-platform-dxp-skeleton version to create the project from'
         required: true
         type: string
-        default: '3.0.0.0'
+        default: '3.0.0.1'
       dxp-tag:
         description: 'se7enxweb/exponential-platform-dxp tag or branch the lock must resolve to'
         required: true
         type: string
-        default: 'v6.0.0.1'
+        default: 'v6.0.0.2'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -46,8 +46,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SKELETON_VERSION: ${{ inputs.skeleton-version || '3.0.0.0' }}
-  DXP_TAG: ${{ inputs.dxp-tag || 'v6.0.0.1' }}
+  SKELETON_VERSION: ${{ inputs.skeleton-version || '3.0.0.1' }}
+  DXP_TAG: ${{ inputs.dxp-tag || 'v6.0.0.2' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   COMPOSER_NO_INTERACTION: '1'
   COMPOSER_MEMORY_LIMIT: '-1'
@@ -163,6 +163,16 @@ jobs:
           # AGENTS.md and .symfony.local.yaml come from the 7x Synergy recipe and are not part of the starter.
           tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./CHANGELOG.md --exclude=./.gitignore \
               --exclude=./AGENTS.md --exclude=./.symfony.local.yaml $keep_license -cf - . | tar -xf -
+          # APP_SECRET and JWT_PASSPHRASE are development placeholders that every build generates anew.
+          # Keep the values the branch already carries, so a rebuild adds no new secret to the history.
+          for f in .env .env.dev .env.test; do
+            if [ -f "$f" ] && git cat-file -e "HEAD:$f" 2>/dev/null; then
+              for v in APP_SECRET JWT_PASSPHRASE; do
+                old=$(git show "HEAD:$f" | grep -m1 "^$v=" || true)
+                if [ -n "$old" ] && grep -q "^$v=" "$f"; then sed -i "s|^$v=.*|$old|" "$f"; fi
+              done
+            fi
+          done
           git add -A .
           # vendor/ packages carry their own .gitignore files; the tree is committed as installed.
           git add -A -f vendor
