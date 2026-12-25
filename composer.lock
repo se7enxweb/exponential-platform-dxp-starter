@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d33a8cbcdc9540281a2177ed311b51f7",
+    "content-hash": "992e1e88de0433ad51c45dfb93c15485",
     "packages": [
         {
             "name": "api-platform/core",
