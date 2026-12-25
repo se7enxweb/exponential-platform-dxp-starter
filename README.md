@@ -158,7 +158,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 | CMS Core | Exponential Platform v5 OSS |
 | ORM / DBAL | Doctrine ORM 2.x + DBAL 3.x |
 | Template Engine | Twig 3.x |
-| Frontend Build | Webpack Encore + Yarn 1.x + Node.js 20 LTS |
+| Frontend Build | Webpack Encore + Yarn 1.x + Node.js 24 LTS |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
@@ -175,7 +175,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.35+ (dev/testing)
 - Composer 2.x
-- Node.js 20 LTS (via nvm recommended)
+- Node.js 24 LTS (via nvm recommended)
 - Yarn 1.22.x
 
 ### Full Requirements Summary
@@ -184,7 +184,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 |---|---|---|
 | PHP | 8.3 | 8.3 or 8.5 |
 | Composer | 2.x | latest 2.x |
-| Node.js | 20 LTS | 20 LTS (via nvm) |
+| Node.js | 24 LTS | 24 LTS (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
 | MySQL | 8.0 | 8.0+ (utf8mb4) |
 | MariaDB | 10.3 | 10.6+ |
@@ -225,7 +225,7 @@ setfacl -R  -m u:www-data:rwX -m g:www-data:rwX var/
 setfacl -dR -m u:www-data:rwX -m g:www-data:rwX var/
 
 # 5. Build frontend assets
-source ~/.nvm/nvm.sh && nvm use 20
+source ~/.nvm/nvm.sh && nvm use 24
 yarn install && yarn build
 
 # 6. Publish bundle assets and build Admin UI
@@ -385,10 +385,10 @@ php bin/console lexik:jwt:generate-keypair                    # generate RSA key
 
 ### Frontend / Asset Build (Yarn / Webpack Encore)
 
-Activate Node.js 20 LTS via nvm before running any Yarn commands:
+Activate Node.js 24 LTS via nvm before running any Yarn commands:
 
 ```bash
-source ~/.nvm/nvm.sh && nvm use 20    # activate Node.js 20 LTS (required)
+source ~/.nvm/nvm.sh && nvm use 24    # activate Node.js 24 LTS (required)
 corepack enable                        # activates Yarn 1.22.22 as declared in package.json
 
 yarn install            # install / update Node dependencies

@@ -3066,6 +3066,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     cache?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
+ *     clock?: bool|array{
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
+ *     },
  *     html?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: true
  *     },
