@@ -23,7 +23,11 @@ class ElseIfBlock extends AbstractGenerator
 
     public function generate(): string
     {
-        return " elseif ($this->expression) {\n{$this->generateContent()}\n}";
+        return <<<CODE
+         elseif ($this->expression) {
+        {$this->generateContent()}
+        }
+        CODE;
     }
 
     public function end(): IfElse

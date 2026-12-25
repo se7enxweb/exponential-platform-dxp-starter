@@ -74,15 +74,12 @@ class PhpFileTest extends TestCase
         {
             public function __construct()
             {
-            
             }
             
             public function convert(array $array = []): string
             {
                 $time = new DateTime();
-                while (false) {
-                
-                }
+                while (false) {}
                 
                 $result = [];
                 
@@ -127,7 +124,6 @@ class PhpFileTest extends TestCase
 
         class YetAnotherClass
         {
-
         }
         CODE);
 

@@ -7,9 +7,8 @@ namespace League\Flysystem;
 use DateTimeInterface;
 
 /**
- * Reads and inspects the files and directories of a filesystem.
- *
- * None of its methods change the filesystem.
+ * This interface contains everything to read from and inspect
+ * a filesystem. All methods containing are non-destructive.
  *
  * @method string publicUrl(string $path, array $config = []) Will be added in 4.0
  * @method string temporaryUrl(string $path, DateTimeInterface $expiresAt, array $config = []) Will be added in 4.0

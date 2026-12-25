@@ -1,8 +1,5 @@
-Getting Started
-===============
-
 Deprecation notice
-------------------
+==================
 
 PHP 8 introduced `attributes
 <https://www.php.net/manual/en/language.attributes.overview.php>`_,
@@ -14,11 +11,11 @@ We do not recommend using this library in new projects and encourage authors
 of downstream libraries to offer support for attributes as an alternative to
 Doctrine Annotations.
 
-Have a look at `our blog <https://www.doctrine-project.org/2022/11/04/annotations-to-attributes.html>`_
+Have a look at [our blog](https://www.doctrine-project.org/2022/11/04/annotations-to-attributes.html)
 to learn more.
 
 Introduction
-------------
+============
 
 Doctrine Annotations allows to implement custom annotation
 functionality for PHP classes and functions.
@@ -42,7 +39,7 @@ class mapping, but it can be used in other projects for other purposes
 too.
 
 Installation
-------------
+============
 
 You can install the Annotation component with composer:
 
@@ -51,7 +48,7 @@ You can install the Annotation component with composer:
     $ composer require doctrine/annotations
 
 Create an annotation class
---------------------------
+==========================
 
 An annotation class is a representation of the later used annotation
 configuration in classes. The annotation class of the previous example
@@ -69,10 +66,10 @@ looks like this:
 
 The annotation class is declared as an annotation by ``@Annotation``.
 
-:doc:`Read more about custom annotations. <custom>`
+:ref:`Read more about custom annotations. <custom>`
 
 Reading annotations
--------------------
+===================
 
 The access to the annotations happens by reflection of the class or function
 containing them. There are multiple reader-classes implementing the
@@ -98,12 +95,15 @@ annotations of a class. A common one is
 A reader has multiple methods to access the annotations of a class or
 function.
 
-:doc:`Read more about handling annotations. <annotations>`
+:ref:`Read more about handling annotations. <annotations>`
 
 IDE Support
-^^^^^^^^^^^
+-----------
 
 Some IDEs already provide support for annotations:
 
 - Eclipse via the `Symfony2 Plugin <https://github.com/pulse00/Symfony-2-Eclipse-Plugin>`_
 - PhpStorm via the `PHP Annotations Plugin <https://plugins.jetbrains.com/plugin/7320-php-annotations>`_ or the `Symfony Plugin <https://plugins.jetbrains.com/plugin/7219-symfony-support>`_
+
+.. _Read more about handling annotations.: annotations
+.. _Read more about custom annotations.: custom

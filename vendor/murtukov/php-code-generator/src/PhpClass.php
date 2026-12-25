@@ -69,6 +69,7 @@ class PhpClass extends OOPStructure
 
     /**
      * @param mixed $defaulValue
+     *
      * @return $this
      */
     public function addProperty(string $name, string $modifier = Modifier::PUBLIC, string $type = '', $defaulValue = ''): self
@@ -104,10 +105,11 @@ class PhpClass extends OOPStructure
 
     public function generate(): string
     {
+        $content = $this->generateWrappedContent("\n", '');
+
         return <<<CODE
         {$this->buildDocBlock()}{$this->buildPrefix()}class $this->name{$this->buildExtends()}{$this->buildImplements()}
-        {
-        {$this->generateContent()}
+        {{$content}
         }
         CODE;
     }

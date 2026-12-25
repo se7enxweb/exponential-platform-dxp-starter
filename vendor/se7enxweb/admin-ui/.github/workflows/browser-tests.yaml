@@ -17,6 +17,7 @@ permissions:
 
 jobs:
     admin-ui:
+        if: github.repository_owner == 'ibexa'
         name: "AdminUI browser tests"
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:

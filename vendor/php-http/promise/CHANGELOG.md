@@ -1,9 +1,5 @@
 # Change Log
 
-### Added
-
-- Backward-compatible generic annotations for resolved values.
-
 ## 1.3.1 - 2024-03-15
 
 - Made nullable parameter types explicit (PHP 8.4 compatibility)
@@ -13,14 +9,6 @@
 ### Fixed
 
 - Reverted generic annotations on promise - as `then` returns another promise, there seems no way to properly document this.
-
-# 1.2.x
-
-## 1.2.2
-
-### Added - 2025-10-31
-
-- Compatibility with PHP 8.4
 
 ## 1.2.1 - 2023-11-08
 

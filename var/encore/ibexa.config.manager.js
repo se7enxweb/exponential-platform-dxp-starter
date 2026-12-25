@@ -1,1 +1,1 @@
-module.exports = [".\/vendor\/ibexa\/fieldtype-matrix\/src\/bundle\/Resources\/encore\/ibexa.config.manager.js"];
+module.exports = [".\/vendor\/se7enxweb\/fieldtype-matrix\/src\/bundle\/Resources\/encore\/ibexa.config.manager.js"];
