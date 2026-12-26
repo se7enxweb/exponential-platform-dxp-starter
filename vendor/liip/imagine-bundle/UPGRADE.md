@@ -6,6 +6,32 @@ application code or are otherwise particularly noteworthy. Reference our full
 [changelog](https://github.com/liip/LiipImagineBundle/blob/2.x/CHANGELOG.md) for a complete list of all changes for a
 given release.
 
+## 2.20.0
+
+- __[Deprecated]__ The `by` option of the `downscale` filter is the fraction by which to reduce the image size. It has
+  to be >= 0 and lower than 1. Other values are deprecated and will be rejected in 3.0. `0` and negative
+  values do not change the image, `1` makes the filter fail and for values greater than 1 only the fractional part is
+  used, so `by: 1.25` behaved like `by: 0.25`.
+
+- __[Deprecated]__ The `AmazonS3Resolver` is deprecated and will be removed in 3.0. The
+  `amazonwebservices/aws-sdk-for-php` library it needs is abandoned. Use the `aws_s3` cache resolver with
+  `aws/aws-sdk-php` instead.
+
+- __\[Composer\]__ Only versions of Twig and Symfony without known security advisories are allowed. Twig 1 and 2,
+  Symfony 7.3 and Symfony 8.0 are no longer supported, as they do not get security fixes anymore. Symfony 5.4, 6.4,
+  7.4 and 8.1 or newer are still supported, but need the latest patch release. Upgrading Symfony 7.3 to 7.4 or
+  8.0 to 8.1 is a minor upgrade.
+
+- __\[Composer\]__ If you use [league/flysystem](https://github.com/thephpleague/flysystem), you need to upgrade to
+  version 3, this version drops support for Flysystem 1 and 2. The configuration of the `flysystem` data loader and
+  cache resolver does not change.
+
+- __[Removed]__ The classes `Liip\ImagineBundle\Binary\Loader\FlysystemLoader` and
+  `Liip\ImagineBundle\Imagine\Cache\Resolver\FlysystemResolver` have been removed together with their abstract services
+  `liip_imagine.binary.loader.prototype.flysystem` and `liip_imagine.cache.resolver.prototype.flysystem`. They only
+  worked with Flysystem 1. If you use them directly, switch to `FlysystemV2Loader` and `FlysystemV2Resolver`, or to
+  the matching `flysystem2` services. Despite their name, they are the ones for Flysystem 3.
+
 ## 2.19.0
 
 - __[Deprecated]__ A filter set name that contains a `-` and no `_` is renamed by the Symfony configuration, so

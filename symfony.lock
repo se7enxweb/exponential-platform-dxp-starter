@@ -91,7 +91,7 @@
         ]
     },
     "liip/imagine-bundle": {
-        "version": "2.19",
+        "version": "2.20",
         "recipe": {
             "repo": "github.com/symfony/recipes-contrib",
             "branch": "main",
@@ -140,7 +140,7 @@
         ]
     },
     "overblog/graphql-bundle": {
-        "version": "1.10",
+        "version": "1.11",
         "recipe": {
             "repo": "github.com/symfony/recipes-contrib",
             "branch": "main",
@@ -154,7 +154,7 @@
         ]
     },
     "php-http/discovery": {
-        "version": "1.21",
+        "version": "1.22",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",

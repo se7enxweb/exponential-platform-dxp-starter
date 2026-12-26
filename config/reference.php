@@ -2568,6 +2568,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             query?: scalar|Param|null, // Default: null
  *             mutation?: scalar|Param|null, // Default: null
  *             subscription?: scalar|Param|null, // Default: null
+ *             resettable?: bool|Param, // Default: false
  *             types?: list<scalar|Param|null>,
  *         }>,
  *         mappings?: array{
