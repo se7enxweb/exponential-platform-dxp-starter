@@ -128,7 +128,7 @@ jobs:
       - name: Serve the result
         working-directory: project
         run: |
-          curl -sfo "$RUNNER_TEMP/router.php" https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+          curl -sfo "$RUNNER_TEMP/router.php" --retry 5 --retry-delay 3 --retry-all-errors https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
           php -S 127.0.0.1:8000 -t public "$RUNNER_TEMP/router.php" > "$RUNNER_TEMP/server.log" 2>&1 &
           pid=$!
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 2; done
