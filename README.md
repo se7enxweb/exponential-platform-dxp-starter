@@ -53,7 +53,7 @@ Before exposing the site, change the administrator's password and set your own `
 xml, mbstring, pdo_sqlite and zip are required.
 
 The tree is rebuilt by the **Rebuild the starter** workflow (`.github/workflows/rebuild.yml`) in
-GitHub Actions, and every pull request is booted from the committed tree on PHP 8.3, 8.4, 8.5 and
+GitHub Actions, and every pull request is booted from the committed tree on PHP 8.4, 8.5 and
 8.6 by the **Starter check** workflow. To start a project you will develop further, use
 `composer create-project se7enxweb/exponential-platform-dxp-skeleton` instead.
 
@@ -153,7 +153,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 | Component | Value |
 |---|---|
-| Language | PHP 8.3+ |
+| Language | PHP 8.4.1+ |
 | Framework | Symfony 7.4 LTS |
 | CMS Core | Exponential Platform v5 OSS |
 | ORM / DBAL | Doctrine ORM 2.x + DBAL 3.x |
@@ -171,7 +171,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 ## Requirements
 
-- PHP 8.3+ (PHP 8.3 or 8.5 recommended)
+- PHP 8.4.1+ (PHP 8.5 recommended)
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.35+ (dev/testing)
 - Composer 2.x
@@ -182,7 +182,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 | Component | Minimum | Recommended |
 |---|---|---|
-| PHP | 8.3 | 8.3 or 8.5 |
+| PHP | 8.4.1 | 8.5 |
 | Composer | 2.x | latest 2.x |
 | Node.js | 24 LTS | 24 LTS (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
