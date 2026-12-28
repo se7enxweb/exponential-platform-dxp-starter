@@ -2237,9 +2237,9 @@
             'dev_requirement' => false,
         ),
         'twig/twig' => array(
-            'pretty_version' => 'v3.32.0',
-            'version' => '3.32.0.0',
-            'reference' => '2b7fbfe19db684d368a8543aa6c36cca915a1c65',
+            'pretty_version' => 'v3.32.1',
+            'version' => '3.32.1.0',
+            'reference' => '8e37d923b298a6a82023b741ec49db46bf443689',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twig/twig',
             'aliases' => array(),
