@@ -1,7 +1,7 @@
 # Exponential Platform DXP v5 (Platform v5; Open Source; Starter Skeleton)
 ## Installation & Operations Guide
 
-> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**.
+> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.4.1 or later**.
 >
 > This guide uses numbered **Git Save Points** throughout. Commit at each one so you can return to any working checkpoint without redoing completed work.
 >
@@ -70,7 +70,7 @@
 
 ### PHP
 
-- **PHP 8.3 to 8.6** (PHP 8.4 or later needed for Exponential Layouts)
+- **PHP 8.4.1 or later** (tested on PHP 8.4, 8.5 and 8.6)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
@@ -173,7 +173,7 @@ sudo mv composer.phar /usr/local/bin/composer
 
 | Component | Minimum | Recommended |
 |---|---|---|
-| PHP | 8.3 | 8.3 or 8.5 |
+| PHP | 8.4.1 | 8.5 |
 | Composer | 2.x | latest 2.x |
 | Node.js | 20 LTS | 20 LTS (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
@@ -269,16 +269,14 @@ Composer will:
 
 #### Exponential Layouts
 
-Exponential Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or later**; the platform itself runs on PHP 8.3.
-`se7enxweb/exponential-platform-dxp` therefore does not require it. Instead, `composer create-project` runs
+Exponential Layouts 2 (`se7enxweb/layouts-core` 2.0) is not required by `se7enxweb/exponential-platform-dxp`. Instead, `composer create-project` runs
 `php bin/add-netgen-layouts`:
 
-- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:2.0.x-dev`, so Layouts is part of the
-  project by default (Symfony Flex registers its bundles);
-- on **PHP 8.3** it adds nothing and says so; the project is complete without Layouts.
+- it runs `composer require se7enxweb/layouts-core:2.0.x-dev`, so Layouts is part of the
+  project by default (Symfony Flex registers its bundles).
 
-To create a project without Layouts on PHP 8.4+ as well, set `EXP_WITHOUT_NETGEN_LAYOUTS=1` for `composer
-create-project`. To add Layouts later (after moving to PHP 8.4+), run `php bin/add-netgen-layouts` in the project.
+To create a project without Layouts, set `EXP_WITHOUT_NETGEN_LAYOUTS=1` for `composer
+create-project`. To add Layouts later, run `php bin/add-netgen-layouts` in the project.
 If the script cannot add it, the project stays complete without it and the message says how to retry.
 
 > 💾 **Git Save Point 1 — Project created**
@@ -699,7 +697,7 @@ server {
     }
 
     location ~ ^/index\.php(/|$) {
-        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
@@ -1059,8 +1057,8 @@ nginx -s reload              # alternative graceful reload
 ### PHP-FPM
 
 ```bash
-systemctl restart php8.3-fpm
-systemctl reload php8.3-fpm  # graceful reload after config changes
+systemctl restart php8.4-fpm
+systemctl reload php8.4-fpm  # graceful reload after config changes
 ```
 
 ### Redis (if used)
