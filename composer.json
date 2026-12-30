@@ -1,6 +1,6 @@
 {
     "type": "project",
-    "license": "proprietary",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": "^8.4.1 || ^8.5 || ^8.6 || ^8.7",
         "ext-ctype": "*",
