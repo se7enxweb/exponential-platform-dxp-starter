@@ -1,1 +1,42 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[7730],{1517(){function r(r){var e=function(r){var t="undefined"!=typeof Symbol&&r[Symbol.iterator]||r["@@iterator"];if(Array.isArray(r)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return r;if(null!=t){for(var e,n=[],o=t.call(r);!(e=o.next()).done;)n.push(e.value);return n}}(r);return e===r?t(r):e||function(r,e){if(r){if("string"==typeof r)return t(r,e);var n={}.toString.call(r).slice(8,-1);return"Object"===n&&r.constructor&&(n=r.constructor.name),"Map"===n||"Set"===n?Array.from(r):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?t(r,e):void 0}}(r)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function t(r,t){(null==t||t>r.length)&&(t=r.length);for(var e=0,n=Array(t);e<t;e++)n[e]=r[e];return n}var e;window,(e=window.document).querySelectorAll(".ibexa-toggle-btn-state-radio").forEach(function(t){var n=r(t.querySelectorAll('input[type="radio"]')),o=e.querySelector(t.dataset.toggleButtonId);if(o){var a=function(){var r=n.some(function(r){return r.checked});o.disabled=!r};a(),n.forEach(function(r){return r.addEventListener("change",a,!1)})}})}},r=>{r(1517)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-modal-location-trash-single-asset-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.radio.toggle.js"
+/*!*******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.radio.toggle.js ***!
+  \*******************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var toggleForms = doc.querySelectorAll('.ibexa-toggle-btn-state-radio');
+  toggleForms.forEach(function (toggleForm) {
+    var radioInputs = _toConsumableArray(toggleForm.querySelectorAll('input[type="radio"]'));
+    var button = doc.querySelector(toggleForm.dataset.toggleButtonId);
+    if (!button) {
+      return;
+    }
+    var toggleButtonState = function toggleButtonState() {
+      var isAnythingSelected = radioInputs.some(function (el) {
+        return el.checked;
+      });
+      button.disabled = !isAnythingSelected;
+    };
+    toggleButtonState();
+    radioInputs.forEach(function (radioInput) {
+      return radioInput.addEventListener('change', toggleButtonState, false);
+    });
+  });
+})(window, window.document);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.radio.toggle.js"));
+/******/ }
+]);

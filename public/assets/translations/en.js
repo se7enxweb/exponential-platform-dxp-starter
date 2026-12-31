@@ -22,7 +22,7 @@ t.add("authentication.sso", "Sign in with SSO", "messages", "en");
 t.add("back.to.top", "Go to top", "messages", "en");
 t.add("base.documentation", "Documentation", "messages", "en");
 t.add("base.registration", "Registration", "messages", "en");
-t.add("base.sign_in", "Sign in to Cohesivo", "messages", "en");
+t.add("base.sign_in", "Sign in to Exponential Platform DXP", "messages", "en");
 t.add("base.support", "Support", "messages", "en");
 t.add("breadcrumb.admin", "Admin", "messages", "en");
 t.add("character_counter.characters", "characters", "messages", "en");
@@ -70,7 +70,7 @@ t.add("ezplatform.registration_confirmation.message", "Thank you for creating an
 t.add("ezplatform.reset_user_password.change_password", "Set new password", "messages", "en");
 t.add("ezplatform.reset_user_password.link_is_not_valid", "This link is not valid anymore, you can <a href=\"%forgot_user_password%\">generate a new link<\/a> to reset your password.", "messages", "en");
 t.add("ezplatform.reset_user_password.requirements_intro", "To keep your account secure, your password must meet the following requirements:", "messages", "en");
-t.add("ezplatform.reset_user_password.success", "Your password has been changed. You can <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">log in<\/a> to Cohesivo.", "messages", "en");
+t.add("ezplatform.reset_user_password.success", "Your password has been changed. You can <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">log in<\/a> to Exponential Platform DXP.", "messages", "en");
 t.add("form.cancel", "Cancel", "messages", "en");
 t.add("ibexa.forgot_user_password.success", "<p>If you don\u2019t receive the email, double-check your email address and spam folder.<\/p>", "messages", "en");
 t.add("ibexa.forgot_user_password.success.alert", "We\u2019ve sent to your email account a link to reset your password.", "messages", "en");

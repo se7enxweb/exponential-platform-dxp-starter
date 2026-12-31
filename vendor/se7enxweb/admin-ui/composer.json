@@ -1,6 +1,6 @@
 {
     "name": "se7enxweb/admin-ui",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "type": "project",
     "description": "Ibexa Admin Ui",
     "replace": {
@@ -29,7 +29,6 @@
         "ibexa/content-forms": "~6.0.x-dev",
         "ibexa/core": "~6.0.x-dev",
         "ibexa/design-engine": "~6.0.x-dev",
-        "ibexa/design-system-twig": "~6.0.x-dev",
         "ibexa/jms-translation-bundle": "^3.0",
         "ibexa/rest": "~6.0.x-dev",
         "ibexa/search": "~6.0.x-dev",
@@ -37,6 +36,7 @@
         "ibexa/user": "~6.0.x-dev",
         "knplabs/knp-menu-bundle": "^3.0",
         "pagerfanta/pagerfanta": "^4.11",
+        "se7enxweb/design-system-twig": "^6.0.0.2",
         "symfony/asset": "^8.1",
         "symfony/config": "^8.1",
         "symfony/console": "^8.1",
@@ -69,14 +69,11 @@
         "ext-zip": "*",
         "doctrine/doctrine-migrations-bundle": "^3.2",
         "friends-of-behat/mink-extension": "^3.0@alpha",
-        "ibexa/admin-ui-assets": "dev-6.0-next",
         "ibexa/behat": "~6.0.x-dev",
         "ibexa/code-style": "~2.3.1",
-        "ibexa/doctrine-migrations": "~6.0.x-dev",
         "ibexa/doctrine-schema": "~6.0.x-dev",
         "ibexa/http-cache": "~6.0.x-dev",
         "ibexa/notifications": "~6.0.x-dev",
-        "ibexa/phpstan": "~6.0.x-dev",
         "ibexa/rector": "~6.0.x-dev",
         "ibexa/test-core": "~6.0.x-dev",
         "ibexa/test-rest": "~6.0.x-dev",
@@ -86,6 +83,8 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^11.5",
+        "se7enxweb/admin-ui-assets": "^6.0.0.1",
+        "se7enxweb/doctrine-migrations": "^6.0.0.2",
         "webmozart/assert": "^2.3"
     },
     "config": {

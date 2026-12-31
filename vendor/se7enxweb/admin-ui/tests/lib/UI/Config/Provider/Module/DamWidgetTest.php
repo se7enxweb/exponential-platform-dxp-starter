@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace Ibexa\Tests\AdminUi\UI\Config\Provider\Module;
 
 use Ibexa\AdminUi\UI\Config\Provider\Module\DamWidget;
-use Ibexa\Contracts\AdminUi\UI\Config\ProviderInterface;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\NameSchema\SchemaIdentifierExtractorInterface;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Repository\Values\ContentType\ContentType as CoreContentType;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
@@ -21,6 +21,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 
 /**
  * @phpstan-import-type TImageConfig from DamWidget
@@ -83,7 +84,7 @@ final class DamWidgetTest extends TestCase
     private const FOLDER_NAME_SCHEMA = '<short_name|name>';
     private const FOLDER_NAME_SCHEMA_IDENTIFIERS = ['short_name', 'name'];
 
-    private ProviderInterface $provider;
+    private DamWidget $provider;
 
     /** @var RepositoryConfigurationProviderInterface&MockObject */
     private RepositoryConfigurationProviderInterface $repositoryConfigurationProvider;
@@ -94,11 +95,15 @@ final class DamWidgetTest extends TestCase
     /** @var SchemaIdentifierExtractorInterface&MockObject */
     private SchemaIdentifierExtractorInterface $schemaIdentifierExtractor;
 
+    /** @var LoggerInterface&MockObject */
+    private LoggerInterface $logger;
+
     protected function setUp(): void
     {
         $this->repositoryConfigurationProvider = $this->createMock(RepositoryConfigurationProviderInterface::class);
         $this->contentTypeService = $this->createMock(ContentTypeService::class);
         $this->schemaIdentifierExtractor = $this->createMock(SchemaIdentifierExtractorInterface::class);
+        $this->logger = $this->createMock(LoggerInterface::class);
 
         $this->provider = new DamWidget(
             [
@@ -119,7 +124,8 @@ final class DamWidgetTest extends TestCase
             ],
             $this->contentTypeService,
             $this->repositoryConfigurationProvider,
-            $this->schemaIdentifierExtractor
+            $this->schemaIdentifierExtractor,
+            $this->logger
         );
     }
 
@@ -145,6 +151,78 @@ final class DamWidgetTest extends TestCase
             $expectedConfiguration,
             $this->provider->getConfig()
         );
+    }
+
+    public function testMissingFolderContentTypeIsLoggedOncePerRequest(): void
+    {
+        $this->mockContentTypes(self::FOLDER_CONTENT_TYPE_IDENTIFIER);
+        $this->expectWarnings(2, self::FOLDER_CONTENT_TYPE_IDENTIFIER, 'ibexa.dam_widget.folder.content_type_identifier');
+
+        $expectedConfiguration = self::getExpectedConfig(true);
+        $expectedConfiguration['folder']['nameSchemaIdentifiers'] = [];
+
+        self::assertEquals($expectedConfiguration, $this->provider->getConfig());
+        self::assertEquals($expectedConfiguration, $this->provider->getConfig());
+
+        $this->provider->reset();
+        self::assertEquals($expectedConfiguration, $this->provider->getConfig());
+    }
+
+    public function testMissingImageContentTypeIsLeftOut(): void
+    {
+        $this->mockContentTypes(self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER);
+        $this->expectWarnings(1, self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER, 'ibexa.dam_widget.image.mappings');
+
+        $expectedConfiguration = self::getExpectedConfig(true);
+        $expectedConfiguration['image']['fieldDefinitionIdentifiers'] = ['field_foo'];
+        $expectedConfiguration['image']['contentTypeIdentifiers'] = [self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER];
+        unset($expectedConfiguration['image']['mappings'][self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER]);
+
+        self::assertEquals($expectedConfiguration, $this->provider->getConfig());
+    }
+
+    private function mockContentTypes(string $missingContentTypeIdentifier): void
+    {
+        $contentTypes = [
+            self::FOLDER_CONTENT_TYPE_IDENTIFIER => self::createContentType(self::FOLDER_NAME_SCHEMA),
+            self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER => self::createContentType(
+                self::IMAGE_FOO_NAME_SCHEMA,
+                [self::IMAGE_AGGREGATIONS['KeywordTermAggregation']['fieldDefinitionIdentifier']]
+            ),
+            self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER => self::createContentType(self::IMAGE_BAR_NAME_SCHEMA),
+        ];
+        unset($contentTypes[$missingContentTypeIdentifier]);
+
+        $this->mockRepositoryConfigurationProviderGetRepositoryConfig(self::getRepositoryConfig('solr'));
+        $this->contentTypeService
+            ->method('loadContentTypeByIdentifier')
+            ->willReturnCallback(static function (string $identifier) use ($contentTypes): ContentType {
+                if (!isset($contentTypes[$identifier])) {
+                    throw new NotFoundException('ContentType', $identifier);
+                }
+
+                return $contentTypes[$identifier];
+            });
+        $this->mockSchemaIdentifierExtractorExtract([
+            [self::FOLDER_NAME_SCHEMA, ['field' => self::FOLDER_NAME_SCHEMA_IDENTIFIERS]],
+            [self::IMAGE_FOO_NAME_SCHEMA, ['field' => self::IMAGE_FOO_NAME_SCHEMA_IDENTIFIERS]],
+            [self::IMAGE_BAR_NAME_SCHEMA, ['field' => self::IMAGE_BAR_NAME_SCHEMA_IDENTIFIERS]],
+        ]);
+    }
+
+    private function expectWarnings(
+        int $count,
+        string $contentTypeIdentifier,
+        string $parameterName
+    ): void {
+        $this->logger
+            ->expects(self::exactly($count))
+            ->method('warning')
+            ->with(
+                self::anything(),
+                self::callback(static fn (array $context): bool => $context['contentTypeIdentifier'] === $contentTypeIdentifier
+                    && $context['parameterName'] === $parameterName)
+            );
     }
 
     /**

@@ -15,6 +15,7 @@ return array(
     '8cff32064859f4559445b89279f3199c' => $vendorDir . '/php-http/message/src/filters.php',
     '2c2415ec15363ede1bff13a287462ba1' => $vendorDir . '/symfony/polyfill-php86/bootstrap.php',
     'e69f7f6ee287b969198c3c9d6777bd38' => $vendorDir . '/symfony/polyfill-intl-normalizer/bootstrap.php',
+    '1052008401d4a2a5be02f7b4e274d051' => $vendorDir . '/twig/html-extra/Resources/functions.php',
     'c899bf3d7cf083b79d5e2b2575ed07d5' => $vendorDir . '/lorenzo/pinky/src/pinky.php',
     'efb2d634b7fd658cd94fee9c19fd24ea' => $vendorDir . '/api-platform/core/src/JsonLd/HydraContext.php',
     '2324d0e5cadd603331d27de142371f0b' => $vendorDir . '/symfony/contracts/Deprecation/function.php',
@@ -26,7 +27,6 @@ return array(
     '9d2b9fc6db0f153a0a149fefb182415e' => $vendorDir . '/symfony/polyfill-php84/bootstrap.php',
     '606a39d89246991a373564698c2d8383' => $vendorDir . '/symfony/polyfill-php85/bootstrap.php',
     '4368e4d537f3da342a5a97079f340105' => $vendorDir . '/twig/cssinliner-extra/Resources/functions.php',
-    '1052008401d4a2a5be02f7b4e274d051' => $vendorDir . '/twig/html-extra/Resources/functions.php',
     '74822293d43d44050420b39b515da804' => $vendorDir . '/twig/inky-extra/Resources/functions.php',
     '6d2c9dfb12bc8f46a1ca2a9d5f4e618f' => $vendorDir . '/se7enxweb/synergy/src/Symfony/Component/String/Resources/functions.php',
 );

@@ -1,1 +1,72 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[5736],{6754(){function e(e){var r=function(e){var t="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return e;if(null!=t){for(var r,n=[],o=t.call(e);!(r=o.next()).done;)n.push(r.value);return n}}(e);return r===e?t(e):r||function(e,r){if(e){if("string"==typeof e)return t(e,r);var n={}.toString.call(e).slice(8,-1);return"Object"===n&&e.constructor&&(n=e.constructor.name),"Map"===n||"Set"===n?Array.from(e):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?t(e,r):void 0}}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function t(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,n=Array(t);r<t;r++)n[r]=e[r];return n}!function(t,r,n,o){var a=r.querySelector('form[name="location_trash"]'),i=a.querySelector('button[type="submit"]'),l=a.querySelectorAll(".ibexa-modal__trash-option"),s=a.querySelector('input[name="location_trash[confirm][]"]'),c=function(e){e.disabled=!1,e.classList.remove("disabled")};if(r.body.addEventListener("ibexa-trash-modal-refresh",function(e){var t=n.helpers.text.escapeHTML,r=e.detail.numberOfSubitems,a=document.querySelector(".ibexa-modal--trash-location"),i=a.querySelector(".modal-body"),l=a.querySelector(".modal-footer .ids-btn--confirm-send-to-trash"),s=a.dataset.contentName;if(r){var c=o.trans("trash_container.modal.message_main",{content:t(s),children_count:r},"ibexa_content");i.querySelector(".ibexa-modal__option-description").innerHTML=c}else{var d=o.trans("trash.modal.message",{},"ibexa_content");i.innerHTML=d,l.removeAttribute("disabled"),l.classList.remove("disabled")}},!1),s){a.addEventListener("change",function(){var t;e(l).every(function(t){var r=e(t.querySelectorAll("input"));return 0===r.length||r.some(function(e){return e.checked})})&&s.checked?c(i):((t=i).disabled=!0,t.classList.add("disabled"))},!1)}else c(i)}(window,window.document,window.ibexa,window.Translator)}},e=>{e(6754)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-modal-location-trash-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.js"
+/*!*****************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.js ***!
+  \*****************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc, ibexa, Translator) {
+  var form = doc.querySelector('form[name="location_trash"]');
+  var submitButton = form.querySelector('button[type="submit"]');
+  var allOptions = form.querySelectorAll('.ibexa-modal__trash-option');
+  var confirmCheckbox = form.querySelector('input[name="location_trash[confirm][]"]');
+  var enableButton = function enableButton(button) {
+    button.disabled = false;
+    button.classList.remove('disabled');
+  };
+  var disableButton = function disableButton(button) {
+    button.disabled = true;
+    button.classList.add('disabled');
+  };
+  var refreshTrashModal = function refreshTrashModal(event) {
+    var escapeHTML = ibexa.helpers.text.escapeHTML;
+    var numberOfSubitems = event.detail.numberOfSubitems;
+    var sendToTrashModal = document.querySelector('.ibexa-modal--trash-location');
+    var modalBody = sendToTrashModal.querySelector('.modal-body');
+    var modalSendToTrashButton = sendToTrashModal.querySelector('.modal-footer .ids-btn--confirm-send-to-trash');
+    var contentName = sendToTrashModal.dataset.contentName;
+    if (numberOfSubitems) {
+      var message = Translator.trans(/* @Desc("Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.") */'trash_container.modal.message_main', {
+        content: escapeHTML(contentName),
+        children_count: numberOfSubitems
+      }, 'ibexa_content');
+      modalBody.querySelector('.ibexa-modal__option-description').innerHTML = message;
+    } else {
+      var _message = Translator.trans(/* @Desc("Are you sure you want to send this Content item to Trash?") */'trash.modal.message', {}, 'ibexa_content');
+      modalBody.innerHTML = _message;
+      modalSendToTrashButton.removeAttribute('disabled');
+      modalSendToTrashButton.classList.remove('disabled');
+    }
+  };
+  doc.body.addEventListener('ibexa-trash-modal-refresh', refreshTrashModal, false);
+  if (!confirmCheckbox) {
+    enableButton(submitButton);
+    return;
+  }
+  var toggleSubmitButton = function toggleSubmitButton() {
+    var areAllOptionsChecked = _toConsumableArray(allOptions).every(function (option) {
+      var inputs = _toConsumableArray(option.querySelectorAll('input'));
+      var isInputChecked = function isInputChecked(input) {
+        return input.checked;
+      };
+      return inputs.length === 0 || inputs.some(isInputChecked);
+    });
+    areAllOptionsChecked && confirmCheckbox.checked ? enableButton(submitButton) : disableButton(submitButton);
+  };
+  form.addEventListener('change', toggleSubmitButton, false);
+})(window, window.document, window.ibexa, window.Translator);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.js"));
+/******/ }
+]);

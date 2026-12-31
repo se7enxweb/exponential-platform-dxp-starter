@@ -1,1 +1,88 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[115,342,365,864,2577,7026,8595],{8752(){function r(r){var t=function(r){var e="undefined"!=typeof Symbol&&r[Symbol.iterator]||r["@@iterator"];if(Array.isArray(r)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return r;if(null!=e){for(var t,n=[],o=e.call(r);!(t=o.next()).done;)n.push(t.value);return n}}(r);return t===r?e(r):t||function(r,t){if(r){if("string"==typeof r)return e(r,t);var n={}.toString.call(r).slice(8,-1);return"Object"===n&&r.constructor&&(n=r.constructor.name),"Map"===n||"Set"===n?Array.from(r):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?e(r,t):void 0}}(r)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(r,e){(null==e||e>r.length)&&(e=r.length);for(var t=0,n=Array(e);t<e;t++)n[t]=r[t];return n}!function(){var e=window.document.querySelector("#create-wildcards-modal");if(e){var t=e.querySelectorAll('[data-bs-dismiss="modal"]'),n=e.querySelector('[type="submit"]'),o=r(e.querySelectorAll('[required], [required="required"]')),a=function(){if(n&&0!==o.length){var r=o.some(function(r){return 0===r.value.trim().length});n[r?"setAttribute":"removeAttribute"]("disabled",!0)}},i=function(){o.forEach(function(r){r.value=""}),a()};o.forEach(function(r){return r.addEventListener("input",a,!1)}),t.forEach(function(r){return r.addEventListener("click",i,!1)})}}(window)},8114(){function r(r){var t=function(r){var e="undefined"!=typeof Symbol&&r[Symbol.iterator]||r["@@iterator"];if(Array.isArray(r)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return r;if(null!=e){for(var t,n=[],o=e.call(r);!(t=o.next()).done;)n.push(t.value);return n}}(r);return t===r?e(r):t||function(r,t){if(r){if("string"==typeof r)return e(r,t);var n={}.toString.call(r).slice(8,-1);return"Object"===n&&r.constructor&&(n=r.constructor.name),"Map"===n||"Set"===n?Array.from(r):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?e(r,t):void 0}}(r)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(r,e){(null==e||e>r.length)&&(e=r.length);for(var t=0,n=Array(e);t<e;t++)n[t]=r[t];return n}var t;window,(t=window.document).querySelectorAll(".ibexa-toggle-btn-state").forEach(function(e){var n=r(e.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(".ids-input--checkbox"))),o=t.querySelector(e.dataset.toggleButtonId);if(o){var a=function(){var r=n.some(function(r){return r.checked});o.disabled=!r};a(),n.forEach(function(r){return r.addEventListener("change",a,!1)})}})}},r=>{var e=e=>r(e);e(8114),e(8752)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-url-management-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.url.wildcards.create.js"
+/*!********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.url.wildcards.create.js ***!
+  \********************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var modal = doc.querySelector('#create-wildcards-modal');
+  if (!modal) {
+    return;
+  }
+  var discardBtns = modal.querySelectorAll('[data-bs-dismiss="modal"]');
+  var submitBtn = modal.querySelector('[type="submit"]');
+  var inputs = _toConsumableArray(modal.querySelectorAll('[required], [required="required"]'));
+  var toggleButtonState = function toggleButtonState() {
+    if (!submitBtn || inputs.length === 0) {
+      return;
+    }
+    var isInvalid = inputs.some(function (input) {
+      return input.value.trim().length === 0;
+    });
+    var methodName = isInvalid ? 'setAttribute' : 'removeAttribute';
+    submitBtn[methodName]('disabled', true);
+  };
+  var clearValues = function clearValues() {
+    inputs.forEach(function (input) {
+      input.value = '';
+    });
+    toggleButtonState();
+  };
+  inputs.forEach(function (input) {
+    return input.addEventListener('input', toggleButtonState, false);
+  });
+  discardBtns.forEach(function (btn) {
+    return btn.addEventListener('click', clearValues, false);
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js ***!
+  \*************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var SELECTOR_TABLE_CHECKBOX = '.ids-input--checkbox';
+  var toggleForms = doc.querySelectorAll('.ibexa-toggle-btn-state');
+  toggleForms.forEach(function (toggleForm) {
+    var checkboxes = _toConsumableArray(toggleForm.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(SELECTOR_TABLE_CHECKBOX)));
+    var buttonRemove = doc.querySelector(toggleForm.dataset.toggleButtonId);
+    if (!buttonRemove) {
+      return;
+    }
+    var toggleButtonState = function toggleButtonState() {
+      var isAnythingSelected = checkboxes.some(function (el) {
+        return el.checked;
+      });
+      buttonRemove.disabled = !isAnythingSelected;
+    };
+    toggleButtonState();
+    checkboxes.forEach(function (checkbox) {
+      return checkbox.addEventListener('change', toggleButtonState, false);
+    });
+  });
+})(window, window.document);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.url.wildcards.create.js"));
+/******/ }
+]);

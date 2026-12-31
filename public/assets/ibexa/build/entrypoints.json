@@ -1,11 +1,5 @@
 {
   "entrypoints": {
-    "ibexa-admin-ui-react-dom-load-js": {
-      "js": [
-        "/assets/ibexa/build/runtime.js",
-        "/assets/ibexa/build/ibexa-admin-ui-react-dom-load-js.js"
-      ]
-    },
     "ibexa-system-information-css": {
       "js": [
         "/assets/ibexa/build/runtime.js",
