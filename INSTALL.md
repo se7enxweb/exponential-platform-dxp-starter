@@ -60,7 +60,7 @@
     - [21c. SQLite → PostgreSQL](#21c-sqlite--postgresql)
     - [21d. MySQL / MariaDB → PostgreSQL](#21d-mysql--mariadb--postgresql)
     - [21e. PostgreSQL → MySQL / MariaDB](#21e-postgresql--mysql--mariadb)
-    - [21f. Any → Oracle (export only)](#21f-any--oracle-export-only)
+    - [21f. SQL Server and Oracle](#21f-sql-server-and-oracle)
     - [21g. Post-conversion checklist](#21g-post-conversion-checklist)
 22. [Complete CLI Reference](#22-complete-cli-reference)
 
@@ -1648,9 +1648,12 @@ DATABASE_VERSION=mariadb-10.6.0
 
 ---
 
-### 21f. Any → Oracle (export only)
+### 21f. SQL Server and Oracle
 
-Oracle XE (Express Edition) is free to use but not open-source. The recommended free/open-source path for Oracle targets is to use [ora2pg](https://github.com/darold/ora2pg) (GPL v3) for Oracle → PostgreSQL and then migrate from PostgreSQL to the desired target. Full Oracle migration is outside the scope of this guide.
+Both are in preparation. Do not use them for a site yet: no released version of this line, up to 5.1.6, works on them.
+
+To move data from Oracle, [ora2pg](https://github.com/darold/ora2pg) (GPL v3) copies it to PostgreSQL. This guide does not
+describe such a move.
 
 ---
 
