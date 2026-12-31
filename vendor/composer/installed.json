@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v5.0.15",
-            "version_normalized": "5.0.15.0",
+            "version": "v5.0.16",
+            "version_normalized": "5.0.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d"
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/ebf1018bafac9ec2e39ad913aeaf54219144422d",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/07cd752aa43ae39ca307ba43202204ab68a248c0",
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0",
                 "shasum": ""
             },
             "require": {
@@ -158,8 +158,8 @@
                 "symfony/web-profiler-bundle": "To use the data collector.",
                 "webonyx/graphql-php": "To support GraphQL."
             },
-            "time": "2026-12-18T08:53:46+00:00",
-            "published-time": "2026-12-18T08:55:10+00:00",
+            "time": "2026-12-28T08:01:11+00:00",
+            "published-time": "2026-12-28T08:01:23+00:00",
             "type": "library",
             "extra": {
                 "pmu": {
@@ -219,7 +219,7 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v5.0.15"
+                "source": "https://github.com/api-platform/core/tree/v5.0.16"
             },
             "install-path": "../api-platform/core"
         },
@@ -4207,34 +4207,34 @@
         },
         {
             "name": "php-http/client-common",
-            "version": "2.7.4",
-            "version_normalized": "2.7.4.0",
+            "version": "2.8.1",
+            "version_normalized": "2.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/client-common.git",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe"
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/client-common/zipball/6602a951a89bd42f73697d162028d4ca326ccafe",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe",
+                "url": "https://api.github.com/repos/php-http/client-common/zipball/eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1 || ^8.0",
-                "php-http/httplug": "^2.0",
-                "php-http/message": "^1.6",
+                "php": "^8.1",
+                "php-http/httplug": "^2.4",
+                "php-http/message": "^1.15",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.0 || ^2.0",
-                "symfony/options-resolver": "~4.0.15 || ~4.1.9 || ^4.2.1 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
-                "symfony/polyfill-php80": "^1.17"
+                "psr/http-message": "^2.0",
+                "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
-                "doctrine/instantiator": "^1.1",
-                "guzzlehttp/psr7": "^1.4 || ^2.0 || ^3.0",
-                "nyholm/psr7": "^1.2",
-                "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
+                "guzzlehttp/psr7": "^2.6 || ^3.0",
+                "nyholm/psr7": "^1.8",
+                "phpspec/prophecy": "^1.18",
+                "phpspec/prophecy-phpunit": "^2.1",
+                "phpunit/phpunit": "^10.5.8"
             },
             "suggest": {
                 "ext-json": "To detect JSON responses with the ContentTypePlugin",
@@ -4243,8 +4243,8 @@
                 "php-http/logger-plugin": "PSR-3 Logger plugin",
                 "php-http/stopwatch-plugin": "Symfony Stopwatch plugin"
             },
-            "time": "2026-12-12T14:57:07+00:00",
-            "published-time": "2026-12-12T14:57:39+00:00",
+            "time": "2026-12-28T11:20:24+00:00",
+            "published-time": "2026-12-28T11:25:40+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4272,7 +4272,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/client-common/issues",
-                "source": "https://github.com/php-http/client-common/tree/2.7.4"
+                "source": "https://github.com/php-http/client-common/tree/2.8.1"
             },
             "install-path": "../php-http/client-common"
         },
@@ -4490,17 +4490,17 @@
         },
         {
             "name": "php-http/message",
-            "version": "1.16.2",
-            "version_normalized": "1.16.2.0",
+            "version": "1.17.0",
+            "version_normalized": "1.17.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/message.git",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a"
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/message/zipball/06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
+                "url": "https://api.github.com/repos/php-http/message/zipball/580b25e3f0f5485960264d903a2b850e7808b2b2",
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2",
                 "shasum": ""
             },
             "require": {
@@ -4517,7 +4517,7 @@
                 "guzzlehttp/psr7": "^1.0 || ^2.0",
                 "laminas/laminas-diactoros": "^2.0 || ^3.0",
                 "php-http/message-factory": "^1.0.2",
-                "phpspec/phpspec": "^5.1 || ^6.3 || ^7.1",
+                "phpunit/phpunit": "^8.5.40 || ^9.6.22 || ^10.5.45 || ^11.5.20 || ^12.4 || ^13.0",
                 "slim/slim": "^3.0"
             },
             "suggest": {
@@ -4526,8 +4526,8 @@
                 "laminas/laminas-diactoros": "Used with Diactoros Factories",
                 "slim/slim": "Used with Slim Framework PSR-7 implementation"
             },
-            "time": "2024-10-02T11:34:13+00:00",
-            "published-time": "2024-10-02T11:35:49+00:00",
+            "time": "2026-12-28T11:27:10+00:00",
+            "published-time": "2026-12-28T11:30:39+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4557,7 +4557,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/message/issues",
-                "source": "https://github.com/php-http/message/tree/1.16.2"
+                "source": "https://github.com/php-http/message/tree/2.17.0"
             },
             "install-path": "../php-http/message"
         },
@@ -6694,17 +6694,17 @@
         },
         {
             "name": "se7enxweb/http-cache",
-            "version": "v6.0.0.1",
-            "version_normalized": "6.0.0.1",
+            "version": "v6.0.0.3",
+            "version_normalized": "6.0.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/http-cache.git",
-                "reference": "ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9"
+                "reference": "561e66b2c6ea7eb2f7e02ab820b34968a5b651ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9",
-                "reference": "ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9",
+                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/561e66b2c6ea7eb2f7e02ab820b34968a5b651ce",
+                "reference": "561e66b2c6ea7eb2f7e02ab820b34968a5b651ce",
                 "shasum": ""
             },
             "require": {
@@ -6723,7 +6723,7 @@
                 "symfony/http-kernel": "^8.1",
                 "symfony/routing": "^8.1",
                 "symfony/yaml": "^8.1",
-                "toflar/psr6-symfony-http-cache-store": "^4.2"
+                "toflar/psr6-symfony-http-cache-store": "^4.3.2"
             },
             "replace": {
                 "ezsystems/ezplatform-http-cache": "*",
@@ -6746,8 +6746,8 @@
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5"
             },
-            "time": "2026-12-18T18:52:18+00:00",
-            "published-time": "2026-12-19T00:50:38+00:00",
+            "time": "2026-12-30T16:55:17+00:00",
+            "published-time": "2026-12-30T16:58:48+00:00",
             "type": "ibexa-bundle",
             "extra": {
                 "branch-alias": {
@@ -6774,7 +6774,7 @@
             ],
             "description": "HTTP cache handling for Ibexa DXP.",
             "support": {
-                "source": "https://github.com/se7enxweb/http-cache/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/http-cache/tree/v6.0.0.3"
             },
             "install-path": "../se7enxweb/http-cache"
         },
@@ -9593,17 +9593,17 @@
         },
         {
             "name": "toflar/psr6-symfony-http-cache-store",
-            "version": "4.3.1",
-            "version_normalized": "4.3.1.0",
+            "version": "4.3.2",
+            "version_normalized": "4.3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Toflar/psr6-symfony-http-cache-store.git",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4"
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4",
+                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
                 "shasum": ""
             },
             "require": {
@@ -9617,8 +9617,8 @@
             "require-dev": {
                 "symfony/phpunit-bridge": "^7.4 || ^8.0"
             },
-            "time": "2026-11-12T10:32:20+00:00",
-            "published-time": "2026-11-12T10:32:49+00:00",
+            "time": "2026-12-30T10:34:33+00:00",
+            "published-time": "2026-12-30T10:36:48+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -9639,7 +9639,7 @@
             "description": "An alternative store implementation for Symfony's HttpCache reverse proxy that supports auto-pruning of expired entries and cache invalidation by tags.",
             "support": {
                 "issues": "https://github.com/Toflar/psr6-symfony-http-cache-store/issues",
-                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.1"
+                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.2"
             },
             "install-path": "../toflar/psr6-symfony-http-cache-store"
         },
