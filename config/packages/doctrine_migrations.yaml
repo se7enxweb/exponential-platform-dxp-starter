@@ -1,4 +1,6 @@
 doctrine_migrations:
+    # The entity manager with the entities in src/Entity. Otherwise their tables are missing in a new migration.
+    em: default
     migrations_paths:
         # namespace is arbitrary but should be different from App\Migrations
         # as migrations classes should NOT be autoloaded
