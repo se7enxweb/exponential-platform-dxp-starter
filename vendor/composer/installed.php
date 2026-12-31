@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'api-platform/core' => array(
-            'pretty_version' => 'v5.0.15',
-            'version' => '5.0.15.0',
-            'reference' => 'ebf1018bafac9ec2e39ad913aeaf54219144422d',
+            'pretty_version' => 'v5.0.16',
+            'version' => '5.0.16.0',
+            'reference' => '07cd752aa43ae39ca307ba43202204ab68a248c0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../api-platform/core',
             'aliases' => array(),
@@ -22,139 +22,139 @@
         'api-platform/doctrine-common' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/doctrine-odm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/doctrine-orm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/documentation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/elasticsearch' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/graphql' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/hal' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/http-cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/hydra' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/json-api' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/json-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/jsonld' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/laravel' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/mcp' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/metadata' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/openapi' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/parameter-validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/ramsey-uuid' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/serializer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/state' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/symfony' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/test' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'babdev/pagerfanta-bundle' => array(
@@ -951,9 +951,9 @@
             ),
         ),
         'php-http/client-common' => array(
-            'pretty_version' => '2.7.4',
-            'version' => '2.7.4.0',
-            'reference' => '6602a951a89bd42f73697d162028d4ca326ccafe',
+            'pretty_version' => '2.8.1',
+            'version' => '2.8.1.0',
+            'reference' => 'eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/client-common',
             'aliases' => array(),
@@ -994,9 +994,9 @@
             'dev_requirement' => false,
         ),
         'php-http/message' => array(
-            'pretty_version' => '1.16.2',
-            'version' => '1.16.2.0',
-            'reference' => '06dd5e8562f84e641bf929bfe699ee0f5ce8080a',
+            'pretty_version' => '1.17.0',
+            'version' => '1.17.0.0',
+            'reference' => '580b25e3f0f5485960264d903a2b850e7808b2b2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/message',
             'aliases' => array(),
@@ -1352,9 +1352,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/http-cache' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => 'ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9',
+            'pretty_version' => 'v6.0.0.3',
+            'version' => '6.0.0.3',
+            'reference' => '561e66b2c6ea7eb2f7e02ab820b34968a5b651ce',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/http-cache',
             'aliases' => array(),
@@ -2174,9 +2174,9 @@
             'dev_requirement' => false,
         ),
         'toflar/psr6-symfony-http-cache-store' => array(
-            'pretty_version' => '4.3.1',
-            'version' => '4.3.1.0',
-            'reference' => '2e4d32b874ee32a9ee40261a236962287a9db1a4',
+            'pretty_version' => '4.3.2',
+            'version' => '4.3.2.0',
+            'reference' => '3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc',
             'type' => 'library',
             'install_path' => __DIR__ . '/../toflar/psr6-symfony-http-cache-store',
             'aliases' => array(),
