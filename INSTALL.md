@@ -1758,7 +1758,8 @@ php bin/console lexik:jwt:generate-keypair --overwrite   # rotate keypair
 php bin/console doctrine:migration:migrate --allow-no-migration   # run pending migrations
 php bin/console doctrine:migration:migrate --dry-run              # preview SQL only
 php bin/console doctrine:migration:status                         # show pending/applied status
-php bin/console doctrine:migration:diff                           # generate migration from entity diff
+# generate a migration for your own tables, which start with "app_"
+php bin/console doctrine:migrations:diff --em=default --filter-expression='/^app_/'
 php bin/console doctrine:migration:execute --up <version>         # run one migration up
 php bin/console doctrine:migration:execute --down <version>       # roll back one migration
 php bin/console doctrine:migration:latest                         # show latest version number
@@ -1766,12 +1767,24 @@ php bin/console doctrine:migration:list                           # list all ver
 
 # ── Schema ─────────────────────────────────────────────────────────────────
 php bin/console doctrine:schema:validate                          # validate entity ↔ DB schema
-php bin/console doctrine:schema:update --dump-sql                 # preview schema changes
+php bin/console doctrine:schema:update --dump-sql                 # preview only, see the warning below
 
 # ── Database ───────────────────────────────────────────────────────────────
 php bin/console doctrine:database:create                          # create the database
 php bin/console doctrine:database:drop --force                    # drop the database (DESTRUCTIVE)
 ```
+
+> **Warning: read every generated migration before you run it.** Doctrine compares the whole
+> database with the entities it knows. Without `--filter-expression` the migration also changes tables of the platform.
+> `--em=default` alone does not prevent that.
+>
+> - `--em=default` names the entity manager of your own entities in `src/Entity`.
+> - Give the tables of your entities a common prefix, here `app_`, and name it in the filter.
+> - Run `php bin/console cache:clear` after you generated a migration. Without debug mode Doctrine does not find the new
+>   file before that.
+> - Never run a migration that contains `DROP TABLE` for a table that you did not create yourself, for example one whose
+>   name starts with `ibexa_` or `ez`.
+> - Never run `doctrine:schema:update` with `--force`. It changes tables of the platform as well.
 
 ### 22.3 Platform v5 — `exponential:` Commands
 
