@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 use Ibexa\Bundle\RepositoryInstaller\Migration\AddContentVersionUniqueIndexMigration;
+use Ibexa\Bundle\RepositoryInstaller\Migration\AddExtraLanguageTablesMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\AddUrlAliasMlLinkIndexMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\ConvertMariaDbJsonColumnsMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\ConvertMariaDbJsonColumnsTo6_0Migration;
@@ -34,14 +35,17 @@ return static function (ContainerConfigurator $configurator): void {
 
     $services->set(InstallSchemaMigration::class)
         ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
         ->tag(IbexaMigrationTag::TAG);
 
     $services->set(AddUrlAliasMlLinkIndexMigration::class)
         ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
         ->tag(IbexaMigrationTag::TAG);
 
     $services->set(RenameSchemaTo5_0Migration::class)
         ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
         ->tag(IbexaMigrationTag::TAG);
 
     $services->set(ConvertMariaDbJsonColumnsMigration::class)
@@ -54,6 +58,7 @@ return static function (ContainerConfigurator $configurator): void {
 
     $services->set(FixLegacyIdentifiersMigration::class)
         ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
         ->tag(IbexaMigrationTag::TAG);
 
     $services->set(RenamePostgreSqlPrimaryKeysMigration::class)
@@ -78,5 +83,11 @@ return static function (ContainerConfigurator $configurator): void {
 
     $services->set(RemoveStateAssignLocationLimitationsMigration::class)
         ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
+        ->tag(IbexaMigrationTag::TAG);
+
+    $services->set(AddExtraLanguageTablesMigration::class)
+        ->arg('$connection', service('ibexa.persistence.connection'))
+        ->call('setUsedByExponential', ['%ibexa.shared_database.used_by_exponential%'])
         ->tag(IbexaMigrationTag::TAG);
 };

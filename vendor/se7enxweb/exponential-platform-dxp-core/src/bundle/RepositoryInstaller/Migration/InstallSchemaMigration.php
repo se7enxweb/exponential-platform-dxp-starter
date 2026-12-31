@@ -16,6 +16,9 @@ use Ibexa\Contracts\DoctrineMigrations\Migrations\SqlPlatform;
 
 final class InstallSchemaMigration extends AbstractSqlMigration implements IbexaMigrationInterface
 {
+    use CurrentSchemaInstallTrait;
+    use ExponentialDatabaseTrait;
+
     public function getDescription(): string
     {
         return 'Creates the core Ibexa database schema';
@@ -33,7 +36,8 @@ final class InstallSchemaMigration extends AbstractSqlMigration implements Ibexa
 
     public function up(Schema $schema): void
     {
-        $this->abortIfUnsupportedPlatform(SqlPlatform::MYSQL, SqlPlatform::MARIADB, SqlPlatform::POSTGRESQL, SqlPlatform::SQLITE);
+        $this->abortIfUnsupportedPlatform(...SqlPlatform::all());
+        $this->abortIfUsedByExponential();
 
         // Checks the final, post-rename table name (not "ezcontentobject", which this
         // migration creates): an install that built its schema via schema.yaml (rather than
@@ -43,7 +47,16 @@ final class InstallSchemaMigration extends AbstractSqlMigration implements Ibexa
             return;
         }
 
-        if ($this->isMariaDB()) {
+        // The installer of version 4.6 makes the tables without recording its migrations
+        $this->abortIf(
+            $schema->hasTable('ezcontentobject'),
+            'The database has the tables of version 4.6, but the migrations of that version are not recorded. Nothing was ' .
+            'changed. Run "ibexa:doctrine:migrations:migrate" with version 4.6 first, then again with this version.'
+        );
+
+        if ($this->startsWithCurrentSchema()) {
+            $this->addCurrentSchema();
+        } elseif ($this->isMariaDB()) {
             // Same DDL as MySQL: Doctrine DBAL 4 creates JSON columns the same way on MariaDB
             $this->addSqlFile(__DIR__ . '/sql/install-schema-json-tables.mariadb.sql');
             $this->addSqlFile(__DIR__ . '/sql/install-schema-mysql.sql');
