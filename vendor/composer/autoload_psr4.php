@@ -82,7 +82,7 @@ return array(
     'Laminas\\Code\\' => array($vendorDir . '/laminas/laminas-code/src'),
     'Knp\\Menu\\' => array($vendorDir . '/knplabs/knp-menu/src/Knp/Menu'),
     'Knp\\Bundle\\MenuBundle\\' => array($vendorDir . '/knplabs/knp-menu-bundle/src'),
-    'JMS\\TranslationBundle\\' => array($vendorDir . '/ibexa/jms-translation-bundle'),
+    'JMS\\TranslationBundle\\' => array($vendorDir . '/se7enxweb/jms-translation-bundle'),
     'Imagine\\' => array($vendorDir . '/imagine/imagine/src'),
     'Ibexa\\User\\' => array($vendorDir . '/se7enxweb/user/src/lib'),
     'Ibexa\\TwigComponents\\' => array($vendorDir . '/se7enxweb/twig-components/src/lib'),

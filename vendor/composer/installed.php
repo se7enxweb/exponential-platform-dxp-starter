@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
-        'name' => 'se7enxweb/exponential-platform-dxp-skeleton',
-        'pretty_version' => 'v3.0.0.1',
-        'version' => '3.0.0.1',
+        'name' => '__root__',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
@@ -10,6 +10,15 @@
         'dev' => true,
     ),
     'versions' => array(
+        '__root__' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => null,
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'api-platform/core' => array(
             'pretty_version' => 'v5.0.16',
             'version' => '5.0.16.0',
@@ -461,9 +470,9 @@
             'dev_requirement' => false,
         ),
         'friendsofsymfony/http-cache' => array(
-            'pretty_version' => '3.2.0',
-            'version' => '3.2.0.0',
-            'reference' => '50f4c73f80628d9707342446263656b905b7efb8',
+            'pretty_version' => '3.2.2',
+            'version' => '3.2.2.0',
+            'reference' => '3c9c483032931ef1ee58cbc34c8345fdb5b60655',
             'type' => 'library',
             'install_path' => __DIR__ . '/../friendsofsymfony/http-cache',
             'aliases' => array(),
@@ -590,13 +599,10 @@
             ),
         ),
         'ibexa/jms-translation-bundle' => array(
-            'pretty_version' => '3.0.0',
-            'version' => '3.0.0.0',
-            'reference' => '8bd9ec307f04b9f4ff247798dd03b68b4d369fe4',
-            'type' => 'symfony-bundle',
-            'install_path' => __DIR__ . '/../ibexa/jms-translation-bundle',
-            'aliases' => array(),
             'dev_requirement' => false,
+            'replaced' => array(
+                0 => 'v3.0.0.1',
+            ),
         ),
         'ibexa/messenger' => array(
             'dev_requirement' => false,
@@ -672,6 +678,12 @@
             'install_path' => __DIR__ . '/../imagine/imagine',
             'aliases' => array(),
             'dev_requirement' => false,
+        ),
+        'jms/translation-bundle' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => 'v3.0.0.1',
+            ),
         ),
         'knplabs/knp-menu' => array(
             'pretty_version' => 'v3.8.0',
@@ -1280,9 +1292,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/doctrine-schema' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => 'cc355b4a92c8fa6fb45684bd180a3480d7d9feac',
+            'pretty_version' => 'v6.0.0.6',
+            'version' => '6.0.0.6',
+            'reference' => '156e36bb9cd97c3b1d2c8923405522fdcc13e6f5',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/doctrine-schema',
             'aliases' => array(),
@@ -1298,20 +1310,11 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
-            'pretty_version' => 'v6.0.0.5',
-            'version' => '6.0.0.5',
-            'reference' => '684c7dbe2564eebba8ae074132d1b5813101f8a4',
+            'pretty_version' => 'v6.0.0.8',
+            'version' => '6.0.0.8',
+            'reference' => '32e532deeca747119f792b1abff245e2e66b3ebe',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'se7enxweb/exponential-platform-dxp-skeleton' => array(
-            'pretty_version' => 'v3.0.0.1',
-            'version' => '3.0.0.1',
-            'reference' => null,
-            'type' => 'project',
-            'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -1366,6 +1369,15 @@
             'reference' => 'd4a97dc27fc44365338765e1199ddebb0540ba5e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/i18n',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'se7enxweb/jms-translation-bundle' => array(
+            'pretty_version' => 'v3.0.0.1',
+            'version' => '3.0.0.1',
+            'reference' => '3cee86dc4a69d6904829f9db6521fc07ec5478b0',
+            'type' => 'symfony-bundle',
+            'install_path' => __DIR__ . '/../se7enxweb/jms-translation-bundle',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
