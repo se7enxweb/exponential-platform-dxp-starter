@@ -357,9 +357,20 @@ php bin/console messenger:consume                             # consume async me
 ```bash
 php bin/console doctrine:migration:migrate --allow-no-migration   # run pending migrations
 php bin/console doctrine:migration:status                          # show migration status
-php bin/console doctrine:migration:diff                            # generate a new migration
+# generate a migration for your own tables, which start with "app_"
+php bin/console doctrine:migrations:diff --em=default --filter-expression='/^app_/'
 php bin/console doctrine:schema:validate                           # validate entity mappings
 ```
+
+> **Warning: read every generated migration before you run it.** Doctrine compares the whole
+> database with the entities of your project. Without `--filter-expression` the migration contains `DROP TABLE` for the
+> tables of the platform, and running it deletes your content. `--em=default` alone does not prevent that.
+>
+> - `--em=default` names the entity manager of your own entities in `src/Entity`.
+> - Give the tables of your entities a common prefix, here `app_`, and name it in the filter.
+> - Never run a migration that contains `DROP TABLE` for a table that you did not create yourself, for example one whose
+>   name starts with `ibexa_` or `ez`.
+> - Never run `doctrine:schema:update` with `--complete` and `--force` together. It drops the same tables.
 
 ### Exponential Platform v5 (new stack)
 
