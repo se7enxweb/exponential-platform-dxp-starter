@@ -1,1 +1,270 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[9869],{9498(){function e(t){return e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e(t)}function t(e){var t=function(e){var t="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return e;if(null!=t){for(var r,n=[],a=t.call(e);!(r=a.next()).done;)n.push(r.value);return n}}(e);return t===e?r(e):t||function(e,t){if(e){if("string"==typeof e)return r(e,t);var n={}.toString.call(e).slice(8,-1);return"Object"===n&&e.constructor&&(n=e.constructor.name),"Map"===n||"Set"===n?Array.from(e):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?r(e,t):void 0}}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function r(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,n=Array(t);r<t;r++)n[r]=e[r];return n}function n(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t&&(n=n.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),r.push.apply(r,n)}return r}function a(t,r,n){return(r=function(t){var r=o(t,"string");return"symbol"==e(r)?r:r+""}(r))in t?Object.defineProperty(t,r,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[r]=n,t}function o(t,r){if("object"!=e(t)&&"function"!=typeof t||!t)return t;for(var n,a,i=o.call,c="undefined"!=typeof Symbol&&null!=(n=t[Symbol.toPrimitive]),s=c?1:2;s--;)if((c||"function"==typeof(n="string"===r==!s?t.valueOf:t.toString))&&("object"!=e(a=c?i.call(n,t,r||"default"):i.call(n,t))&&"function"!=typeof a||!a))return a;throw new TypeError(c?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}!function(e,r,o,i,c,s){var u,l=this,d=o.helpers.text,f=d.escapeHTML,m=d.escapeHTMLAttribute,h=o.helpers.dom.dangerouslySetInnerHTML,b=o.helpers.objectInstances.getInstance,y="ibexa-table__sort-column--asc",v="ibexa-table__sort-column--desc",_=r.querySelector("#trash_search_sort_field").value,p=r.querySelector("#trash_search_sort_direction").value,S=r.querySelector(".ibexa-trash-search-form__trashed-date-time-range"),g=b(S),w=r.querySelector("#trash_search_trashed"),q=r.querySelector('meta[name="CSRF-Token"]').content,x=r.querySelector('meta[name="SiteAccess"]').content,E=r.querySelector('form[name="trash_search"]'),L=r.querySelector("#trash_search_sort_field"),O=r.querySelector("#trash_search_sort_direction"),k=r.querySelector(".ibexa-trash-search-form__item--creator .ibexa-trash-search-form__input"),C=r.querySelector(".ibexa-trash-search-form__item--creator .ibexa-trash-search-form__user-list"),j=r.querySelector("#trash_search_creator"),A=r.querySelectorAll(".ibexa-table__sort-column"),T=r.querySelectorAll(".ids-btn--open-udw, .ids-btn--open-udw"),I=r.getElementById("react-udw"),P=r.querySelectorAll(".ibexa-trash-search-form__item--auto-send"),D=s.trans("trash.user_list.error",{},"ibexa_trash_ui"),R=null,H=function(){return R.unmount()},F=function(e,t){e.querySelector("#trash_item_restore_location_location").value=t.map(function(e){return e.id}).join(),H(),e.submit()},M=function(){return H()},N=function(e){e.preventDefault();var t=e.target.closest('form[name="trash_item_restore"]'),r=JSON.parse(e.currentTarget.dataset.udwConfig),u=s.trans("restore_under_new_location.title",{},"ibexa_universal_discovery_widget");(R=c.createRoot(I)).render(i.createElement(o.modules.UniversalDiscovery,function(e){for(var t=1;t<arguments.length;t++){var r=null!=arguments[t]?arguments[t]:{};t%2?n(Object(r),!0).forEach(function(t){a(e,t,r[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):n(Object(r)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))})}return e}({onConfirm:F.bind(l,t),onCancel:M,title:u,containersOnly:!0,multiple:!1},r)))};T.forEach(function(e){return e.addEventListener("click",N,!1)});var V=t(r.querySelectorAll('form[name="trash_item_restore"] input[type="checkbox"]')),J=r.querySelector("#trash_item_restore_restore"),U=r.querySelector("#trash_item_restore_location_select_content"),B=r.querySelector("#delete-trash-items"),Q=function(){var e=V.every(function(e){return!e.checked}),t=V.some(function(e){return e.checked&&1===parseInt(e.dataset.isParentInTrash,10)});J&&(J.disabled=e||t),B&&(B.disabled=e),U&&(U.disabled=e)},X=function(e){e.forEach(function(e){var t=r.querySelector('form[name="trash_item_delete"] input[type="checkbox"][value="'.concat(e.value,'"]'));t&&(t.checked=e.checked)})},$=function(e){X([e.target]),Q()},z=function(e){e.target.closest(".ibexa-trash-search-form__item--creator")||(k.value="",C.classList.add("ibexa-trash-search-form__item__user-list--hidden"),r.querySelector("body").removeEventListener("click",z,!1))},G=function(e){var t=JSON.stringify({ViewInput:{identifier:"find-user-by-name-".concat(encodeURIComponent(e)),public:!1,ContentQuery:{FacetBuilders:{},SortClauses:{},Query:{FullTextCriterion:"".concat(e,"*"),ContentTypeIdentifierCriterion:k.dataset.contentTypeIdentifiers.split(",")},limit:50,offset:0}}}),r=new Request("/api/ibexa/v2/views",{method:"POST",headers:{Accept:"application/vnd.ibexa.api.View+json; version=1.1","Content-Type":"application/vnd.ibexa.api.ViewInput+json; version=1.1","X-Siteaccess":x,"X-CSRF-Token":q},body:t,mode:"same-origin",credentials:"same-origin"});fetch(r).then(o.helpers.request.getJsonFromResponse).then(K).catch(function(){return o.helpers.notification.showErrorNotification(D)})},K=function(e){var t=e.View.Result.searchHits.searchHit.reduce(function(e,t){return e+(r=t.value.Content,n=f(r.TranslatedName),a=m(r.TranslatedName),'<li data-id="'.concat(r._id,'" data-name="').concat(a,'" class="ibexa-trash-search-form__user-item">').concat(n,"</li>"));var r,n,a},""),n=t?"addEventListener":"removeEventListener";h(C,t),C.classList.remove("ibexa-trash-search-form__user-list--hidden"),r.querySelector("body")[n]("click",z,!1)},W=function(e){var t=e.target,r=t.dataset,n=r.field,a=r.direction;L.value=n,t.dataset.direction="ASC"===a?"DESC":"ASC",O.setAttribute("value","DESC"===a?1:0),E.submit()},Y=function(e){e.preventDefault(),"custom_range"!==e.target.value&&E.submit()};!function(){if(r.querySelectorAll(".ibexa-table__sort-column").forEach(function(e){e.classList.remove(y,v)}),_){var e=r.querySelector(".ibexa-table__sort-column--".concat(_));if(!e)return;1===parseInt(p,10)?e.classList.add(y):e.classList.add(v)}}(),S.addEventListener("ibexa:date-time-range-single:change",function(e){var t=e.detail.dates;2!==t.length&&0!==t.length||E.submit()},!1),P.forEach(function(e){return e.addEventListener("change",Y,!1)}),A.forEach(function(e){return e.addEventListener("click",W,!1)}),w.addEventListener("change",function(e){var t=r.querySelector(e.target.dataset.targetSelector);if("custom_range"!==e.target.value)return g.toggleHidden(!0),g.clearDates(),r.querySelector(t.dataset.periodSelector).value=e.target.value,void E.submit();g.toggleHidden(!1)},!1),k.addEventListener("input",function(t){var n=t.target.value.trim();e.clearTimeout(u),n.length>2?u=e.setTimeout(G.bind(null,n),200):(C.classList.add("ibexa-trash-search-form__user-list--hidden"),r.querySelector("body").removeEventListener("click",z,!1))},!1),k.addEventListener("input",function(e){""===e.target.value&&(j.value="",k.removeAttribute("readonly"),C.classList.add("ibexa-trash-search-form__user-list--hidden"),r.querySelector("body").removeEventListener("click",z,!1))},!1),C.addEventListener("click",function(e){j.value=e.target.dataset.id,C.classList.add("ibexa-trash-search-form__user-list--hidden"),k.value=e.target.dataset.name,k.setAttribute("readonly",!0),r.querySelector("body").removeEventListener("click",z,!1),E.submit()},!1),X(V),Q(),V.forEach(function(e){return e.addEventListener("change",$,!1)})}(window,window.document,window.ibexa,window.React,window.ReactDOMClient,window.Translator,window.flatpickr)}},e=>{e(9498)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-trash-list-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.list.js"
+/*!**********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.list.js ***!
+  \**********************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var _this = this;
+  var _ibexa$helpers$text = ibexa.helpers.text,
+    escapeHTML = _ibexa$helpers$text.escapeHTML,
+    escapeHTMLAttribute = _ibexa$helpers$text.escapeHTMLAttribute;
+  var dangerouslySetInnerHTML = ibexa.helpers.dom.dangerouslySetInnerHTML;
+  var getInstance = ibexa.helpers.objectInstances.getInstance;
+  var getUsersTimeout;
+  var CLASS_SORTED_ASC = 'ibexa-table__sort-column--asc';
+  var CLASS_SORTED_DESC = 'ibexa-table__sort-column--desc';
+  var sortedActiveField = doc.querySelector('#trash_search_sort_field').value;
+  var sortedActiveDirection = doc.querySelector('#trash_search_sort_direction').value;
+  var trashedDateTimeRangeNode = doc.querySelector('.ibexa-trash-search-form__trashed-date-time-range');
+  var trashedDateTimeRange = getInstance(trashedDateTimeRangeNode);
+  var trashedTypeInput = doc.querySelector('#trash_search_trashed');
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var formSearch = doc.querySelector('form[name="trash_search"]');
+  var sortField = doc.querySelector('#trash_search_sort_field');
+  var sortDirection = doc.querySelector('#trash_search_sort_direction');
+  var creatorInput = doc.querySelector('.ibexa-trash-search-form__item--creator .ibexa-trash-search-form__input');
+  var usersList = doc.querySelector('.ibexa-trash-search-form__item--creator .ibexa-trash-search-form__user-list');
+  var searchCreatorInput = doc.querySelector('#trash_search_creator');
+  var sortableColumns = doc.querySelectorAll('.ibexa-table__sort-column');
+  var btns = doc.querySelectorAll('.ids-btn--open-udw, .ids-btn--open-udw');
+  var udwContainer = doc.getElementById('react-udw');
+  var autoSendNodes = doc.querySelectorAll('.ibexa-trash-search-form__item--auto-send');
+  var errorMessage = Translator.trans(/* @Desc("Cannot fetch user list") */'trash.user_list.error', {}, 'ibexa_trash_ui');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(form, content) {
+    var field = form.querySelector('#trash_item_restore_location_location');
+    field.value = content.map(function (item) {
+      return item.id;
+    }).join();
+    closeUDW();
+    form.submit();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var form = event.target.closest('form[name="trash_item_restore"]');
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Select a new location to restore the content items") */'restore_under_new_location.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm.bind(_this, form),
+      onCancel: onCancel,
+      title: title,
+      containersOnly: true,
+      multiple: false
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+  var trashRestoreCheckboxes = _toConsumableArray(doc.querySelectorAll('form[name="trash_item_restore"] input[type="checkbox"]'));
+  var buttonRestore = doc.querySelector('#trash_item_restore_restore');
+  var buttonRestoreUnderNewParent = doc.querySelector('#trash_item_restore_location_select_content');
+  var buttonDelete = doc.querySelector('#delete-trash-items');
+  var enableButtons = function enableButtons() {
+    var isEmptySelection = trashRestoreCheckboxes.every(function (el) {
+      return !el.checked;
+    });
+    var isMissingParent = trashRestoreCheckboxes.some(function (el) {
+      return el.checked && parseInt(el.dataset.isParentInTrash, 10) === 1;
+    });
+    if (buttonRestore) {
+      buttonRestore.disabled = isEmptySelection || isMissingParent;
+    }
+    if (buttonDelete) {
+      buttonDelete.disabled = isEmptySelection;
+    }
+    if (buttonRestoreUnderNewParent) {
+      buttonRestoreUnderNewParent.disabled = isEmptySelection;
+    }
+  };
+  var updateTrashForm = function updateTrashForm(checkboxes) {
+    checkboxes.forEach(function (checkbox) {
+      var trashFormCheckbox = doc.querySelector("form[name=\"trash_item_delete\"] input[type=\"checkbox\"][value=\"".concat(checkbox.value, "\"]"));
+      if (trashFormCheckbox) {
+        trashFormCheckbox.checked = checkbox.checked;
+      }
+    });
+  };
+  var handleCheckboxChange = function handleCheckboxChange(event) {
+    updateTrashForm([event.target]);
+    enableButtons();
+  };
+  var _handleClickOutsideUserList = function handleClickOutsideUserList(event) {
+    if (event.target.closest('.ibexa-trash-search-form__item--creator')) {
+      return;
+    }
+    creatorInput.value = '';
+    usersList.classList.add('ibexa-trash-search-form__item__user-list--hidden');
+    doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
+  };
+  var getUsersList = function getUsersList(value) {
+    var body = JSON.stringify({
+      ViewInput: {
+        identifier: "find-user-by-name-".concat(encodeURIComponent(value)),
+        "public": false,
+        ContentQuery: {
+          FacetBuilders: {},
+          SortClauses: {},
+          Query: {
+            FullTextCriterion: "".concat(value, "*"),
+            ContentTypeIdentifierCriterion: creatorInput.dataset.contentTypeIdentifiers.split(',')
+          },
+          limit: 50,
+          offset: 0
+        }
+      }
+    });
+    var request = new Request('/api/ibexa/v2/views', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/vnd.ibexa.api.View+json; version=1.1',
+        'Content-Type': 'application/vnd.ibexa.api.ViewInput+json; version=1.1',
+        'X-Siteaccess': siteaccess,
+        'X-CSRF-Token': token
+      },
+      body: body,
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    });
+    fetch(request).then(ibexa.helpers.request.getJsonFromResponse).then(showUsersList)["catch"](function () {
+      return ibexa.helpers.notification.showErrorNotification(errorMessage);
+    });
+  };
+  var createUsersListItem = function createUsersListItem(user) {
+    var userNameHtmlEscaped = escapeHTML(user.TranslatedName);
+    var userNameHtmlAttributeEscaped = escapeHTMLAttribute(user.TranslatedName);
+    return "<li data-id=\"".concat(user._id, "\" data-name=\"").concat(userNameHtmlAttributeEscaped, "\" class=\"ibexa-trash-search-form__user-item\">").concat(userNameHtmlEscaped, "</li>");
+  };
+  var showUsersList = function showUsersList(data) {
+    var hits = data.View.Result.searchHits.searchHit;
+    var users = hits.reduce(function (total, hit) {
+      return total + createUsersListItem(hit.value.Content);
+    }, '');
+    var methodName = users ? 'addEventListener' : 'removeEventListener';
+    dangerouslySetInnerHTML(usersList, users);
+    usersList.classList.remove('ibexa-trash-search-form__user-list--hidden');
+    doc.querySelector('body')[methodName]('click', _handleClickOutsideUserList, false);
+  };
+  var handleTyping = function handleTyping(event) {
+    var value = event.target.value.trim();
+    global.clearTimeout(getUsersTimeout);
+    if (value.length > 2) {
+      getUsersTimeout = global.setTimeout(getUsersList.bind(null, value), 200);
+    } else {
+      usersList.classList.add('ibexa-trash-search-form__user-list--hidden');
+      doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
+    }
+  };
+  var handleCreatorInputChange = function handleCreatorInputChange(event) {
+    if (event.target.value !== '') {
+      return;
+    }
+    searchCreatorInput.value = '';
+    creatorInput.removeAttribute('readonly');
+    usersList.classList.add('ibexa-trash-search-form__user-list--hidden');
+    doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
+  };
+  var handleSelectUser = function handleSelectUser(event) {
+    searchCreatorInput.value = event.target.dataset.id;
+    usersList.classList.add('ibexa-trash-search-form__user-list--hidden');
+    creatorInput.value = event.target.dataset.name;
+    creatorInput.setAttribute('readonly', true);
+    doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
+    formSearch.submit();
+  };
+  var sortTrashItems = function sortTrashItems(event) {
+    var target = event.target;
+    var _target$dataset = target.dataset,
+      field = _target$dataset.field,
+      direction = _target$dataset.direction;
+    sortField.value = field;
+    target.dataset.direction = direction === 'ASC' ? 'DESC' : 'ASC';
+    sortDirection.setAttribute('value', direction === 'DESC' ? 1 : 0);
+    formSearch.submit();
+  };
+  var toggleDatesSelectVisibility = function toggleDatesSelectVisibility(event) {
+    var datesRangeNode = doc.querySelector(event.target.dataset.targetSelector);
+    if (event.target.value !== 'custom_range') {
+      trashedDateTimeRange.toggleHidden(true);
+      trashedDateTimeRange.clearDates();
+      doc.querySelector(datesRangeNode.dataset.periodSelector).value = event.target.value;
+      formSearch.submit();
+      return;
+    }
+    trashedDateTimeRange.toggleHidden(false);
+  };
+  var handleAutoSubmitNodes = function handleAutoSubmitNodes(event) {
+    event.preventDefault();
+    if (event.target.value !== 'custom_range') {
+      formSearch.submit();
+    }
+  };
+  var setSortedClass = function setSortedClass() {
+    doc.querySelectorAll('.ibexa-table__sort-column').forEach(function (node) {
+      node.classList.remove(CLASS_SORTED_ASC, CLASS_SORTED_DESC);
+    });
+    if (sortedActiveField) {
+      var sortedFieldNode = doc.querySelector(".ibexa-table__sort-column--".concat(sortedActiveField));
+      if (!sortedFieldNode) {
+        return;
+      }
+      if (parseInt(sortedActiveDirection, 10) === 1) {
+        sortedFieldNode.classList.add(CLASS_SORTED_ASC);
+      } else {
+        sortedFieldNode.classList.add(CLASS_SORTED_DESC);
+      }
+    }
+  };
+  setSortedClass();
+  trashedDateTimeRangeNode.addEventListener('ibexa:date-time-range-single:change', function (event) {
+    var dates = event.detail.dates;
+    if (dates.length === 2 || dates.length === 0) {
+      formSearch.submit();
+    }
+  }, false);
+  autoSendNodes.forEach(function (node) {
+    return node.addEventListener('change', handleAutoSubmitNodes, false);
+  });
+  sortableColumns.forEach(function (column) {
+    return column.addEventListener('click', sortTrashItems, false);
+  });
+  trashedTypeInput.addEventListener('change', toggleDatesSelectVisibility, false);
+  creatorInput.addEventListener('input', handleTyping, false);
+  creatorInput.addEventListener('input', handleCreatorInputChange, false);
+  usersList.addEventListener('click', handleSelectUser, false);
+  updateTrashForm(trashRestoreCheckboxes);
+  enableButtons();
+  trashRestoreCheckboxes.forEach(function (checkbox) {
+    return checkbox.addEventListener('change', handleCheckboxChange, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator, window.flatpickr);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.list.js"));
+/******/ }
+]);

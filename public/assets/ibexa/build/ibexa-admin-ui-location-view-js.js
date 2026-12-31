@@ -1,2 +1,7166 @@
-/*! For license information please see ibexa-admin-ui-location-view-js.js.LICENSE.txt */
-(self.webpackChunk=self.webpackChunk||[]).push([[342,365,864,1211,1707,2577,6220,7026,8595,9118,9795],{7028(t,e){var n,i,o,r;function s(t){return s="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},s(t)}r=function(t){"use strict";function e(t){for(var e,n,i=1,o=arguments.length;i<o;i++)for(e in n=arguments[i])t[e]=n[e];return t}var n=Object.create||function(t){return i.prototype=t,new i};function i(){}function o(t,e){var n,i=Array.prototype.slice;return t.bind?t.bind.apply(t,i.call(arguments,1)):(n=i.call(arguments,2),function(){return t.apply(e,n.length?n.concat(i.call(arguments)):arguments)})}var r=0;function a(t){return"_leaflet_id"in t||(t._leaflet_id=++r),t._leaflet_id}function l(t,e,n){var i,o,r=function(){i=!1,o&&(s.apply(n,o),o=!1)},s=function(){i?o=arguments:(t.apply(n,arguments),setTimeout(r,e),i=!0)};return s}function u(t,e,n){var i=e[1],o=i-(e=e[0]);return t===i&&n?t:((t-e)%o+o)%o+e}function c(){return!1}function h(t,e){return!1===e?t:(e=Math.pow(10,void 0===e?6:e),Math.round(t*e)/e)}function d(t){return t.trim?t.trim():t.replace(/^\s+|\s+$/g,"")}function p(t){return d(t).split(/\s+/)}function f(t,e){for(var i in Object.prototype.hasOwnProperty.call(t,"options")||(t.options=t.options?n(t.options):{}),e)t.options[i]=e[i];return t.options}function _(t,e,n){var i,o=[];for(i in t)o.push(encodeURIComponent(n?i.toUpperCase():i)+"="+encodeURIComponent(t[i]));return(e&&-1!==e.indexOf("?")?"&":"?")+o.join("&")}var m=/\{ *([\w_ -]+) *\}/g;function v(t,e){return t.replace(m,function(t,n){if(void 0===(n=e[n]))throw new Error("No value provided for variable "+t);return"function"==typeof n?n(e):n})}var y=Array.isArray||function(t){return"[object Array]"===Object.prototype.toString.call(t)};function g(t,e){for(var n=0;n<t.length;n++)if(t[n]===e)return n;return-1}var b="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";function w(t){return window["webkit"+t]||window["moz"+t]||window["ms"+t]}var x=0;function S(t){var e=+new Date,n=Math.max(0,16-(e-x));return x=e+n,window.setTimeout(t,n)}var P=window.requestAnimationFrame||w("RequestAnimationFrame")||S,E=window.cancelAnimationFrame||w("CancelAnimationFrame")||w("CancelRequestAnimationFrame")||function(t){window.clearTimeout(t)};function T(t,e,n){if(!n||P!==S)return P.call(window,o(t,e));t.call(e)}function k(t){t&&E.call(window,t)}var O={__proto__:null,extend:e,create:n,bind:o,get lastId(){return r},stamp:a,throttle:l,wrapNum:u,falseFn:c,formatNum:h,trim:d,splitWords:p,setOptions:f,getParamString:_,template:v,isArray:y,indexOf:g,emptyImageUrl:b,requestFn:P,cancelFn:E,requestAnimFrame:T,cancelAnimFrame:k};function C(){}C.extend=function(t){function i(){f(this),this.initialize&&this.initialize.apply(this,arguments),this.callInitHooks()}var o,r=i.__super__=this.prototype,s=n(r);for(o in(s.constructor=i).prototype=s,this)Object.prototype.hasOwnProperty.call(this,o)&&"prototype"!==o&&"__super__"!==o&&(i[o]=this[o]);if(t.statics&&e(i,t.statics),t.includes){var a=t.includes;if("undefined"!=typeof L&&L&&L.Mixin){a=y(a)?a:[a];for(var l=0;l<a.length;l++)a[l]===L.Mixin.Events&&console.warn("Deprecated include of L.Mixin.Events: this property will be removed in future releases, please inherit from L.Evented instead.",(new Error).stack)}e.apply(null,[s].concat(t.includes))}return e(s,t),delete s.statics,delete s.includes,s.options&&(s.options=r.options?n(r.options):{},e(s.options,t.options)),s._initHooks=[],s.callInitHooks=function(){if(!this._initHooksCalled){r.callInitHooks&&r.callInitHooks.call(this),this._initHooksCalled=!0;for(var t=0,e=s._initHooks.length;t<e;t++)s._initHooks[t].call(this)}},i},C.include=function(t){var n=this.prototype.options;return e(this.prototype,t),t.options&&(this.prototype.options=n,this.mergeOptions(t.options)),this},C.mergeOptions=function(t){return e(this.prototype.options,t),this},C.addInitHook=function(t){var e=Array.prototype.slice.call(arguments,1),n="function"==typeof t?t:function(){this[t].apply(this,e)};return this.prototype._initHooks=this.prototype._initHooks||[],this.prototype._initHooks.push(n),this};var M={on:function(t,e,n){if("object"==s(t))for(var i in t)this._on(i,t[i],e);else for(var o=0,r=(t=p(t)).length;o<r;o++)this._on(t[o],e,n);return this},off:function(t,e,n){if(arguments.length)if("object"==s(t))for(var i in t)this._off(i,t[i],e);else{t=p(t);for(var o=1===arguments.length,r=0,a=t.length;r<a;r++)o?this._off(t[r]):this._off(t[r],e,n)}else delete this._events;return this},_on:function(t,e,n,i){"function"!=typeof e?console.warn("wrong listener type: "+s(e)):!1===this._listens(t,e,n)&&(e={fn:e,ctx:n=n===this?void 0:n},i&&(e.once=!0),this._events=this._events||{},this._events[t]=this._events[t]||[],this._events[t].push(e))},_off:function(t,e,n){var i,o,r;if(this._events&&(i=this._events[t]))if(1===arguments.length){if(this._firingCount)for(o=0,r=i.length;o<r;o++)i[o].fn=c;delete this._events[t]}else"function"!=typeof e?console.warn("wrong listener type: "+s(e)):!1!==(e=this._listens(t,e,n))&&(n=i[e],this._firingCount&&(n.fn=c,this._events[t]=i=i.slice()),i.splice(e,1))},fire:function(t,n,i){if(this.listens(t,i)){var o=e({},n,{type:t,target:this,sourceTarget:n&&n.sourceTarget||this});if(this._events){var r=this._events[t];if(r){this._firingCount=this._firingCount+1||1;for(var s=0,a=r.length;s<a;s++){var l=r[s],u=l.fn;l.once&&this.off(t,u,l.ctx),u.call(l.ctx||this,o)}this._firingCount--}}i&&this._propagateEvent(o)}return this},listens:function(t,e,n,i){"string"!=typeof t&&console.warn('"string" type argument expected');var o=e,r=("function"!=typeof e&&(i=!!e,n=o=void 0),this._events&&this._events[t]);if(r&&r.length&&!1!==this._listens(t,o,n))return!0;if(i)for(var s in this._eventParents)if(this._eventParents[s].listens(t,e,n,i))return!0;return!1},_listens:function(t,e,n){if(this._events){var i=this._events[t]||[];if(!e)return!!i.length;n===this&&(n=void 0);for(var o=0,r=i.length;o<r;o++)if(i[o].fn===e&&i[o].ctx===n)return o}return!1},once:function(t,e,n){if("object"==s(t))for(var i in t)this._on(i,t[i],e,!0);else for(var o=0,r=(t=p(t)).length;o<r;o++)this._on(t[o],e,n,!0);return this},addEventParent:function(t){return this._eventParents=this._eventParents||{},this._eventParents[a(t)]=t,this},removeEventParent:function(t){return this._eventParents&&delete this._eventParents[a(t)],this},_propagateEvent:function(t){for(var n in this._eventParents)this._eventParents[n].fire(t.type,e({layer:t.target,propagatedFrom:t.target},t),!0)}},A=(M.addEventListener=M.on,M.removeEventListener=M.clearAllEventListeners=M.off,M.addOneTimeEventListener=M.once,M.fireEvent=M.fire,M.hasEventListeners=M.listens,C.extend(M));function I(t,e,n){this.x=n?Math.round(t):t,this.y=n?Math.round(e):e}var z=Math.trunc||function(t){return 0<t?Math.floor(t):Math.ceil(t)};function Z(t,e,n){return t instanceof I?t:y(t)?new I(t[0],t[1]):null==t?t:"object"==s(t)&&"x"in t&&"y"in t?new I(t.x,t.y):new I(t,e,n)}function B(t,e){if(t)for(var n=e?[t,e]:t,i=0,o=n.length;i<o;i++)this.extend(n[i])}function j(t,e){return!t||t instanceof B?t:new B(t,e)}function D(t,e){if(t)for(var n=e?[t,e]:t,i=0,o=n.length;i<o;i++)this.extend(n[i])}function q(t,e){return t instanceof D?t:new D(t,e)}function R(t,e,n){if(isNaN(t)||isNaN(e))throw new Error("Invalid LatLng object: ("+t+", "+e+")");this.lat=+t,this.lng=+e,void 0!==n&&(this.alt=+n)}function N(t,e,n){return t instanceof R?t:y(t)&&"object"!=s(t[0])?3===t.length?new R(t[0],t[1],t[2]):2===t.length?new R(t[0],t[1]):null:null==t?t:"object"==s(t)&&"lat"in t?new R(t.lat,"lng"in t?t.lng:t.lon,t.alt):void 0===e?null:new R(t,e,n)}I.prototype={clone:function(){return new I(this.x,this.y)},add:function(t){return this.clone()._add(Z(t))},_add:function(t){return this.x+=t.x,this.y+=t.y,this},subtract:function(t){return this.clone()._subtract(Z(t))},_subtract:function(t){return this.x-=t.x,this.y-=t.y,this},divideBy:function(t){return this.clone()._divideBy(t)},_divideBy:function(t){return this.x/=t,this.y/=t,this},multiplyBy:function(t){return this.clone()._multiplyBy(t)},_multiplyBy:function(t){return this.x*=t,this.y*=t,this},scaleBy:function(t){return new I(this.x*t.x,this.y*t.y)},unscaleBy:function(t){return new I(this.x/t.x,this.y/t.y)},round:function(){return this.clone()._round()},_round:function(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this},floor:function(){return this.clone()._floor()},_floor:function(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this},ceil:function(){return this.clone()._ceil()},_ceil:function(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this},trunc:function(){return this.clone()._trunc()},_trunc:function(){return this.x=z(this.x),this.y=z(this.y),this},distanceTo:function(t){var e=(t=Z(t)).x-this.x;return t=t.y-this.y,Math.sqrt(e*e+t*t)},equals:function(t){return(t=Z(t)).x===this.x&&t.y===this.y},contains:function(t){return t=Z(t),Math.abs(t.x)<=Math.abs(this.x)&&Math.abs(t.y)<=Math.abs(this.y)},toString:function(){return"Point("+h(this.x)+", "+h(this.y)+")"}},B.prototype={extend:function(t){var e,n;if(t){if(t instanceof I||"number"==typeof t[0]||"x"in t)e=n=Z(t);else if(e=(t=j(t)).min,n=t.max,!e||!n)return this;this.min||this.max?(this.min.x=Math.min(e.x,this.min.x),this.max.x=Math.max(n.x,this.max.x),this.min.y=Math.min(e.y,this.min.y),this.max.y=Math.max(n.y,this.max.y)):(this.min=e.clone(),this.max=n.clone())}return this},getCenter:function(t){return Z((this.min.x+this.max.x)/2,(this.min.y+this.max.y)/2,t)},getBottomLeft:function(){return Z(this.min.x,this.max.y)},getTopRight:function(){return Z(this.max.x,this.min.y)},getTopLeft:function(){return this.min},getBottomRight:function(){return this.max},getSize:function(){return this.max.subtract(this.min)},contains:function(t){var e,n;return(t=("number"==typeof t[0]||t instanceof I?Z:j)(t))instanceof B?(e=t.min,n=t.max):e=n=t,e.x>=this.min.x&&n.x<=this.max.x&&e.y>=this.min.y&&n.y<=this.max.y},intersects:function(t){t=j(t);var e=this.min,n=this.max,i=t.min,o=(t=t.max).x>=e.x&&i.x<=n.x;return t=t.y>=e.y&&i.y<=n.y,o&&t},overlaps:function(t){t=j(t);var e=this.min,n=this.max,i=t.min,o=(t=t.max).x>e.x&&i.x<n.x;return t=t.y>e.y&&i.y<n.y,o&&t},isValid:function(){return!(!this.min||!this.max)},pad:function(t){var e=this.min,n=this.max,i=Math.abs(e.x-n.x)*t;return t=Math.abs(e.y-n.y)*t,j(Z(e.x-i,e.y-t),Z(n.x+i,n.y+t))},equals:function(t){return!!t&&(t=j(t),this.min.equals(t.getTopLeft())&&this.max.equals(t.getBottomRight()))}},D.prototype={extend:function(t){var e,n,i=this._southWest,o=this._northEast;if(t instanceof R)n=e=t;else{if(!(t instanceof D))return t?this.extend(N(t)||q(t)):this;if(e=t._southWest,n=t._northEast,!e||!n)return this}return i||o?(i.lat=Math.min(e.lat,i.lat),i.lng=Math.min(e.lng,i.lng),o.lat=Math.max(n.lat,o.lat),o.lng=Math.max(n.lng,o.lng)):(this._southWest=new R(e.lat,e.lng),this._northEast=new R(n.lat,n.lng)),this},pad:function(t){var e=this._southWest,n=this._northEast,i=Math.abs(e.lat-n.lat)*t;return t=Math.abs(e.lng-n.lng)*t,new D(new R(e.lat-i,e.lng-t),new R(n.lat+i,n.lng+t))},getCenter:function(){return new R((this._southWest.lat+this._northEast.lat)/2,(this._southWest.lng+this._northEast.lng)/2)},getSouthWest:function(){return this._southWest},getNorthEast:function(){return this._northEast},getNorthWest:function(){return new R(this.getNorth(),this.getWest())},getSouthEast:function(){return new R(this.getSouth(),this.getEast())},getWest:function(){return this._southWest.lng},getSouth:function(){return this._southWest.lat},getEast:function(){return this._northEast.lng},getNorth:function(){return this._northEast.lat},contains:function(t){t=("number"==typeof t[0]||t instanceof R||"lat"in t?N:q)(t);var e,n,i=this._southWest,o=this._northEast;return t instanceof D?(e=t.getSouthWest(),n=t.getNorthEast()):e=n=t,e.lat>=i.lat&&n.lat<=o.lat&&e.lng>=i.lng&&n.lng<=o.lng},intersects:function(t){t=q(t);var e=this._southWest,n=this._northEast,i=t.getSouthWest(),o=(t=t.getNorthEast()).lat>=e.lat&&i.lat<=n.lat;return t=t.lng>=e.lng&&i.lng<=n.lng,o&&t},overlaps:function(t){t=q(t);var e=this._southWest,n=this._northEast,i=t.getSouthWest(),o=(t=t.getNorthEast()).lat>e.lat&&i.lat<n.lat;return t=t.lng>e.lng&&i.lng<n.lng,o&&t},toBBoxString:function(){return[this.getWest(),this.getSouth(),this.getEast(),this.getNorth()].join(",")},equals:function(t,e){return!!t&&(t=q(t),this._southWest.equals(t.getSouthWest(),e)&&this._northEast.equals(t.getNorthEast(),e))},isValid:function(){return!(!this._southWest||!this._northEast)}};var F={latLngToPoint:function(t,e){return t=this.projection.project(t),e=this.scale(e),this.transformation._transform(t,e)},pointToLatLng:function(t,e){return e=this.scale(e),t=this.transformation.untransform(t,e),this.projection.unproject(t)},project:function(t){return this.projection.project(t)},unproject:function(t){return this.projection.unproject(t)},scale:function(t){return 256*Math.pow(2,t)},zoom:function(t){return Math.log(t/256)/Math.LN2},getProjectedBounds:function(t){var e;return this.infinite?null:(e=this.projection.bounds,t=this.scale(t),new B(this.transformation.transform(e.min,t),this.transformation.transform(e.max,t)))},infinite:!(R.prototype={equals:function(t,e){return!!t&&(t=N(t),Math.max(Math.abs(this.lat-t.lat),Math.abs(this.lng-t.lng))<=(void 0===e?1e-9:e))},toString:function(t){return"LatLng("+h(this.lat,t)+", "+h(this.lng,t)+")"},distanceTo:function(t){return H.distance(this,N(t))},wrap:function(){return H.wrapLatLng(this)},toBounds:function(t){var e=(t=180*t/40075017)/Math.cos(Math.PI/180*this.lat);return q([this.lat-t,this.lng-e],[this.lat+t,this.lng+e])},clone:function(){return new R(this.lat,this.lng,this.alt)}}),wrapLatLng:function(t){var e=this.wrapLng?u(t.lng,this.wrapLng,!0):t.lng;return new R(this.wrapLat?u(t.lat,this.wrapLat,!0):t.lat,e,t.alt)},wrapLatLngBounds:function(t){var e=t.getCenter(),n=this.wrapLatLng(e),i=e.lat-n.lat;return e=e.lng-n.lng,0==i&&0==e?t:(n=t.getSouthWest(),t=t.getNorthEast(),new D(new R(n.lat-i,n.lng-e),new R(t.lat-i,t.lng-e)))}},H=e({},F,{wrapLng:[-180,180],R:6371e3,distance:function(t,e){var n=Math.PI/180,i=t.lat*n,o=e.lat*n,r=Math.sin((e.lat-t.lat)*n/2);return e=Math.sin((e.lng-t.lng)*n/2),t=r*r+Math.cos(i)*Math.cos(o)*e*e,n=2*Math.atan2(Math.sqrt(t),Math.sqrt(1-t)),this.R*n}}),W={R:W=6378137,MAX_LATITUDE:85.0511287798,project:function(t){var e=Math.PI/180,n=this.MAX_LATITUDE;return n=Math.max(Math.min(n,t.lat),-n),n=Math.sin(n*e),new I(this.R*t.lng*e,this.R*Math.log((1+n)/(1-n))/2)},unproject:function(t){var e=180/Math.PI;return new R((2*Math.atan(Math.exp(t.y/this.R))-Math.PI/2)*e,t.x*e/this.R)},bounds:new B([-(W*=Math.PI),-W],[W,W])};function U(t,e,n,i){y(t)?(this._a=t[0],this._b=t[1],this._c=t[2],this._d=t[3]):(this._a=t,this._b=e,this._c=n,this._d=i)}function V(t,e,n,i){return new U(t,e,n,i)}U.prototype={transform:function(t,e){return this._transform(t.clone(),e)},_transform:function(t,e){return t.x=(e=e||1)*(this._a*t.x+this._b),t.y=e*(this._c*t.y+this._d),t},untransform:function(t,e){return new I((t.x/(e=e||1)-this._b)/this._a,(t.y/e-this._d)/this._c)}};var G=e({},H,{code:"EPSG:3857",projection:W,transformation:V(G=.5/(Math.PI*W.R),.5,-G,.5)}),K=e({},G,{code:"EPSG:900913"});function Y(t){return document.createElementNS("http://www.w3.org/2000/svg",t)}function J(t,e){for(var n,i,o,r,s="",a=0,l=t.length;a<l;a++){for(n=0,i=(o=t[a]).length;n<i;n++)s+=(n?"L":"M")+(r=o[n]).x+" "+r.y;s+=e?Ot.svg?"z":"x":""}return s||"M0 0"}var X=document.documentElement.style,$="ActiveXObject"in window,Q=$&&!document.addEventListener,tt="msLaunchUri"in navigator&&!("documentMode"in document),et=kt("webkit"),nt=kt("android"),it=kt("android 2")||kt("android 3"),ot=parseInt(/WebKit\/([0-9]+)|$/.exec(navigator.userAgent)[1],10),rt=(ot=nt&&kt("Google")&&ot<537&&!("AudioNode"in window),!!window.opera),st=!tt&&kt("chrome"),at=kt("gecko")&&!et&&!rt&&!$,lt=!st&&kt("safari"),ut=kt("phantom"),ct="OTransition"in X,ht=0===navigator.platform.indexOf("Win"),dt=$&&"transition"in X,pt="WebKitCSSMatrix"in window&&"m11"in new window.WebKitCSSMatrix&&!it,ft=(X="MozPerspective"in X,!window.L_DISABLE_3D&&(dt||pt||X)&&!ct&&!ut),_t=(Kn="undefined"!=typeof orientation||kt("mobile"))&&et,mt=Kn&&pt,vt=!window.PointerEvent&&window.MSPointerEvent,yt=!(!window.PointerEvent&&!vt),gt="ontouchstart"in window||!!window.TouchEvent,bt=!window.L_NO_TOUCH&&(gt||yt),wt=Kn&&rt,xt=Kn&&at,St=1<(window.devicePixelRatio||window.screen.deviceXDPI/window.screen.logicalXDPI),Lt=function(){var t=!1;try{var e=Object.defineProperty({},"passive",{get:function(){t=!0}});window.addEventListener("testPassiveEventSupport",c,e),window.removeEventListener("testPassiveEventSupport",c,e)}catch(t){}return t}(),Pt=!!document.createElement("canvas").getContext,Et=!(!document.createElementNS||!Y("svg").createSVGRect),Tt=!!Et&&((Tt=document.createElement("div")).innerHTML="<svg/>","http://www.w3.org/2000/svg"===(Tt.firstChild&&Tt.firstChild.namespaceURI));function kt(t){return 0<=navigator.userAgent.toLowerCase().indexOf(t)}var Ot={ie:$,ielt9:Q,edge:tt,webkit:et,android:nt,android23:it,androidStock:ot,opera:rt,chrome:st,gecko:at,safari:lt,phantom:ut,opera12:ct,win:ht,ie3d:dt,webkit3d:pt,gecko3d:X,any3d:ft,mobile:Kn,mobileWebkit:_t,mobileWebkit3d:mt,msPointer:vt,pointer:yt,touch:bt,touchNative:gt,mobileOpera:wt,mobileGecko:xt,retina:St,passiveEvents:Lt,canvas:Pt,svg:Et,vml:!Et&&function(){try{var t=document.createElement("div"),e=(t.innerHTML='<v:shape adj="1"/>',t.firstChild);return e.style.behavior="url(#default#VML)",e&&"object"==s(e.adj)}catch(t){return!1}}(),inlineSvg:Tt,mac:0===navigator.platform.indexOf("Mac"),linux:0===navigator.platform.indexOf("Linux")},Ct=Ot.msPointer?"MSPointerDown":"pointerdown",Mt=Ot.msPointer?"MSPointerMove":"pointermove",At=Ot.msPointer?"MSPointerUp":"pointerup",It=Ot.msPointer?"MSPointerCancel":"pointercancel",zt={touchstart:Ct,touchmove:Mt,touchend:At,touchcancel:It},Zt={touchstart:function(t,e){e.MSPOINTER_TYPE_TOUCH&&e.pointerType===e.MSPOINTER_TYPE_TOUCH&&Ce(e),Nt(t,e)},touchmove:Nt,touchend:Nt,touchcancel:Nt},Bt={},jt=!1;function Dt(t){Bt[t.pointerId]=t}function qt(t){Bt[t.pointerId]&&(Bt[t.pointerId]=t)}function Rt(t){delete Bt[t.pointerId]}function Nt(t,e){if(e.pointerType!==(e.MSPOINTER_TYPE_MOUSE||"mouse")){for(var n in e.touches=[],Bt)e.touches.push(Bt[n]);e.changedTouches=[e],t(e)}}var Ft,Ht,Wt,Ut,Vt,Gt,Kt=ce(["transform","webkitTransform","OTransform","MozTransform","msTransform"]),Yt=ce(["webkitTransition","transition","OTransition","MozTransition","msTransition"]),Jt="webkitTransition"===Yt||"OTransition"===Yt?Yt+"End":"transitionend";function Xt(t){return"string"==typeof t?document.getElementById(t):t}function $t(t,e){var n=t.style[e]||t.currentStyle&&t.currentStyle[e];return"auto"===(n=n&&"auto"!==n||!document.defaultView?n:(t=document.defaultView.getComputedStyle(t,null))?t[e]:null)?null:n}function Qt(t,e,n){return(t=document.createElement(t)).className=e||"",n&&n.appendChild(t),t}function te(t){var e=t.parentNode;e&&e.removeChild(t)}function ee(t){for(;t.firstChild;)t.removeChild(t.firstChild)}function ne(t){var e=t.parentNode;e&&e.lastChild!==t&&e.appendChild(t)}function ie(t){var e=t.parentNode;e&&e.firstChild!==t&&e.insertBefore(t,e.firstChild)}function oe(t,e){return void 0!==t.classList?t.classList.contains(e):0<(t=le(t)).length&&new RegExp("(^|\\s)"+e+"(\\s|$)").test(t)}function re(t,e){var n;if(void 0!==t.classList)for(var i=p(e),o=0,r=i.length;o<r;o++)t.classList.add(i[o]);else oe(t,e)||ae(t,((n=le(t))?n+" ":"")+e)}function se(t,e){void 0!==t.classList?t.classList.remove(e):ae(t,d((" "+le(t)+" ").replace(" "+e+" "," ")))}function ae(t,e){void 0===t.className.baseVal?t.className=e:t.className.baseVal=e}function le(t){return void 0===(t=t.correspondingElement?t.correspondingElement:t).className.baseVal?t.className:t.className.baseVal}function ue(t,e){if("opacity"in t.style)t.style.opacity=e;else if("filter"in t.style){var n=!1,i="DXImageTransform.Microsoft.Alpha";try{n=t.filters.item(i)}catch(t){if(1===e)return}e=Math.round(100*e),n?(n.Enabled=100!==e,n.Opacity=e):t.style.filter+=" progid:"+i+"(opacity="+e+")"}}function ce(t){for(var e=document.documentElement.style,n=0;n<t.length;n++)if(t[n]in e)return t[n];return!1}function he(t,e,n){e=e||new I(0,0),t.style[Kt]=(Ot.ie3d?"translate("+e.x+"px,"+e.y+"px)":"translate3d("+e.x+"px,"+e.y+"px,0)")+(n?" scale("+n+")":"")}function de(t,e){t._leaflet_pos=e,Ot.any3d?he(t,e):(t.style.left=e.x+"px",t.style.top=e.y+"px")}function pe(t){return t._leaflet_pos||new I(0,0)}function fe(){be(window,"dragstart",Ce)}function _e(){xe(window,"dragstart",Ce)}function me(t){for(;-1===t.tabIndex;)t=t.parentNode;t.style&&(ve(),Gt=(Vt=t).style.outlineStyle,t.style.outlineStyle="none",be(window,"keydown",ve))}function ve(){Vt&&(Vt.style.outlineStyle=Gt,Gt=Vt=void 0,xe(window,"keydown",ve))}function ye(t){for(;!((t=t.parentNode).offsetWidth&&t.offsetHeight||t===document.body););return t}function ge(t){var e=t.getBoundingClientRect();return{x:e.width/t.offsetWidth||1,y:e.height/t.offsetHeight||1,boundingClientRect:e}}function be(t,e,n,i){if(e&&"object"==s(e))for(var o in e)Pe(t,o,e[o],n);else for(var r=0,a=(e=p(e)).length;r<a;r++)Pe(t,e[r],n,i);return this}Ut="onselectstart"in document?(Wt=function(){be(window,"selectstart",Ce)},function(){xe(window,"selectstart",Ce)}):(Ht=ce(["userSelect","WebkitUserSelect","OUserSelect","MozUserSelect","msUserSelect"]),Wt=function(){var t;Ht&&(t=document.documentElement.style,Ft=t[Ht],t[Ht]="none")},function(){Ht&&(document.documentElement.style[Ht]=Ft,Ft=void 0)}),$={__proto__:null,TRANSFORM:Kt,TRANSITION:Yt,TRANSITION_END:Jt,get:Xt,getStyle:$t,create:Qt,remove:te,empty:ee,toFront:ne,toBack:ie,hasClass:oe,addClass:re,removeClass:se,setClass:ae,getClass:le,setOpacity:ue,testProp:ce,setTransform:he,setPosition:de,getPosition:pe,get disableTextSelection(){return Wt},get enableTextSelection(){return Ut},disableImageDrag:fe,enableImageDrag:_e,preventOutline:me,restoreOutline:ve,getSizedParentNode:ye,getScale:ge};var we="_leaflet_events";function xe(t,e,n,i){if(1===arguments.length)Se(t),delete t[we];else if(e&&"object"==s(e))for(var o in e)Ee(t,o,e[o],n);else if(e=p(e),2===arguments.length)Se(t,function(t){return-1!==g(e,t)});else for(var r=0,a=e.length;r<a;r++)Ee(t,e[r],n,i);return this}function Se(t,e){for(var n in t[we]){var i=n.split(/\d/)[0];e&&!e(i)||Ee(t,i,null,null,n)}}var Le={mouseenter:"mouseover",mouseleave:"mouseout",wheel:!("onwheel"in window)&&"mousewheel"};function Pe(t,e,n,i){var o,r,s=e+a(n)+(i?"_"+a(i):"");t[we]&&t[we][s]||(r=o=function(e){return n.call(i||t,e||window.event)},!Ot.touchNative&&Ot.pointer&&0===e.indexOf("touch")?o=function(t,e,n){return"touchstart"!==e||jt||(document.addEventListener(Ct,Dt,!0),document.addEventListener(Mt,qt,!0),document.addEventListener(At,Rt,!0),document.addEventListener(It,Rt,!0),jt=!0),Zt[e]?(n=Zt[e].bind(this,n),t.addEventListener(zt[e],n,!1),n):(console.warn("wrong event specified:",e),c)}(t,e,o):Ot.touch&&"dblclick"===e?o=function(t,e){t.addEventListener("dblclick",e);var n,i=0;function o(t){var o;1!==t.detail?n=t.detail:"mouse"===t.pointerType||t.sourceCapabilities&&!t.sourceCapabilities.firesTouchEvents||(o=Ae(t)).some(function(t){return t instanceof HTMLLabelElement&&t.attributes.for})&&!o.some(function(t){return t instanceof HTMLInputElement||t instanceof HTMLSelectElement})||((o=Date.now())-i<=200?2===++n&&e(function(t){var e,n,i={};for(n in t)e=t[n],i[n]=e&&e.bind?e.bind(t):e;return(t=i).type="dblclick",i.detail=2,i.isTrusted=!1,i._simulated=!0,i}(t)):n=1,i=o)}return t.addEventListener("click",o),{dblclick:e,simDblclick:o}}(t,o):"addEventListener"in t?"touchstart"===e||"touchmove"===e||"wheel"===e||"mousewheel"===e?t.addEventListener(Le[e]||e,o,!!Ot.passiveEvents&&{passive:!1}):"mouseenter"===e||"mouseleave"===e?t.addEventListener(Le[e],o=function(e){e=e||window.event,Be(t,e)&&r(e)},!1):t.addEventListener(e,r,!1):t.attachEvent("on"+e,o),t[we]=t[we]||{},t[we][s]=o)}function Ee(t,e,n,i,o){var r,s;o=o||e+a(n)+(i?"_"+a(i):""),(n=t[we]&&t[we][o])&&(!Ot.touchNative&&Ot.pointer&&0===e.indexOf("touch")?(i=t,s=n,zt[r=e]?i.removeEventListener(zt[r],s,!1):console.warn("wrong event specified:",r)):Ot.touch&&"dblclick"===e?(i=n,(s=t).removeEventListener("dblclick",i.dblclick),s.removeEventListener("click",i.simDblclick)):"removeEventListener"in t?t.removeEventListener(Le[e]||e,n,!1):t.detachEvent("on"+e,n),t[we][o]=null)}function Te(t){return t.stopPropagation?t.stopPropagation():t.originalEvent?t.originalEvent._stopped=!0:t.cancelBubble=!0,this}function ke(t){return Pe(t,"wheel",Te),this}function Oe(t){return be(t,"mousedown touchstart dblclick contextmenu",Te),t._leaflet_disable_click=!0,this}function Ce(t){return t.preventDefault?t.preventDefault():t.returnValue=!1,this}function Me(t){return Ce(t),Te(t),this}function Ae(t){if(t.composedPath)return t.composedPath();for(var e=[],n=t.target;n;)e.push(n),n=n.parentNode;return e}function Ie(t,e){var n,i;return e?(i=(n=ge(e)).boundingClientRect,new I((t.clientX-i.left)/n.x-e.clientLeft,(t.clientY-i.top)/n.y-e.clientTop)):new I(t.clientX,t.clientY)}var ze=Ot.linux&&Ot.chrome?window.devicePixelRatio:Ot.mac?3*window.devicePixelRatio:0<window.devicePixelRatio?2*window.devicePixelRatio:1;function Ze(t){return Ot.edge?t.wheelDeltaY/2:t.deltaY&&0===t.deltaMode?-t.deltaY/ze:t.deltaY&&1===t.deltaMode?20*-t.deltaY:t.deltaY&&2===t.deltaMode?60*-t.deltaY:t.deltaX||t.deltaZ?0:t.wheelDelta?(t.wheelDeltaY||t.wheelDelta)/2:t.detail&&Math.abs(t.detail)<32765?20*-t.detail:t.detail?t.detail/-32765*60:0}function Be(t,e){var n=e.relatedTarget;if(!n)return!0;try{for(;n&&n!==t;)n=n.parentNode}catch(t){return!1}return n!==t}Q={__proto__:null,on:be,off:xe,stopPropagation:Te,disableScrollPropagation:ke,disableClickPropagation:Oe,preventDefault:Ce,stop:Me,getPropagationPath:Ae,getMousePosition:Ie,getWheelDelta:Ze,isExternalTarget:Be,addListener:be,removeListener:xe};var je=A.extend({run:function(t,e,n,i){this.stop(),this._el=t,this._inProgress=!0,this._duration=n||.25,this._easeOutPower=1/Math.max(i||.5,.2),this._startPos=pe(t),this._offset=e.subtract(this._startPos),this._startTime=+new Date,this.fire("start"),this._animate()},stop:function(){this._inProgress&&(this._step(!0),this._complete())},_animate:function(){this._animId=T(this._animate,this),this._step()},_step:function(t){var e=+new Date-this._startTime,n=1e3*this._duration;e<n?this._runFrame(this._easeOut(e/n),t):(this._runFrame(1),this._complete())},_runFrame:function(t,e){t=this._startPos.add(this._offset.multiplyBy(t)),e&&t._round(),de(this._el,t),this.fire("step")},_complete:function(){k(this._animId),this._inProgress=!1,this.fire("end")},_easeOut:function(t){return 1-Math.pow(1-t,this._easeOutPower)}}),De=A.extend({options:{crs:G,center:void 0,zoom:void 0,minZoom:void 0,maxZoom:void 0,layers:[],maxBounds:void 0,renderer:void 0,zoomAnimation:!0,zoomAnimationThreshold:4,fadeAnimation:!0,markerZoomAnimation:!0,transform3DLimit:8388608,zoomSnap:1,zoomDelta:1,trackResize:!0},initialize:function(t,e){e=f(this,e),this._handlers=[],this._layers={},this._zoomBoundLayers={},this._sizeChanged=!0,this._initContainer(t),this._initLayout(),this._onResize=o(this._onResize,this),this._initEvents(),e.maxBounds&&this.setMaxBounds(e.maxBounds),void 0!==e.zoom&&(this._zoom=this._limitZoom(e.zoom)),e.center&&void 0!==e.zoom&&this.setView(N(e.center),e.zoom,{reset:!0}),this.callInitHooks(),this._zoomAnimated=Yt&&Ot.any3d&&!Ot.mobileOpera&&this.options.zoomAnimation,this._zoomAnimated&&(this._createAnimProxy(),be(this._proxy,Jt,this._catchTransitionEnd,this)),this._addLayers(this.options.layers)},setView:function(t,n,i){return n=void 0===n?this._zoom:this._limitZoom(n),t=this._limitCenter(N(t),n,this.options.maxBounds),i=i||{},this._stop(),this._loaded&&!i.reset&&!0!==i&&(void 0!==i.animate&&(i.zoom=e({animate:i.animate},i.zoom),i.pan=e({animate:i.animate,duration:i.duration},i.pan)),this._zoom!==n?this._tryAnimatedZoom&&this._tryAnimatedZoom(t,n,i.zoom):this._tryAnimatedPan(t,i.pan))?(clearTimeout(this._sizeTimer),this):(this._resetView(t,n,i.pan&&i.pan.noMoveStart),this)},setZoom:function(t,e){return this._loaded?this.setView(this.getCenter(),t,{zoom:e}):(this._zoom=t,this)},zoomIn:function(t,e){return t=t||(Ot.any3d?this.options.zoomDelta:1),this.setZoom(this._zoom+t,e)},zoomOut:function(t,e){return t=t||(Ot.any3d?this.options.zoomDelta:1),this.setZoom(this._zoom-t,e)},setZoomAround:function(t,e,n){var i=this.getZoomScale(e),o=this.getSize().divideBy(2);return t=(t instanceof I?t:this.latLngToContainerPoint(t)).subtract(o).multiplyBy(1-1/i),i=this.containerPointToLatLng(o.add(t)),this.setView(i,e,{zoom:n})},_getBoundsCenterZoom:function(t,e){e=e||{},t=t.getBounds?t.getBounds():q(t);var n=Z(e.paddingTopLeft||e.padding||[0,0]),i=Z(e.paddingBottomRight||e.padding||[0,0]),o=this.getBoundsZoom(t,!1,n.add(i));return(o="number"==typeof e.maxZoom?Math.min(e.maxZoom,o):o)===1/0?{center:t.getCenter(),zoom:o}:(e=i.subtract(n).divideBy(2),i=this.project(t.getSouthWest(),o),n=this.project(t.getNorthEast(),o),{center:this.unproject(i.add(n).divideBy(2).add(e),o),zoom:o})},fitBounds:function(t,e){if((t=q(t)).isValid())return t=this._getBoundsCenterZoom(t,e),this.setView(t.center,t.zoom,e);throw new Error("Bounds are not valid.")},fitWorld:function(t){return this.fitBounds([[-90,-180],[90,180]],t)},panTo:function(t,e){return this.setView(t,this._zoom,{pan:e})},panBy:function(t,e){var n;return e=e||{},(t=Z(t).round()).x||t.y?(!0===e.animate||this.getSize().contains(t)?(this._panAnim||(this._panAnim=new je,this._panAnim.on({step:this._onPanTransitionStep,end:this._onPanTransitionEnd},this)),e.noMoveStart||this.fire("movestart"),!1!==e.animate?(re(this._mapPane,"leaflet-pan-anim"),n=this._getMapPanePos().subtract(t).round(),this._panAnim.run(this._mapPane,n,e.duration||.25,e.easeLinearity)):(this._rawPanBy(t),this.fire("move").fire("moveend"))):this._resetView(this.unproject(this.project(this.getCenter()).add(t)),this.getZoom()),this):this.fire("moveend")},flyTo:function(t,e,n){if(!1===(n=n||{}).animate||!Ot.any3d)return this.setView(t,e,n);this._stop();var i=this.project(this.getCenter()),o=this.project(t),r=this.getSize(),s=this._zoom,a=(t=N(t),e=void 0===e?s:e,Math.max(r.x,r.y)),l=a*this.getZoomScale(s,e),u=o.distanceTo(i)||1,c=1.42,h=c*c;function d(t){return t=(l*l-a*a+(t?-1:1)*h*h*u*u)/(2*(t?l:a)*h*u),(t=Math.sqrt(t*t+1)-t)<1e-9?-18:Math.log(t)}function p(t){return(Math.exp(t)-Math.exp(-t))/2}function f(t){return(Math.exp(t)+Math.exp(-t))/2}var _=d(0),m=Date.now(),v=(d(1)-_)/c,y=n.duration?1e3*n.duration:1e3*v*.8;return this._moveStart(!0,n.noMoveStart),function n(){var r=(Date.now()-m)/y,l=(1-Math.pow(1-r,1.5))*v;r<=1?(this._flyToFrame=T(n,this),this._move(this.unproject(i.add(o.subtract(i).multiplyBy(function(t){return a*(f(_)*(p(t=_+c*t)/f(t))-p(_))/h}(l)/u)),s),this.getScaleZoom(a/(r=l,a*(f(_)/f(_+c*r))),s),{flyTo:!0})):this._move(t,e)._moveEnd(!0)}.call(this),this},flyToBounds:function(t,e){return t=this._getBoundsCenterZoom(t,e),this.flyTo(t.center,t.zoom,e)},setMaxBounds:function(t){return t=q(t),this.listens("moveend",this._panInsideMaxBounds)&&this.off("moveend",this._panInsideMaxBounds),t.isValid()?(this.options.maxBounds=t,this._loaded&&this._panInsideMaxBounds(),this.on("moveend",this._panInsideMaxBounds)):(this.options.maxBounds=null,this)},setMinZoom:function(t){var e=this.options.minZoom;return this.options.minZoom=t,this._loaded&&e!==t&&(this.fire("zoomlevelschange"),this.getZoom()<this.options.minZoom)?this.setZoom(t):this},setMaxZoom:function(t){var e=this.options.maxZoom;return this.options.maxZoom=t,this._loaded&&e!==t&&(this.fire("zoomlevelschange"),this.getZoom()>this.options.maxZoom)?this.setZoom(t):this},panInsideBounds:function(t,e){this._enforcingBounds=!0;var n=this.getCenter();return t=this._limitCenter(n,this._zoom,q(t)),n.equals(t)||this.panTo(t,e),this._enforcingBounds=!1,this},panInside:function(t,e){var n=Z((e=e||{}).paddingTopLeft||e.padding||[0,0]),i=Z(e.paddingBottomRight||e.padding||[0,0]),o=this.project(this.getCenter()),r=(t=this.project(t),(n=j([(r=this.getPixelBounds()).min.add(n),r.max.subtract(i)])).getSize());return n.contains(t)||(this._enforcingBounds=!0,i=t.subtract(n.getCenter()),n=n.extend(t).getSize().subtract(r),o.x+=i.x<0?-n.x:n.x,o.y+=i.y<0?-n.y:n.y,this.panTo(this.unproject(o),e),this._enforcingBounds=!1),this},invalidateSize:function(t){if(!this._loaded)return this;t=e({animate:!1,pan:!0},!0===t?{animate:!0}:t);var n=this.getSize(),i=(this._sizeChanged=!0,this._lastCenter=null,this.getSize()),r=n.divideBy(2).round(),s=i.divideBy(2).round();return(r=r.subtract(s)).x||r.y?(t.animate&&t.pan?this.panBy(r):(t.pan&&this._rawPanBy(r),this.fire("move"),t.debounceMoveend?(clearTimeout(this._sizeTimer),this._sizeTimer=setTimeout(o(this.fire,this,"moveend"),200)):this.fire("moveend")),this.fire("resize",{oldSize:n,newSize:i})):this},stop:function(){return this.setZoom(this._limitZoom(this._zoom)),this.options.zoomSnap||this.fire("viewreset"),this._stop()},locate:function(t){var n,i;return t=this._locateOptions=e({timeout:1e4,watch:!1},t),"geolocation"in navigator?(n=o(this._handleGeolocationResponse,this),i=o(this._handleGeolocationError,this),t.watch?this._locationWatchId=navigator.geolocation.watchPosition(n,i,t):navigator.geolocation.getCurrentPosition(n,i,t)):this._handleGeolocationError({code:0,message:"Geolocation not supported."}),this},stopLocate:function(){return navigator.geolocation&&navigator.geolocation.clearWatch&&navigator.geolocation.clearWatch(this._locationWatchId),this._locateOptions&&(this._locateOptions.setView=!1),this},_handleGeolocationError:function(t){var e;this._container._leaflet_id&&(e=t.code,t=t.message||(1===e?"permission denied":2===e?"position unavailable":"timeout"),this._locateOptions.setView&&!this._loaded&&this.fitWorld(),this.fire("locationerror",{code:e,message:"Geolocation error: "+t+"."}))},_handleGeolocationResponse:function(t){if(this._container._leaflet_id){var e,n,i=new R(t.coords.latitude,t.coords.longitude),o=i.toBounds(2*t.coords.accuracy),r=this._locateOptions,s=(r.setView&&(e=this.getBoundsZoom(o),this.setView(i,r.maxZoom?Math.min(e,r.maxZoom):e)),{latlng:i,bounds:o,timestamp:t.timestamp});for(n in t.coords)"number"==typeof t.coords[n]&&(s[n]=t.coords[n]);this.fire("locationfound",s)}},addHandler:function(t,e){return e&&(e=this[t]=new e(this),this._handlers.push(e),this.options[t]&&e.enable()),this},remove:function(){if(this._initEvents(!0),this.options.maxBounds&&this.off("moveend",this._panInsideMaxBounds),this._containerId!==this._container._leaflet_id)throw new Error("Map container is being reused by another instance");try{delete this._container._leaflet_id,delete this._containerId}catch(t){this._container._leaflet_id=void 0,this._containerId=void 0}for(var t in void 0!==this._locationWatchId&&this.stopLocate(),this._stop(),te(this._mapPane),this._clearControlPos&&this._clearControlPos(),this._resizeRequest&&(k(this._resizeRequest),this._resizeRequest=null),this._clearHandlers(),this._loaded&&this.fire("unload"),this._layers)this._layers[t].remove();for(t in this._panes)te(this._panes[t]);return this._layers=[],this._panes=[],delete this._mapPane,delete this._renderer,this},createPane:function(t,e){return e=Qt("div","leaflet-pane"+(t?" leaflet-"+t.replace("Pane","")+"-pane":""),e||this._mapPane),t&&(this._panes[t]=e),e},getCenter:function(){return this._checkIfLoaded(),this._lastCenter&&!this._moved()?this._lastCenter.clone():this.layerPointToLatLng(this._getCenterLayerPoint())},getZoom:function(){return this._zoom},getBounds:function(){var t=this.getPixelBounds();return new D(this.unproject(t.getBottomLeft()),this.unproject(t.getTopRight()))},getMinZoom:function(){return void 0===this.options.minZoom?this._layersMinZoom||0:this.options.minZoom},getMaxZoom:function(){return void 0===this.options.maxZoom?void 0===this._layersMaxZoom?1/0:this._layersMaxZoom:this.options.maxZoom},getBoundsZoom:function(t,e,n){t=q(t),n=Z(n||[0,0]);var i=this.getZoom()||0,o=this.getMinZoom(),r=this.getMaxZoom(),s=t.getNorthWest(),a=(t=t.getSouthEast(),n=this.getSize().subtract(n),t=j(this.project(t,i),this.project(s,i)).getSize(),s=Ot.any3d?this.options.zoomSnap:1,n.x/t.x);return n=n.y/t.y,t=e?Math.max(a,n):Math.min(a,n),i=this.getScaleZoom(t,i),s&&(i=Math.round(i/(s/100))*(s/100),i=e?Math.ceil(i/s)*s:Math.floor(i/s)*s),Math.max(o,Math.min(r,i))},getSize:function(){return this._size&&!this._sizeChanged||(this._size=new I(this._container.clientWidth||0,this._container.clientHeight||0),this._sizeChanged=!1),this._size.clone()},getPixelBounds:function(t,e){return new B(t=this._getTopLeftPoint(t,e),t.add(this.getSize()))},getPixelOrigin:function(){return this._checkIfLoaded(),this._pixelOrigin},getPixelWorldBounds:function(t){return this.options.crs.getProjectedBounds(void 0===t?this.getZoom():t)},getPane:function(t){return"string"==typeof t?this._panes[t]:t},getPanes:function(){return this._panes},getContainer:function(){return this._container},getZoomScale:function(t,e){var n=this.options.crs;return e=void 0===e?this._zoom:e,n.scale(t)/n.scale(e)},getScaleZoom:function(t,e){var n=this.options.crs;return e=void 0===e?this._zoom:e,t=n.zoom(t*n.scale(e)),isNaN(t)?1/0:t},project:function(t,e){return e=void 0===e?this._zoom:e,this.options.crs.latLngToPoint(N(t),e)},unproject:function(t,e){return e=void 0===e?this._zoom:e,this.options.crs.pointToLatLng(Z(t),e)},layerPointToLatLng:function(t){return t=Z(t).add(this.getPixelOrigin()),this.unproject(t)},latLngToLayerPoint:function(t){return this.project(N(t))._round()._subtract(this.getPixelOrigin())},wrapLatLng:function(t){return this.options.crs.wrapLatLng(N(t))},wrapLatLngBounds:function(t){return this.options.crs.wrapLatLngBounds(q(t))},distance:function(t,e){return this.options.crs.distance(N(t),N(e))},containerPointToLayerPoint:function(t){return Z(t).subtract(this._getMapPanePos())},layerPointToContainerPoint:function(t){return Z(t).add(this._getMapPanePos())},containerPointToLatLng:function(t){return t=this.containerPointToLayerPoint(Z(t)),this.layerPointToLatLng(t)},latLngToContainerPoint:function(t){return this.layerPointToContainerPoint(this.latLngToLayerPoint(N(t)))},mouseEventToContainerPoint:function(t){return Ie(t,this._container)},mouseEventToLayerPoint:function(t){return this.containerPointToLayerPoint(this.mouseEventToContainerPoint(t))},mouseEventToLatLng:function(t){return this.layerPointToLatLng(this.mouseEventToLayerPoint(t))},_initContainer:function(t){if(!(t=this._container=Xt(t)))throw new Error("Map container not found.");if(t._leaflet_id)throw new Error("Map container is already initialized.");be(t,"scroll",this._onScroll,this),this._containerId=a(t)},_initLayout:function(){var t=this._container,e=(this._fadeAnimated=this.options.fadeAnimation&&Ot.any3d,re(t,"leaflet-container"+(Ot.touch?" leaflet-touch":"")+(Ot.retina?" leaflet-retina":"")+(Ot.ielt9?" leaflet-oldie":"")+(Ot.safari?" leaflet-safari":"")+(this._fadeAnimated?" leaflet-fade-anim":"")),$t(t,"position"));"absolute"!==e&&"relative"!==e&&"fixed"!==e&&"sticky"!==e&&(t.style.position="relative"),this._initPanes(),this._initControlPos&&this._initControlPos()},_initPanes:function(){var t=this._panes={};this._paneRenderers={},this._mapPane=this.createPane("mapPane",this._container),de(this._mapPane,new I(0,0)),this.createPane("tilePane"),this.createPane("overlayPane"),this.createPane("shadowPane"),this.createPane("markerPane"),this.createPane("tooltipPane"),this.createPane("popupPane"),this.options.markerZoomAnimation||(re(t.markerPane,"leaflet-zoom-hide"),re(t.shadowPane,"leaflet-zoom-hide"))},_resetView:function(t,e,n){de(this._mapPane,new I(0,0));var i=!this._loaded,o=(this._loaded=!0,e=this._limitZoom(e),this.fire("viewprereset"),this._zoom!==e);this._moveStart(o,n)._move(t,e)._moveEnd(o),this.fire("viewreset"),i&&this.fire("load")},_moveStart:function(t,e){return t&&this.fire("zoomstart"),e||this.fire("movestart"),this},_move:function(t,e,n,i){void 0===e&&(e=this._zoom);var o=this._zoom!==e;return this._zoom=e,this._lastCenter=t,this._pixelOrigin=this._getNewPixelOrigin(t),i?n&&n.pinch&&this.fire("zoom",n):((o||n&&n.pinch)&&this.fire("zoom",n),this.fire("move",n)),this},_moveEnd:function(t){return t&&this.fire("zoomend"),this.fire("moveend")},_stop:function(){return k(this._flyToFrame),this._panAnim&&this._panAnim.stop(),this},_rawPanBy:function(t){de(this._mapPane,this._getMapPanePos().subtract(t))},_getZoomSpan:function(){return this.getMaxZoom()-this.getMinZoom()},_panInsideMaxBounds:function(){this._enforcingBounds||this.panInsideBounds(this.options.maxBounds)},_checkIfLoaded:function(){if(!this._loaded)throw new Error("Set map center and zoom first.")},_initEvents:function(t){this._targets={};var e=t?xe:be;e((this._targets[a(this._container)]=this)._container,"click dblclick mousedown mouseup mouseover mouseout mousemove contextmenu keypress keydown keyup",this._handleDOMEvent,this),this.options.trackResize&&e(window,"resize",this._onResize,this),Ot.any3d&&this.options.transform3DLimit&&(t?this.off:this.on).call(this,"moveend",this._onMoveEnd)},_onResize:function(){k(this._resizeRequest),this._resizeRequest=T(function(){this.invalidateSize({debounceMoveend:!0})},this)},_onScroll:function(){this._container.scrollTop=0,this._container.scrollLeft=0},_onMoveEnd:function(){var t=this._getMapPanePos();Math.max(Math.abs(t.x),Math.abs(t.y))>=this.options.transform3DLimit&&this._resetView(this.getCenter(),this.getZoom())},_findEventTargets:function(t,e){for(var n,i=[],o="mouseout"===e||"mouseover"===e,r=t.target||t.srcElement,s=!1;r;){if((n=this._targets[a(r)])&&("click"===e||"preclick"===e)&&this._draggableMoved(n)){s=!0;break}if(n&&n.listens(e,!0)){if(o&&!Be(r,t))break;if(i.push(n),o)break}if(r===this._container)break;r=r.parentNode}return i.length||s||o||!this.listens(e,!0)?i:[this]},_isClickDisabled:function(t){for(;t&&t!==this._container;){if(t._leaflet_disable_click)return!0;t=t.parentNode}},_handleDOMEvent:function(t){var e,n=t.target||t.srcElement;!this._loaded||n._leaflet_disable_events||"click"===t.type&&this._isClickDisabled(n)||("mousedown"===(e=t.type)&&me(n),this._fireDOMEvent(t,e))},_mouseEvents:["click","dblclick","mouseover","mouseout","contextmenu"],_fireDOMEvent:function(t,n,i){"click"===t.type&&((l=e({},t)).type="preclick",this._fireDOMEvent(l,l.type,i));var o=this._findEventTargets(t,n);if(i){for(var r=[],s=0;s<i.length;s++)i[s].listens(n,!0)&&r.push(i[s]);o=r.concat(o)}if(o.length){"contextmenu"===n&&Ce(t);var a,l=o[0],u={originalEvent:t};for("keypress"!==t.type&&"keydown"!==t.type&&"keyup"!==t.type&&(a=l.getLatLng&&(!l._radius||l._radius<=10),u.containerPoint=a?this.latLngToContainerPoint(l.getLatLng()):this.mouseEventToContainerPoint(t),u.layerPoint=this.containerPointToLayerPoint(u.containerPoint),u.latlng=a?l.getLatLng():this.layerPointToLatLng(u.layerPoint)),s=0;s<o.length;s++)if(o[s].fire(n,u,!0),u.originalEvent._stopped||!1===o[s].options.bubblingMouseEvents&&-1!==g(this._mouseEvents,n))return}},_draggableMoved:function(t){return(t=t.dragging&&t.dragging.enabled()?t:this).dragging&&t.dragging.moved()||this.boxZoom&&this.boxZoom.moved()},_clearHandlers:function(){for(var t=0,e=this._handlers.length;t<e;t++)this._handlers[t].disable()},whenReady:function(t,e){return this._loaded?t.call(e||this,{target:this}):this.on("load",t,e),this},_getMapPanePos:function(){return pe(this._mapPane)||new I(0,0)},_moved:function(){var t=this._getMapPanePos();return t&&!t.equals([0,0])},_getTopLeftPoint:function(t,e){return(t&&void 0!==e?this._getNewPixelOrigin(t,e):this.getPixelOrigin()).subtract(this._getMapPanePos())},_getNewPixelOrigin:function(t,e){var n=this.getSize()._divideBy(2);return this.project(t,e)._subtract(n)._add(this._getMapPanePos())._round()},_latLngToNewLayerPoint:function(t,e,n){return n=this._getNewPixelOrigin(n,e),this.project(t,e)._subtract(n)},_latLngBoundsToNewLayerBounds:function(t,e,n){return n=this._getNewPixelOrigin(n,e),j([this.project(t.getSouthWest(),e)._subtract(n),this.project(t.getNorthWest(),e)._subtract(n),this.project(t.getSouthEast(),e)._subtract(n),this.project(t.getNorthEast(),e)._subtract(n)])},_getCenterLayerPoint:function(){return this.containerPointToLayerPoint(this.getSize()._divideBy(2))},_getCenterOffset:function(t){return this.latLngToLayerPoint(t).subtract(this._getCenterLayerPoint())},_limitCenter:function(t,e,n){var i,o;return!n||(i=this.project(t,e),o=this.getSize().divideBy(2),o=new B(i.subtract(o),i.add(o)),o=this._getBoundsOffset(o,n,e),Math.abs(o.x)<=1&&Math.abs(o.y)<=1)?t:this.unproject(i.add(o),e)},_limitOffset:function(t,e){var n;return e?(n=new B((n=this.getPixelBounds()).min.add(t),n.max.add(t)),t.add(this._getBoundsOffset(n,e))):t},_getBoundsOffset:function(t,e,n){return n=(e=j(this.project(e.getNorthEast(),n),this.project(e.getSouthWest(),n))).min.subtract(t.min),e=e.max.subtract(t.max),new I(this._rebound(n.x,-e.x),this._rebound(n.y,-e.y))},_rebound:function(t,e){return 0<t+e?Math.round(t-e)/2:Math.max(0,Math.ceil(t))-Math.max(0,Math.floor(e))},_limitZoom:function(t){var e=this.getMinZoom(),n=this.getMaxZoom(),i=Ot.any3d?this.options.zoomSnap:1;return i&&(t=Math.round(t/i)*i),Math.max(e,Math.min(n,t))},_onPanTransitionStep:function(){this.fire("move")},_onPanTransitionEnd:function(){se(this._mapPane,"leaflet-pan-anim"),this.fire("moveend")},_tryAnimatedPan:function(t,e){return t=this._getCenterOffset(t)._trunc(),!(!0!==(e&&e.animate)&&!this.getSize().contains(t)||(this.panBy(t,e),0))},_createAnimProxy:function(){var t=this._proxy=Qt("div","leaflet-proxy leaflet-zoom-animated");this._panes.mapPane.appendChild(t),this.on("zoomanim",function(t){var e=Kt,n=this._proxy.style[e];he(this._proxy,this.project(t.center,t.zoom),this.getZoomScale(t.zoom,1)),n===this._proxy.style[e]&&this._animatingZoom&&this._onZoomTransitionEnd()},this),this.on("load moveend",this._animMoveEnd,this),this._on("unload",this._destroyAnimProxy,this)},_destroyAnimProxy:function(){te(this._proxy),this.off("load moveend",this._animMoveEnd,this),delete this._proxy},_animMoveEnd:function(){var t=this.getCenter(),e=this.getZoom();he(this._proxy,this.project(t,e),this.getZoomScale(e,1))},_catchTransitionEnd:function(t){this._animatingZoom&&0<=t.propertyName.indexOf("transform")&&this._onZoomTransitionEnd()},_nothingToAnimate:function(){return!this._container.getElementsByClassName("leaflet-zoom-animated").length},_tryAnimatedZoom:function(t,e,n){if(!this._animatingZoom){if(n=n||{},!this._zoomAnimated||!1===n.animate||this._nothingToAnimate()||Math.abs(e-this._zoom)>this.options.zoomAnimationThreshold)return!1;var i=this.getZoomScale(e);if(i=this._getCenterOffset(t)._divideBy(1-1/i),!0!==n.animate&&!this.getSize().contains(i))return!1;T(function(){this._moveStart(!0,n.noMoveStart||!1)._animateZoom(t,e,!0)},this)}return!0},_animateZoom:function(t,e,n,i){this._mapPane&&(n&&(this._animatingZoom=!0,this._animateToCenter=t,this._animateToZoom=e,re(this._mapPane,"leaflet-zoom-anim")),this.fire("zoomanim",{center:t,zoom:e,noUpdate:i}),this._tempFireZoomEvent||(this._tempFireZoomEvent=this._zoom!==this._animateToZoom),this._move(this._animateToCenter,this._animateToZoom,void 0,!0),setTimeout(o(this._onZoomTransitionEnd,this),250))},_onZoomTransitionEnd:function(){this._animatingZoom&&(this._mapPane&&se(this._mapPane,"leaflet-zoom-anim"),this._animatingZoom=!1,this._move(this._animateToCenter,this._animateToZoom,void 0,!0),this._tempFireZoomEvent&&this.fire("zoom"),delete this._tempFireZoomEvent,this.fire("move"),this._moveEnd(!0))}});function qe(t){return new Ne(t)}var Re,Ne=C.extend({options:{position:"topright"},initialize:function(t){f(this,t)},getPosition:function(){return this.options.position},setPosition:function(t){var e=this._map;return e&&e.removeControl(this),this.options.position=t,e&&e.addControl(this),this},getContainer:function(){return this._container},addTo:function(t){this.remove(),this._map=t;var e=this._container=this.onAdd(t),n=this.getPosition();return t=t._controlCorners[n],re(e,"leaflet-control"),-1!==n.indexOf("bottom")?t.insertBefore(e,t.firstChild):t.appendChild(e),this._map.on("unload",this.remove,this),this},remove:function(){return this._map&&(te(this._container),this.onRemove&&this.onRemove(this._map),this._map.off("unload",this.remove,this),this._map=null),this},_refocusOnMap:function(t){this._map&&t&&0<t.screenX&&0<t.screenY&&this._map.getContainer().focus()}}),Fe=(De.include({addControl:function(t){return t.addTo(this),this},removeControl:function(t){return t.remove(),this},_initControlPos:function(){var t=this._controlCorners={},e="leaflet-",n=this._controlContainer=Qt("div",e+"control-container",this._container);function i(i,o){t[i+o]=Qt("div",e+i+" "+e+o,n)}i("top","left"),i("top","right"),i("bottom","left"),i("bottom","right")},_clearControlPos:function(){for(var t in this._controlCorners)te(this._controlCorners[t]);te(this._controlContainer),delete this._controlCorners,delete this._controlContainer}}),Ne.extend({options:{collapsed:!0,position:"topright",autoZIndex:!0,hideSingleBase:!1,sortLayers:!1,sortFunction:function(t,e,n,i){return n<i?-1:i<n?1:0}},initialize:function(t,e,n){for(var i in f(this,n),this._layerControlInputs=[],this._layers=[],this._lastZIndex=0,this._handlingClick=!1,this._preventClick=!1,t)this._addLayer(t[i],i);for(i in e)this._addLayer(e[i],i,!0)},onAdd:function(t){this._initLayout(),this._update(),(this._map=t).on("zoomend",this._checkDisabledLayers,this);for(var e=0;e<this._layers.length;e++)this._layers[e].layer.on("add remove",this._onLayerChange,this);return this._container},addTo:function(t){return Ne.prototype.addTo.call(this,t),this._expandIfNotCollapsed()},onRemove:function(){this._map.off("zoomend",this._checkDisabledLayers,this);for(var t=0;t<this._layers.length;t++)this._layers[t].layer.off("add remove",this._onLayerChange,this)},addBaseLayer:function(t,e){return this._addLayer(t,e),this._map?this._update():this},addOverlay:function(t,e){return this._addLayer(t,e,!0),this._map?this._update():this},removeLayer:function(t){return t.off("add remove",this._onLayerChange,this),(t=this._getLayer(a(t)))&&this._layers.splice(this._layers.indexOf(t),1),this._map?this._update():this},expand:function(){re(this._container,"leaflet-control-layers-expanded"),this._section.style.height=null;var t=this._map.getSize().y-(this._container.offsetTop+50);return t<this._section.clientHeight?(re(this._section,"leaflet-control-layers-scrollbar"),this._section.style.height=t+"px"):se(this._section,"leaflet-control-layers-scrollbar"),this._checkDisabledLayers(),this},collapse:function(){return se(this._container,"leaflet-control-layers-expanded"),this},_initLayout:function(){var t="leaflet-control-layers",e=this._container=Qt("div",t),n=this.options.collapsed,i=(e.setAttribute("aria-haspopup",!0),Oe(e),ke(e),this._section=Qt("section",t+"-list")),o=(n&&(this._map.on("click",this.collapse,this),be(e,{mouseenter:this._expandSafely,mouseleave:this.collapse},this)),this._layersLink=Qt("a",t+"-toggle",e));o.href="#",o.title="Layers",o.setAttribute("role","button"),be(o,{keydown:function(t){13===t.keyCode&&this._expandSafely()},click:function(t){Ce(t),this._expandSafely()}},this),n||this.expand(),this._baseLayersList=Qt("div",t+"-base",i),this._separator=Qt("div",t+"-separator",i),this._overlaysList=Qt("div",t+"-overlays",i),e.appendChild(i)},_getLayer:function(t){for(var e=0;e<this._layers.length;e++)if(this._layers[e]&&a(this._layers[e].layer)===t)return this._layers[e]},_addLayer:function(t,e,n){this._map&&t.on("add remove",this._onLayerChange,this),this._layers.push({layer:t,name:e,overlay:n}),this.options.sortLayers&&this._layers.sort(o(function(t,e){return this.options.sortFunction(t.layer,e.layer,t.name,e.name)},this)),this.options.autoZIndex&&t.setZIndex&&(this._lastZIndex++,t.setZIndex(this._lastZIndex)),this._expandIfNotCollapsed()},_update:function(){if(this._container){ee(this._baseLayersList),ee(this._overlaysList),this._layerControlInputs=[];for(var t,e,n,i=0,o=0;o<this._layers.length;o++)n=this._layers[o],this._addItem(n),e=e||n.overlay,t=t||!n.overlay,i+=n.overlay?0:1;this.options.hideSingleBase&&(this._baseLayersList.style.display=(t=t&&1<i)?"":"none"),this._separator.style.display=e&&t?"":"none"}return this},_onLayerChange:function(t){this._handlingClick||this._update();var e=this._getLayer(a(t.target));(t=e.overlay?"add"===t.type?"overlayadd":"overlayremove":"add"===t.type?"baselayerchange":null)&&this._map.fire(t,e)},_createRadioElement:function(t,e){return t='<input type="radio" class="leaflet-control-layers-selector" name="'+t+'"'+(e?' checked="checked"':"")+"/>",(e=document.createElement("div")).innerHTML=t,e.firstChild},_addItem:function(t){var e,n=document.createElement("label"),i=this._map.hasLayer(t.layer),o=((t.overlay?((e=document.createElement("input")).type="checkbox",e.className="leaflet-control-layers-selector",e.defaultChecked=i):e=this._createRadioElement("leaflet-base-layers_"+a(this),i),this._layerControlInputs.push(e),e.layerId=a(t.layer),be(e,"click",this._onInputClick,this),i=document.createElement("span")).innerHTML=" "+t.name,document.createElement("span"));return n.appendChild(o),o.appendChild(e),o.appendChild(i),(t.overlay?this._overlaysList:this._baseLayersList).appendChild(n),this._checkDisabledLayers(),n},_onInputClick:function(){if(!this._preventClick){var t,e,n=this._layerControlInputs,i=[],o=[];this._handlingClick=!0;for(var r=n.length-1;0<=r;r--)t=n[r],e=this._getLayer(t.layerId).layer,t.checked?i.push(e):t.checked||o.push(e);for(r=0;r<o.length;r++)this._map.hasLayer(o[r])&&this._map.removeLayer(o[r]);for(r=0;r<i.length;r++)this._map.hasLayer(i[r])||this._map.addLayer(i[r]);this._handlingClick=!1,this._refocusOnMap()}},_checkDisabledLayers:function(){for(var t,e,n=this._layerControlInputs,i=this._map.getZoom(),o=n.length-1;0<=o;o--)t=n[o],e=this._getLayer(t.layerId).layer,t.disabled=void 0!==e.options.minZoom&&i<e.options.minZoom||void 0!==e.options.maxZoom&&i>e.options.maxZoom},_expandIfNotCollapsed:function(){return this._map&&!this.options.collapsed&&this.expand(),this},_expandSafely:function(){var t=this._section,e=(this._preventClick=!0,be(t,"click",Ce),this.expand(),this);setTimeout(function(){xe(t,"click",Ce),e._preventClick=!1})}})),He=Ne.extend({options:{position:"topleft",zoomInText:'<span aria-hidden="true">+</span>',zoomInTitle:"Zoom in",zoomOutText:'<span aria-hidden="true">&#x2212;</span>',zoomOutTitle:"Zoom out"},onAdd:function(t){var e="leaflet-control-zoom",n=Qt("div",e+" leaflet-bar"),i=this.options;return this._zoomInButton=this._createButton(i.zoomInText,i.zoomInTitle,e+"-in",n,this._zoomIn),this._zoomOutButton=this._createButton(i.zoomOutText,i.zoomOutTitle,e+"-out",n,this._zoomOut),this._updateDisabled(),t.on("zoomend zoomlevelschange",this._updateDisabled,this),n},onRemove:function(t){t.off("zoomend zoomlevelschange",this._updateDisabled,this)},disable:function(){return this._disabled=!0,this._updateDisabled(),this},enable:function(){return this._disabled=!1,this._updateDisabled(),this},_zoomIn:function(t){!this._disabled&&this._map._zoom<this._map.getMaxZoom()&&this._map.zoomIn(this._map.options.zoomDelta*(t.shiftKey?3:1))},_zoomOut:function(t){!this._disabled&&this._map._zoom>this._map.getMinZoom()&&this._map.zoomOut(this._map.options.zoomDelta*(t.shiftKey?3:1))},_createButton:function(t,e,n,i,o){return(n=Qt("a",n,i)).innerHTML=t,n.href="#",n.title=e,n.setAttribute("role","button"),n.setAttribute("aria-label",e),Oe(n),be(n,"click",Me),be(n,"click",o,this),be(n,"click",this._refocusOnMap,this),n},_updateDisabled:function(){var t=this._map,e="leaflet-disabled";se(this._zoomInButton,e),se(this._zoomOutButton,e),this._zoomInButton.setAttribute("aria-disabled","false"),this._zoomOutButton.setAttribute("aria-disabled","false"),!this._disabled&&t._zoom!==t.getMinZoom()||(re(this._zoomOutButton,e),this._zoomOutButton.setAttribute("aria-disabled","true")),!this._disabled&&t._zoom!==t.getMaxZoom()||(re(this._zoomInButton,e),this._zoomInButton.setAttribute("aria-disabled","true"))}}),We=(De.mergeOptions({zoomControl:!0}),De.addInitHook(function(){this.options.zoomControl&&(this.zoomControl=new He,this.addControl(this.zoomControl))}),Ne.extend({options:{position:"bottomleft",maxWidth:100,metric:!0,imperial:!0},onAdd:function(t){var e="leaflet-control-scale",n=Qt("div",e),i=this.options;return this._addScales(i,e+"-line",n),t.on(i.updateWhenIdle?"moveend":"move",this._update,this),t.whenReady(this._update,this),n},onRemove:function(t){t.off(this.options.updateWhenIdle?"moveend":"move",this._update,this)},_addScales:function(t,e,n){t.metric&&(this._mScale=Qt("div",e,n)),t.imperial&&(this._iScale=Qt("div",e,n))},_update:function(){var t=(e=this._map).getSize().y/2,e=e.distance(e.containerPointToLatLng([0,t]),e.containerPointToLatLng([this.options.maxWidth,t]));this._updateScales(e)},_updateScales:function(t){this.options.metric&&t&&this._updateMetric(t),this.options.imperial&&t&&this._updateImperial(t)},_updateMetric:function(t){var e=this._getRoundNum(t);this._updateScale(this._mScale,e<1e3?e+" m":e/1e3+" km",e/t)},_updateImperial:function(t){var e,n;5280<(t*=3.2808399)?(n=this._getRoundNum(e=t/5280),this._updateScale(this._iScale,n+" mi",n/e)):(n=this._getRoundNum(t),this._updateScale(this._iScale,n+" ft",n/t))},_updateScale:function(t,e,n){t.style.width=Math.round(this.options.maxWidth*n)+"px",t.innerHTML=e},_getRoundNum:function(t){var e=Math.pow(10,(Math.floor(t)+"").length-1);return e*(10<=(t/=e)?10:5<=t?5:3<=t?3:2<=t?2:1)}})),Ue=Ne.extend({options:{position:"bottomright",prefix:'<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">'+(Ot.inlineSvg?'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"/><path fill="#FFD500" d="M0 4h12v3H0z"/><path fill="#E0BC00" d="M0 7h12v1H0z"/></svg> ':"")+"Leaflet</a>"},initialize:function(t){f(this,t),this._attributions={}},onAdd:function(t){for(var e in(t.attributionControl=this)._container=Qt("div","leaflet-control-attribution"),Oe(this._container),t._layers)t._layers[e].getAttribution&&this.addAttribution(t._layers[e].getAttribution());return this._update(),t.on("layeradd",this._addAttribution,this),this._container},onRemove:function(t){t.off("layeradd",this._addAttribution,this)},_addAttribution:function(t){t.layer.getAttribution&&(this.addAttribution(t.layer.getAttribution()),t.layer.once("remove",function(){this.removeAttribution(t.layer.getAttribution())},this))},setPrefix:function(t){return this.options.prefix=t,this._update(),this},addAttribution:function(t){return t&&(this._attributions[t]||(this._attributions[t]=0),this._attributions[t]++,this._update()),this},removeAttribution:function(t){return t&&this._attributions[t]&&(this._attributions[t]--,this._update()),this},_update:function(){if(this._map){var t,e=[];for(t in this._attributions)this._attributions[t]&&e.push(t);var n=[];this.options.prefix&&n.push(this.options.prefix),e.length&&n.push(e.join(", ")),this._container.innerHTML=n.join(' <span aria-hidden="true">|</span> ')}}}),Ve=(De.mergeOptions({attributionControl:!0}),De.addInitHook(function(){this.options.attributionControl&&(new Ue).addTo(this)}),Ne.Layers=Fe,Ne.Zoom=He,Ne.Scale=We,Ne.Attribution=Ue,qe.layers=function(t,e,n){return new Fe(t,e,n)},qe.zoom=function(t){return new He(t)},qe.scale=function(t){return new We(t)},qe.attribution=function(t){return new Ue(t)},tt=C.extend({initialize:function(t){this._map=t},enable:function(){return this._enabled||(this._enabled=!0,this.addHooks()),this},disable:function(){return this._enabled&&(this._enabled=!1,this.removeHooks()),this},enabled:function(){return!!this._enabled}}),tt.addTo=function(t,e){return t.addHandler(e,this),this},et={Events:M},Ot.touch?"touchstart mousedown":"mousedown"),Ge=A.extend({options:{clickTolerance:3},initialize:function(t,e,n,i){f(this,i),this._element=t,this._dragStartTarget=e||t,this._preventOutline=n},enable:function(){this._enabled||(be(this._dragStartTarget,Ve,this._onDown,this),this._enabled=!0)},disable:function(){this._enabled&&(Ge._dragging===this&&this.finishDrag(!0),xe(this._dragStartTarget,Ve,this._onDown,this),this._enabled=!1,this._moved=!1)},_onDown:function(t){var e,n;this._enabled&&(this._moved=!1,oe(this._element,"leaflet-zoom-anim")||(t.touches&&1!==t.touches.length?Ge._dragging===this&&this.finishDrag():Ge._dragging||t.shiftKey||1!==t.which&&1!==t.button&&!t.touches||((Ge._dragging=this)._preventOutline&&me(this._element),fe(),Wt(),this._moving||(this.fire("down"),n=t.touches?t.touches[0]:t,e=ye(this._element),this._startPoint=new I(n.clientX,n.clientY),this._startPos=pe(this._element),this._parentScale=ge(e),n="mousedown"===t.type,be(document,n?"mousemove":"touchmove",this._onMove,this),be(document,n?"mouseup":"touchend touchcancel",this._onUp,this)))))},_onMove:function(t){var e;this._enabled&&(t.touches&&1<t.touches.length?this._moved=!0:!(e=new I((e=t.touches&&1===t.touches.length?t.touches[0]:t).clientX,e.clientY)._subtract(this._startPoint)).x&&!e.y||Math.abs(e.x)+Math.abs(e.y)<this.options.clickTolerance||(e.x/=this._parentScale.x,e.y/=this._parentScale.y,Ce(t),this._moved||(this.fire("dragstart"),this._moved=!0,re(document.body,"leaflet-dragging"),this._lastTarget=t.target||t.srcElement,window.SVGElementInstance&&this._lastTarget instanceof window.SVGElementInstance&&(this._lastTarget=this._lastTarget.correspondingUseElement),re(this._lastTarget,"leaflet-drag-target")),this._newPos=this._startPos.add(e),this._moving=!0,this._lastEvent=t,this._updatePosition()))},_updatePosition:function(){var t={originalEvent:this._lastEvent};this.fire("predrag",t),de(this._element,this._newPos),this.fire("drag",t)},_onUp:function(){this._enabled&&this.finishDrag()},finishDrag:function(t){se(document.body,"leaflet-dragging"),this._lastTarget&&(se(this._lastTarget,"leaflet-drag-target"),this._lastTarget=null),xe(document,"mousemove touchmove",this._onMove,this),xe(document,"mouseup touchend touchcancel",this._onUp,this),_e(),Ut();var e=this._moved&&this._moving;this._moving=!1,Ge._dragging=!1,e&&this.fire("dragend",{noInertia:t,distance:this._newPos.distanceTo(this._startPos)})}});function Ke(t,e,n){for(var i,o,r,s,a,l,u,c=[1,4,2,8],h=0,d=t.length;h<d;h++)t[h]._code=en(t[h],e);for(r=0;r<4;r++){for(l=c[r],i=[],h=0,o=(d=t.length)-1;h<d;o=h++)s=t[h],a=t[o],s._code&l?a._code&l||((u=tn(a,s,l,e,n))._code=en(u,e),i.push(u)):(a._code&l&&((u=tn(a,s,l,e,n))._code=en(u,e),i.push(u)),i.push(s));t=i}return t}function Ye(t,e){var n,i,o,r,s,a,l;if(!t||0===t.length)throw new Error("latlngs not passed");on(t)||(console.warn("latlngs are not flat! Only the first ring will be used"),t=t[0]);for(var u=N([0,0]),c=q(t),h=(c.getNorthWest().distanceTo(c.getSouthWest())*c.getNorthEast().distanceTo(c.getNorthWest())<1700&&(u=Je(t)),t.length),d=[],p=0;p<h;p++){var f=N(t[p]);d.push(e.project(N([f.lat-u.lat,f.lng-u.lng])))}for(p=s=a=l=0,n=h-1;p<h;n=p++)i=d[p],o=d[n],r=i.y*o.x-o.y*i.x,a+=(i.x+o.x)*r,l+=(i.y+o.y)*r,s+=3*r;return c=0===s?d[0]:[a/s,l/s],N([(c=e.unproject(Z(c))).lat+u.lat,c.lng+u.lng])}function Je(t){for(var e=0,n=0,i=0,o=0;o<t.length;o++){var r=N(t[o]);e+=r.lat,n+=r.lng,i++}return N([e/i,n/i])}function Xe(t,e){if(e&&t.length){var n=t=function(t,e){for(var n=[t[0]],i=1,o=0,r=t.length;i<r;i++)(function(t,e){var n=e.x-t.x;return n*n+(e=e.y-t.y)*e})(t[i],t[o])>e&&(n.push(t[i]),o=i);return o<r-1&&n.push(t[r-1]),n}(t,e*=e),i=n.length,o=new(("undefined"==typeof Uint8Array?"undefined":s(Uint8Array))!=void 0+""?Uint8Array:Array)(i);o[0]=o[i-1]=1,function t(e,n,i,o,r){var s,a,l,u=0;for(a=o+1;a<=r-1;a++)u<(l=nn(e[a],e[o],e[r],!0))&&(s=a,u=l);i<u&&(n[s]=1,t(e,n,i,o,s),t(e,n,i,s,r))}(n,o,e,0,i-1);var r,a=[];for(r=0;r<i;r++)o[r]&&a.push(n[r]);return a}return t.slice()}function $e(t,e,n){return Math.sqrt(nn(t,e,n,!0))}function Qe(t,e,n,i,o){var r,s,a,l=i?Re:en(t,n),u=en(e,n);for(Re=u;;){if(!(l|u))return[t,e];if(l&u)return!1;a=en(s=tn(t,e,r=l||u,n,o),n),r===l?(t=s,l=a):(e=s,u=a)}}function tn(t,e,n,i,o){var r,s,a=e.x-t.x,l=(e=e.y-t.y,i.min);return i=i.max,8&n?(r=t.x+a*(i.y-t.y)/e,s=i.y):4&n?(r=t.x+a*(l.y-t.y)/e,s=l.y):2&n?(r=i.x,s=t.y+e*(i.x-t.x)/a):1&n&&(r=l.x,s=t.y+e*(l.x-t.x)/a),new I(r,s,o)}function en(t,e){var n=0;return t.x<e.min.x?n|=1:t.x>e.max.x&&(n|=2),t.y<e.min.y?n|=4:t.y>e.max.y&&(n|=8),n}function nn(t,e,n,i){var o=e.x,r=(e=e.y,n.x-o),s=n.y-e,a=r*r+s*s;return 0<a&&(1<(a=((t.x-o)*r+(t.y-e)*s)/a)?(o=n.x,e=n.y):0<a&&(o+=r*a,e+=s*a)),r=t.x-o,s=t.y-e,i?r*r+s*s:new I(o,e)}function on(t){return!y(t[0])||"object"!=s(t[0][0])&&void 0!==t[0][0]}function rn(t){return console.warn("Deprecated use of _flat, please use L.LineUtil.isFlat instead."),on(t)}function sn(t,e){var n,i,o,r,s,a;if(!t||0===t.length)throw new Error("latlngs not passed");on(t)||(console.warn("latlngs are not flat! Only the first ring will be used"),t=t[0]);for(var l=N([0,0]),u=q(t),c=(u.getNorthWest().distanceTo(u.getSouthWest())*u.getNorthEast().distanceTo(u.getNorthWest())<1700&&(l=Je(t)),t.length),h=[],d=0;d<c;d++){var p=N(t[d]);h.push(e.project(N([p.lat-l.lat,p.lng-l.lng])))}for(n=d=0;d<c-1;d++)n+=h[d].distanceTo(h[d+1])/2;if(0===n)a=h[0];else for(i=d=0;d<c-1;d++)if(o=h[d],r=h[d+1],n<(i+=s=o.distanceTo(r))){a=[r.x-(s=(i-n)/s)*(r.x-o.x),r.y-s*(r.y-o.y)];break}return N([(u=e.unproject(Z(a))).lat+l.lat,u.lng+l.lng])}nt={__proto__:null,clipPolygon:Ke,polygonCenter:Ye,centroid:Je},it={__proto__:null,simplify:Xe,pointToSegmentDistance:$e,closestPointOnSegment:function(t,e,n){return nn(t,e,n)},clipSegment:Qe,_getEdgeIntersection:tn,_getBitCode:en,_sqClosestPointOnSegment:nn,isFlat:on,_flat:rn,polylineCenter:sn},ot={project:function(t){return new I(t.lng,t.lat)},unproject:function(t){return new R(t.y,t.x)},bounds:new B([-180,-90],[180,90])},rt={R:6378137,R_MINOR:6356752.314245179,bounds:new B([-20037508.34279,-15496570.73972],[20037508.34279,18764656.23138]),project:function(t){var e=Math.PI/180,n=this.R,i=t.lat*e,o=this.R_MINOR/n,r=(o=Math.sqrt(1-o*o))*Math.sin(i);return r=Math.tan(Math.PI/4-i/2)/Math.pow((1-r)/(1+r),o/2),i=-n*Math.log(Math.max(r,1e-10)),new I(t.lng*e*n,i)},unproject:function(t){for(var e,n=180/Math.PI,i=this.R,o=this.R_MINOR/i,r=Math.sqrt(1-o*o),s=Math.exp(-t.y/i),a=Math.PI/2-2*Math.atan(s),l=0,u=.1;l<15&&1e-7<Math.abs(u);l++)e=r*Math.sin(a),e=Math.pow((1-e)/(1+e),r/2),a+=u=Math.PI/2-2*Math.atan(s*e)-a;return new R(a*n,t.x*n/i)}},st={__proto__:null,LonLat:ot,Mercator:rt,SphericalMercator:W},lt=e({},H,{code:"EPSG:3395",projection:rt,transformation:V(at=.5/(Math.PI*rt.R),.5,-at,.5)});var an=e({},H,{code:"EPSG:4326",projection:ot,transformation:V(1/180,1,-1/180,.5)}),ln=(ut=e({},F,{projection:ot,transformation:V(1,0,-1,0),scale:function(t){return Math.pow(2,t)},zoom:function(t){return Math.log(t)/Math.LN2},distance:function(t,e){var n=e.lng-t.lng;return e=e.lat-t.lat,Math.sqrt(n*n+e*e)},infinite:!0}),F.Earth=H,F.EPSG3395=lt,F.EPSG3857=G,F.EPSG900913=K,F.EPSG4326=an,F.Simple=ut,ct=A.extend({options:{pane:"overlayPane",attribution:null,bubblingMouseEvents:!0},addTo:function(t){return t.addLayer(this),this},remove:function(){return this.removeFrom(this._map||this._mapToAdd)},removeFrom:function(t){return t&&t.removeLayer(this),this},getPane:function(t){return this._map.getPane(t?this.options[t]||t:this.options.pane)},addInteractiveTarget:function(t){return this._map._targets[a(t)]=this},removeInteractiveTarget:function(t){return delete this._map._targets[a(t)],this},getAttribution:function(){return this.options.attribution},_layerAdd:function(t){var e,n=t.target;n.hasLayer(this)&&(this._map=n,this._zoomAnimated=n._zoomAnimated,this.getEvents&&(e=this.getEvents(),n.on(e,this),this.once("remove",function(){n.off(e,this)},this)),this.onAdd(n),this.fire("add"),n.fire("layeradd",{layer:this}))}}),De.include({addLayer:function(t){var e;if(t._layerAdd)return e=a(t),this._layers[e]||((this._layers[e]=t)._mapToAdd=this,t.beforeAdd&&t.beforeAdd(this),this.whenReady(t._layerAdd,t)),this;throw new Error("The provided object is not a Layer.")},removeLayer:function(t){var e=a(t);return this._layers[e]&&(this._loaded&&t.onRemove(this),delete this._layers[e],this._loaded&&(this.fire("layerremove",{layer:t}),t.fire("remove")),t._map=t._mapToAdd=null),this},hasLayer:function(t){return a(t)in this._layers},eachLayer:function(t,e){for(var n in this._layers)t.call(e,this._layers[n]);return this},_addLayers:function(t){for(var e=0,n=(t=t?y(t)?t:[t]:[]).length;e<n;e++)this.addLayer(t[e])},_addZoomLimit:function(t){isNaN(t.options.maxZoom)&&isNaN(t.options.minZoom)||(this._zoomBoundLayers[a(t)]=t,this._updateZoomLevels())},_removeZoomLimit:function(t){t=a(t),this._zoomBoundLayers[t]&&(delete this._zoomBoundLayers[t],this._updateZoomLevels())},_updateZoomLevels:function(){var t,e=1/0,n=-1/0,i=this._getZoomSpan();for(t in this._zoomBoundLayers){var o=this._zoomBoundLayers[t].options;e=void 0===o.minZoom?e:Math.min(e,o.minZoom),n=void 0===o.maxZoom?n:Math.max(n,o.maxZoom)}this._layersMaxZoom=n===-1/0?void 0:n,this._layersMinZoom=e===1/0?void 0:e,i!==this._getZoomSpan()&&this.fire("zoomlevelschange"),void 0===this.options.maxZoom&&this._layersMaxZoom&&this.getZoom()>this._layersMaxZoom&&this.setZoom(this._layersMaxZoom),void 0===this.options.minZoom&&this._layersMinZoom&&this.getZoom()<this._layersMinZoom&&this.setZoom(this._layersMinZoom)}}),ct.extend({initialize:function(t,e){var n,i;if(f(this,e),this._layers={},t)for(n=0,i=t.length;n<i;n++)this.addLayer(t[n])},addLayer:function(t){var e=this.getLayerId(t);return this._layers[e]=t,this._map&&this._map.addLayer(t),this},removeLayer:function(t){return t=t in this._layers?t:this.getLayerId(t),this._map&&this._layers[t]&&this._map.removeLayer(this._layers[t]),delete this._layers[t],this},hasLayer:function(t){return("number"==typeof t?t:this.getLayerId(t))in this._layers},clearLayers:function(){return this.eachLayer(this.removeLayer,this)},invoke:function(t){var e,n,i=Array.prototype.slice.call(arguments,1);for(e in this._layers)(n=this._layers[e])[t]&&n[t].apply(n,i);return this},onAdd:function(t){this.eachLayer(t.addLayer,t)},onRemove:function(t){this.eachLayer(t.removeLayer,t)},eachLayer:function(t,e){for(var n in this._layers)t.call(e,this._layers[n]);return this},getLayer:function(t){return this._layers[t]},getLayers:function(){var t=[];return this.eachLayer(t.push,t),t},setZIndex:function(t){return this.invoke("setZIndex",t)},getLayerId:a})),un=ln.extend({addLayer:function(t){return this.hasLayer(t)?this:(t.addEventParent(this),ln.prototype.addLayer.call(this,t),this.fire("layeradd",{layer:t}))},removeLayer:function(t){return this.hasLayer(t)?((t=t in this._layers?this._layers[t]:t).removeEventParent(this),ln.prototype.removeLayer.call(this,t),this.fire("layerremove",{layer:t})):this},setStyle:function(t){return this.invoke("setStyle",t)},bringToFront:function(){return this.invoke("bringToFront")},bringToBack:function(){return this.invoke("bringToBack")},getBounds:function(){var t,e=new D;for(t in this._layers){var n=this._layers[t];e.extend(n.getBounds?n.getBounds():n.getLatLng())}return e}}),cn=C.extend({options:{popupAnchor:[0,0],tooltipAnchor:[0,0],crossOrigin:!1},initialize:function(t){f(this,t)},createIcon:function(t){return this._createIcon("icon",t)},createShadow:function(t){return this._createIcon("shadow",t)},_createIcon:function(t,e){var n=this._getIconUrl(t);if(n)return n=this._createImg(n,e&&"IMG"===e.tagName?e:null),this._setIconStyles(n,t),!this.options.crossOrigin&&""!==this.options.crossOrigin||(n.crossOrigin=!0===this.options.crossOrigin?"":this.options.crossOrigin),n;if("icon"===t)throw new Error("iconUrl not set in Icon options (see the docs).");return null},_setIconStyles:function(t,e){var n=this.options,i=Z(i="number"==typeof(i=n[e+"Size"])?[i,i]:i),o=Z("shadow"===e&&n.shadowAnchor||n.iconAnchor||i&&i.divideBy(2,!0));t.className="leaflet-marker-"+e+" "+(n.className||""),o&&(t.style.marginLeft=-o.x+"px",t.style.marginTop=-o.y+"px"),i&&(t.style.width=i.x+"px",t.style.height=i.y+"px")},_createImg:function(t,e){return(e=e||document.createElement("img")).src=t,e},_getIconUrl:function(t){return Ot.retina&&this.options[t+"RetinaUrl"]||this.options[t+"Url"]}}),hn=cn.extend({options:{iconUrl:"marker-icon.png",iconRetinaUrl:"marker-icon-2x.png",shadowUrl:"marker-shadow.png",iconSize:[25,41],iconAnchor:[12,41],popupAnchor:[1,-34],tooltipAnchor:[16,-28],shadowSize:[41,41]},_getIconUrl:function(t){return"string"!=typeof hn.imagePath&&(hn.imagePath=this._detectIconPath()),(this.options.imagePath||hn.imagePath)+cn.prototype._getIconUrl.call(this,t)},_stripUrl:function(t){function e(t,e,n){return(e=e.exec(t))&&e[n]}return(t=e(t,/^url\((['"])?(.+)\1\)$/,2))&&e(t,/^(.*)marker-icon\.png$/,1)},_detectIconPath:function(){var t=Qt("div","leaflet-default-icon-path",document.body),e=$t(t,"background-image")||$t(t,"backgroundImage");return document.body.removeChild(t),(e=this._stripUrl(e))?e:(t=document.querySelector('link[href$="leaflet.css"]'))?t.href.substring(0,t.href.length-11-1):""}}),dn=tt.extend({initialize:function(t){this._marker=t},addHooks:function(){var t=this._marker._icon;this._draggable||(this._draggable=new Ge(t,t,!0)),this._draggable.on({dragstart:this._onDragStart,predrag:this._onPreDrag,drag:this._onDrag,dragend:this._onDragEnd},this).enable(),re(t,"leaflet-marker-draggable")},removeHooks:function(){this._draggable.off({dragstart:this._onDragStart,predrag:this._onPreDrag,drag:this._onDrag,dragend:this._onDragEnd},this).disable(),this._marker._icon&&se(this._marker._icon,"leaflet-marker-draggable")},moved:function(){return this._draggable&&this._draggable._moved},_adjustPan:function(t){var e=this._marker,n=e._map,i=this._marker.options.autoPanSpeed,o=this._marker.options.autoPanPadding,r=pe(e._icon),s=n.getPixelBounds(),a=n.getPixelOrigin();(a=j(s.min._subtract(a).add(o),s.max._subtract(a).subtract(o))).contains(r)||(o=Z((Math.max(a.max.x,r.x)-a.max.x)/(s.max.x-a.max.x)-(Math.min(a.min.x,r.x)-a.min.x)/(s.min.x-a.min.x),(Math.max(a.max.y,r.y)-a.max.y)/(s.max.y-a.max.y)-(Math.min(a.min.y,r.y)-a.min.y)/(s.min.y-a.min.y)).multiplyBy(i),n.panBy(o,{animate:!1}),this._draggable._newPos._add(o),this._draggable._startPos._add(o),de(e._icon,this._draggable._newPos),this._onDrag(t),this._panRequest=T(this._adjustPan.bind(this,t)))},_onDragStart:function(){this._oldLatLng=this._marker.getLatLng(),this._marker.closePopup&&this._marker.closePopup(),this._marker.fire("movestart").fire("dragstart")},_onPreDrag:function(t){this._marker.options.autoPan&&(k(this._panRequest),this._panRequest=T(this._adjustPan.bind(this,t)))},_onDrag:function(t){var e=this._marker,n=e._shadow,i=pe(e._icon),o=e._map.layerPointToLatLng(i);n&&de(n,i),e._latlng=o,t.latlng=o,t.oldLatLng=this._oldLatLng,e.fire("move",t).fire("drag",t)},_onDragEnd:function(t){k(this._panRequest),delete this._oldLatLng,this._marker.fire("moveend").fire("dragend",t)}}),pn=ct.extend({options:{icon:new hn,interactive:!0,keyboard:!0,title:"",alt:"Marker",zIndexOffset:0,opacity:1,riseOnHover:!1,riseOffset:250,pane:"markerPane",shadowPane:"shadowPane",bubblingMouseEvents:!1,autoPanOnFocus:!0,draggable:!1,autoPan:!1,autoPanPadding:[50,50],autoPanSpeed:10},initialize:function(t,e){f(this,e),this._latlng=N(t)},onAdd:function(t){this._zoomAnimated=this._zoomAnimated&&t.options.markerZoomAnimation,this._zoomAnimated&&t.on("zoomanim",this._animateZoom,this),this._initIcon(),this.update()},onRemove:function(t){this.dragging&&this.dragging.enabled()&&(this.options.draggable=!0,this.dragging.removeHooks()),delete this.dragging,this._zoomAnimated&&t.off("zoomanim",this._animateZoom,this),this._removeIcon(),this._removeShadow()},getEvents:function(){return{zoom:this.update,viewreset:this.update}},getLatLng:function(){return this._latlng},setLatLng:function(t){var e=this._latlng;return this._latlng=N(t),this.update(),this.fire("move",{oldLatLng:e,latlng:this._latlng})},setZIndexOffset:function(t){return this.options.zIndexOffset=t,this.update()},getIcon:function(){return this.options.icon},setIcon:function(t){return this.options.icon=t,this._map&&(this._initIcon(),this.update()),this._popup&&this.bindPopup(this._popup,this._popup.options),this},getElement:function(){return this._icon},update:function(){var t;return this._icon&&this._map&&(t=this._map.latLngToLayerPoint(this._latlng).round(),this._setPos(t)),this},_initIcon:function(){var t,e=this.options,n="leaflet-zoom-"+(this._zoomAnimated?"animated":"hide"),i=!1,o=!1;(t=e.icon.createIcon(this._icon))!==this._icon&&(this._icon&&this._removeIcon(),i=!0,e.title&&(t.title=e.title),"IMG"===t.tagName&&(t.alt=e.alt||"")),re(t,n),e.keyboard&&(t.tabIndex="0",t.setAttribute("role","button")),this._icon=t,e.riseOnHover&&this.on({mouseover:this._bringToFront,mouseout:this._resetZIndex}),this.options.autoPanOnFocus&&be(t,"focus",this._panOnFocus,this),(t=e.icon.createShadow(this._shadow))!==this._shadow&&(this._removeShadow(),o=!0),t&&(re(t,n),t.alt=""),this._shadow=t,e.opacity<1&&this._updateOpacity(),i&&this.getPane().appendChild(this._icon),this._initInteraction(),t&&o&&this.getPane(e.shadowPane).appendChild(this._shadow)},_removeIcon:function(){this.options.riseOnHover&&this.off({mouseover:this._bringToFront,mouseout:this._resetZIndex}),this.options.autoPanOnFocus&&xe(this._icon,"focus",this._panOnFocus,this),te(this._icon),this.removeInteractiveTarget(this._icon),this._icon=null},_removeShadow:function(){this._shadow&&te(this._shadow),this._shadow=null},_setPos:function(t){this._icon&&de(this._icon,t),this._shadow&&de(this._shadow,t),this._zIndex=t.y+this.options.zIndexOffset,this._resetZIndex()},_updateZIndex:function(t){this._icon&&(this._icon.style.zIndex=this._zIndex+t)},_animateZoom:function(t){t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center).round(),this._setPos(t)},_initInteraction:function(){var t;this.options.interactive&&(re(this._icon,"leaflet-interactive"),this.addInteractiveTarget(this._icon),dn&&(t=this.options.draggable,this.dragging&&(t=this.dragging.enabled(),this.dragging.disable()),this.dragging=new dn(this),t&&this.dragging.enable()))},setOpacity:function(t){return this.options.opacity=t,this._map&&this._updateOpacity(),this},_updateOpacity:function(){var t=this.options.opacity;this._icon&&ue(this._icon,t),this._shadow&&ue(this._shadow,t)},_bringToFront:function(){this._updateZIndex(this.options.riseOffset)},_resetZIndex:function(){this._updateZIndex(0)},_panOnFocus:function(){var t,e,n=this._map;n&&(t=(e=this.options.icon.options).iconSize?Z(e.iconSize):Z(0,0),e=e.iconAnchor?Z(e.iconAnchor):Z(0,0),n.panInside(this._latlng,{paddingTopLeft:e,paddingBottomRight:t.subtract(e)}))},_getPopupAnchor:function(){return this.options.icon.options.popupAnchor},_getTooltipAnchor:function(){return this.options.icon.options.tooltipAnchor}}),fn=ct.extend({options:{stroke:!0,color:"#3388ff",weight:3,opacity:1,lineCap:"round",lineJoin:"round",dashArray:null,dashOffset:null,fill:!1,fillColor:null,fillOpacity:.2,fillRule:"evenodd",interactive:!0,bubblingMouseEvents:!0},beforeAdd:function(t){this._renderer=t.getRenderer(this)},onAdd:function(){this._renderer._initPath(this),this._reset(),this._renderer._addPath(this)},onRemove:function(){this._renderer._removePath(this)},redraw:function(){return this._map&&this._renderer._updatePath(this),this},setStyle:function(t){return f(this,t),this._renderer&&(this._renderer._updateStyle(this),this.options.stroke&&t&&Object.prototype.hasOwnProperty.call(t,"weight")&&this._updateBounds()),this},bringToFront:function(){return this._renderer&&this._renderer._bringToFront(this),this},bringToBack:function(){return this._renderer&&this._renderer._bringToBack(this),this},getElement:function(){return this._path},_reset:function(){this._project(),this._update()},_clickTolerance:function(){return(this.options.stroke?this.options.weight/2:0)+(this._renderer.options.tolerance||0)}}),_n=fn.extend({options:{fill:!0,radius:10},initialize:function(t,e){f(this,e),this._latlng=N(t),this._radius=this.options.radius},setLatLng:function(t){var e=this._latlng;return this._latlng=N(t),this.redraw(),this.fire("move",{oldLatLng:e,latlng:this._latlng})},getLatLng:function(){return this._latlng},setRadius:function(t){return this.options.radius=this._radius=t,this.redraw()},getRadius:function(){return this._radius},setStyle:function(t){var e=t&&t.radius||this._radius;return fn.prototype.setStyle.call(this,t),this.setRadius(e),this},_project:function(){this._point=this._map.latLngToLayerPoint(this._latlng),this._updateBounds()},_updateBounds:function(){var t=this._radius,e=this._radiusY||t,n=this._clickTolerance();t=[t+n,e+n],this._pxBounds=new B(this._point.subtract(t),this._point.add(t))},_update:function(){this._map&&this._updatePath()},_updatePath:function(){this._renderer._updateCircle(this)},_empty:function(){return this._radius&&!this._renderer._bounds.intersects(this._pxBounds)},_containsPoint:function(t){return t.distanceTo(this._point)<=this._radius+this._clickTolerance()}}),mn=_n.extend({initialize:function(t,n,i){if(f(this,n="number"==typeof n?e({},i,{radius:n}):n),this._latlng=N(t),isNaN(this.options.radius))throw new Error("Circle radius cannot be NaN");this._mRadius=this.options.radius},setRadius:function(t){return this._mRadius=t,this.redraw()},getRadius:function(){return this._mRadius},getBounds:function(){var t=[this._radius,this._radiusY||this._radius];return new D(this._map.layerPointToLatLng(this._point.subtract(t)),this._map.layerPointToLatLng(this._point.add(t)))},setStyle:fn.prototype.setStyle,_project:function(){var t,e,n,i,o,r=this._latlng.lng,s=this._latlng.lat,a=this._map,l=a.options.crs;l.distance===H.distance?(i=Math.PI/180,o=this._mRadius/H.R/i,t=a.project([s+o,r]),e=a.project([s-o,r]),e=t.add(e).divideBy(2),n=a.unproject(e).lat,i=Math.acos((Math.cos(o*i)-Math.sin(s*i)*Math.sin(n*i))/(Math.cos(s*i)*Math.cos(n*i)))/i,!isNaN(i)&&0!==i||(i=o/Math.cos(Math.PI/180*s)),this._point=e.subtract(a.getPixelOrigin()),this._radius=isNaN(i)?0:e.x-a.project([n,r-i]).x,this._radiusY=e.y-t.y):(o=l.unproject(l.project(this._latlng).subtract([this._mRadius,0])),this._point=a.latLngToLayerPoint(this._latlng),this._radius=this._point.x-a.latLngToLayerPoint(o).x),this._updateBounds()}}),vn=fn.extend({options:{smoothFactor:1,noClip:!1},initialize:function(t,e){f(this,e),this._setLatLngs(t)},getLatLngs:function(){return this._latlngs},setLatLngs:function(t){return this._setLatLngs(t),this.redraw()},isEmpty:function(){return!this._latlngs.length},closestLayerPoint:function(t){for(var e=1/0,n=null,i=nn,o=0,r=this._parts.length;o<r;o++)for(var s=this._parts[o],a=1,l=s.length;a<l;a++){var u,c,h=i(t,u=s[a-1],c=s[a],!0);h<e&&(e=h,n=i(t,u,c))}return n&&(n.distance=Math.sqrt(e)),n},getCenter:function(){if(this._map)return sn(this._defaultShape(),this._map.options.crs);throw new Error("Must add layer to map before using getCenter()")},getBounds:function(){return this._bounds},addLatLng:function(t,e){return e=e||this._defaultShape(),t=N(t),e.push(t),this._bounds.extend(t),this.redraw()},_setLatLngs:function(t){this._bounds=new D,this._latlngs=this._convertLatLngs(t)},_defaultShape:function(){return on(this._latlngs)?this._latlngs:this._latlngs[0]},_convertLatLngs:function(t){for(var e=[],n=on(t),i=0,o=t.length;i<o;i++)n?(e[i]=N(t[i]),this._bounds.extend(e[i])):e[i]=this._convertLatLngs(t[i]);return e},_project:function(){var t=new B;this._rings=[],this._projectLatlngs(this._latlngs,this._rings,t),this._bounds.isValid()&&t.isValid()&&(this._rawPxBounds=t,this._updateBounds())},_updateBounds:function(){var t=new I(t=this._clickTolerance(),t);this._rawPxBounds&&(this._pxBounds=new B([this._rawPxBounds.min.subtract(t),this._rawPxBounds.max.add(t)]))},_projectLatlngs:function(t,e,n){var i,o,r=t[0]instanceof R,s=t.length;if(r){for(o=[],i=0;i<s;i++)o[i]=this._map.latLngToLayerPoint(t[i]),n.extend(o[i]);e.push(o)}else for(i=0;i<s;i++)this._projectLatlngs(t[i],e,n)},_clipPoints:function(){var t=this._renderer._bounds;if(this._parts=[],this._pxBounds&&this._pxBounds.intersects(t))if(this.options.noClip)this._parts=this._rings;else for(var e,n,i,o,r=this._parts,s=0,a=0,l=this._rings.length;s<l;s++)for(e=0,n=(o=this._rings[s]).length;e<n-1;e++)(i=Qe(o[e],o[e+1],t,e,!0))&&(r[a]=r[a]||[],r[a].push(i[0]),i[1]===o[e+1]&&e!==n-2||(r[a].push(i[1]),a++))},_simplifyPoints:function(){for(var t=this._parts,e=this.options.smoothFactor,n=0,i=t.length;n<i;n++)t[n]=Xe(t[n],e)},_update:function(){this._map&&(this._clipPoints(),this._simplifyPoints(),this._updatePath())},_updatePath:function(){this._renderer._updatePoly(this)},_containsPoint:function(t,e){var n,i,o,r,s,a,l=this._clickTolerance();if(this._pxBounds&&this._pxBounds.contains(t))for(n=0,r=this._parts.length;n<r;n++)for(i=0,o=(s=(a=this._parts[n]).length)-1;i<s;o=i++)if((e||0!==i)&&$e(t,a[o],a[i])<=l)return!0;return!1}});vn._flat=rn;var yn=vn.extend({options:{fill:!0},isEmpty:function(){return!this._latlngs.length||!this._latlngs[0].length},getCenter:function(){if(this._map)return Ye(this._defaultShape(),this._map.options.crs);throw new Error("Must add layer to map before using getCenter()")},_convertLatLngs:function(t){var e=(t=vn.prototype._convertLatLngs.call(this,t)).length;return 2<=e&&t[0]instanceof R&&t[0].equals(t[e-1])&&t.pop(),t},_setLatLngs:function(t){vn.prototype._setLatLngs.call(this,t),on(this._latlngs)&&(this._latlngs=[this._latlngs])},_defaultShape:function(){return(on(this._latlngs[0])?this._latlngs:this._latlngs[0])[0]},_clipPoints:function(){var t=this._renderer._bounds,e=new I(e=this.options.weight,e);if(t=new B(t.min.subtract(e),t.max.add(e)),this._parts=[],this._pxBounds&&this._pxBounds.intersects(t))if(this.options.noClip)this._parts=this._rings;else for(var n,i=0,o=this._rings.length;i<o;i++)(n=Ke(this._rings[i],t,!0)).length&&this._parts.push(n)},_updatePath:function(){this._renderer._updatePoly(this,!0)},_containsPoint:function(t){var e,n,i,o,r,s,a,l,u=!1;if(!this._pxBounds||!this._pxBounds.contains(t))return!1;for(o=0,a=this._parts.length;o<a;o++)for(r=0,s=(l=(e=this._parts[o]).length)-1;r<l;s=r++)n=e[r],i=e[s],n.y>t.y!=i.y>t.y&&t.x<(i.x-n.x)*(t.y-n.y)/(i.y-n.y)+n.x&&(u=!u);return u||vn.prototype._containsPoint.call(this,t,!0)}}),gn=un.extend({initialize:function(t,e){f(this,e),this._layers={},t&&this.addData(t)},addData:function(t){var e,n,i,o=y(t)?t:t.features;if(o){for(e=0,n=o.length;e<n;e++)((i=o[e]).geometries||i.geometry||i.features||i.coordinates)&&this.addData(i);return this}var r,s=this.options;return s.filter&&!s.filter(t)||!(r=bn(t,s))?this:(r.feature=Tn(t),r.defaultOptions=r.options,this.resetStyle(r),s.onEachFeature&&s.onEachFeature(t,r),this.addLayer(r))},resetStyle:function(t){return void 0===t?this.eachLayer(this.resetStyle,this):(t.options=e({},t.defaultOptions),this._setLayerStyle(t,this.options.style),this)},setStyle:function(t){return this.eachLayer(function(e){this._setLayerStyle(e,t)},this)},_setLayerStyle:function(t,e){t.setStyle&&("function"==typeof e&&(e=e(t.feature)),t.setStyle(e))}});function bn(t,e){var n,i,o,r,s="Feature"===t.type?t.geometry:t,a=s?s.coordinates:null,l=[],u=e&&e.pointToLayer,c=e&&e.coordsToLatLng||xn;if(!a&&!s)return null;switch(s.type){case"Point":return wn(u,t,n=c(a),e);case"MultiPoint":for(o=0,r=a.length;o<r;o++)n=c(a[o]),l.push(wn(u,t,n,e));return new un(l);case"LineString":case"MultiLineString":return i=Sn(a,"LineString"===s.type?0:1,c),new vn(i,e);case"Polygon":case"MultiPolygon":return i=Sn(a,"Polygon"===s.type?1:2,c),new yn(i,e);case"GeometryCollection":for(o=0,r=s.geometries.length;o<r;o++){var h=bn({geometry:s.geometries[o],type:"Feature",properties:t.properties},e);h&&l.push(h)}return new un(l);case"FeatureCollection":for(o=0,r=s.features.length;o<r;o++){var d=bn(s.features[o],e);d&&l.push(d)}return new un(l);default:throw new Error("Invalid GeoJSON object.")}}function wn(t,e,n,i){return t?t(e,n):new pn(n,i&&i.markersInheritOptions&&i)}function xn(t){return new R(t[1],t[0],t[2])}function Sn(t,e,n){for(var i,o=[],r=0,s=t.length;r<s;r++)i=e?Sn(t[r],e-1,n):(n||xn)(t[r]),o.push(i);return o}function Ln(t,e){return void 0!==(t=N(t)).alt?[h(t.lng,e),h(t.lat,e),h(t.alt,e)]:[h(t.lng,e),h(t.lat,e)]}function Pn(t,e,n,i){for(var o=[],r=0,s=t.length;r<s;r++)o.push(e?Pn(t[r],on(t[r])?0:e-1,n,i):Ln(t[r],i));return!e&&n&&0<o.length&&o.push(o[0].slice()),o}function En(t,n){return t.feature?e({},t.feature,{geometry:n}):Tn(n)}function Tn(t){return"Feature"===t.type||"FeatureCollection"===t.type?t:{type:"Feature",properties:{},geometry:t}}function kn(t,e){return new gn(t,e)}ht={toGeoJSON:function(t){return En(this,{type:"Point",coordinates:Ln(this.getLatLng(),t)})}},pn.include(ht),mn.include(ht),_n.include(ht),vn.include({toGeoJSON:function(t){var e=!on(this._latlngs);return En(this,{type:(e?"Multi":"")+"LineString",coordinates:Pn(this._latlngs,e?1:0,!1,t)})}}),yn.include({toGeoJSON:function(t){var e=!on(this._latlngs),n=e&&!on(this._latlngs[0]);return t=Pn(this._latlngs,n?2:e?1:0,!0,t),En(this,{type:(n?"Multi":"")+"Polygon",coordinates:t=e?t:[t]})}}),ln.include({toMultiPoint:function(t){var e=[];return this.eachLayer(function(n){e.push(n.toGeoJSON(t).geometry.coordinates)}),En(this,{type:"MultiPoint",coordinates:e})},toGeoJSON:function(t){var e,n,i=this.feature&&this.feature.geometry&&this.feature.geometry.type;return"MultiPoint"===i?this.toMultiPoint(t):(e="GeometryCollection"===i,n=[],this.eachLayer(function(i){i.toGeoJSON&&(i=i.toGeoJSON(t),e?n.push(i.geometry):"FeatureCollection"===(i=Tn(i)).type?n.push.apply(n,i.features):n.push(i))}),e?En(this,{geometries:n,type:"GeometryCollection"}):{type:"FeatureCollection",features:n})}}),dt=kn;var On=ct.extend({options:{opacity:1,alt:"",interactive:!1,crossOrigin:!1,errorOverlayUrl:"",zIndex:1,className:""},initialize:function(t,e,n){this._url=t,this._bounds=q(e),f(this,n)},onAdd:function(){this._image||(this._initImage(),this.options.opacity<1&&this._updateOpacity()),this.options.interactive&&(re(this._image,"leaflet-interactive"),this.addInteractiveTarget(this._image)),this.getPane().appendChild(this._image),this._reset()},onRemove:function(){te(this._image),this.options.interactive&&this.removeInteractiveTarget(this._image)},setOpacity:function(t){return this.options.opacity=t,this._image&&this._updateOpacity(),this},setStyle:function(t){return t.opacity&&this.setOpacity(t.opacity),this},bringToFront:function(){return this._map&&ne(this._image),this},bringToBack:function(){return this._map&&ie(this._image),this},setUrl:function(t){return this._url=t,this._image&&(this._image.src=t),this},setBounds:function(t){return this._bounds=q(t),this._map&&this._reset(),this},getEvents:function(){var t={zoom:this._reset,viewreset:this._reset};return this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},setZIndex:function(t){return this.options.zIndex=t,this._updateZIndex(),this},getBounds:function(){return this._bounds},getElement:function(){return this._image},_initImage:function(){var t="IMG"===this._url.tagName,e=this._image=t?this._url:Qt("img");re(e,"leaflet-image-layer"),this._zoomAnimated&&re(e,"leaflet-zoom-animated"),this.options.className&&re(e,this.options.className),e.onselectstart=c,e.onmousemove=c,e.onload=o(this.fire,this,"load"),e.onerror=o(this._overlayOnError,this,"error"),!this.options.crossOrigin&&""!==this.options.crossOrigin||(e.crossOrigin=!0===this.options.crossOrigin?"":this.options.crossOrigin),this.options.zIndex&&this._updateZIndex(),t?this._url=e.src:(e.src=this._url,e.alt=this.options.alt)},_animateZoom:function(t){var e=this._map.getZoomScale(t.zoom);t=this._map._latLngBoundsToNewLayerBounds(this._bounds,t.zoom,t.center).min,he(this._image,t,e)},_reset:function(){var t=this._image,e=new B(this._map.latLngToLayerPoint(this._bounds.getNorthWest()),this._map.latLngToLayerPoint(this._bounds.getSouthEast())),n=e.getSize();de(t,e.min),t.style.width=n.x+"px",t.style.height=n.y+"px"},_updateOpacity:function(){ue(this._image,this.options.opacity)},_updateZIndex:function(){this._image&&void 0!==this.options.zIndex&&null!==this.options.zIndex&&(this._image.style.zIndex=this.options.zIndex)},_overlayOnError:function(){this.fire("error");var t=this.options.errorOverlayUrl;t&&this._url!==t&&(this._url=t,this._image.src=t)},getCenter:function(){return this._bounds.getCenter()}}),Cn=On.extend({options:{autoplay:!0,loop:!0,keepAspectRatio:!0,muted:!1,playsInline:!0},_initImage:function(){var t="VIDEO"===this._url.tagName,e=this._image=t?this._url:Qt("video");if(re(e,"leaflet-image-layer"),this._zoomAnimated&&re(e,"leaflet-zoom-animated"),this.options.className&&re(e,this.options.className),e.onselectstart=c,e.onmousemove=c,e.onloadeddata=o(this.fire,this,"load"),t){for(var n=e.getElementsByTagName("source"),i=[],r=0;r<n.length;r++)i.push(n[r].src);this._url=0<n.length?i:[e.src]}else{y(this._url)||(this._url=[this._url]),!this.options.keepAspectRatio&&Object.prototype.hasOwnProperty.call(e.style,"objectFit")&&(e.style.objectFit="fill"),e.autoplay=!!this.options.autoplay,e.loop=!!this.options.loop,e.muted=!!this.options.muted,e.playsInline=!!this.options.playsInline;for(var s=0;s<this._url.length;s++){var a=Qt("source");a.src=this._url[s],e.appendChild(a)}}}}),Mn=On.extend({_initImage:function(){var t=this._image=this._url;re(t,"leaflet-image-layer"),this._zoomAnimated&&re(t,"leaflet-zoom-animated"),this.options.className&&re(t,this.options.className),t.onselectstart=c,t.onmousemove=c}}),An=ct.extend({options:{interactive:!1,offset:[0,0],className:"",pane:void 0,content:""},initialize:function(t,e){t&&(t instanceof R||y(t))?(this._latlng=N(t),f(this,e)):(f(this,t),this._source=e),this.options.content&&(this._content=this.options.content)},openOn:function(t){return(t=arguments.length?t:this._source._map).hasLayer(this)||t.addLayer(this),this},close:function(){return this._map&&this._map.removeLayer(this),this},toggle:function(t){return this._map?this.close():(arguments.length?this._source=t:t=this._source,this._prepareOpen(),this.openOn(t._map)),this},onAdd:function(t){this._zoomAnimated=t._zoomAnimated,this._container||this._initLayout(),t._fadeAnimated&&ue(this._container,0),clearTimeout(this._removeTimeout),this.getPane().appendChild(this._container),this.update(),t._fadeAnimated&&ue(this._container,1),this.bringToFront(),this.options.interactive&&(re(this._container,"leaflet-interactive"),this.addInteractiveTarget(this._container))},onRemove:function(t){t._fadeAnimated?(ue(this._container,0),this._removeTimeout=setTimeout(o(te,void 0,this._container),200)):te(this._container),this.options.interactive&&(se(this._container,"leaflet-interactive"),this.removeInteractiveTarget(this._container))},getLatLng:function(){return this._latlng},setLatLng:function(t){return this._latlng=N(t),this._map&&(this._updatePosition(),this._adjustPan()),this},getContent:function(){return this._content},setContent:function(t){return this._content=t,this.update(),this},getElement:function(){return this._container},update:function(){this._map&&(this._container.style.visibility="hidden",this._updateContent(),this._updateLayout(),this._updatePosition(),this._container.style.visibility="",this._adjustPan())},getEvents:function(){var t={zoom:this._updatePosition,viewreset:this._updatePosition};return this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},isOpen:function(){return!!this._map&&this._map.hasLayer(this)},bringToFront:function(){return this._map&&ne(this._container),this},bringToBack:function(){return this._map&&ie(this._container),this},_prepareOpen:function(t){if(!(n=this._source)._map)return!1;if(n instanceof un){var e,n=null,i=this._source._layers;for(e in i)if(i[e]._map){n=i[e];break}if(!n)return!1;this._source=n}if(!t)if(n.getCenter)t=n.getCenter();else if(n.getLatLng)t=n.getLatLng();else{if(!n.getBounds)throw new Error("Unable to get source layer LatLng.");t=n.getBounds().getCenter()}return this.setLatLng(t),this._map&&this.update(),!0},_updateContent:function(){if(this._content){var t=this._contentNode,e="function"==typeof this._content?this._content(this._source||this):this._content;if("string"==typeof e)t.innerHTML=e;else{for(;t.hasChildNodes();)t.removeChild(t.firstChild);t.appendChild(e)}this.fire("contentupdate")}},_updatePosition:function(){var t,e,n;this._map&&(e=this._map.latLngToLayerPoint(this._latlng),t=Z(this.options.offset),n=this._getAnchor(),this._zoomAnimated?de(this._container,e.add(n)):t=t.add(e).add(n),e=this._containerBottom=-t.y,n=this._containerLeft=-Math.round(this._containerWidth/2)+t.x,this._container.style.bottom=e+"px",this._container.style.left=n+"px")},_getAnchor:function(){return[0,0]}}),In=(De.include({_initOverlay:function(t,e,n,i){var o=e;return o instanceof t||(o=new t(i).setContent(e)),n&&o.setLatLng(n),o}}),ct.include({_initOverlay:function(t,e,n,i){var o=n;return o instanceof t?(f(o,i),o._source=this):(o=e&&!i?e:new t(i,this)).setContent(n),o}}),An.extend({options:{pane:"popupPane",offset:[0,7],maxWidth:300,minWidth:50,maxHeight:null,autoPan:!0,autoPanPaddingTopLeft:null,autoPanPaddingBottomRight:null,autoPanPadding:[5,5],keepInView:!1,closeButton:!0,autoClose:!0,closeOnEscapeKey:!0,className:""},openOn:function(t){return!(t=arguments.length?t:this._source._map).hasLayer(this)&&t._popup&&t._popup.options.autoClose&&t.removeLayer(t._popup),t._popup=this,An.prototype.openOn.call(this,t)},onAdd:function(t){An.prototype.onAdd.call(this,t),t.fire("popupopen",{popup:this}),this._source&&(this._source.fire("popupopen",{popup:this},!0),this._source instanceof fn||this._source.on("preclick",Te))},onRemove:function(t){An.prototype.onRemove.call(this,t),t.fire("popupclose",{popup:this}),this._source&&(this._source.fire("popupclose",{popup:this},!0),this._source instanceof fn||this._source.off("preclick",Te))},getEvents:function(){var t=An.prototype.getEvents.call(this);return(void 0!==this.options.closeOnClick?this.options.closeOnClick:this._map.options.closePopupOnClick)&&(t.preclick=this.close),this.options.keepInView&&(t.moveend=this._adjustPan),t},_initLayout:function(){var t="leaflet-popup",e=this._container=Qt("div",t+" "+(this.options.className||"")+" leaflet-zoom-animated"),n=this._wrapper=Qt("div",t+"-content-wrapper",e);this._contentNode=Qt("div",t+"-content",n),Oe(e),ke(this._contentNode),be(e,"contextmenu",Te),this._tipContainer=Qt("div",t+"-tip-container",e),this._tip=Qt("div",t+"-tip",this._tipContainer),this.options.closeButton&&((n=this._closeButton=Qt("a",t+"-close-button",e)).setAttribute("role","button"),n.setAttribute("aria-label","Close popup"),n.href="#close",n.innerHTML='<span aria-hidden="true">&#215;</span>',be(n,"click",function(t){Ce(t),this.close()},this))},_updateLayout:function(){var t=this._contentNode,e=t.style,n=(e.width="",e.whiteSpace="nowrap",t.offsetWidth),i=(n=Math.min(n,this.options.maxWidth),n=Math.max(n,this.options.minWidth),e.width=n+1+"px",e.whiteSpace="",e.height="",n=t.offsetHeight,this.options.maxHeight);(i&&i<n?(e.height=i+"px",re):se)(t,"leaflet-popup-scrolled"),this._containerWidth=this._container.offsetWidth},_animateZoom:function(t){t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center);var e=this._getAnchor();de(this._container,t.add(e))},_adjustPan:function(){var t,e,n,i,o,r,s,a;this.options.autoPan&&(this._map._panAnim&&this._map._panAnim.stop(),this._autopanning?this._autopanning=!1:(t=this._map,e=parseInt($t(this._container,"marginBottom"),10)||0,e=this._container.offsetHeight+e,a=this._containerWidth,(n=new I(this._containerLeft,-e-this._containerBottom))._add(pe(this._container)),n=t.layerPointToContainerPoint(n),o=Z(this.options.autoPanPadding),i=Z(this.options.autoPanPaddingTopLeft||o),o=Z(this.options.autoPanPaddingBottomRight||o),r=t.getSize(),s=0,n.x+a+o.x>r.x&&(s=n.x+a-r.x+o.x),n.x-s-i.x<(a=0)&&(s=n.x-i.x),n.y+e+o.y>r.y&&(a=n.y+e-r.y+o.y),n.y-a-i.y<0&&(a=n.y-i.y),(s||a)&&(this.options.keepInView&&(this._autopanning=!0),t.fire("autopanstart").panBy([s,a]))))},_getAnchor:function(){return Z(this._source&&this._source._getPopupAnchor?this._source._getPopupAnchor():[0,0])}})),zn=(De.mergeOptions({closePopupOnClick:!0}),De.include({openPopup:function(t,e,n){return this._initOverlay(In,t,e,n).openOn(this),this},closePopup:function(t){return(t=arguments.length?t:this._popup)&&t.close(),this}}),ct.include({bindPopup:function(t,e){return this._popup=this._initOverlay(In,this._popup,t,e),this._popupHandlersAdded||(this.on({click:this._openPopup,keypress:this._onKeyPress,remove:this.closePopup,move:this._movePopup}),this._popupHandlersAdded=!0),this},unbindPopup:function(){return this._popup&&(this.off({click:this._openPopup,keypress:this._onKeyPress,remove:this.closePopup,move:this._movePopup}),this._popupHandlersAdded=!1,this._popup=null),this},openPopup:function(t){return this._popup&&(this instanceof un||(this._popup._source=this),this._popup._prepareOpen(t||this._latlng)&&this._popup.openOn(this._map)),this},closePopup:function(){return this._popup&&this._popup.close(),this},togglePopup:function(){return this._popup&&this._popup.toggle(this),this},isPopupOpen:function(){return!!this._popup&&this._popup.isOpen()},setPopupContent:function(t){return this._popup&&this._popup.setContent(t),this},getPopup:function(){return this._popup},_openPopup:function(t){var e;this._popup&&this._map&&(Me(t),e=t.layer||t.target,this._popup._source!==e||e instanceof fn?(this._popup._source=e,this.openPopup(t.latlng)):this._map.hasLayer(this._popup)?this.closePopup():this.openPopup(t.latlng))},_movePopup:function(t){this._popup.setLatLng(t.latlng)},_onKeyPress:function(t){13===t.originalEvent.keyCode&&this._openPopup(t)}}),An.extend({options:{pane:"tooltipPane",offset:[0,0],direction:"auto",permanent:!1,sticky:!1,opacity:.9},onAdd:function(t){An.prototype.onAdd.call(this,t),this.setOpacity(this.options.opacity),t.fire("tooltipopen",{tooltip:this}),this._source&&(this.addEventParent(this._source),this._source.fire("tooltipopen",{tooltip:this},!0))},onRemove:function(t){An.prototype.onRemove.call(this,t),t.fire("tooltipclose",{tooltip:this}),this._source&&(this.removeEventParent(this._source),this._source.fire("tooltipclose",{tooltip:this},!0))},getEvents:function(){var t=An.prototype.getEvents.call(this);return this.options.permanent||(t.preclick=this.close),t},_initLayout:function(){var t="leaflet-tooltip "+(this.options.className||"")+" leaflet-zoom-"+(this._zoomAnimated?"animated":"hide");this._contentNode=this._container=Qt("div",t),this._container.setAttribute("role","tooltip"),this._container.setAttribute("id","leaflet-tooltip-"+a(this))},_updateLayout:function(){},_adjustPan:function(){},_setPosition:function(t){var e,n=this._map,i=this._container,o=n.latLngToContainerPoint(n.getCenter()),r=(n=n.layerPointToContainerPoint(t),this.options.direction),s=i.offsetWidth,a=i.offsetHeight,l=Z(this.options.offset),u=this._getAnchor();n="top"===r?(e=s/2,a):"bottom"===r?(e=s/2,0):(e="center"===r?s/2:"right"===r?0:"left"===r?s:n.x<o.x?(r="right",0):(r="left",s+2*(l.x+u.x)),a/2),t=t.subtract(Z(e,n,!0)).add(l).add(u),se(i,"leaflet-tooltip-right"),se(i,"leaflet-tooltip-left"),se(i,"leaflet-tooltip-top"),se(i,"leaflet-tooltip-bottom"),re(i,"leaflet-tooltip-"+r),de(i,t)},_updatePosition:function(){var t=this._map.latLngToLayerPoint(this._latlng);this._setPosition(t)},setOpacity:function(t){this.options.opacity=t,this._container&&ue(this._container,t)},_animateZoom:function(t){t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center),this._setPosition(t)},_getAnchor:function(){return Z(this._source&&this._source._getTooltipAnchor&&!this.options.sticky?this._source._getTooltipAnchor():[0,0])}})),Zn=(De.include({openTooltip:function(t,e,n){return this._initOverlay(zn,t,e,n).openOn(this),this},closeTooltip:function(t){return t.close(),this}}),ct.include({bindTooltip:function(t,e){return this._tooltip&&this.isTooltipOpen()&&this.unbindTooltip(),this._tooltip=this._initOverlay(zn,this._tooltip,t,e),this._initTooltipInteractions(),this._tooltip.options.permanent&&this._map&&this._map.hasLayer(this)&&this.openTooltip(),this},unbindTooltip:function(){return this._tooltip&&(this._initTooltipInteractions(!0),this.closeTooltip(),this._tooltip=null),this},_initTooltipInteractions:function(t){var e,n;!t&&this._tooltipHandlersAdded||(e=t?"off":"on",n={remove:this.closeTooltip,move:this._moveTooltip},this._tooltip.options.permanent?n.add=this._openTooltip:(n.mouseover=this._openTooltip,n.mouseout=this.closeTooltip,n.click=this._openTooltip,this._map?this._addFocusListeners():n.add=this._addFocusListeners),this._tooltip.options.sticky&&(n.mousemove=this._moveTooltip),this[e](n),this._tooltipHandlersAdded=!t)},openTooltip:function(t){return this._tooltip&&(this instanceof un||(this._tooltip._source=this),this._tooltip._prepareOpen(t)&&(this._tooltip.openOn(this._map),this.getElement?this._setAriaDescribedByOnLayer(this):this.eachLayer&&this.eachLayer(this._setAriaDescribedByOnLayer,this))),this},closeTooltip:function(){if(this._tooltip)return this._tooltip.close()},toggleTooltip:function(){return this._tooltip&&this._tooltip.toggle(this),this},isTooltipOpen:function(){return this._tooltip.isOpen()},setTooltipContent:function(t){return this._tooltip&&this._tooltip.setContent(t),this},getTooltip:function(){return this._tooltip},_addFocusListeners:function(){this.getElement?this._addFocusListenersOnLayer(this):this.eachLayer&&this.eachLayer(this._addFocusListenersOnLayer,this)},_addFocusListenersOnLayer:function(t){var e="function"==typeof t.getElement&&t.getElement();e&&(be(e,"focus",function(){this._tooltip._source=t,this.openTooltip()},this),be(e,"blur",this.closeTooltip,this))},_setAriaDescribedByOnLayer:function(t){(t="function"==typeof t.getElement&&t.getElement())&&t.setAttribute("aria-describedby",this._tooltip._container.id)},_openTooltip:function(t){var e;this._tooltip&&this._map&&(this._map.dragging&&this._map.dragging.moving()&&!this._openOnceFlag?(this._openOnceFlag=!0,(e=this)._map.once("moveend",function(){e._openOnceFlag=!1,e._openTooltip(t)})):(this._tooltip._source=t.layer||t.target,this.openTooltip(this._tooltip.options.sticky?t.latlng:void 0)))},_moveTooltip:function(t){var e=t.latlng;this._tooltip.options.sticky&&t.originalEvent&&(t=this._map.mouseEventToContainerPoint(t.originalEvent),t=this._map.containerPointToLayerPoint(t),e=this._map.layerPointToLatLng(t)),this._tooltip.setLatLng(e)}}),cn.extend({options:{iconSize:[12,12],html:!1,bgPos:null,className:"leaflet-div-icon"},createIcon:function(t){t=t&&"DIV"===t.tagName?t:document.createElement("div");var e=this.options;return e.html instanceof Element?(ee(t),t.appendChild(e.html)):t.innerHTML=!1!==e.html?e.html:"",e.bgPos&&(e=Z(e.bgPos),t.style.backgroundPosition=-e.x+"px "+-e.y+"px"),this._setIconStyles(t,"icon"),t},createShadow:function(){return null}}));cn.Default=hn;var Bn=ct.extend({options:{tileSize:256,opacity:1,updateWhenIdle:Ot.mobile,updateWhenZooming:!0,updateInterval:200,zIndex:1,bounds:null,minZoom:0,maxZoom:void 0,maxNativeZoom:void 0,minNativeZoom:void 0,noWrap:!1,pane:"tilePane",className:"",keepBuffer:2},initialize:function(t){f(this,t)},onAdd:function(){this._initContainer(),this._levels={},this._tiles={},this._resetView()},beforeAdd:function(t){t._addZoomLimit(this)},onRemove:function(t){this._removeAllTiles(),te(this._container),t._removeZoomLimit(this),this._container=null,this._tileZoom=void 0},bringToFront:function(){return this._map&&(ne(this._container),this._setAutoZIndex(Math.max)),this},bringToBack:function(){return this._map&&(ie(this._container),this._setAutoZIndex(Math.min)),this},getContainer:function(){return this._container},setOpacity:function(t){return this.options.opacity=t,this._updateOpacity(),this},setZIndex:function(t){return this.options.zIndex=t,this._updateZIndex(),this},isLoading:function(){return this._loading},redraw:function(){var t;return this._map&&(this._removeAllTiles(),(t=this._clampZoom(this._map.getZoom()))!==this._tileZoom&&(this._tileZoom=t,this._updateLevels()),this._update()),this},getEvents:function(){var t={viewprereset:this._invalidateAll,viewreset:this._resetView,zoom:this._resetView,moveend:this._onMoveEnd};return this.options.updateWhenIdle||(this._onMove||(this._onMove=l(this._onMoveEnd,this.options.updateInterval,this)),t.move=this._onMove),this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},createTile:function(){return document.createElement("div")},getTileSize:function(){var t=this.options.tileSize;return t instanceof I?t:new I(t,t)},_updateZIndex:function(){this._container&&void 0!==this.options.zIndex&&null!==this.options.zIndex&&(this._container.style.zIndex=this.options.zIndex)},_setAutoZIndex:function(t){for(var e,n=this.getPane().children,i=-t(-1/0,1/0),o=0,r=n.length;o<r;o++)e=n[o].style.zIndex,n[o]!==this._container&&e&&(i=t(i,+e));isFinite(i)&&(this.options.zIndex=i+t(-1,1),this._updateZIndex())},_updateOpacity:function(){if(this._map&&!Ot.ielt9){ue(this._container,this.options.opacity);var t,e=+new Date,n=!1,i=!1;for(t in this._tiles){var o,r=this._tiles[t];r.current&&r.loaded&&(o=Math.min(1,(e-r.loaded)/200),ue(r.el,o),o<1?n=!0:(r.active?i=!0:this._onOpaqueTile(r),r.active=!0))}i&&!this._noPrune&&this._pruneTiles(),n&&(k(this._fadeFrame),this._fadeFrame=T(this._updateOpacity,this))}},_onOpaqueTile:c,_initContainer:function(){this._container||(this._container=Qt("div","leaflet-layer "+(this.options.className||"")),this._updateZIndex(),this.options.opacity<1&&this._updateOpacity(),this.getPane().appendChild(this._container))},_updateLevels:function(){var t=this._tileZoom,e=this.options.maxZoom;if(void 0!==t){for(var n in this._levels)n=Number(n),this._levels[n].el.children.length||n===t?(this._levels[n].el.style.zIndex=e-Math.abs(t-n),this._onUpdateLevel(n)):(te(this._levels[n].el),this._removeTilesAtZoom(n),this._onRemoveLevel(n),delete this._levels[n]);var i=this._levels[t],o=this._map;return i||((i=this._levels[t]={}).el=Qt("div","leaflet-tile-container leaflet-zoom-animated",this._container),i.el.style.zIndex=e,i.origin=o.project(o.unproject(o.getPixelOrigin()),t).round(),i.zoom=t,this._setZoomTransform(i,o.getCenter(),o.getZoom()),i.el.offsetWidth,this._onCreateLevel(i)),this._level=i}},_onUpdateLevel:c,_onRemoveLevel:c,_onCreateLevel:c,_pruneTiles:function(){if(this._map){var t,e,n,i=this._map.getZoom();if(i>this.options.maxZoom||i<this.options.minZoom)this._removeAllTiles();else{for(t in this._tiles)(n=this._tiles[t]).retain=n.current;for(t in this._tiles)(n=this._tiles[t]).current&&!n.active&&(e=n.coords,this._retainParent(e.x,e.y,e.z,e.z-5)||this._retainChildren(e.x,e.y,e.z,e.z+2));for(t in this._tiles)this._tiles[t].retain||this._removeTile(t)}}},_removeTilesAtZoom:function(t){for(var e in this._tiles)this._tiles[e].coords.z===t&&this._removeTile(e)},_removeAllTiles:function(){for(var t in this._tiles)this._removeTile(t)},_invalidateAll:function(){for(var t in this._levels)te(this._levels[t].el),this._onRemoveLevel(Number(t)),delete this._levels[t];this._removeAllTiles(),this._tileZoom=void 0},_retainParent:function(t,e,n,i){n-=1;var o=((o=new I(+(t=Math.floor(t/2)),+(e=Math.floor(e/2)))).z=n,this._tileCoordsToKey(o));return(o=this._tiles[o])&&o.active?o.retain=!0:(o&&o.loaded&&(o.retain=!0),i<n&&this._retainParent(t,e,n,i))},_retainChildren:function(t,e,n,i){for(var o=2*t;o<2*t+2;o++)for(var r=2*e;r<2*e+2;r++){var s=((s=new I(o,r)).z=n+1,this._tileCoordsToKey(s));(s=this._tiles[s])&&s.active?s.retain=!0:(s&&s.loaded&&(s.retain=!0),n+1<i&&this._retainChildren(o,r,n+1,i))}},_resetView:function(t){t=t&&(t.pinch||t.flyTo),this._setView(this._map.getCenter(),this._map.getZoom(),t,t)},_animateZoom:function(t){this._setView(t.center,t.zoom,!0,t.noUpdate)},_clampZoom:function(t){var e=this.options;return void 0!==e.minNativeZoom&&t<e.minNativeZoom?e.minNativeZoom:void 0!==e.maxNativeZoom&&e.maxNativeZoom<t?e.maxNativeZoom:t},_setView:function(t,e,n,i){var o=Math.round(e),r=(o=void 0!==this.options.maxZoom&&o>this.options.maxZoom||void 0!==this.options.minZoom&&o<this.options.minZoom?void 0:this._clampZoom(o),this.options.updateWhenZooming&&o!==this._tileZoom);i&&!r||(this._tileZoom=o,this._abortLoading&&this._abortLoading(),this._updateLevels(),this._resetGrid(),void 0!==o&&this._update(t),n||this._pruneTiles(),this._noPrune=!!n),this._setZoomTransforms(t,e)},_setZoomTransforms:function(t,e){for(var n in this._levels)this._setZoomTransform(this._levels[n],t,e)},_setZoomTransform:function(t,e,n){var i=this._map.getZoomScale(n,t.zoom);e=t.origin.multiplyBy(i).subtract(this._map._getNewPixelOrigin(e,n)).round(),Ot.any3d?he(t.el,e,i):de(t.el,e)},_resetGrid:function(){var t=this._map,e=t.options.crs,n=this._tileSize=this.getTileSize(),i=this._tileZoom,o=this._map.getPixelWorldBounds(this._tileZoom);o&&(this._globalTileRange=this._pxBoundsToTileRange(o)),this._wrapX=e.wrapLng&&!this.options.noWrap&&[Math.floor(t.project([0,e.wrapLng[0]],i).x/n.x),Math.ceil(t.project([0,e.wrapLng[1]],i).x/n.y)],this._wrapY=e.wrapLat&&!this.options.noWrap&&[Math.floor(t.project([e.wrapLat[0],0],i).y/n.x),Math.ceil(t.project([e.wrapLat[1],0],i).y/n.y)]},_onMoveEnd:function(){this._map&&!this._map._animatingZoom&&this._update()},_getTiledPixelBounds:function(t){var e=(n=this._map)._animatingZoom?Math.max(n._animateToZoom,n.getZoom()):n.getZoom(),n=(e=n.getZoomScale(e,this._tileZoom),t=n.project(t,this._tileZoom).floor(),n.getSize().divideBy(2*e));return new B(t.subtract(n),t.add(n))},_update:function(t){if(i=this._map){var e=this._clampZoom(i.getZoom());if(void 0===t&&(t=i.getCenter()),void 0!==this._tileZoom){var n,i=this._getTiledPixelBounds(t),o=this._pxBoundsToTileRange(i),r=o.getCenter(),s=[],a=(i=this.options.keepBuffer,new B(o.getBottomLeft().subtract([i,-i]),o.getTopRight().add([i,-i])));if(!(isFinite(o.min.x)&&isFinite(o.min.y)&&isFinite(o.max.x)&&isFinite(o.max.y)))throw new Error("Attempted to load an infinite number of tiles");for(n in this._tiles){var l=this._tiles[n].coords;l.z===this._tileZoom&&a.contains(new I(l.x,l.y))||(this._tiles[n].current=!1)}if(1<Math.abs(e-this._tileZoom))this._setView(t,e);else{for(var u=o.min.y;u<=o.max.y;u++)for(var c=o.min.x;c<=o.max.x;c++){var h,d=new I(c,u);d.z=this._tileZoom,this._isValidTile(d)&&((h=this._tiles[this._tileCoordsToKey(d)])?h.current=!0:s.push(d))}if(s.sort(function(t,e){return t.distanceTo(r)-e.distanceTo(r)}),0!==s.length){this._loading||(this._loading=!0,this.fire("loading"));var p=document.createDocumentFragment();for(c=0;c<s.length;c++)this._addTile(s[c],p);this._level.el.appendChild(p)}}}}},_isValidTile:function(t){var e=this._map.options.crs;if(!e.infinite){var n=this._globalTileRange;if(!e.wrapLng&&(t.x<n.min.x||t.x>n.max.x)||!e.wrapLat&&(t.y<n.min.y||t.y>n.max.y))return!1}return!this.options.bounds||(e=this._tileCoordsToBounds(t),q(this.options.bounds).overlaps(e))},_keyToBounds:function(t){return this._tileCoordsToBounds(this._keyToTileCoords(t))},_tileCoordsToNwSe:function(t){var e=this._map,n=this.getTileSize(),i=t.scaleBy(n);return n=i.add(n),[e.unproject(i,t.z),e.unproject(n,t.z)]},_tileCoordsToBounds:function(t){return t=new D((t=this._tileCoordsToNwSe(t))[0],t[1]),this.options.noWrap?t:this._map.wrapLatLngBounds(t)},_tileCoordsToKey:function(t){return t.x+":"+t.y+":"+t.z},_keyToTileCoords:function(t){var e=new I(+(t=t.split(":"))[0],+t[1]);return e.z=+t[2],e},_removeTile:function(t){var e=this._tiles[t];e&&(te(e.el),delete this._tiles[t],this.fire("tileunload",{tile:e.el,coords:this._keyToTileCoords(t)}))},_initTile:function(t){re(t,"leaflet-tile");var e=this.getTileSize();t.style.width=e.x+"px",t.style.height=e.y+"px",t.onselectstart=c,t.onmousemove=c,Ot.ielt9&&this.options.opacity<1&&ue(t,this.options.opacity)},_addTile:function(t,e){var n=this._getTilePos(t),i=this._tileCoordsToKey(t),r=this.createTile(this._wrapCoords(t),o(this._tileReady,this,t));this._initTile(r),this.createTile.length<2&&T(o(this._tileReady,this,t,null,r)),de(r,n),this._tiles[i]={el:r,coords:t,current:!0},e.appendChild(r),this.fire("tileloadstart",{tile:r,coords:t})},_tileReady:function(t,e,n){e&&this.fire("tileerror",{error:e,tile:n,coords:t});var i=this._tileCoordsToKey(t);(n=this._tiles[i])&&(n.loaded=+new Date,this._map._fadeAnimated?(ue(n.el,0),k(this._fadeFrame),this._fadeFrame=T(this._updateOpacity,this)):(n.active=!0,this._pruneTiles()),e||(re(n.el,"leaflet-tile-loaded"),this.fire("tileload",{tile:n.el,coords:t})),this._noTilesToLoad()&&(this._loading=!1,this.fire("load"),Ot.ielt9||!this._map._fadeAnimated?T(this._pruneTiles,this):setTimeout(o(this._pruneTiles,this),250)))},_getTilePos:function(t){return t.scaleBy(this.getTileSize()).subtract(this._level.origin)},_wrapCoords:function(t){var e=new I(this._wrapX?u(t.x,this._wrapX):t.x,this._wrapY?u(t.y,this._wrapY):t.y);return e.z=t.z,e},_pxBoundsToTileRange:function(t){var e=this.getTileSize();return new B(t.min.unscaleBy(e).floor(),t.max.unscaleBy(e).ceil().subtract([1,1]))},_noTilesToLoad:function(){for(var t in this._tiles)if(!this._tiles[t].loaded)return!1;return!0}}),jn=Bn.extend({options:{minZoom:0,maxZoom:18,subdomains:"abc",errorTileUrl:"",zoomOffset:0,tms:!1,zoomReverse:!1,detectRetina:!1,crossOrigin:!1,referrerPolicy:!1},initialize:function(t,e){this._url=t,(e=f(this,e)).detectRetina&&Ot.retina&&0<e.maxZoom?(e.tileSize=Math.floor(e.tileSize/2),e.zoomReverse?(e.zoomOffset--,e.minZoom=Math.min(e.maxZoom,e.minZoom+1)):(e.zoomOffset++,e.maxZoom=Math.max(e.minZoom,e.maxZoom-1)),e.minZoom=Math.max(0,e.minZoom)):e.zoomReverse?e.minZoom=Math.min(e.maxZoom,e.minZoom):e.maxZoom=Math.max(e.minZoom,e.maxZoom),"string"==typeof e.subdomains&&(e.subdomains=e.subdomains.split("")),this.on("tileunload",this._onTileRemove)},setUrl:function(t,e){return this._url===t&&void 0===e&&(e=!0),this._url=t,e||this.redraw(),this},createTile:function(t,e){var n=document.createElement("img");return be(n,"load",o(this._tileOnLoad,this,e,n)),be(n,"error",o(this._tileOnError,this,e,n)),!this.options.crossOrigin&&""!==this.options.crossOrigin||(n.crossOrigin=!0===this.options.crossOrigin?"":this.options.crossOrigin),"string"==typeof this.options.referrerPolicy&&(n.referrerPolicy=this.options.referrerPolicy),n.alt="",n.src=this.getTileUrl(t),n},getTileUrl:function(t){var n={r:Ot.retina?"@2x":"",s:this._getSubdomain(t),x:t.x,y:t.y,z:this._getZoomForUrl()};return this._map&&!this._map.options.crs.infinite&&(t=this._globalTileRange.max.y-t.y,this.options.tms&&(n.y=t),n["-y"]=t),v(this._url,e(n,this.options))},_tileOnLoad:function(t,e){Ot.ielt9?setTimeout(o(t,this,null,e),0):t(null,e)},_tileOnError:function(t,e,n){var i=this.options.errorTileUrl;i&&e.getAttribute("src")!==i&&(e.src=i),t(n,e)},_onTileRemove:function(t){t.tile.onload=null},_getZoomForUrl:function(){var t=this._tileZoom,e=this.options.maxZoom;return(t=this.options.zoomReverse?e-t:t)+this.options.zoomOffset},_getSubdomain:function(t){return t=Math.abs(t.x+t.y)%this.options.subdomains.length,this.options.subdomains[t]},_abortLoading:function(){var t,e,n;for(t in this._tiles)this._tiles[t].coords.z!==this._tileZoom&&((n=this._tiles[t].el).onload=c,n.onerror=c,n.complete||(n.src=b,e=this._tiles[t].coords,te(n),delete this._tiles[t],this.fire("tileabort",{tile:n,coords:e})))},_removeTile:function(t){var e=this._tiles[t];if(e)return e.el.setAttribute("src",b),Bn.prototype._removeTile.call(this,t)},_tileReady:function(t,e,n){if(this._map&&(!n||n.getAttribute("src")!==b))return Bn.prototype._tileReady.call(this,t,e,n)}});function Dn(t,e){return new jn(t,e)}var qn=jn.extend({defaultWmsParams:{service:"WMS",request:"GetMap",layers:"",styles:"",format:"image/jpeg",transparent:!1,version:"1.1.1"},options:{crs:null,uppercase:!1},initialize:function(t,n){this._url=t;var i,o=e({},this.defaultWmsParams);for(i in n)i in this.options||(o[i]=n[i]);t=(n=f(this,n)).detectRetina&&Ot.retina?2:1;var r=this.getTileSize();o.width=r.x*t,o.height=r.y*t,this.wmsParams=o},onAdd:function(t){this._crs=this.options.crs||t.options.crs,this._wmsVersion=parseFloat(this.wmsParams.version);var e=1.3<=this._wmsVersion?"crs":"srs";this.wmsParams[e]=this._crs.code,jn.prototype.onAdd.call(this,t)},getTileUrl:function(t){var e=this._tileCoordsToNwSe(t),n=(e=(n=j((n=this._crs).project(e[0]),n.project(e[1]))).min,n.max);return e=(1.3<=this._wmsVersion&&this._crs===an?[e.y,e.x,n.y,n.x]:[e.x,e.y,n.x,n.y]).join(","),(n=jn.prototype.getTileUrl.call(this,t))+_(this.wmsParams,n,this.options.uppercase)+(this.options.uppercase?"&BBOX=":"&bbox=")+e},setParams:function(t,n){return e(this.wmsParams,t),n||this.redraw(),this}});jn.WMS=qn,Dn.wms=function(t,e){return new qn(t,e)};var Rn=ct.extend({options:{padding:.1},initialize:function(t){f(this,t),a(this),this._layers=this._layers||{}},onAdd:function(){this._container||(this._initContainer(),re(this._container,"leaflet-zoom-animated")),this.getPane().appendChild(this._container),this._update(),this.on("update",this._updatePaths,this)},onRemove:function(){this.off("update",this._updatePaths,this),this._destroyContainer()},getEvents:function(){var t={viewreset:this._reset,zoom:this._onZoom,moveend:this._update,zoomend:this._onZoomEnd};return this._zoomAnimated&&(t.zoomanim=this._onAnimZoom),t},_onAnimZoom:function(t){this._updateTransform(t.center,t.zoom)},_onZoom:function(){this._updateTransform(this._map.getCenter(),this._map.getZoom())},_updateTransform:function(t,e){var n=this._map.getZoomScale(e,this._zoom),i=this._map.getSize().multiplyBy(.5+this.options.padding),o=this._map.project(this._center,e);i=i.multiplyBy(-n).add(o).subtract(this._map._getNewPixelOrigin(t,e)),Ot.any3d?he(this._container,i,n):de(this._container,i)},_reset:function(){for(var t in this._update(),this._updateTransform(this._center,this._zoom),this._layers)this._layers[t]._reset()},_onZoomEnd:function(){for(var t in this._layers)this._layers[t]._project()},_updatePaths:function(){for(var t in this._layers)this._layers[t]._update()},_update:function(){var t=this.options.padding,e=this._map.getSize(),n=this._map.containerPointToLayerPoint(e.multiplyBy(-t)).round();this._bounds=new B(n,n.add(e.multiplyBy(1+2*t)).round()),this._center=this._map.getCenter(),this._zoom=this._map.getZoom()}}),Nn=Rn.extend({options:{tolerance:0},getEvents:function(){var t=Rn.prototype.getEvents.call(this);return t.viewprereset=this._onViewPreReset,t},_onViewPreReset:function(){this._postponeUpdatePaths=!0},onAdd:function(){Rn.prototype.onAdd.call(this),this._draw()},_initContainer:function(){var t=this._container=document.createElement("canvas");be(t,"mousemove",this._onMouseMove,this),be(t,"click dblclick mousedown mouseup contextmenu",this._onClick,this),be(t,"mouseout",this._handleMouseOut,this),t._leaflet_disable_events=!0,this._ctx=t.getContext("2d")},_destroyContainer:function(){k(this._redrawRequest),delete this._ctx,te(this._container),xe(this._container),delete this._container},_updatePaths:function(){if(!this._postponeUpdatePaths){for(var t in this._redrawBounds=null,this._layers)this._layers[t]._update();this._redraw()}},_update:function(){var t,e,n,i;this._map._animatingZoom&&this._bounds||(Rn.prototype._update.call(this),t=this._bounds,e=this._container,n=t.getSize(),i=Ot.retina?2:1,de(e,t.min),e.width=i*n.x,e.height=i*n.y,e.style.width=n.x+"px",e.style.height=n.y+"px",Ot.retina&&this._ctx.scale(2,2),this._ctx.translate(-t.min.x,-t.min.y),this.fire("update"))},_reset:function(){Rn.prototype._reset.call(this),this._postponeUpdatePaths&&(this._postponeUpdatePaths=!1,this._updatePaths())},_initPath:function(t){this._updateDashArray(t),t=(this._layers[a(t)]=t)._order={layer:t,prev:this._drawLast,next:null},this._drawLast&&(this._drawLast.next=t),this._drawLast=t,this._drawFirst=this._drawFirst||this._drawLast},_addPath:function(t){this._requestRedraw(t)},_removePath:function(t){var e=(n=t._order).next,n=n.prev;e?e.prev=n:this._drawLast=n,n?n.next=e:this._drawFirst=e,delete t._order,delete this._layers[a(t)],this._requestRedraw(t)},_updatePath:function(t){this._extendRedrawBounds(t),t._project(),t._update(),this._requestRedraw(t)},_updateStyle:function(t){this._updateDashArray(t),this._requestRedraw(t)},_updateDashArray:function(t){if("string"==typeof t.options.dashArray){for(var e,n=t.options.dashArray.split(/[, ]+/),i=[],o=0;o<n.length;o++){if(e=Number(n[o]),isNaN(e))return;i.push(e)}t.options._dashArray=i}else t.options._dashArray=t.options.dashArray},_requestRedraw:function(t){this._map&&(this._extendRedrawBounds(t),this._redrawRequest=this._redrawRequest||T(this._redraw,this))},_extendRedrawBounds:function(t){var e;t._pxBounds&&(e=(t.options.weight||0)+1,this._redrawBounds=this._redrawBounds||new B,this._redrawBounds.extend(t._pxBounds.min.subtract([e,e])),this._redrawBounds.extend(t._pxBounds.max.add([e,e])))},_redraw:function(){this._redrawRequest=null,this._redrawBounds&&(this._redrawBounds.min._floor(),this._redrawBounds.max._ceil()),this._clear(),this._draw(),this._redrawBounds=null},_clear:function(){var t,e=this._redrawBounds;e?(t=e.getSize(),this._ctx.clearRect(e.min.x,e.min.y,t.x,t.y)):(this._ctx.save(),this._ctx.setTransform(1,0,0,1,0,0),this._ctx.clearRect(0,0,this._container.width,this._container.height),this._ctx.restore())},_draw:function(){var t,e,n=this._redrawBounds;this._ctx.save(),n&&(e=n.getSize(),this._ctx.beginPath(),this._ctx.rect(n.min.x,n.min.y,e.x,e.y),this._ctx.clip()),this._drawing=!0;for(var i=this._drawFirst;i;i=i.next)t=i.layer,(!n||t._pxBounds&&t._pxBounds.intersects(n))&&t._updatePath();this._drawing=!1,this._ctx.restore()},_updatePoly:function(t,e){if(this._drawing){var n,i,o,r,s=t._parts,a=s.length,l=this._ctx;if(a){for(l.beginPath(),n=0;n<a;n++){for(i=0,o=s[n].length;i<o;i++)r=s[n][i],l[i?"lineTo":"moveTo"](r.x,r.y);e&&l.closePath()}this._fillStroke(l,t)}}},_updateCircle:function(t){var e,n,i,o;this._drawing&&!t._empty()&&(e=t._point,n=this._ctx,i=Math.max(Math.round(t._radius),1),1!=(o=(Math.max(Math.round(t._radiusY),1)||i)/i)&&(n.save(),n.scale(1,o)),n.beginPath(),n.arc(e.x,e.y/o,i,0,2*Math.PI,!1),1!=o&&n.restore(),this._fillStroke(n,t))},_fillStroke:function(t,e){var n=e.options;n.fill&&(t.globalAlpha=n.fillOpacity,t.fillStyle=n.fillColor||n.color,t.fill(n.fillRule||"evenodd")),n.stroke&&0!==n.weight&&(t.setLineDash&&t.setLineDash(e.options&&e.options._dashArray||[]),t.globalAlpha=n.opacity,t.lineWidth=n.weight,t.strokeStyle=n.color,t.lineCap=n.lineCap,t.lineJoin=n.lineJoin,t.stroke())},_onClick:function(t){for(var e,n,i=this._map.mouseEventToLayerPoint(t),o=this._drawFirst;o;o=o.next)(e=o.layer).options.interactive&&e._containsPoint(i)&&(("click"===t.type||"preclick"===t.type)&&this._map._draggableMoved(e)||(n=e));this._fireEvent(!!n&&[n],t)},_onMouseMove:function(t){var e;!this._map||this._map.dragging.moving()||this._map._animatingZoom||(e=this._map.mouseEventToLayerPoint(t),this._handleMouseHover(t,e))},_handleMouseOut:function(t){var e=this._hoveredLayer;e&&(se(this._container,"leaflet-interactive"),this._fireEvent([e],t,"mouseout"),this._hoveredLayer=null,this._mouseHoverThrottled=!1)},_handleMouseHover:function(t,e){if(!this._mouseHoverThrottled){for(var n,i,r=this._drawFirst;r;r=r.next)(n=r.layer).options.interactive&&n._containsPoint(e)&&(i=n);i!==this._hoveredLayer&&(this._handleMouseOut(t),i&&(re(this._container,"leaflet-interactive"),this._fireEvent([i],t,"mouseover"),this._hoveredLayer=i)),this._fireEvent(!!this._hoveredLayer&&[this._hoveredLayer],t),this._mouseHoverThrottled=!0,setTimeout(o(function(){this._mouseHoverThrottled=!1},this),32)}},_fireEvent:function(t,e,n){this._map._fireDOMEvent(e,n||e.type,t)},_bringToFront:function(t){var e,n,i=t._order;i&&(e=i.next,n=i.prev,e&&((e.prev=n)?n.next=e:e&&(this._drawFirst=e),i.prev=this._drawLast,(this._drawLast.next=i).next=null,this._drawLast=i,this._requestRedraw(t)))},_bringToBack:function(t){var e,n,i=t._order;i&&(e=i.next,(n=i.prev)&&((n.next=e)?e.prev=n:n&&(this._drawLast=n),i.prev=null,i.next=this._drawFirst,this._drawFirst.prev=i,this._drawFirst=i,this._requestRedraw(t)))}});function Fn(t){return Ot.canvas?new Nn(t):null}var Hn=function(){try{return document.namespaces.add("lvml","urn:schemas-microsoft-com:vml"),function(t){return document.createElement("<lvml:"+t+' class="lvml">')}}catch(t){}return function(t){return document.createElement("<"+t+' xmlns="urn:schemas-microsoft.com:vml" class="lvml">')}}(),Wn=(pt={_initContainer:function(){this._container=Qt("div","leaflet-vml-container")},_update:function(){this._map._animatingZoom||(Rn.prototype._update.call(this),this.fire("update"))},_initPath:function(t){var e=t._container=Hn("shape");re(e,"leaflet-vml-shape "+(this.options.className||"")),e.coordsize="1 1",t._path=Hn("path"),e.appendChild(t._path),this._updateStyle(t),this._layers[a(t)]=t},_addPath:function(t){var e=t._container;this._container.appendChild(e),t.options.interactive&&t.addInteractiveTarget(e)},_removePath:function(t){var e=t._container;te(e),t.removeInteractiveTarget(e),delete this._layers[a(t)]},_updateStyle:function(t){var e=t._stroke,n=t._fill,i=t.options,o=t._container;o.stroked=!!i.stroke,o.filled=!!i.fill,i.stroke?(e=e||(t._stroke=Hn("stroke")),o.appendChild(e),e.weight=i.weight+"px",e.color=i.color,e.opacity=i.opacity,i.dashArray?e.dashStyle=y(i.dashArray)?i.dashArray.join(" "):i.dashArray.replace(/( *, *)/g," "):e.dashStyle="",e.endcap=i.lineCap.replace("butt","flat"),e.joinstyle=i.lineJoin):e&&(o.removeChild(e),t._stroke=null),i.fill?(n=n||(t._fill=Hn("fill")),o.appendChild(n),n.color=i.fillColor||i.color,n.opacity=i.fillOpacity):n&&(o.removeChild(n),t._fill=null)},_updateCircle:function(t){var e=t._point.round(),n=Math.round(t._radius),i=Math.round(t._radiusY||n);this._setPath(t,t._empty()?"M0 0":"AL "+e.x+","+e.y+" "+n+","+i+" 0,23592600")},_setPath:function(t,e){t._path.v=e},_bringToFront:function(t){ne(t._container)},_bringToBack:function(t){ie(t._container)}},Ot.vml?Hn:Y),Un=Rn.extend({_initContainer:function(){this._container=Wn("svg"),this._container.setAttribute("pointer-events","none"),this._rootGroup=Wn("g"),this._container.appendChild(this._rootGroup)},_destroyContainer:function(){te(this._container),xe(this._container),delete this._container,delete this._rootGroup,delete this._svgSize},_update:function(){var t,e,n;this._map._animatingZoom&&this._bounds||(Rn.prototype._update.call(this),e=(t=this._bounds).getSize(),n=this._container,this._svgSize&&this._svgSize.equals(e)||(this._svgSize=e,n.setAttribute("width",e.x),n.setAttribute("height",e.y)),de(n,t.min),n.setAttribute("viewBox",[t.min.x,t.min.y,e.x,e.y].join(" ")),this.fire("update"))},_initPath:function(t){var e=t._path=Wn("path");t.options.className&&re(e,t.options.className),t.options.interactive&&re(e,"leaflet-interactive"),this._updateStyle(t),this._layers[a(t)]=t},_addPath:function(t){this._rootGroup||this._initContainer(),this._rootGroup.appendChild(t._path),t.addInteractiveTarget(t._path)},_removePath:function(t){te(t._path),t.removeInteractiveTarget(t._path),delete this._layers[a(t)]},_updatePath:function(t){t._project(),t._update()},_updateStyle:function(t){var e=t._path;t=t.options,e&&(t.stroke?(e.setAttribute("stroke",t.color),e.setAttribute("stroke-opacity",t.opacity),e.setAttribute("stroke-width",t.weight),e.setAttribute("stroke-linecap",t.lineCap),e.setAttribute("stroke-linejoin",t.lineJoin),t.dashArray?e.setAttribute("stroke-dasharray",t.dashArray):e.removeAttribute("stroke-dasharray"),t.dashOffset?e.setAttribute("stroke-dashoffset",t.dashOffset):e.removeAttribute("stroke-dashoffset")):e.setAttribute("stroke","none"),t.fill?(e.setAttribute("fill",t.fillColor||t.color),e.setAttribute("fill-opacity",t.fillOpacity),e.setAttribute("fill-rule",t.fillRule||"evenodd")):e.setAttribute("fill","none"))},_updatePoly:function(t,e){this._setPath(t,J(t._parts,e))},_updateCircle:function(t){var e=t._point,n=Math.max(Math.round(t._radius),1),i="a"+n+","+(Math.max(Math.round(t._radiusY),1)||n)+" 0 1,0 ";e=t._empty()?"M0 0":"M"+(e.x-n)+","+e.y+i+2*n+",0 "+i+2*-n+",0 ",this._setPath(t,e)},_setPath:function(t,e){t._path.setAttribute("d",e)},_bringToFront:function(t){ne(t._path)},_bringToBack:function(t){ie(t._path)}});function Vn(t){return Ot.svg||Ot.vml?new Un(t):null}Ot.vml&&Un.include(pt),De.include({getRenderer:function(t){return t=(t=t.options.renderer||this._getPaneRenderer(t.options.pane)||this.options.renderer||this._renderer)||(this._renderer=this._createRenderer()),this.hasLayer(t)||this.addLayer(t),t},_getPaneRenderer:function(t){var e;return"overlayPane"!==t&&void 0!==t&&(void 0===(e=this._paneRenderers[t])&&(e=this._createRenderer({pane:t}),this._paneRenderers[t]=e),e)},_createRenderer:function(t){return this.options.preferCanvas&&Fn(t)||Vn(t)}});var Gn=yn.extend({initialize:function(t,e){yn.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=q(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Un.create=Wn,Un.pointsToPath=J,gn.geometryToLayer=bn,gn.coordsToLatLng=xn,gn.coordsToLatLngs=Sn,gn.latLngToCoords=Ln,gn.latLngsToCoords=Pn,gn.getFeature=En,gn.asFeature=Tn,De.mergeOptions({boxZoom:!0}),X=tt.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on("unload",this._destroy,this)},addHooks:function(){be(this._container,"mousedown",this._onMouseDown,this)},removeHooks:function(){xe(this._container,"mousedown",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){te(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if(!t.shiftKey||1!==t.which&&1!==t.button)return!1;this._clearDeferredResetState(),this._resetState(),Wt(),fe(),this._startPoint=this._map.mouseEventToContainerPoint(t),be(document,{contextmenu:Me,mousemove:this._onMouseMove,mouseup:this._onMouseUp,keydown:this._onKeyDown},this)},_onMouseMove:function(t){this._moved||(this._moved=!0,this._box=Qt("div","leaflet-zoom-box",this._container),re(this._container,"leaflet-crosshair"),this._map.fire("boxzoomstart")),this._point=this._map.mouseEventToContainerPoint(t);var e=(t=new B(this._point,this._startPoint)).getSize();de(this._box,t.min),this._box.style.width=e.x+"px",this._box.style.height=e.y+"px"},_finish:function(){this._moved&&(te(this._box),se(this._container,"leaflet-crosshair")),Ut(),_e(),xe(document,{contextmenu:Me,mousemove:this._onMouseMove,mouseup:this._onMouseUp,keydown:this._onKeyDown},this)},_onMouseUp:function(t){1!==t.which&&1!==t.button||(this._finish(),this._moved&&(this._clearDeferredResetState(),this._resetStateTimeout=setTimeout(o(this._resetState,this),0),t=new D(this._map.containerPointToLatLng(this._startPoint),this._map.containerPointToLatLng(this._point)),this._map.fitBounds(t).fire("boxzoomend",{boxZoomBounds:t})))},_onKeyDown:function(t){27===t.keyCode&&(this._finish(),this._clearDeferredResetState(),this._resetState())}}),De.addInitHook("addHandler","boxZoom",X),De.mergeOptions({doubleClickZoom:!0}),ft=tt.extend({addHooks:function(){this._map.on("dblclick",this._onDoubleClick,this)},removeHooks:function(){this._map.off("dblclick",this._onDoubleClick,this)},_onDoubleClick:function(t){var e=this._map,n=e.getZoom(),i=e.options.zoomDelta;n=t.originalEvent.shiftKey?n-i:n+i,"center"===e.options.doubleClickZoom?e.setZoom(n):e.setZoomAround(t.containerPoint,n)}});var Kn=(De.addInitHook("addHandler","doubleClickZoom",ft),De.mergeOptions({dragging:!0,inertia:!0,inertiaDeceleration:3400,inertiaMaxSpeed:1/0,easeLinearity:.2,worldCopyJump:!1,maxBoundsViscosity:0}),tt.extend({addHooks:function(){var t;this._draggable||(t=this._map,this._draggable=new Ge(t._mapPane,t._container),this._draggable.on({dragstart:this._onDragStart,drag:this._onDrag,dragend:this._onDragEnd},this),this._draggable.on("predrag",this._onPreDragLimit,this),t.options.worldCopyJump&&(this._draggable.on("predrag",this._onPreDragWrap,this),t.on("zoomend",this._onZoomEnd,this),t.whenReady(this._onZoomEnd,this))),re(this._map._container,"leaflet-grab leaflet-touch-drag"),this._draggable.enable(),this._positions=[],this._times=[]},removeHooks:function(){se(this._map._container,"leaflet-grab"),se(this._map._container,"leaflet-touch-drag"),this._draggable.disable()},moved:function(){return this._draggable&&this._draggable._moved},moving:function(){return this._draggable&&this._draggable._moving},_onDragStart:function(){var t,e=this._map;e._stop(),this._map.options.maxBounds&&this._map.options.maxBoundsViscosity?(t=q(this._map.options.maxBounds),this._offsetLimit=j(this._map.latLngToContainerPoint(t.getNorthWest()).multiplyBy(-1),this._map.latLngToContainerPoint(t.getSouthEast()).multiplyBy(-1).add(this._map.getSize())),this._viscosity=Math.min(1,Math.max(0,this._map.options.maxBoundsViscosity))):this._offsetLimit=null,e.fire("movestart").fire("dragstart"),e.options.inertia&&(this._positions=[],this._times=[])},_onDrag:function(t){var e,n;this._map.options.inertia&&(e=this._lastTime=+new Date,n=this._lastPos=this._draggable._absPos||this._draggable._newPos,this._positions.push(n),this._times.push(e),this._prunePositions(e)),this._map.fire("move",t).fire("drag",t)},_prunePositions:function(t){for(;1<this._positions.length&&50<t-this._times[0];)this._positions.shift(),this._times.shift()},_onZoomEnd:function(){var t=this._map.getSize().divideBy(2),e=this._map.latLngToLayerPoint([0,0]);this._initialWorldOffset=e.subtract(t).x,this._worldWidth=this._map.getPixelWorldBounds().getSize().x},_viscousLimit:function(t,e){return t-(t-e)*this._viscosity},_onPreDragLimit:function(){var t,e;this._viscosity&&this._offsetLimit&&(t=this._draggable._newPos.subtract(this._draggable._startPos),e=this._offsetLimit,t.x<e.min.x&&(t.x=this._viscousLimit(t.x,e.min.x)),t.y<e.min.y&&(t.y=this._viscousLimit(t.y,e.min.y)),t.x>e.max.x&&(t.x=this._viscousLimit(t.x,e.max.x)),t.y>e.max.y&&(t.y=this._viscousLimit(t.y,e.max.y)),this._draggable._newPos=this._draggable._startPos.add(t))},_onPreDragWrap:function(){var t=this._worldWidth,e=Math.round(t/2),n=this._initialWorldOffset,i=((o=this._draggable._newPos.x)-e+n)%t+e-n,o=(o+e+n)%t-e-n;t=Math.abs(i+n)<Math.abs(o+n)?i:o,this._draggable._absPos=this._draggable._newPos.clone(),this._draggable._newPos.x=t},_onDragEnd:function(t){var e,n,i,o,r=this._map,s=r.options,a=!s.inertia||t.noInertia||this._times.length<2;r.fire("dragend",t),!a&&(this._prunePositions(+new Date),t=this._lastPos.subtract(this._positions[0]),a=(this._lastTime-this._times[0])/1e3,e=s.easeLinearity,a=(t=t.multiplyBy(e/a)).distanceTo([0,0]),n=Math.min(s.inertiaMaxSpeed,a),t=t.multiplyBy(n/a),i=n/(s.inertiaDeceleration*e),(o=t.multiplyBy(-i/2).round()).x||o.y)?(o=r._limitOffset(o,r.options.maxBounds),T(function(){r.panBy(o,{duration:i,easeLinearity:e,noMoveStart:!0,animate:!0})})):r.fire("moveend")}})),Yn=(De.addInitHook("addHandler","dragging",Kn),De.mergeOptions({keyboard:!0,keyboardPanDelta:80}),_t=tt.extend({keyCodes:{left:[37],right:[39],down:[40],up:[38],zoomIn:[187,107,61,171],zoomOut:[189,109,54,173]},initialize:function(t){this._map=t,this._setPanDelta(t.options.keyboardPanDelta),this._setZoomDelta(t.options.zoomDelta)},addHooks:function(){var t=this._map._container;t.tabIndex<=0&&(t.tabIndex="0"),be(t,{focus:this._onFocus,blur:this._onBlur,mousedown:this._onMouseDown},this),this._map.on({focus:this._addHooks,blur:this._removeHooks},this)},removeHooks:function(){this._removeHooks(),xe(this._map._container,{focus:this._onFocus,blur:this._onBlur,mousedown:this._onMouseDown},this),this._map.off({focus:this._addHooks,blur:this._removeHooks},this)},_onMouseDown:function(){var t,e,n;this._focused||(n=document.body,t=document.documentElement,e=n.scrollTop||t.scrollTop,n=n.scrollLeft||t.scrollLeft,this._map._container.focus(),window.scrollTo(n,e))},_onFocus:function(){this._focused=!0,this._map.fire("focus")},_onBlur:function(){this._focused=!1,this._map.fire("blur")},_setPanDelta:function(t){for(var e=this._panKeys={},n=this.keyCodes,i=0,o=n.left.length;i<o;i++)e[n.left[i]]=[-1*t,0];for(i=0,o=n.right.length;i<o;i++)e[n.right[i]]=[t,0];for(i=0,o=n.down.length;i<o;i++)e[n.down[i]]=[0,t];for(i=0,o=n.up.length;i<o;i++)e[n.up[i]]=[0,-1*t]},_setZoomDelta:function(t){for(var e=this._zoomKeys={},n=this.keyCodes,i=0,o=n.zoomIn.length;i<o;i++)e[n.zoomIn[i]]=t;for(i=0,o=n.zoomOut.length;i<o;i++)e[n.zoomOut[i]]=-t},_addHooks:function(){be(document,"keydown",this._onKeyDown,this)},_removeHooks:function(){xe(document,"keydown",this._onKeyDown,this)},_onKeyDown:function(t){if(!(t.altKey||t.ctrlKey||t.metaKey)){var e,n,i=t.keyCode,o=this._map;if(i in this._panKeys)o._panAnim&&o._panAnim._inProgress||(n=this._panKeys[i],t.shiftKey&&(n=Z(n).multiplyBy(3)),o.options.maxBounds&&(n=o._limitOffset(Z(n),o.options.maxBounds)),o.options.worldCopyJump?(e=o.wrapLatLng(o.unproject(o.project(o.getCenter()).add(n))),o.panTo(e)):o.panBy(n));else if(i in this._zoomKeys)o.setZoom(o.getZoom()+(t.shiftKey?3:1)*this._zoomKeys[i]);else{if(27!==i||!o._popup||!o._popup.options.closeOnEscapeKey)return;o.closePopup()}Me(t)}}}),De.addInitHook("addHandler","keyboard",_t),De.mergeOptions({scrollWheelZoom:!0,wheelDebounceTime:40,wheelPxPerZoomLevel:60}),mt=tt.extend({addHooks:function(){be(this._map._container,"wheel",this._onWheelScroll,this),this._delta=0},removeHooks:function(){xe(this._map._container,"wheel",this._onWheelScroll,this)},_onWheelScroll:function(t){var e=Ze(t),n=this._map.options.wheelDebounceTime;this._delta+=e,this._lastMousePos=this._map.mouseEventToContainerPoint(t),this._startTime||(this._startTime=+new Date),e=Math.max(n-(+new Date-this._startTime),0),clearTimeout(this._timer),this._timer=setTimeout(o(this._performZoom,this),e),Me(t)},_performZoom:function(){var t=this._map,e=t.getZoom(),n=this._map.options.zoomSnap||0,i=(t._stop(),this._delta/(4*this._map.options.wheelPxPerZoomLevel));i=4*Math.log(2/(1+Math.exp(-Math.abs(i))))/Math.LN2,n=n?Math.ceil(i/n)*n:i,i=t._limitZoom(e+(0<this._delta?n:-n))-e,this._delta=0,this._startTime=null,i&&("center"===t.options.scrollWheelZoom?t.setZoom(e+i):t.setZoomAround(this._lastMousePos,e+i))}}),De.addInitHook("addHandler","scrollWheelZoom",mt),De.mergeOptions({tapHold:Ot.touchNative&&Ot.safari&&Ot.mobile,tapTolerance:15}),vt=tt.extend({addHooks:function(){be(this._map._container,"touchstart",this._onDown,this)},removeHooks:function(){xe(this._map._container,"touchstart",this._onDown,this)},_onDown:function(t){var e;clearTimeout(this._holdTimeout),1===t.touches.length&&(e=t.touches[0],this._startPos=this._newPos=new I(e.clientX,e.clientY),this._holdTimeout=setTimeout(o(function(){this._cancel(),this._isTapValid()&&(be(document,"touchend",Ce),be(document,"touchend touchcancel",this._cancelClickPrevent),this._simulateEvent("contextmenu",e))},this),600),be(document,"touchend touchcancel contextmenu",this._cancel,this),be(document,"touchmove",this._onMove,this))},_cancelClickPrevent:function t(){xe(document,"touchend",Ce),xe(document,"touchend touchcancel",t)},_cancel:function(){clearTimeout(this._holdTimeout),xe(document,"touchend touchcancel contextmenu",this._cancel,this),xe(document,"touchmove",this._onMove,this)},_onMove:function(t){t=t.touches[0],this._newPos=new I(t.clientX,t.clientY)},_isTapValid:function(){return this._newPos.distanceTo(this._startPos)<=this._map.options.tapTolerance},_simulateEvent:function(t,e){(t=new MouseEvent(t,{bubbles:!0,cancelable:!0,view:window,screenX:e.screenX,screenY:e.screenY,clientX:e.clientX,clientY:e.clientY}))._simulated=!0,e.target.dispatchEvent(t)}}),De.addInitHook("addHandler","tapHold",vt),De.mergeOptions({touchZoom:Ot.touch,bounceAtZoomLimits:!0}),yt=tt.extend({addHooks:function(){re(this._map._container,"leaflet-touch-zoom"),be(this._map._container,"touchstart",this._onTouchStart,this)},removeHooks:function(){se(this._map._container,"leaflet-touch-zoom"),xe(this._map._container,"touchstart",this._onTouchStart,this)},_onTouchStart:function(t){var e,n,i=this._map;!t.touches||2!==t.touches.length||i._animatingZoom||this._zooming||(e=i.mouseEventToContainerPoint(t.touches[0]),n=i.mouseEventToContainerPoint(t.touches[1]),this._centerPoint=i.getSize()._divideBy(2),this._startLatLng=i.containerPointToLatLng(this._centerPoint),"center"!==i.options.touchZoom&&(this._pinchStartLatLng=i.containerPointToLatLng(e.add(n)._divideBy(2))),this._startDist=e.distanceTo(n),this._startZoom=i.getZoom(),this._moved=!1,this._zooming=!0,i._stop(),be(document,"touchmove",this._onTouchMove,this),be(document,"touchend touchcancel",this._onTouchEnd,this),Ce(t))},_onTouchMove:function(t){if(t.touches&&2===t.touches.length&&this._zooming){var e=this._map,n=e.mouseEventToContainerPoint(t.touches[0]),i=e.mouseEventToContainerPoint(t.touches[1]),r=n.distanceTo(i)/this._startDist;if(this._zoom=e.getScaleZoom(r,this._startZoom),!e.options.bounceAtZoomLimits&&(this._zoom<e.getMinZoom()&&r<1||this._zoom>e.getMaxZoom()&&1<r)&&(this._zoom=e._limitZoom(this._zoom)),"center"===e.options.touchZoom){if(this._center=this._startLatLng,1==r)return}else{if(n=n._add(i)._divideBy(2)._subtract(this._centerPoint),1==r&&0===n.x&&0===n.y)return;this._center=e.unproject(e.project(this._pinchStartLatLng,this._zoom).subtract(n),this._zoom)}this._moved||(e._moveStart(!0,!1),this._moved=!0),k(this._animRequest),i=o(e._move,e,this._center,this._zoom,{pinch:!0,round:!1},void 0),this._animRequest=T(i,this,!0),Ce(t)}},_onTouchEnd:function(){this._moved&&this._zooming?(this._zooming=!1,k(this._animRequest),xe(document,"touchmove",this._onTouchMove,this),xe(document,"touchend touchcancel",this._onTouchEnd,this),this._map.options.zoomAnimation?this._map._animateZoom(this._center,this._map._limitZoom(this._zoom),!0,this._map.options.zoomSnap):this._map._resetView(this._center,this._map._limitZoom(this._zoom))):this._zooming=!1}}),De.addInitHook("addHandler","touchZoom",yt),De.BoxZoom=X,De.DoubleClickZoom=ft,De.Drag=Kn,De.Keyboard=_t,De.ScrollWheelZoom=mt,De.TapHold=vt,De.TouchZoom=yt,t.Bounds=B,t.Browser=Ot,t.CRS=F,t.Canvas=Nn,t.Circle=mn,t.CircleMarker=_n,t.Class=C,t.Control=Ne,t.DivIcon=Zn,t.DivOverlay=An,t.DomEvent=Q,t.DomUtil=$,t.Draggable=Ge,t.Evented=A,t.FeatureGroup=un,t.GeoJSON=gn,t.GridLayer=Bn,t.Handler=tt,t.Icon=cn,t.ImageOverlay=On,t.LatLng=R,t.LatLngBounds=D,t.Layer=ct,t.LayerGroup=ln,t.LineUtil=it,t.Map=De,t.Marker=pn,t.Mixin=et,t.Path=fn,t.Point=I,t.PolyUtil=nt,t.Polygon=yn,t.Polyline=vn,t.Popup=In,t.PosAnimation=je,t.Projection=st,t.Rectangle=Gn,t.Renderer=Rn,t.SVG=Un,t.SVGOverlay=Mn,t.TileLayer=jn,t.Tooltip=zn,t.Transformation=U,t.Util=O,t.VideoOverlay=Cn,t.bind=o,t.bounds=j,t.canvas=Fn,t.circle=function(t,e,n){return new mn(t,e,n)},t.circleMarker=function(t,e){return new _n(t,e)},t.control=qe,t.divIcon=function(t){return new Zn(t)},t.extend=e,t.featureGroup=function(t,e){return new un(t,e)},t.geoJSON=kn,t.geoJson=dt,t.gridLayer=function(t){return new Bn(t)},t.icon=function(t){return new cn(t)},t.imageOverlay=function(t,e,n){return new On(t,e,n)},t.latLng=N,t.latLngBounds=q,t.layerGroup=function(t,e){return new ln(t,e)},t.map=function(t,e){return new De(t,e)},t.marker=function(t,e){return new pn(t,e)},t.point=Z,t.polygon=function(t,e){return new yn(t,e)},t.polyline=function(t,e){return new vn(t,e)},t.popup=function(t,e){return new In(t,e)},t.rectangle=function(t,e){return new Gn(t,e)},t.setOptions=f,t.stamp=a,t.svg=Vn,t.svgOverlay=function(t,e,n){return new Mn(t,e,n)},t.tileLayer=Dn,t.tooltip=function(t,e){return new zn(t,e)},t.transformation=V,t.version="1.9.4",t.videoOverlay=function(t,e,n){return new Cn(t,e,n)},window.L);t.noConflict=function(){return window.L=Yn,this},window.L=t},"object"==s(e)?r(e):(i=[e],void 0===(o="function"==typeof(n=r)?n.apply(e,i):n)||(t.exports=o))},343(){!function(t,e,n,i,o){var r=e.querySelector(".ibexa-content-tree-container");if(r){var s=e.querySelector('meta[name="CSRF-Token"]').content,a=e.querySelector('meta[name="SiteAccess"]').content,l=e.querySelector(".ibexa-content-tree-container__root"),u=r.dataset,c=u.currentLocationPath,h=u.treeRootLocationId,d=window.ibexa.helpers.user.getId();e.body.addEventListener("ibexa-tb-rendered",function(t){"ibexa-content-tree"===t.detail.id&&(r.style.width=null)}),i.createRoot(l).render(n.createElement(o.modules.ContentTree,{userId:d,currentLocationPath:c,rootLocationId:parseInt(h,10),restInfo:{token:s,siteaccess:a}}))}}(window,window.document,window.React,window.ReactDOMClient,window.ibexa)},9513(){!function(){var t=window.document.querySelector("#ibexa-modal--custom-url-alias");if(t){var e=t.querySelectorAll('[data-bs-dismiss="modal"]'),n=t.querySelector("#custom_url_add_add"),i=t.querySelector("#custom_url_add_path")||t.querySelector('[name="custom_url_add[path]"]'),o=t.querySelector('[name="custom_url_add[site_root]"]'),r=function(){if(i&&n){var t=0!==i.value.trim().length;n[t?"removeAttribute":"setAttribute"]("disabled",!0)}},s=function(){i&&(i.value="",r())},a=function(e){var n=e.target.checked,i=t.querySelector(".ibexa-custom-url-from__item--siteacces .ibexa-dropdown, .ibexa-custom-url-from__item--siteacces .ids-dropdown"),o=null==i?void 0:i.querySelector(".ibexa-input--select, .ids-dropdown__source select");null!=i&&i.classList.contains("ibexa-dropdown")?i.classList.toggle("ibexa-dropdown--disabled",n):null!=i&&i.classList.contains("ids-dropdown")&&i.classList.toggle("ids-dropdown--disabled",n),o&&(o.disabled=n)};a({target:o}),i&&i.addEventListener("input",r,!1),o&&o.addEventListener("change",a,!1),e.forEach(function(t){return t.addEventListener("click",s,!1)})}}(window)},6051(){!function(t,e,n){var i="ibexa-add-to-bookmarks--checked",o=e.querySelector('meta[name="CSRF-Token"]').content,r=e.querySelector('meta[name="SiteAccess"]').content,s=e.querySelector(".ibexa-add-to-bookmarks");if(s){var a=parseInt(s.getAttribute("data-location-id"),10),l=n.helpers.notification.showErrorNotification,u=!1,c=function(t){if(!t.ok)throw Error(t.statusText);return t.status},h=function(t){n.helpers.tooltips.hideAll(),u=!1,e.body.dispatchEvent(new CustomEvent("ibexa-bookmark-change",{detail:{bookmarked:t,locationId:a}}))},d=function(t){if(!u){u=!0;var e=t?"POST":"DELETE",n=new Request("".concat("/api/ibexa/v2/bookmark","/").concat(a),{method:e,headers:{"X-Siteaccess":r,"X-CSRF-Token":o},mode:"same-origin",credentials:"same-origin"});fetch(n).then(c).then(h.bind(null,t)).catch(l)}};e.body.addEventListener("ibexa-bookmark-change",function(t){var e,n=t.detail,o=n.bookmarked;(function(t){return parseInt(t,10)===a})(n.locationId)&&(e=o,s.classList.toggle(i,e))},!1),s&&s.addEventListener("click",function(){var t=s.classList.contains(i);d(!t)},!1)}}(window,window.document,window.ibexa)},291(){var t,e,n;t=window,e=window.document,n=function(e){t.location=e.currentTarget.value},e.querySelectorAll(".ibexa-location-language-change").forEach(function(t){t.addEventListener("change",n,!1)})},8067(){var t,e;window,t=window.document,e=window.L,t.querySelectorAll(".ibexa-gmaplocation__map").forEach(function(t){var n=parseFloat(t.dataset.latitude),i=parseFloat(t.dataset.longitude),o=e.map(t,{zoom:15,zoomControl:!1,scrollWheelZoom:!1,dragging:!1,tap:!1,center:[n,i]});e.marker([n,i],{icon:new e.Icon.Default({imagePath:"/bundles/ibexaadminuiassets/vendors/leaflet/dist/images/"})}).addTo(o),e.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'}).addTo(o)})},3838(){var t,e;window,t=window.document,e=function(e){t.querySelector("#content_main_location_update_location").value=e.target.value,t.querySelector('form[name="content_main_location_update"]').submit()},t.querySelectorAll('input[name="updateMainLocation"]').forEach(function(t){return t.addEventListener("change",e,!1)})},9918(t,e,n){"use strict";var i,o,r,s,a,l,u,c,h,d,p,f,_,m,v,y,g,b,w,x,S,L,P,E=n(5378),T=n(6088);function k(t){return k="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},k(t)}function O(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function C(t){for(var e=1;e<arguments.length;e++){var n=null!=arguments[e]?arguments[e]:{};e%2?O(Object(n),!0).forEach(function(e){M(t,e,n[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(n)):O(Object(n)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(n,e))})}return t}function M(t,e,n){return(e=function(t){var e=A(t,"string");return"symbol"==k(e)?e:e+""}(e))in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}function A(t,e){if("object"!=k(t)&&"function"!=typeof t||!t)return t;for(var n,i,o=A.call,r="undefined"!=typeof Symbol&&null!=(n=t[Symbol.toPrimitive]),s=r?1:2;s--;)if((r||"function"==typeof(n="string"===e==!s?t.valueOf:t.toString))&&("object"!=k(i=r?o.call(n,t,e||"default"):o.call(n,t))&&"function"!=typeof i||!i))return i;throw new TypeError(r?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}function I(t,e){var n="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(!n){if(Array.isArray(t)||(n=function(t,e){if(t){if("string"==typeof t)return z(t,e);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?z(t,e):void 0}}(t))||e&&t&&"number"==typeof t.length){n&&(t=n);var i=0,o=function(){};return{s:o,n:function(){return i>=t.length?{done:!0}:{done:!1,value:t[i++]}},e:function(t){throw t},f:o}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}var r,s=!0,a=!1;return{s:function(){n=n.call(t)},n:function(){var t=n.next();return s=t.done,t},e:function(t){a=!0,r=t},f:function(){try{if(!s){var t=n.return;if(null!=t&&(t=t.call(n),Object(t)!==t))throw TypeError("iterator result is not an object")}}finally{if(a)throw r}}}}function z(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}i=window,o=window.document,r=window.localStorage,s=window.bootstrap,a=window.React,l=window.ReactDOMClient,u=window.ibexa,c=window.Routing,h=window.Translator,d="#bulk-action-failed-modal",p=o.querySelectorAll(".ibexa-sil"),f=o.querySelector("#ibexa-mfu"),_=o.querySelector('meta[name="CSRF-Token"]').content,m=o.querySelector('meta[name="SiteAccess"]').content,v=new BroadcastChannel("ibexa-emded-item-live-update"),y=window.location.search,g=new URLSearchParams(y).get("publishedContentId"),b=function(){o.querySelector("#form_subitems_content_edit_create").click()},w=function(t,e){o.querySelector("#form_subitems_content_edit_content_info").value=t,o.querySelector("#form_subitems_content_edit_language_".concat(e)).checked=!0},x=function(t,e,n){var i=t._id,r=e._id,a=t.mainLanguageCode,l=c.generate("ibexa.version_draft.has_no_conflict",{contentId:i,languageCode:a,locationId:r}),d=function(){w(i,a),b(),s.Modal.getOrCreateInstance(o.querySelector("#version-draft-conflict-modal")).hide()},p=function(t){var e=o.querySelector(".ibexa-modal-wrapper");e.innerHTML=t,function(t){var e=t.querySelector(".ids-btn--add-draft"),n=o.querySelector("#version-draft-conflict-modal");e&&e.addEventListener("click",d,!1),t.querySelectorAll(".ids-btn--prevented").forEach(function(t){return t.addEventListener("click",function(t){return t.preventDefault()},!1)}),n&&(s.Modal.getOrCreateInstance(n).show(),n.addEventListener("shown.bs.modal",function(){return u.helpers.tooltips.parse()}),n.addEventListener("hide.bs.modal",function(){o.body.dispatchEvent(new CustomEvent("ibexa:edit-content-reset-language-selector"))}))}(e)},f=c.generate("ibexa.content.check_edit_permission",{contentId:i,languageCode:t.mainLanguageCode}),_=h.trans("content.edit.permission.error",{},"ibexa_content");fetch(f,{mode:"same-origin",credentials:"same-origin"}).then(u.helpers.request.getJsonFromResponse).then(function(t){if(t.canEdit)return fetch(l,{mode:"same-origin",credentials:"same-origin"});throw new Error(_)}).then(function(t){409===t.status?t.text().then(p):200===t.status&&(w(i,a),n||b())}).catch(u.helpers.notification.showErrorNotification)},S=function(t,e){return c.generate("ibexa.content.view",{contentId:e,locationId:t})},L=function(t){for(;t.firstChild;)t.removeChild(t.firstChild)},P=function(t,e){var n,i;!function(t){var e=o.querySelector(d).querySelector(".ibexa-bulk-action-failed-modal__table"),n=e.querySelector(".ibexa-bulk-action-failed-modal__table-body"),i=e.dataset.rowTemplate,r=o.createDocumentFragment();t.forEach(function(t){var e=t.contentName,n=t.contentTypeName,s=o.createElement("tbody"),a=i.replace("{{ content_name }}",(0,T.escapeHTML)(e)).replace("{{ content_type_name }}",(0,T.escapeHTML)(n));s.insertAdjacentHTML("beforeend",a);var l=s.querySelector("tr");r.append(l)}),L(n),n.append(r)}(e),n=t,(i=o.querySelector("".concat(d," .ibexa-table-header__headline"))).innerHTML=n,i.setAttribute("title",n),i.dataset.originalTitle=n,s.Modal.getOrCreateInstance(o.querySelector(d)).show()},p.forEach(function(t){var e=t.getAttribute("data-sort-field"),n=t.getAttribute("data-sort-order"),o=l.createRoot(t),s=parseInt(t.dataset.location,10),c=function(t){var e=t===u.adminUiConfig.locations.media?"grid":"table";return r.getItem("ibexa-subitems-active-view-location-".concat(t))||e}(s),h=JSON.parse(t.dataset.items).SubitemsList,d=h.SubitemsRow.map(function(t){return{content:t.Content,location:t.Location}}),p=JSON.parse(t.dataset.contentTypes).ContentTypeInfoList.ContentType.reduce(function(t,e){return t[e._href]=e,t},{}),v=JSON.parse(t.dataset.udwConfigBulkMoveItems),y=JSON.parse(t.dataset.udwConfigBulkAddLocation),g=Object.values(u.adminUiConfig.contentTypes).reduce(function(t,e){var n,i=I(e);try{for(i.s();!(n=i.n()).done;){var o=n.value;t[o.href]=o}}catch(t){i.e(t)}finally{i.f()}return t},{}),b={adminUiConfig:C(C({},u.adminUiConfig),{},{token:_,siteaccess:m}),parentInfo:{contentTypeIdentifier:f.dataset.parentContentTypeIdentifier,locationPath:f.dataset.parentLocationPath,name:f.dataset.parentName,language:f.dataset.parentContentLanguage},currentLanguage:f.dataset.currentLanguage};o.render(a.createElement(u.modules.SubItems,{handleEditItem:x,generateLink:S,activeView:c,parentLocationId:s,sortClauses:M({},e,n),restInfo:{token:_,siteaccess:m},extraActions:[{component:u.modules.MultiFileUpload,attrs:C(C({},b),{},{onPopupClose:function(t){return t.length&&i.location.reload(!0)},contentCreatePermissionsConfig:JSON.parse(t.dataset.mfuCreatePermissionsConfig),contentTypesMap:g,withUploadButton:(0,E.wk)(f.dataset.parentContentTypeIdentifier)})}],items:d,contentTypesMap:p,totalCount:h.ChildrenCount,udwConfigBulkMoveItems:v,udwConfigBulkAddLocation:y,showBulkActionFailedModal:P}))}),o.body.addEventListener("ibexa-sub-items:submit-version-edit-form",function(){b()},!1),g&&v.postMessage({contentId:g}),o.body.addEventListener("ibexa:tabs:hash-tab-activated",function(){var t=o.querySelector(".ibexa-main-container__content-column");setTimeout(function(){t.scrollTo(0,0)},0)})},5703(){var t,e,n,i,o,r,s,a;window,t=window.document,e=window.ibexa,n=t.querySelector('form[name="location_update_visibility_data"]'),i=t.querySelectorAll("#ibexa-tab-location-view-locations .ibexa-content-locations__visibility-checkbox"),o=e.helpers.notification.showErrorNotification,r=function(n,i){var o=i.message;n.target.closest(".ibexa-content-locations__visibility-toggler").querySelector(".ibexa-content-locations__visibility-toggler-label").classList.toggle("ibexa-content-locations__visibility-toggler-label--hidden"),e.helpers.notification.showSuccessNotification(o),t.body.dispatchEvent(new CustomEvent("ibexa-content-tree-refresh"))},s=function(t){if(200!==t.status)throw new Error(t.statusText);return t.json()},a=function(t){n.querySelector("#location_update_visibility_data_location").value=t.target.value,n.querySelector("#location_update_visibility_data_hidden").checked=!t.target.checked;var e=new Request(n.action,{method:"POST",body:new FormData(n),mode:"same-origin",credentials:"same-origin"});fetch(e).then(s).then(r.bind(null,t)).catch(o)},i.forEach(function(t){t.addEventListener("change",a,!1)})},7635(){var t,e;window,t=window.document,e=function(e){t.querySelector("#main_translation_update_language_code").value=e.target.value,t.querySelector('form[name="main_translation_update"]').submit()},t.querySelectorAll('input[name="main_translation_update"]').forEach(function(t){return t.addEventListener("change",e,!1)})},2262(){var t,e,n,i,o,r,s;t=window,e=window.document,n=window.bootstrap,i=window.ibexa,o=window.Translator,r=window.Routing,s=function(s){var a=i.helpers.notification.showErrorNotification,l=s.currentTarget.dataset,u=l.contentDraftEditUrl,c=l.versionHasConflictUrl,h=l.contentId,d=l.languageCode,p=r.generate("ibexa.content.check_edit_permission",{contentId:h,languageCode:d}),f=o.trans("content.edit.permission.error",{},"ibexa_content");s.preventDefault(),fetch(p,{mode:"same-origin",credentials:"same-origin"}).then(i.helpers.request.getJsonFromResponse).then(function(t){if(t.canEdit)return fetch(c,{mode:"same-origin",credentials:"same-origin"});throw new Error(f)}).then(function(i){409===i.status&&(e.querySelector("#edit-conflicted-draft").href=u,n.Modal.getOrCreateInstance(e.querySelector("#version-conflict-modal")).show()),403===i.status&&i.text().then(a),200===i.status&&(t.location.href=u)}).catch(a)},e.querySelectorAll(".ids-btn--content-draft-edit").forEach(function(t){return t.addEventListener("click",s,!1)})},62(){var t,e,n,i,o,r,s;window,t=window.document,e=window.bootstrap,n=window.ibexa,i=window.Translator,o=window.Routing,r=n.helpers.notification.showErrorNotification,s=function(s){var a=t.querySelector("form.ibexa-edit-content-form"),l=a.name,u=s.currentTarget.dataset,c=u.contentId,h=u.versionNo,d=u.languageCode,p=u.withConfirm,f=a.querySelector('input[name="'.concat(l,'[content_info]"]')),_=a.querySelector('input[name="'.concat(l,'[version_info][content_info]"]')),m=a.querySelector('input[name="'.concat(l,'[version_info][version_no]"]')),v=a.querySelector("#".concat(l,"_language_").concat(d)),y=o.generate("ibexa.version_draft.has_no_conflict",{contentId:c,languageCode:d}),g=o.generate("ibexa.content.check_edit_permission",{contentId:c,languageCode:d}),b=i.trans("content.edit.permission.error",{},"ibexa_content"),w=function(){f.value=c,_.value=c,m.value=void 0!==h?h:null,v.checked=!0,a.submit()},x=function(){w(),e.Modal.getOrCreateInstance(t.querySelector("#version-draft-conflict-modal")).hide()},S=function(n){var i=t.querySelector(".ibexa-modal-wrapper");i.innerHTML=n;var o=t.querySelector("#version-draft-conflict-modal"),r=i.querySelector(".ids-btn--add-draft");r&&r.addEventListener("click",x,!1),i.querySelectorAll(".ids-btn--prevented").forEach(function(t){return t.addEventListener("click",function(t){return t.preventDefault()},!1)}),e.Modal.getOrCreateInstance(o).show(),o.addEventListener("hide.bs.modal",function(){t.body.dispatchEvent(new CustomEvent("ibexa:edit-content-reset-language-selector"))})};s.preventDefault(),fetch(g,{mode:"same-origin",credentials:"same-origin"}).then(n.helpers.request.getJsonFromResponse).then(function(t){if(t.canEdit)return fetch(y,{mode:"same-origin",credentials:"same-origin"});throw new Error(b)}).then(function(t){409===t.status?t.text().then(S):403===t.status?t.text().then(r):200===t.status&&(p||w())}).catch(r)},t.querySelectorAll(".ids-btn--content-edit").forEach(function(t){return t.addEventListener("click",s,!1)})},8114(){function t(t){var n=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return n===t?e(t):n||function(t,n){if(t){if("string"==typeof t)return e(t,n);var i={}.toString.call(t).slice(8,-1);return"Object"===i&&t.constructor&&(i=t.constructor.name),"Map"===i||"Set"===i?Array.from(t):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?e(t,n):void 0}}(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}var n;window,(n=window.document).querySelectorAll(".ibexa-toggle-btn-state").forEach(function(e){var i=t(e.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(".ids-input--checkbox"))),o=n.querySelector(e.dataset.toggleButtonId);if(o){var r=function(){var t=i.some(function(t){return t.checked});o.disabled=!t};r(),i.forEach(function(t){return t.addEventListener("change",r,!1)})}})},5378(t,e,n){"use strict";n.r(e),n.d(e,{AQ:()=>h,M6:()=>_,Mh:()=>f,Zb:()=>v,eY:()=>y,gm:()=>d,kd:()=>c,lb:()=>p,nY:()=>m,wk:()=>g});var i=n(5164),o=n(6088);function r(t,e){var n="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(!n){if(Array.isArray(t)||(n=function(t,e){if(t){if("string"==typeof t)return s(t,e);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?s(t,e):void 0}}(t))||e&&t&&"number"==typeof t.length){n&&(t=n);var i=0,o=function(){};return{s:o,n:function(){return i>=t.length?{done:!0}:{done:!1,value:t[i++]}},e:function(t){throw t},f:o}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}var r,a=!0,l=!1;return{s:function(){n=n.call(t)},n:function(){var t=n.next();return a=t.done,t},e:function(t){l=!0,r=t},f:function(){try{if(!a){var t=n.return;if(null!=t&&(t=t.call(n),Object(t)!==t))throw TypeError("iterator result is not an object")}}finally{if(l)throw r}}}}function s(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}var a=null,l=null,u=function(){return Object.values((0,i.getAdminUiConfig)().contentTypes).reduce(function(t,e){var n,i=r(e);try{for(i.s();!(n=i.n()).done;){var o=n.value;t[o.identifier]=o}}catch(t){i.e(t)}finally{i.f()}return t},{})},c=function(){return Object.values((0,i.getAdminUiConfig)().contentTypes).reduce(function(t,e){var n,i=r(e);try{for(i.s();!(n=i.n()).done;){var o=n.value;t[o.href]=o}}catch(t){i.e(t)}finally{i.f()}return t},{})},h=function(){return l||(l=c()),l},d=function(t){return a||(a=u()),t&&a[t]?a[t].thumbnail:null},p=function(t){var e=!(arguments.length>1&&void 0!==arguments[1])||arguments[1];return a||(a=u()),t&&a[t]?e?(0,o.escapeHTML)(a[t].name):a[t].name:null},f=function(t){var e;return a||(a=u()),null!==(e=a[t])&&void 0!==e?e:null},_=function(t){return l||(l=c()),t&&l[t]?l[t].thumbnail:null},m=function(t){var e,n;return null!==(e=null===(n=y(t))||void 0===n?void 0:n.name)&&void 0!==e?e:null},v=function(t){var e,n;return null!==(e=null===(n=y(t))||void 0===n?void 0:n.identifier)&&void 0!==e?e:null},y=function(t){return l||(l=c()),t&&l[t]?l[t]:null},g=function(t){var e,n;return a||(a=u()),null!==(e=null===(n=a[t])||void 0===n?void 0:n.isContainer)&&void 0!==e&&e}},5164(t,e,n){"use strict";var i,o,r;n.r(e),n.d(e,{SYSTEM_ROOT_LOCATION:()=>y,SYSTEM_ROOT_LOCATION_ID:()=>m,SYSTEM_ROOT_LOCATION_PATH:()=>v,getAdminUiConfig:()=>k,getBootstrap:()=>O,getFlatpickr:()=>C,getMoment:()=>M,getPopper:()=>A,getRestInfo:()=>Z,getRootDOMElement:()=>B,getRouting:()=>I,getTranslator:()=>z,isExternalInstance:()=>j,setAdminUiConfig:()=>b,setBootstrap:()=>w,setFlatpickr:()=>x,setMoment:()=>S,setPopper:()=>L,setRestInfo:()=>g,setRootDOMElement:()=>T,setRouting:()=>P,setTranslator:()=>E});var s=window,a=s.bootstrap,l=s.flatpickr,u=s.moment,c=s.Popper,h=s.Routing,d=s.Translator,p=null===(i=window.ibexa)||void 0===i?void 0:i.adminUiConfig,f=document.body,_={accessToken:null,instanceUrl:window.location.origin,token:null===(o=document.querySelector('meta[name="CSRF-Token"]'))||void 0===o?void 0:o.content,siteaccess:null===(r=document.querySelector('meta[name="SiteAccess"]'))||void 0===r?void 0:r.content},m=1,v="/".concat(m,"/"),y={pathString:v},g=function(t){var e=t.instanceUrl,n=t.accessToken,i=t.token,o=t.siteaccess;_.instanceUrl=null!=e?e:_.instanceUrl,_.accessToken=null!=n?n:_.accessToken,_.token=null!=i?i:_.token,_.siteaccess=null!=o?o:_.siteaccess},b=function(t){return p=t},w=function(t){a&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(a=t)},x=function(t){l&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(l=t)},S=function(t){u&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(u=t)},L=function(t){c&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(c=t)},P=function(t){h&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(h=t)},E=function(t){d&&!(arguments.length>1&&void 0!==arguments[1]&&arguments[1])||(d=t)},T=function(t){return f=t},k=function(){return p},O=function(){return a},C=function(){return l},M=function(){return u},A=function(){return c},I=function(){return h},z=function(){return d},Z=function(){return _},B=function(){return f},j=function(){var t=_.instanceUrl;return window.origin!==t}},9342(t,e,n){"use strict";n.r(e),n.d(e,{PL:()=>r,WG:()=>i,iE:()=>o});var i=function(t,e){if(t.ibexaInstance)throw new Error("Instance for this DOM element already exists!");t.ibexaInstance=e},o=function(t){return t.ibexaInstance},r=function(t){delete t.ibexaInstance}},8164(){var t;window,(t=window.document).querySelectorAll(".ids-btn--edit").forEach(function(e){var n=t.querySelector('.ibexa-extra-actions--edit.ibexa-extra-actions--prevent-show[data-actions="'.concat(e.dataset.actions,'"] .ids-input--radio'));n&&e.addEventListener("click",function(){n.checked=!0,n.dispatchEvent(new CustomEvent("change",{detail:{sendImmediately:!0}}))},!1)})},1256(){var t,e,n,i,o,r;window,t=window.document,e=window.bootstrap,n=t.querySelector(".ids-btn--hide"),i=t.querySelector("#hide-content-modal"),o=t.querySelector('form[name="content_visibility_update"]'),r=t.querySelector("#content_visibility_update_visible"),n&&(i&&i.querySelector(".ids-btn--confirm").addEventListener("click",function(){r.value=0,o.submit()}),n.addEventListener("click",function(){i?e.Modal.getOrCreateInstance(i).show():(r.value=0,o.submit())},!1))},7857(){var t,e,n,i;window,t=window.document,e=t.querySelector(".ids-btn--reveal"),n=t.querySelector('form[name="content_visibility_update"]'),i=t.querySelector("#content_visibility_update_visible"),e&&e.addEventListener("click",function(){i.value=1,n.submit()},!1)},8562(){var t,e,n;window,t=window.document,e=t.querySelectorAll(".ibexa-extra-actions--create"),n=function(t){var e=t.querySelectorAll('.form-check [type="radio"]'),n=t.querySelector(".ibexa-extra-actions__btn--confirm");e.forEach(function(e){return e.addEventListener("change",function(e){var i=t.querySelectorAll(".ibexa-instant-filter__group-item--selected"),o=e.currentTarget.closest(".ibexa-instant-filter__group-item");i.forEach(function(t){return t.classList.remove("ibexa-instant-filter__group-item--selected")}),o.classList.add("ibexa-instant-filter__group-item--selected"),n.removeAttribute("disabled")},!1)})},t.body.addEventListener("ibexa-instant-filters:add-group",function(t){var e=t.detail.container.closest(".ibexa-extra-actions--create");n(e)}),e.length&&e.forEach(n)},3806(){function t(t){var n=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return n===t?e(t):n||function(t,n){if(t){if("string"==typeof t)return e(t,n);var i={}.toString.call(t).slice(8,-1);return"Object"===i&&t.constructor&&(i=t.constructor.name),"Map"===i||"Set"===i?Array.from(t):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?e(t,n):void 0}}(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}var n,i,o,r,s,a,l,u,c,h;window,n=window.document,i=window.ibexa,o=window.bootstrap,r=window.Routing,s=n.querySelectorAll(".ibexa-extra-actions--edit, .ibexa-extra-actions--edit-user"),a=function(t){t.submit(),o.Modal.getOrCreateInstance(n.querySelector("#version-draft-conflict-modal")).hide()},l=function(t){!function(t){t.forEach(function(t){t.checked=!1})}(t);var e=new CustomEvent("ibexa-draft-conflict-modal-hidden");n.body.dispatchEvent(e)},u=function(t,e,r){var s=t.querySelector(".ids-btn--add-draft"),u=n.querySelector("#version-draft-conflict-modal");s&&s.addEventListener("click",a.bind(null,e),!1),t.querySelectorAll(".ids-btn--prevented").forEach(function(t){return t.addEventListener("click",function(t){return t.preventDefault()},!1)}),u&&(o.Modal.getOrCreateInstance(u).show(),u.addEventListener("hidden.bs.modal",l.bind(null,r)),u.addEventListener("shown.bs.modal",function(){return i.helpers.tooltips.parse()}))},c=function(t,e,i){var o=n.querySelector(".ibexa-modal-wrapper");o.innerHTML=i,u(o,t,e)},h=function(t,e,n){var i,o,s,a=null!==(i=null==n||null===(o=n.detail)||void 0===o?void 0:o.sendImmediately)&&void 0!==i&&i,l=t.querySelector(".ibexa-extra-actions__form-field--content-info"),u=t.querySelector(".ibexa-extra-actions__form-field--location"),h=l.value,d=u.value,p=n.currentTarget.value,f=r.generate("ibexa.version_draft.has_no_conflict",{contentId:h,languageCode:p,locationId:d}),_=null===(s=n.target.closest(".form-check"))||void 0===s?void 0:s.querySelector(".ids-choice-input-field__label"),m=t.querySelectorAll(".form-check .ids-choice-input-field__label"),v=t.querySelector(".ibexa-extra-actions__confirm-btn");m.forEach(function(t){t.classList.remove("ids-choice-input-field__label--active")}),fetch(f,{credentials:"same-origin"}).then(function(n){if(409===n.status)return n.text().then(c.bind(null,t,e)),void(v.disabled=!0);if(200===n.status){if(t.querySelector("#user_edit_version_info"))return void function(t,e,n){var i=n.querySelector("#user_edit_version_info_version_no").value;window.location.href=r.generate("ibexa.user.update",{contentId:e,versionNo:i,language:t})}(p,h,t);a&&t.submit()}v.disabled=!1,null==_||_.classList.add("ids-choice-input-field__label--active")})},t(s).forEach(function(e){var n=t(e.querySelectorAll('.form-check [type="radio"]')),i=e.querySelector("form");n.forEach(function(t){return t.addEventListener("change",h.bind(null,i,n),!1)})})},5954(){var t,e,n;window,t=window.document,e=t.querySelector(".ids-btn--edit-user"),n=t.querySelector(".ibexa-extra-actions--edit-user.ibexa-extra-actions--prevent-show .ids-input--radio"),t.querySelector(".ibexa-extra-actions--edit-user")&&n&&e.addEventListener("click",function(){n.checked=!0,n.dispatchEvent(new CustomEvent("change",{detail:{sendImmediately:!0}}))},!1)},7989(t,e,n){"use strict";var i,o,r,s,a,l,u,c,h,d,p,f,_,m=n(9342);function v(t){var e=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return e===t?y(t):e||function(t,e){if(t){if("string"==typeof t)return y(t,e);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?y(t,e):void 0}}(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function y(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}window,i=window.document,o=window.ibexa,r="ibexa-extra-actions--hidden",s="ibexa-context-menu--expanded",a=i.querySelectorAll(".ibexa-extra-actions .ids-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel"),l=v(i.querySelectorAll(".ibexa-btn--extra-actions, .ids-btn--extra-actions")),u=i.querySelector(".ibexa-context-menu"),c=new o.core.Backdrop,h=new Map,d=function(t){0!==h.size&&(t.querySelectorAll("input, select").forEach(function(t){var e=h.get(t),n=t.value;if("radio"===t.type||"checkbox"===t.type)n=t.checked,t.checked=e;else if("SELECT"===t.tagName){var i=t.closest(".ibexa-dropdown, .ids-dropdown");i?(0,m.iE)(i).selectOption(e):t.value=e}else t.value=e;e!==n&&t.dispatchEvent(new CustomEvent("change"))}),h.clear())},p=function(){c.hide(),i.body.classList.remove("ibexa-scroll-disabled")},f=function(t){t.classList.add(r),u&&u.classList.remove(s),i.body.dispatchEvent(new CustomEvent("ibexa-extra-actions:after-close")),p(),d(t)},_=function(t){var e=i.querySelector('.ibexa-extra-actions[data-actions="'.concat(t.actions,'"]'));if(!t.validate||parseInt(t.isFormValid,10)){var n,o=(n=e).classList.contains(r)&&!n.classList.contains("ibexa-extra-actions--prevent-show"),a=e.querySelector(t.focusElement),l=function(t){t.target.classList.contains("ibexa-backdrop")&&(f(e),i.body.removeEventListener("click",l,!1))};e.classList.toggle(r,!o),u&&u.classList.toggle(s,o),e.classList.contains(r)?(i.body.removeEventListener("click",l),p(),d(e)):(function(t){t.addEventListener("transitionend",function(t){"transform"===t.propertyName&&i.body.dispatchEvent(new CustomEvent("ibexa-extra-actions:after-open"))},{once:!0})}(e),c.show(),i.body.addEventListener("click",l,!1),i.body.classList.add("ibexa-scroll-disabled"),e.querySelectorAll("input, select").forEach(function(t){var e="radio"===t.type||"checkbox"===t.type?t.checked:t.value;h.set(t,e)})),a&&a.focus()}},l.forEach(function(t){var e=t.dataset;t.addEventListener("click",function(){_(e),function(t){var e=t.closest(".ibexa-multilevel-popup-menu__branch");null!=e&&e.menuInstanceElement&&o.helpers.objectInstances.getInstance(e.menuInstanceElement).closeMenu()}(t)},!1),function(t){window.location.hash.split("#").includes(t.actions)&&_(t)}(e)}),i.body.addEventListener("ibexa-extra-actions:toggle-widget",function(t){return _(t.detail)},!1),a.forEach(function(t){return t.addEventListener("click",function(t){f(t.currentTarget.closest(".ibexa-extra-actions"))},!1)})},8671(){function t(t){var n=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return n===t?e(t):n||function(t,n){if(t){if("string"==typeof t)return e(t,n);var i={}.toString.call(t).slice(8,-1);return"Object"===i&&t.constructor&&(i=t.constructor.name),"Map"===i||"Set"===i?Array.from(t):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?e(t,n):void 0}}(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}var n,i,o,r,s,a,l;window,n=window.document,o=".ibexa-instant-filter__group-item",r=n.querySelectorAll(".ibexa-instant-filter"),s=function(e){var n=t(e.querySelectorAll(o)).every(function(t){return t.hasAttribute("hidden")});e.toggleAttribute("hidden",n)},a=function(t,e,n){window.clearTimeout(i),i=window.setTimeout(function(){var i=n.target.value.toLowerCase(),o=t.filter(function(t){return t.label.includes(i)});t.forEach(function(t){return t.element.setAttribute("hidden",!0)}),o.forEach(function(t){return t.element.removeAttribute("hidden")}),e.forEach(s)},200)},l=function(e){var n=e.querySelector(".ibexa-instant-filter__input"),i=t(e.querySelectorAll(".ibexa-instant-filter__group")),r=t(e.querySelectorAll(o)).reduce(function(e,n){return[].concat(t(e),[{label:n.textContent.toLowerCase(),element:n}])},[]);n.addEventListener("change",a.bind(e,r,i),!1),n.addEventListener("blur",a.bind(e,r,i),!1),n.addEventListener("keyup",a.bind(e,r,i),!1),n.addEventListener("keydown",function(t){"Enter"===t.key&&t.preventDefault()},!1)},n.body.addEventListener("ibexa-instant-filters:add-group",function(t){var e=t.detail.container.closest(".ibexa-instant-filter");l(e)}),r.forEach(l)},4499(){function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},t(e)}function e(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function n(e,n,o){return(n=function(e){var n=i(e,"string");return"symbol"==t(n)?n:n+""}(n))in e?Object.defineProperty(e,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):e[n]=o,e}function i(e,n){if("object"!=t(e)&&"function"!=typeof e||!e)return e;for(var o,r,s=i.call,a="undefined"!=typeof Symbol&&null!=(o=e[Symbol.toPrimitive]),l=a?1:2;l--;)if((a||"function"==typeof(o="string"===n==!l?e.valueOf:e.toString))&&("object"!=t(r=a?s.call(o,e,n||"default"):s.call(o,e))&&"function"!=typeof r||!r))return r;throw new TypeError(a?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}var o,r,s,a,l,u,c,h,d,p,f,_,m,v;window,o=window.document,r=window.ibexa,s=window.React,a=window.ReactDOMClient,l=window.Translator,u=o.querySelectorAll(".ids-btn--udw-copy"),c=o.querySelector('form[name="location_copy"]'),h=c.querySelector("#location_copy_new_parent_location"),d=o.getElementById("react-udw"),p=null,f=function(){return p.unmount()},_=function(t){f(),h.value=t[0].id,c.submit()},m=function(){return f()},v=function(t){t.preventDefault();var i=JSON.parse(t.currentTarget.dataset.udwConfig),o=l.trans("copy.title",{},"ibexa_universal_discovery_widget");(p=a.createRoot(d)).render(s.createElement(r.modules.UniversalDiscovery,function(t){for(var i=1;i<arguments.length;i++){var o=null!=arguments[i]?arguments[i]:{};i%2?e(Object(o),!0).forEach(function(e){n(t,e,o[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):e(Object(o)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))})}return t}({onConfirm:_,onCancel:m,title:o,multiple:!1,containersOnly:!0},i)))},u.forEach(function(t){return t.addEventListener("click",v,!1)})},5330(){function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},t(e)}function e(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function n(e,n,o){return(n=function(e){var n=i(e,"string");return"symbol"==t(n)?n:n+""}(n))in e?Object.defineProperty(e,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):e[n]=o,e}function i(e,n){if("object"!=t(e)&&"function"!=typeof e||!e)return e;for(var o,r,s=i.call,a="undefined"!=typeof Symbol&&null!=(o=e[Symbol.toPrimitive]),l=a?1:2;l--;)if((a||"function"==typeof(o="string"===n==!l?e.valueOf:e.toString))&&("object"!=t(r=a?s.call(o,e,n||"default"):s.call(o,e))&&"function"!=typeof r||!r))return r;throw new TypeError(a?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}var o,r,s,a,l,u,c,h,d,p,f,_,m,v;window,o=window.document,r=window.ibexa,s=window.React,a=window.ReactDOMClient,l=window.Translator,u=o.querySelectorAll(".ids-btn--udw-copy-subtree"),c=o.querySelector('form[name="location_copy_subtree"]'),h=c.querySelector("#location_copy_subtree_new_parent_location"),d=o.querySelector("#react-udw"),p=null,f=function(){return p.unmount()},_=function(t){f(),h.value=t[0].id,c.submit()},m=function(){return f()},v=function(t){t.preventDefault();var i=l.trans("subtree.title",{},"ibexa_universal_discovery_widget"),o=JSON.parse(t.currentTarget.dataset.udwConfig);(p=a.createRoot(d)).render(s.createElement(r.modules.UniversalDiscovery,function(t){for(var i=1;i<arguments.length;i++){var o=null!=arguments[i]?arguments[i]:{};i%2?e(Object(o),!0).forEach(function(e){n(t,e,o[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):e(Object(o)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))})}return t}({onConfirm:_,onCancel:m,title:i,multiple:!1,containersOnly:!0},o)))},u.forEach(function(t){return t.addEventListener("click",v,!1)})},6077(){function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},t(e)}function e(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function n(e,n,o){return(n=function(e){var n=i(e,"string");return"symbol"==t(n)?n:n+""}(n))in e?Object.defineProperty(e,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):e[n]=o,e}function i(e,n){if("object"!=t(e)&&"function"!=typeof e||!e)return e;for(var o,r,s=i.call,a="undefined"!=typeof Symbol&&null!=(o=e[Symbol.toPrimitive]),l=a?1:2;l--;)if((a||"function"==typeof(o="string"===n==!l?e.valueOf:e.toString))&&("object"!=t(r=a?s.call(o,e,n||"default"):s.call(o,e))&&"function"!=typeof r||!r))return r;throw new TypeError(a?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}!function(t,i,o,r,s,a){var l=i.querySelectorAll(".ibexa-btn--udw-add"),u=i.querySelector("#content_location_add_add"),c=i.querySelector('form[name="content_location_add"]');if(c){var h=c.querySelector("#content_location_add_new_locations"),d=i.getElementById("react-udw"),p=null,f=function(){return p.unmount()},_=function(t){f(),h.value=t[0].id,u.click()},m=function(){return f()},v=function(t){t.preventDefault(),t.stopPropagation();var i=JSON.parse(t.currentTarget.dataset.udwConfig),l=a.trans("add_location.title",{},"ibexa_universal_discovery_widget");(p=s.createRoot(d)).render(r.createElement(o.modules.UniversalDiscovery,function(t){for(var i=1;i<arguments.length;i++){var o=null!=arguments[i]?arguments[i]:{};i%2?e(Object(o),!0).forEach(function(e){n(t,e,o[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):e(Object(o)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))})}return t}({onConfirm:_,onCancel:m,containersOnly:!0,title:l,multiple:!1},i)))};l.forEach(function(t){return t.addEventListener("click",v,!1)})}}(window,window.document,window.ibexa,window.React,window.ReactDOMClient,window.Translator)},1051(){function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},t(e)}function e(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function n(e,n,o){return(n=function(e){var n=i(e,"string");return"symbol"==t(n)?n:n+""}(n))in e?Object.defineProperty(e,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):e[n]=o,e}function i(e,n){if("object"!=t(e)&&"function"!=typeof e||!e)return e;for(var o,r,s=i.call,a="undefined"!=typeof Symbol&&null!=(o=e[Symbol.toPrimitive]),l=a?1:2;l--;)if((a||"function"==typeof(o="string"===n==!l?e.valueOf:e.toString))&&("object"!=t(r=a?s.call(o,e,n||"default"):s.call(o,e))&&"function"!=typeof r||!r))return r;throw new TypeError(a?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}!function(t,i,o,r,s,a){var l=i.querySelectorAll(".ids-btn--udw-move"),u=i.querySelector('form[name="location_move"]');if(u){var c=u.querySelector("#location_move_new_parent_location"),h=i.getElementById("react-udw"),d=null,p=function(){return d.unmount()},f=function(t){p(),c.value=t[0].id,u.submit()},_=function(){return p()},m=function(t){t.preventDefault();var i=JSON.parse(t.currentTarget.dataset.udwConfig),l=a.trans("move.title",{},"ibexa_universal_discovery_widget");(d=s.createRoot(h)).render(r.createElement(o.modules.UniversalDiscovery,function(t){for(var i=1;i<arguments.length;i++){var o=null!=arguments[i]?arguments[i]:{};i%2?e(Object(o),!0).forEach(function(e){n(t,e,o[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):e(Object(o)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))})}return t}({onConfirm:f,onCancel:_,title:l,multiple:!1,containersOnly:!0},i)))};l.forEach(function(t){return t.addEventListener("click",m,!1)})}}(window,window.document,window.ibexa,window.React,window.ReactDOMClient,window.Translator)},2945(){function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},t(e)}function e(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(t);e&&(i=i.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,i)}return n}function n(e,n,o){return(n=function(e){var n=i(e,"string");return"symbol"==t(n)?n:n+""}(n))in e?Object.defineProperty(e,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):e[n]=o,e}function i(e,n){if("object"!=t(e)&&"function"!=typeof e||!e)return e;for(var o,r,s=i.call,a="undefined"!=typeof Symbol&&null!=(o=e[Symbol.toPrimitive]),l=a?1:2;l--;)if((a||"function"==typeof(o="string"===n==!l?e.valueOf:e.toString))&&("object"!=t(r=a?s.call(o,e,n||"default"):s.call(o,e))&&"function"!=typeof r||!r))return r;throw new TypeError(a?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}!function(t,i,o,r,s,a){var l=i.querySelectorAll(".ids-btn--udw-swap"),u=i.querySelector('form[name="location_swap"]');if(u){var c=u.querySelector("#location_swap_new_location"),h=i.getElementById("react-udw"),d=null,p=function(){return d.unmount()},f=function(t){p(),c.value=t[0].id,u.submit()},_=function(){return p()},m=function(t){t.preventDefault();var i=JSON.parse(t.currentTarget.dataset.udwConfig),l=a.trans("swap.title",{},"ibexa_universal_discovery_widget");(d=s.createRoot(h)).render(r.createElement(o.modules.UniversalDiscovery,function(t){for(var i=1;i<arguments.length;i++){var o=null!=arguments[i]?arguments[i]:{};i%2?e(Object(o),!0).forEach(function(e){n(t,e,o[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):e(Object(o)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))})}return t}({onConfirm:f,onCancel:_,title:l,multiple:!1},i)))};l.forEach(function(t){return t.addEventListener("click",m,!1)})}}(window,window.document,window.ibexa,window.React,window.ReactDOMClient,window.Translator)},4366(t,e,n){"use strict";var i=n(9666);function o(t){return o="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},o(t)}function r(t,e){return function(t,e){var n=null==t?null:"undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==n||n===("undefined"!=typeof Symbol&&[][Symbol.iterator])||n===[]["@@iterator"]))return t;if(null!=n){var i,o,r,s,a=[],l=!0,u=!1;try{if(r=(n=n.call(t)).next,0===e){if(Object(n)!==n)return;l=!1}else for(;!(l=(i=r.call(n)).done)&&(a.push(i.value),a.length!==e);l=!0);}catch(t){u=!0,o=t}finally{try{if(!l&&null!=(s=n.return)&&(s=s.call(n),Object(s)!==s))return}finally{if(u)throw o}}return a}}(t,e)||a(t,e)||function(){throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function s(t){var e=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return e===t?l(t):e||a(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function a(t,e){if(t){if("string"==typeof t)return l(t,e);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?l(t,e):void 0}}function l(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}function u(t,e){for(var n=0;n<e.length;n++){var i=e[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(t,c(i.key),i)}}function c(t){var e=h(t,"string");return"symbol"==o(e)?e:e+""}function h(t,e){if("object"!=o(t)&&"function"!=typeof t||!t)return t;for(var n,i,r=h.call,s="undefined"!=typeof Symbol&&null!=(n=t[Symbol.toPrimitive]),a=s?1:2;a--;)if((s||"function"==typeof(n="string"===e==!a?t.valueOf:t.toString))&&("object"!=o(i=s?r.call(n,t,e||"default"):r.call(n,t))&&"function"!=typeof i||!i))return i;throw new TypeError(s?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}function d(t,e,n){return e=m(e),function(t,e){if(e&&("object"==o(e)||"function"==typeof e))return e;if(void 0!==e)throw new TypeError("Derived constructors may only return object or undefined");return function(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}(t)}(t,p()?Reflect.construct(e,n||[],m(t).constructor):e.apply(t,n))}function p(){try{var t=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],function(){}))}catch(t){}return(p=function(){return!!t})()}function f(t,e,n,i){var o=_(m(1&i?t.prototype:t),e,n);return 2&i&&"function"==typeof o?function(t){return o.apply(n,t)}:o}function _(){return _="undefined"!=typeof Reflect&&Reflect.get?Reflect.get.bind():function(t,e,n){var i=function(t,e){for(;!{}.hasOwnProperty.call(t,e)&&null!==(t=m(t)););return t}(t,e);if(i){var o=Object.getOwnPropertyDescriptor(i,e);return o.get?o.get.call(arguments.length<3?t:n):o.value}},_.apply(null,arguments)}function m(t){return m=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(t){return t.__proto__||Object.getPrototypeOf(t)},m(t)}function v(t,e){return v=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},v(t,e)}!function(t,e,n){var o=e.querySelector(".ibexa-user-group-invitation");if(o){var a=function(t){function e(){return function(t,e){if(!{}.isPrototypeOf.call(e.prototype,t))throw new TypeError("Cannot call a class as a function")}(this,e),d(this,e,arguments)}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),Object.defineProperty(t,"prototype",{writable:!1}),e&&v(t,e)}(e,t),i=e,o=[{key:"processCSVInvitationFile",value:function(t){return t.text().then(function(t){return s(t.matchAll(/^([^;\r\n]+)$/gm)).map(function(t){return{email:r(t,1)[0]}})})}},{key:"resetEntry",value:function(t){f(e,"resetEntry",this,3)([t]);var i=t.querySelector(".ibexa-user-group-invitation__entry-email");n.helpers.objectInstances.getInstance(i.closest(".ids-input-text")).changeValue("")}},{key:"isEntryEmpty",value:function(t){return!t.querySelector(".ibexa-user-group-invitation__entry-email").value}},{key:"addEntry",value:function(){var t,i=arguments.length>0&&void 0!==arguments[0]&&arguments[0],o=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null,r=f(e,"addEntry",this,3)([i,o]),s=r.insertedEntry,a=null!==(t=null==o?void 0:o.email)&&void 0!==t?t:"",l=s.querySelector(".ibexa-user-group-invitation__entry-email");return n.helpers.objectInstances.getInstance(l.closest(".ids-input-text")).changeValue(a),r}},{key:"checkEntryMatchesSearch",value:function(t,e){return t.querySelector(".ibexa-user-group-invitation__entry-email").value.includes(e)}},{key:"checkIsEntryDuplicate",value:function(t,e){var n=e.querySelector(".ibexa-user-group-invitation__entry-email");return t.email===n.value}}],o&&u(i.prototype,o),a&&u(i,a),Object.defineProperty(i,"prototype",{writable:!1}),i;var i,o,a}(i.C);new a({modal:o}).init()}}(window,window.document,window.ibexa)},9666(t,e,n){"use strict";function i(t){return i="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},i(t)}function o(){var t,e,n="function"==typeof Symbol?Symbol:{},i=n.iterator||"@@iterator",s=n.toStringTag||"@@toStringTag";function a(n,i,o,s){var a=i&&i.prototype instanceof u?i:u,c=Object.create(a.prototype);return r(c,"_invoke",function(n,i,o){var r,s,a,u=0,c=o||[],h=!1,d={p:0,n:0,v:t,a:p,f:p.bind(t,4),d:function(e,n){return r=e,s=0,a=t,d.n=n,l}};function p(n,i){for(s=n,a=i,e=0;!h&&u&&!o&&e<c.length;e++){var o,r=c[e],p=d.p,f=r[2];n>3?(o=f===i)&&(a=r[(s=r[4])?5:(s=3,3)],r[4]=r[5]=t):r[0]<=p&&((o=n<2&&p<r[1])?(s=0,d.v=i,d.n=r[1]):p<f&&(o=n<3||r[0]>i||i>f)&&(r[4]=n,r[5]=i,d.n=f,s=0))}if(o||n>1)return l;throw h=!0,i}return function(o,c,f){if(u>1)throw TypeError("Generator is already running");for(h&&1===c&&p(c,f),s=c,a=f;(e=s<2?t:a)||!h;){r||(s?(s>1&&(d.n=s<3?-1:a),p(s,a)):d.v=a);try{if(u=2,r){if(s||(o="next"),e=r[o]){if(!(e=e.call(r,a)))throw TypeError("iterator result is not an object");if(!e.done)return e;a=e.value,s<2&&(s=0)}else 1===s&&(e=r.return)&&e.call(r),s<2&&(a=TypeError("The iterator does not provide a '"+o+"' method"),s=1);r=t}else if((e=(h=d.n<0)?a:n.call(i,d))!==l)break}catch(e){r=t,s=1,a=e}finally{u=1}}return{value:e,done:h}}}(n,o,s),!0),c}var l={};function u(){}function c(){}function h(){}e=Object.getPrototypeOf;var d=[][i]?e(e([][i]())):(r(e={},i,function(){return this}),e),p=h.prototype=u.prototype=Object.create(d);function f(t){return Object.setPrototypeOf?Object.setPrototypeOf(t,h):(t.__proto__=h,r(t,s,"GeneratorFunction")),t.prototype=Object.create(p),t}return c.prototype=h,r(p,"constructor",h),r(h,"constructor",c),c.displayName="GeneratorFunction",r(h,s,"GeneratorFunction"),r(p),r(p,s,"Generator"),r(p,i,function(){return this}),r(p,"toString",function(){return"[object Generator]"}),(o=function(){return{w:a,m:f}})()}function r(t,e,n,i){var o=Object.defineProperty;try{o({},"",{})}catch(t){o=0}r=function(t,e,n,i){function s(e,n){r(t,e,function(t){return this._invoke(e,n,t)})}e?o?o(t,e,{value:n,enumerable:!i,configurable:!i,writable:!i}):t[e]=n:(s("next",0),s("throw",1),s("return",2))},r(t,e,n,i)}function s(t,e,n,i,o,r,s){try{var a=t[r](s),l=a.value}catch(t){return void n(t)}a.done?e(l):Promise.resolve(l).then(i,o)}function a(t){var e=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var n,i=[],o=e.call(t);!(n=o.next()).done;)i.push(n.value);return i}}(t);return e===t?u(t):e||l(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function l(t,e){if(t){if("string"==typeof t)return u(t,e);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?u(t,e):void 0}}function u(t,e){(null==e||e>t.length)&&(e=t.length);for(var n=0,i=Array(e);n<e;n++)i[n]=t[n];return i}function c(t,e){for(var n=0;n<e.length;n++){var i=e[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(t,h(i.key),i)}}function h(t){var e=d(t,"string");return"symbol"==i(e)?e:e+""}function d(t,e){if("object"!=i(t)&&"function"!=typeof t||!t)return t;for(var n,o,r=d.call,s="undefined"!=typeof Symbol&&null!=(n=t[Symbol.toPrimitive]),a=s?1:2;a--;)if((s||"function"==typeof(n="string"===e==!a?t.valueOf:t.toString))&&("object"!=i(o=s?r.call(n,t,e||"default"):r.call(n,t))&&"function"!=typeof o||!o))return o;throw new TypeError(s?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}n.d(e,{C:()=>m});var p=window,f=p.ibexa,_=p.Translator,m=function(){return t=function t(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};if(function(t,e){if(!{}.isPrototypeOf.call(e.prototype,t))throw new TypeError("Cannot call a class as a function")}(this,t),!e.modal)throw new Error("No valid modal option provided");this.modal=e.modal,this.stickyTopContainer=this.modal.querySelector(".ibexa-user-invitation-modal__sticky-top"),this.searchInput=this.modal.querySelector(".ibexa-user-invitation-modal__search-input"),this.searchBtn=this.modal.querySelector(".ids-input-text__search-btn, .ibexa-input-text-wrapper__action-btn--search"),this.searchNoEntries=this.modal.querySelector(".ibexa-user-invitation-modal__search-no-entries"),this.badFileAlert=this.modal.querySelector(".ibexa-user-invitation-modal__bad-file-alert"),this.issuesAlert=this.modal.querySelector(".ibexa-user-invitation-modal__issues-alert"),this.issuesAlertIssuesContainer=this.modal.querySelector(".ibexa-user-invitation-modal__issues-alert-issues"),this.goToNextIssueBtn=this.issuesAlert.querySelector(".ibexa-user-invitation-modal__next-issue-btn"),this.addNextBtn=this.modal.querySelector(".ibexa-user-invitation-modal__add-next-btn"),this.entriesContainer=this.modal.querySelector(".ibexa-user-invitation-modal__entries"),this.entryPrototype=this.entriesContainer.dataset.prototype,this.fileUploadMessage=this.modal.querySelector(".ibexa-user-invitation-modal__upload-file-message"),this.dropZone=this.modal.querySelector(".ibexa-user-invitation-modal__drop"),this.uploadLocalFileBtn=this.modal.querySelector(".ibexa-user-invitation-modal__file-select"),this.fileInput=this.modal.querySelector(".ibexa-user-invitation-modal__file-input"),this.fakeSubmitBtn=this.modal.querySelector(".ibexa-user-invitation-modal__fake-submit-btn"),this.realSubmitBtn=this.modal.querySelector(".ibexa-user-invitation-modal__real-submit-btn"),this.form=this.modal.querySelector(".ibexa-user-invitation-modal__form"),this.lastScrolledToEntryWithIssue=null,this.attachEntryListeners=this.attachEntryListeners.bind(this),this.preventDefaultAction=this.preventDefaultAction.bind(this),this.handleEntryAdd=this.handleEntryAdd.bind(this),this.handleEntryDelete=this.handleEntryDelete.bind(this),this.handleDropUpload=this.handleDropUpload.bind(this),this.handleInputUpload=this.handleInputUpload.bind(this),this.handleSearch=this.handleSearch.bind(this),this.handleEmailValidation=this.handleEmailValidation.bind(this),this.scrollToNextIssue=this.scrollToNextIssue.bind(this),this.handleBadFileAlertDismiss=this.handleBadFileAlertDismiss.bind(this),this.handleIssuesAlertDismiss=this.handleIssuesAlertDismiss.bind(this)},e=[{key:"processCSVInvitationFile",value:function(t){throw new Error("processCSVInvitationFile should be overridden in subclass.")}},{key:"countFilledLinesInFile",value:function(t){return t.text().then(function(t){return a(t.matchAll(/^([^\r\n]+)$/gm)).length})}},{key:"resetEntry",value:function(t){this.toggleInvalidEmailState(t,{isEmptyError:!1,isInvalidFormatError:!1}),this.toggleDuplicateEntryState(t,!1)}},{key:"isEntryEmpty",value:function(t){throw new Error("isEntryEmpty should be overridden in subclass.")}},{key:"checkEntryMatchesSearch",value:function(t,e){throw new Error("checkEntryMatchesSearch should be overridden in subclass.")}},{key:"checkIsEntryDuplicate",value:function(t,e){throw new Error("checkIsEntryDuplicate should be overridden in subclass.")}},{key:"checkHasEntryIssue",value:function(t){var e=!!t.querySelector(".ibexa-user-invitation-modal__issue-email-empty"),n=!!t.querySelector(".ibexa-user-invitation-modal__issue-email-invalid-format"),i=!!t.querySelector(".ibexa-user-invitation-modal__issue-duplicate");return e||n||i}},{key:"findDuplicateEntry",value:function(t,e){var n,i=function(t,e){var n="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(!n){if(Array.isArray(t)||(n=l(t))||e&&t&&"number"==typeof t.length){n&&(t=n);var i=0,o=function(){};return{s:o,n:function(){return i>=t.length?{done:!0}:{done:!1,value:t[i++]}},e:function(t){throw t},f:o}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}var r,s=!0,a=!1;return{s:function(){n=n.call(t)},n:function(){var t=n.next();return s=t.done,t},e:function(t){a=!0,r=t},f:function(){try{if(!s){var t=n.return;if(null!=t&&(t=t.call(n),Object(t)!==t))throw TypeError("iterator result is not an object")}}finally{if(a)throw r}}}}(e);try{for(i.s();!(n=i.n()).done;){var o=n.value;if(this.checkIsEntryDuplicate(t,o))return o}}catch(t){i.e(t)}finally{i.f()}return null}},{key:"toggleIssueNode",value:function(t,e,n,i,o){var r=t.querySelector(".ibexa-user-invitation-modal__entry-issues");n?e||r.insertAdjacentHTML(i,o):e&&e.remove()}},{key:"toggleDuplicateEntryState",value:function(t,e){var n=t.querySelector(".ibexa-user-invitation-modal__issue-duplicate"),i=this.entriesContainer.dataset.issueDuplicateInfoTemplate;this.toggleIssueNode(t,n,e,"beforeend",i)}},{key:"toggleInvalidEmailState",value:function(t,e){var n=e.isEmptyError,i=e.isInvalidFormatError,o=t.querySelector(".ibexa-user-invitation-modal__issue-email-empty"),r=t.querySelector(".ibexa-user-invitation-modal__issue-email-invalid-format"),s=this.entriesContainer.dataset,a=s.issueInvalidEmailTemplate,l=s.issueEmptyEmailTemplate;t.querySelector(".ibexa-user-invitation-modal__email-wrapper .ids-input").classList.toggle("is-invalid",n||i),this.toggleIssueNode(t,o,n,"afterbegin",l),this.toggleIssueNode(t,r,i,"afterbegin",a)}},{key:"validateEmail",value:function(t){var e=!t.value.trim();return e?{isEmptyError:e,isInvalidFormatError:!1}:{isEmptyError:!1,isInvalidFormatError:!f.errors.emailRegexp.test(t.value)}}},{key:"validateEntryEmail",value:function(t){var e=t.querySelector(".ibexa-user-invitation-modal__email-wrapper .ids-input"),n=this.validateEmail(e);return this.toggleInvalidEmailState(t,n),this.manageIssuesAlert(),n.isEmptyError||n.isInvalidFormatError}},{key:"handleEmailValidation",value:function(t){var e=t.currentTarget.closest(".ibexa-user-invitation-modal__entry");this.validateEntryEmail(e)}},{key:"prepareIssuesAlert",value:function(t,e,n){var i=[];if(t){var o=_.trans("modal.entry_issues.alert.empty_emails",{count:t},"ibexa_user_invitation");i.push(o)}if(e){var r=_.trans("modal.entry_issues.alert.invalid_emails",{count:e},"ibexa_user_invitation");i.push(r)}if(n){var s=_.trans("modal.entry_issues.alert.duplicate_emails",{count:n},"ibexa_user_invitation");i.push(s)}this.issuesAlertIssuesContainer.innerText=i.join(" | ")}},{key:"manageIssuesAlert",value:function(){var t=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__issue-email-empty").length,e=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__issue-email-invalid-format").length,n=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__issue-duplicate").length,i=t||e||n;i&&this.prepareIssuesAlert(t,e,n),this.toggleIssuesAlert(i)}},{key:"handleBadFileAlertDismiss",value:function(t){t.preventDefault(),this.toggleBadFileAlert(!1)}},{key:"handleIssuesAlertDismiss",value:function(t){t.preventDefault(),this.toggleIssuesAlert(!1)}},{key:"toggleIssuesAlert",value:function(t){this.issuesAlert.classList.toggle("ibexa-user-invitation-modal__issues-alert--hidden",!t)}},{key:"toggleBadFileAlert",value:function(t){this.badFileAlert.classList.toggle("ibexa-user-invitation-modal__bad-file-alert--hidden",!t)}},{key:"addEntry",value:function(){var t=arguments.length>0&&void 0!==arguments[0]&&arguments[0],e=this.entryPrototype.replaceAll("__name__",this.entryCounter);this.entryCounter=this.entryCounter+1,this.entriesContainer.insertAdjacentHTML("beforeend",e);var n=this.entriesContainer.querySelector(":scope > :last-child");return t&&n.classList.add("ibexa-user-invitation-modal__entry--file-related"),this.attachEntryListeners(n),document.body.dispatchEvent(new CustomEvent("ibexa-inputs:added")),{insertedEntry:n}}},{key:"deleteEntry",value:function(t){var e=arguments.length>1&&void 0!==arguments[1]&&arguments[1];1!==this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry").length||e?(t===this.lastScrolledToEntryWithIssue&&(this.lastScrolledToEntryWithIssue=this.lastScrolledToEntryWithIssue.previousElementSibling),t.remove()):this.resetEntry(t)}},{key:"deleteTrailingEntriesIfEmpty",value:function(){var t=this.entriesContainer.querySelector(":scope > :last-child");t&&this.isEntryEmpty(t)&&(this.deleteEntry(t,!0),this.deleteTrailingEntriesIfEmpty(),this.manageIssuesAlert(),this.updateModalTitle())}},{key:"handleEntryAdd",value:function(){this.addEntry(),this.manageIssuesAlert(),this.updateModalTitle()}},{key:"handleEntryDelete",value:function(t){var e=t.currentTarget.closest(".ibexa-user-invitation-modal__entry");this.deleteEntry(e),this.manageIssuesAlert(),this.updateModalTitle()}},{key:"attachEntryListeners",value:function(t){var e=t.querySelector(".ibexa-user-invitation-modal__entry-delete-btn"),n=t.querySelector(".ibexa-user-invitation-modal__email-wrapper .ids-input");e.addEventListener("click",this.handleEntryDelete,!1),n.addEventListener("blur",this.handleEmailValidation,!1)}},{key:"getNextEntryWithIssue",value:function(){var t=a(this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry")).find(this.checkHasEntryIssue);if(t){var e=null;if(this.lastScrolledToEntryWithIssue){for(var n=this.lastScrolledToEntryWithIssue;n.nextElementSibling;)if(n=n.nextElementSibling,this.checkHasEntryIssue(n)){e=n;break}e||(e=t)}else e=t;return e}}},{key:"scrollToNextIssue",value:function(){var t=this.getNextEntryWithIssue(),e=this.stickyTopContainer.offsetHeight,n=t.getBoundingClientRect().top+window.pageYOffset-e;this.modal.scrollTo({top:n,behavior:"smooth"}),this.lastScrolledToEntryWithIssue=t}},{key:"searchEntries",value:function(t){var e=this;this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry").forEach(function(n){var i=e.checkEntryMatchesSearch(n,t);n.classList.toggle("ibexa-user-invitation-modal__entry--not-matching-search",!i)})}},{key:"toggleSearchNoEntriesBasedOnSearch",value:function(){var t=!!this.modal.querySelectorAll(".ibexa-user-invitation-modal__entry:not(.ibexa-user-invitation-modal__entry--not-matching-search)").length;this.searchNoEntries.classList.toggle("ibexa-user-invitation-modal__search-no-entries--hidden",t)}},{key:"toggleUpload",value:function(t){this.fileUploadMessage.classList.toggle("ibexa-user-invitation-modal__upload-file-message--hidden",t),this.dropZone.classList.toggle("ibexa-user-invitation-modal__drop--hidden",t)}},{key:"showUploadedFileNotification",value:function(t){var e=_.trans("modal.file_uploaded.message",{fileName:t},"ibexa_user_invitation");f.helpers.notification.showInfoNotification(e)}},{key:"clearForm",value:function(){var t=this;this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry").forEach(function(e){return t.deleteEntry(e)}),this.manageIssuesAlert(),this.updateModalTitle(),this.toggleUpload(!1)}},{key:"preventDefaultAction",value:function(t){t.preventDefault(),t.stopPropagation()}},{key:"handleInvitationFile",value:(i=o().m(function t(e){var n,i,r,s=this;return o().w(function(t){for(;;)switch(t.n){case 0:return this.toggleUpload(!0),this.showUploadedFileNotification(e.name),t.n=1,this.countFilledLinesInFile(e);case 1:return n=t.v,t.n=2,this.processCSVInvitationFile(e);case 2:if(i=t.v,0!==n&&n===i.length){t.n=3;break}return this.toggleBadFileAlert(!0),this.toggleUpload(!1),t.a(2);case 3:this.toggleBadFileAlert(!1),this.deleteTrailingEntriesIfEmpty(),r=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry"),i.forEach(function(t){var e=s.findDuplicateEntry(t,r);if(e)s.toggleDuplicateEntryState(e,!0),s.manageIssuesAlert();else{var n=s.addEntry(!0,t).insertedEntry;s.validateEntryEmail(n)}}),this.updateModalTitle();case 4:return t.a(2)}},t,this)}),r=function(){var t=this,e=arguments;return new Promise(function(n,o){var r=i.apply(t,e);function a(t){s(r,n,o,a,l,"next",t)}function l(t){s(r,n,o,a,l,"throw",t)}a(void 0)})},function(t){return r.apply(this,arguments)})},{key:"handleInputUpload",value:function(t){this.preventDefaultAction(t);var e=this.fileInput.files[0];e&&this.handleInvitationFile(e)}},{key:"handleDropUpload",value:function(t){this.preventDefaultAction(t);var e=t.dataTransfer.files[0];e&&this.handleInvitationFile(e)}},{key:"handleSearch",value:function(){this.searchEntries(this.searchInput.value),this.toggleSearchNoEntriesBasedOnSearch()}},{key:"updateModalTitle",value:function(){var t=this.modal.querySelector(".modal-title"),e=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry").length;t.innerText=_.trans("modal.title",{invitations_count:e},"ibexa_user_invitation")}},{key:"init",value:function(){var t,e=this;this.initialEntries=this.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry"),this.entryCounter=this.initialEntries.length,this.initialEntries.forEach(function(t){e.attachEntryListeners(t),!t.querySelector(".ibexa-user-invitation-modal__email-wrapper .ids-input").value||e.validateEntryEmail(t)}),this.modal.addEventListener("shown.bs.modal",function(){window.addEventListener("drop",e.preventDefaultAction,!1),window.addEventListener("dragover",e.preventDefaultAction,!1)}),this.modal.addEventListener("hidden.bs.modal",function(){window.removeEventListener("drop",e.preventDefaultAction,!1),window.removeEventListener("dragover",e.preventDefaultAction,!1),e.clearForm()}),this.addNextBtn.addEventListener("click",this.handleEntryAdd,!1),this.dropZone.addEventListener("drop",this.handleDropUpload,!1),this.uploadLocalFileBtn.addEventListener("click",function(t){t.preventDefault(),e.fileInput.value="",e.fileInput.click()},!1),this.fileInput.addEventListener("change",this.handleInputUpload,!1),this.badFileAlert.addEventListener("ids:alert:dismiss:before",this.handleBadFileAlertDismiss,!1),this.issuesAlert.addEventListener("ids:alert:dismiss:before",this.handleIssuesAlertDismiss,!1),this.goToNextIssueBtn.addEventListener("click",this.scrollToNextIssue,!1),this.searchInput.addEventListener("keyup",this.handleSearch,!1),null===(t=this.searchBtn)||void 0===t||t.addEventListener("keyup",this.handleSearch,!1),this.fakeSubmitBtn.addEventListener("click",function(){a(e.entriesContainer.querySelectorAll(".ibexa-user-invitation-modal__entry")).map(function(t){return e.validateEntryEmail(t)}).every(function(t){return!t})&&e.realSubmitBtn.click()},!1),this.updateModalTitle(),this.form.addEventListener("keydown",function(t){13===t.keyCode&&t.preventDefault()},!1)}}],e&&c(t.prototype,e),n&&c(t,n),Object.defineProperty(t,"prototype",{writable:!1}),t;var t,e,n,i,r}()},6088(t,e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.stripHTML=e.escapeHTMLAttribute=e.escapeHTML=void 0;var n=window.document;e.escapeHTML=function(t){var e=n.createElement("div");return e.appendChild(n.createTextNode(t)),e.innerHTML};e.escapeHTMLAttribute=function(t){return null==t?"":String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")};e.stripHTML=function(t){var e,i=n.createElement("div");return i.innerHTML=t,null!==(e=i.textContent)&&void 0!==e?e:""}}},t=>{var e=e=>t(e);e(291),e(343),e(9918),e(5703),e(3838),e(62),e(1051),e(4499),e(2945),e(5330),e(6077),e(7989),e(3806),e(5954),e(8562),e(8671),e(7028),e(8067),e(8164),e(1256),e(7857),e(9513),e(8114),e(2262),e(6051),e(7635),e(4366)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-location-view-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js ***!
+  \******************************************************************************************************/
+(module, exports) {
+
+var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+/* @preserve
+ * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
+ * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
+ */
+!function (t, e) {
+  "object" == ( false ? 0 : _typeof(exports)) && "undefined" != "object" ? e(exports) :  true ? !(__WEBPACK_AMD_DEFINE_ARRAY__ = [exports], __WEBPACK_AMD_DEFINE_FACTORY__ = (e),
+		__WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ?
+		(__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__),
+		__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__)) : 0;
+}(this, function (t) {
+  "use strict";
+
+  function l(t) {
+    for (var e, i, n = 1, o = arguments.length; n < o; n++) for (e in i = arguments[n]) t[e] = i[e];
+    return t;
+  }
+  var R = Object.create || function (t) {
+    return N.prototype = t, new N();
+  };
+  function N() {}
+  function a(t, e) {
+    var i,
+      n = Array.prototype.slice;
+    return t.bind ? t.bind.apply(t, n.call(arguments, 1)) : (i = n.call(arguments, 2), function () {
+      return t.apply(e, i.length ? i.concat(n.call(arguments)) : arguments);
+    });
+  }
+  var D = 0;
+  function h(t) {
+    return "_leaflet_id" in t || (t._leaflet_id = ++D), t._leaflet_id;
+  }
+  function j(t, e, i) {
+    var n,
+      o,
+      s = function s() {
+        n = !1, o && (r.apply(i, o), o = !1);
+      },
+      r = function r() {
+        n ? o = arguments : (t.apply(i, arguments), setTimeout(s, e), n = !0);
+      };
+    return r;
+  }
+  function H(t, e, i) {
+    var n = e[1],
+      e = e[0],
+      o = n - e;
+    return t === n && i ? t : ((t - e) % o + o) % o + e;
+  }
+  function u() {
+    return !1;
+  }
+  function i(t, e) {
+    return !1 === e ? t : (e = Math.pow(10, void 0 === e ? 6 : e), Math.round(t * e) / e);
+  }
+  function W(t) {
+    return t.trim ? t.trim() : t.replace(/^\s+|\s+$/g, "");
+  }
+  function F(t) {
+    return W(t).split(/\s+/);
+  }
+  function c(t, e) {
+    for (var i in Object.prototype.hasOwnProperty.call(t, "options") || (t.options = t.options ? R(t.options) : {}), e) t.options[i] = e[i];
+    return t.options;
+  }
+  function U(t, e, i) {
+    var n,
+      o = [];
+    for (n in t) o.push(encodeURIComponent(i ? n.toUpperCase() : n) + "=" + encodeURIComponent(t[n]));
+    return (e && -1 !== e.indexOf("?") ? "&" : "?") + o.join("&");
+  }
+  var V = /\{ *([\w_ -]+) *\}/g;
+  function q(t, i) {
+    return t.replace(V, function (t, e) {
+      e = i[e];
+      if (void 0 === e) throw new Error("No value provided for variable " + t);
+      return e = "function" == typeof e ? e(i) : e;
+    });
+  }
+  var d = Array.isArray || function (t) {
+    return "[object Array]" === Object.prototype.toString.call(t);
+  };
+  function G(t, e) {
+    for (var i = 0; i < t.length; i++) if (t[i] === e) return i;
+    return -1;
+  }
+  var K = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+  function Y(t) {
+    return window["webkit" + t] || window["moz" + t] || window["ms" + t];
+  }
+  var X = 0;
+  function J(t) {
+    var e = +new Date(),
+      i = Math.max(0, 16 - (e - X));
+    return X = e + i, window.setTimeout(t, i);
+  }
+  var $ = window.requestAnimationFrame || Y("RequestAnimationFrame") || J,
+    Q = window.cancelAnimationFrame || Y("CancelAnimationFrame") || Y("CancelRequestAnimationFrame") || function (t) {
+      window.clearTimeout(t);
+    };
+  function x(t, e, i) {
+    if (!i || $ !== J) return $.call(window, a(t, e));
+    t.call(e);
+  }
+  function r(t) {
+    t && Q.call(window, t);
+  }
+  var tt = {
+    __proto__: null,
+    extend: l,
+    create: R,
+    bind: a,
+    get lastId() {
+      return D;
+    },
+    stamp: h,
+    throttle: j,
+    wrapNum: H,
+    falseFn: u,
+    formatNum: i,
+    trim: W,
+    splitWords: F,
+    setOptions: c,
+    getParamString: U,
+    template: q,
+    isArray: d,
+    indexOf: G,
+    emptyImageUrl: K,
+    requestFn: $,
+    cancelFn: Q,
+    requestAnimFrame: x,
+    cancelAnimFrame: r
+  };
+  function et() {}
+  et.extend = function (t) {
+    function e() {
+      c(this), this.initialize && this.initialize.apply(this, arguments), this.callInitHooks();
+    }
+    var i,
+      n = e.__super__ = this.prototype,
+      o = R(n);
+    for (i in (o.constructor = e).prototype = o, this) Object.prototype.hasOwnProperty.call(this, i) && "prototype" !== i && "__super__" !== i && (e[i] = this[i]);
+    if (t.statics && l(e, t.statics), t.includes) {
+      var s = t.includes;
+      if ("undefined" != typeof L && L && L.Mixin) {
+        s = d(s) ? s : [s];
+        for (var r = 0; r < s.length; r++) s[r] === L.Mixin.Events && console.warn("Deprecated include of L.Mixin.Events: this property will be removed in future releases, please inherit from L.Evented instead.", new Error().stack);
+      }
+      l.apply(null, [o].concat(t.includes));
+    }
+    return l(o, t), delete o.statics, delete o.includes, o.options && (o.options = n.options ? R(n.options) : {}, l(o.options, t.options)), o._initHooks = [], o.callInitHooks = function () {
+      if (!this._initHooksCalled) {
+        n.callInitHooks && n.callInitHooks.call(this), this._initHooksCalled = !0;
+        for (var t = 0, e = o._initHooks.length; t < e; t++) o._initHooks[t].call(this);
+      }
+    }, e;
+  }, et.include = function (t) {
+    var e = this.prototype.options;
+    return l(this.prototype, t), t.options && (this.prototype.options = e, this.mergeOptions(t.options)), this;
+  }, et.mergeOptions = function (t) {
+    return l(this.prototype.options, t), this;
+  }, et.addInitHook = function (t) {
+    var e = Array.prototype.slice.call(arguments, 1),
+      i = "function" == typeof t ? t : function () {
+        this[t].apply(this, e);
+      };
+    return this.prototype._initHooks = this.prototype._initHooks || [], this.prototype._initHooks.push(i), this;
+  };
+  var e = {
+      on: function on(t, e, i) {
+        if ("object" == _typeof(t)) for (var n in t) this._on(n, t[n], e);else for (var o = 0, s = (t = F(t)).length; o < s; o++) this._on(t[o], e, i);
+        return this;
+      },
+      off: function off(t, e, i) {
+        if (arguments.length) {
+          if ("object" == _typeof(t)) for (var n in t) this._off(n, t[n], e);else {
+            t = F(t);
+            for (var o = 1 === arguments.length, s = 0, r = t.length; s < r; s++) o ? this._off(t[s]) : this._off(t[s], e, i);
+          }
+        } else delete this._events;
+        return this;
+      },
+      _on: function _on(t, e, i, n) {
+        "function" != typeof e ? console.warn("wrong listener type: " + _typeof(e)) : !1 === this._listens(t, e, i) && (e = {
+          fn: e,
+          ctx: i = i === this ? void 0 : i
+        }, n && (e.once = !0), this._events = this._events || {}, this._events[t] = this._events[t] || [], this._events[t].push(e));
+      },
+      _off: function _off(t, e, i) {
+        var n, o, s;
+        if (this._events && (n = this._events[t])) if (1 === arguments.length) {
+          if (this._firingCount) for (o = 0, s = n.length; o < s; o++) n[o].fn = u;
+          delete this._events[t];
+        } else "function" != typeof e ? console.warn("wrong listener type: " + _typeof(e)) : !1 !== (e = this._listens(t, e, i)) && (i = n[e], this._firingCount && (i.fn = u, this._events[t] = n = n.slice()), n.splice(e, 1));
+      },
+      fire: function fire(t, e, i) {
+        if (this.listens(t, i)) {
+          var n = l({}, e, {
+            type: t,
+            target: this,
+            sourceTarget: e && e.sourceTarget || this
+          });
+          if (this._events) {
+            var o = this._events[t];
+            if (o) {
+              this._firingCount = this._firingCount + 1 || 1;
+              for (var s = 0, r = o.length; s < r; s++) {
+                var a = o[s],
+                  h = a.fn;
+                a.once && this.off(t, h, a.ctx), h.call(a.ctx || this, n);
+              }
+              this._firingCount--;
+            }
+          }
+          i && this._propagateEvent(n);
+        }
+        return this;
+      },
+      listens: function listens(t, e, i, n) {
+        "string" != typeof t && console.warn('"string" type argument expected');
+        var o = e,
+          s = ("function" != typeof e && (n = !!e, i = o = void 0), this._events && this._events[t]);
+        if (s && s.length && !1 !== this._listens(t, o, i)) return !0;
+        if (n) for (var r in this._eventParents) if (this._eventParents[r].listens(t, e, i, n)) return !0;
+        return !1;
+      },
+      _listens: function _listens(t, e, i) {
+        if (this._events) {
+          var n = this._events[t] || [];
+          if (!e) return !!n.length;
+          i === this && (i = void 0);
+          for (var o = 0, s = n.length; o < s; o++) if (n[o].fn === e && n[o].ctx === i) return o;
+        }
+        return !1;
+      },
+      once: function once(t, e, i) {
+        if ("object" == _typeof(t)) for (var n in t) this._on(n, t[n], e, !0);else for (var o = 0, s = (t = F(t)).length; o < s; o++) this._on(t[o], e, i, !0);
+        return this;
+      },
+      addEventParent: function addEventParent(t) {
+        return this._eventParents = this._eventParents || {}, this._eventParents[h(t)] = t, this;
+      },
+      removeEventParent: function removeEventParent(t) {
+        return this._eventParents && delete this._eventParents[h(t)], this;
+      },
+      _propagateEvent: function _propagateEvent(t) {
+        for (var e in this._eventParents) this._eventParents[e].fire(t.type, l({
+          layer: t.target,
+          propagatedFrom: t.target
+        }, t), !0);
+      }
+    },
+    it = (e.addEventListener = e.on, e.removeEventListener = e.clearAllEventListeners = e.off, e.addOneTimeEventListener = e.once, e.fireEvent = e.fire, e.hasEventListeners = e.listens, et.extend(e));
+  function p(t, e, i) {
+    this.x = i ? Math.round(t) : t, this.y = i ? Math.round(e) : e;
+  }
+  var nt = Math.trunc || function (t) {
+    return 0 < t ? Math.floor(t) : Math.ceil(t);
+  };
+  function m(t, e, i) {
+    return t instanceof p ? t : d(t) ? new p(t[0], t[1]) : null == t ? t : "object" == _typeof(t) && "x" in t && "y" in t ? new p(t.x, t.y) : new p(t, e, i);
+  }
+  function f(t, e) {
+    if (t) for (var i = e ? [t, e] : t, n = 0, o = i.length; n < o; n++) this.extend(i[n]);
+  }
+  function _(t, e) {
+    return !t || t instanceof f ? t : new f(t, e);
+  }
+  function s(t, e) {
+    if (t) for (var i = e ? [t, e] : t, n = 0, o = i.length; n < o; n++) this.extend(i[n]);
+  }
+  function g(t, e) {
+    return t instanceof s ? t : new s(t, e);
+  }
+  function v(t, e, i) {
+    if (isNaN(t) || isNaN(e)) throw new Error("Invalid LatLng object: (" + t + ", " + e + ")");
+    this.lat = +t, this.lng = +e, void 0 !== i && (this.alt = +i);
+  }
+  function w(t, e, i) {
+    return t instanceof v ? t : d(t) && "object" != _typeof(t[0]) ? 3 === t.length ? new v(t[0], t[1], t[2]) : 2 === t.length ? new v(t[0], t[1]) : null : null == t ? t : "object" == _typeof(t) && "lat" in t ? new v(t.lat, "lng" in t ? t.lng : t.lon, t.alt) : void 0 === e ? null : new v(t, e, i);
+  }
+  p.prototype = {
+    clone: function clone() {
+      return new p(this.x, this.y);
+    },
+    add: function add(t) {
+      return this.clone()._add(m(t));
+    },
+    _add: function _add(t) {
+      return this.x += t.x, this.y += t.y, this;
+    },
+    subtract: function subtract(t) {
+      return this.clone()._subtract(m(t));
+    },
+    _subtract: function _subtract(t) {
+      return this.x -= t.x, this.y -= t.y, this;
+    },
+    divideBy: function divideBy(t) {
+      return this.clone()._divideBy(t);
+    },
+    _divideBy: function _divideBy(t) {
+      return this.x /= t, this.y /= t, this;
+    },
+    multiplyBy: function multiplyBy(t) {
+      return this.clone()._multiplyBy(t);
+    },
+    _multiplyBy: function _multiplyBy(t) {
+      return this.x *= t, this.y *= t, this;
+    },
+    scaleBy: function scaleBy(t) {
+      return new p(this.x * t.x, this.y * t.y);
+    },
+    unscaleBy: function unscaleBy(t) {
+      return new p(this.x / t.x, this.y / t.y);
+    },
+    round: function round() {
+      return this.clone()._round();
+    },
+    _round: function _round() {
+      return this.x = Math.round(this.x), this.y = Math.round(this.y), this;
+    },
+    floor: function floor() {
+      return this.clone()._floor();
+    },
+    _floor: function _floor() {
+      return this.x = Math.floor(this.x), this.y = Math.floor(this.y), this;
+    },
+    ceil: function ceil() {
+      return this.clone()._ceil();
+    },
+    _ceil: function _ceil() {
+      return this.x = Math.ceil(this.x), this.y = Math.ceil(this.y), this;
+    },
+    trunc: function trunc() {
+      return this.clone()._trunc();
+    },
+    _trunc: function _trunc() {
+      return this.x = nt(this.x), this.y = nt(this.y), this;
+    },
+    distanceTo: function distanceTo(t) {
+      var e = (t = m(t)).x - this.x,
+        t = t.y - this.y;
+      return Math.sqrt(e * e + t * t);
+    },
+    equals: function equals(t) {
+      return (t = m(t)).x === this.x && t.y === this.y;
+    },
+    contains: function contains(t) {
+      return t = m(t), Math.abs(t.x) <= Math.abs(this.x) && Math.abs(t.y) <= Math.abs(this.y);
+    },
+    toString: function toString() {
+      return "Point(" + i(this.x) + ", " + i(this.y) + ")";
+    }
+  }, f.prototype = {
+    extend: function extend(t) {
+      var e, i;
+      if (t) {
+        if (t instanceof p || "number" == typeof t[0] || "x" in t) e = i = m(t);else if (e = (t = _(t)).min, i = t.max, !e || !i) return this;
+        this.min || this.max ? (this.min.x = Math.min(e.x, this.min.x), this.max.x = Math.max(i.x, this.max.x), this.min.y = Math.min(e.y, this.min.y), this.max.y = Math.max(i.y, this.max.y)) : (this.min = e.clone(), this.max = i.clone());
+      }
+      return this;
+    },
+    getCenter: function getCenter(t) {
+      return m((this.min.x + this.max.x) / 2, (this.min.y + this.max.y) / 2, t);
+    },
+    getBottomLeft: function getBottomLeft() {
+      return m(this.min.x, this.max.y);
+    },
+    getTopRight: function getTopRight() {
+      return m(this.max.x, this.min.y);
+    },
+    getTopLeft: function getTopLeft() {
+      return this.min;
+    },
+    getBottomRight: function getBottomRight() {
+      return this.max;
+    },
+    getSize: function getSize() {
+      return this.max.subtract(this.min);
+    },
+    contains: function contains(t) {
+      var e, i;
+      return (t = ("number" == typeof t[0] || t instanceof p ? m : _)(t)) instanceof f ? (e = t.min, i = t.max) : e = i = t, e.x >= this.min.x && i.x <= this.max.x && e.y >= this.min.y && i.y <= this.max.y;
+    },
+    intersects: function intersects(t) {
+      t = _(t);
+      var e = this.min,
+        i = this.max,
+        n = t.min,
+        t = t.max,
+        o = t.x >= e.x && n.x <= i.x,
+        t = t.y >= e.y && n.y <= i.y;
+      return o && t;
+    },
+    overlaps: function overlaps(t) {
+      t = _(t);
+      var e = this.min,
+        i = this.max,
+        n = t.min,
+        t = t.max,
+        o = t.x > e.x && n.x < i.x,
+        t = t.y > e.y && n.y < i.y;
+      return o && t;
+    },
+    isValid: function isValid() {
+      return !(!this.min || !this.max);
+    },
+    pad: function pad(t) {
+      var e = this.min,
+        i = this.max,
+        n = Math.abs(e.x - i.x) * t,
+        t = Math.abs(e.y - i.y) * t;
+      return _(m(e.x - n, e.y - t), m(i.x + n, i.y + t));
+    },
+    equals: function equals(t) {
+      return !!t && (t = _(t), this.min.equals(t.getTopLeft()) && this.max.equals(t.getBottomRight()));
+    }
+  }, s.prototype = {
+    extend: function extend(t) {
+      var e,
+        i,
+        n = this._southWest,
+        o = this._northEast;
+      if (t instanceof v) i = e = t;else {
+        if (!(t instanceof s)) return t ? this.extend(w(t) || g(t)) : this;
+        if (e = t._southWest, i = t._northEast, !e || !i) return this;
+      }
+      return n || o ? (n.lat = Math.min(e.lat, n.lat), n.lng = Math.min(e.lng, n.lng), o.lat = Math.max(i.lat, o.lat), o.lng = Math.max(i.lng, o.lng)) : (this._southWest = new v(e.lat, e.lng), this._northEast = new v(i.lat, i.lng)), this;
+    },
+    pad: function pad(t) {
+      var e = this._southWest,
+        i = this._northEast,
+        n = Math.abs(e.lat - i.lat) * t,
+        t = Math.abs(e.lng - i.lng) * t;
+      return new s(new v(e.lat - n, e.lng - t), new v(i.lat + n, i.lng + t));
+    },
+    getCenter: function getCenter() {
+      return new v((this._southWest.lat + this._northEast.lat) / 2, (this._southWest.lng + this._northEast.lng) / 2);
+    },
+    getSouthWest: function getSouthWest() {
+      return this._southWest;
+    },
+    getNorthEast: function getNorthEast() {
+      return this._northEast;
+    },
+    getNorthWest: function getNorthWest() {
+      return new v(this.getNorth(), this.getWest());
+    },
+    getSouthEast: function getSouthEast() {
+      return new v(this.getSouth(), this.getEast());
+    },
+    getWest: function getWest() {
+      return this._southWest.lng;
+    },
+    getSouth: function getSouth() {
+      return this._southWest.lat;
+    },
+    getEast: function getEast() {
+      return this._northEast.lng;
+    },
+    getNorth: function getNorth() {
+      return this._northEast.lat;
+    },
+    contains: function contains(t) {
+      t = ("number" == typeof t[0] || t instanceof v || "lat" in t ? w : g)(t);
+      var e,
+        i,
+        n = this._southWest,
+        o = this._northEast;
+      return t instanceof s ? (e = t.getSouthWest(), i = t.getNorthEast()) : e = i = t, e.lat >= n.lat && i.lat <= o.lat && e.lng >= n.lng && i.lng <= o.lng;
+    },
+    intersects: function intersects(t) {
+      t = g(t);
+      var e = this._southWest,
+        i = this._northEast,
+        n = t.getSouthWest(),
+        t = t.getNorthEast(),
+        o = t.lat >= e.lat && n.lat <= i.lat,
+        t = t.lng >= e.lng && n.lng <= i.lng;
+      return o && t;
+    },
+    overlaps: function overlaps(t) {
+      t = g(t);
+      var e = this._southWest,
+        i = this._northEast,
+        n = t.getSouthWest(),
+        t = t.getNorthEast(),
+        o = t.lat > e.lat && n.lat < i.lat,
+        t = t.lng > e.lng && n.lng < i.lng;
+      return o && t;
+    },
+    toBBoxString: function toBBoxString() {
+      return [this.getWest(), this.getSouth(), this.getEast(), this.getNorth()].join(",");
+    },
+    equals: function equals(t, e) {
+      return !!t && (t = g(t), this._southWest.equals(t.getSouthWest(), e) && this._northEast.equals(t.getNorthEast(), e));
+    },
+    isValid: function isValid() {
+      return !(!this._southWest || !this._northEast);
+    }
+  };
+  var ot = {
+      latLngToPoint: function latLngToPoint(t, e) {
+        t = this.projection.project(t), e = this.scale(e);
+        return this.transformation._transform(t, e);
+      },
+      pointToLatLng: function pointToLatLng(t, e) {
+        e = this.scale(e), t = this.transformation.untransform(t, e);
+        return this.projection.unproject(t);
+      },
+      project: function project(t) {
+        return this.projection.project(t);
+      },
+      unproject: function unproject(t) {
+        return this.projection.unproject(t);
+      },
+      scale: function scale(t) {
+        return 256 * Math.pow(2, t);
+      },
+      zoom: function zoom(t) {
+        return Math.log(t / 256) / Math.LN2;
+      },
+      getProjectedBounds: function getProjectedBounds(t) {
+        var e;
+        return this.infinite ? null : (e = this.projection.bounds, t = this.scale(t), new f(this.transformation.transform(e.min, t), this.transformation.transform(e.max, t)));
+      },
+      infinite: !(v.prototype = {
+        equals: function equals(t, e) {
+          return !!t && (t = w(t), Math.max(Math.abs(this.lat - t.lat), Math.abs(this.lng - t.lng)) <= (void 0 === e ? 1e-9 : e));
+        },
+        toString: function toString(t) {
+          return "LatLng(" + i(this.lat, t) + ", " + i(this.lng, t) + ")";
+        },
+        distanceTo: function distanceTo(t) {
+          return st.distance(this, w(t));
+        },
+        wrap: function wrap() {
+          return st.wrapLatLng(this);
+        },
+        toBounds: function toBounds(t) {
+          var t = 180 * t / 40075017,
+            e = t / Math.cos(Math.PI / 180 * this.lat);
+          return g([this.lat - t, this.lng - e], [this.lat + t, this.lng + e]);
+        },
+        clone: function clone() {
+          return new v(this.lat, this.lng, this.alt);
+        }
+      }),
+      wrapLatLng: function wrapLatLng(t) {
+        var e = this.wrapLng ? H(t.lng, this.wrapLng, !0) : t.lng;
+        return new v(this.wrapLat ? H(t.lat, this.wrapLat, !0) : t.lat, e, t.alt);
+      },
+      wrapLatLngBounds: function wrapLatLngBounds(t) {
+        var e = t.getCenter(),
+          i = this.wrapLatLng(e),
+          n = e.lat - i.lat,
+          e = e.lng - i.lng;
+        return 0 == n && 0 == e ? t : (i = t.getSouthWest(), t = t.getNorthEast(), new s(new v(i.lat - n, i.lng - e), new v(t.lat - n, t.lng - e)));
+      }
+    },
+    st = l({}, ot, {
+      wrapLng: [-180, 180],
+      R: 6371e3,
+      distance: function distance(t, e) {
+        var i = Math.PI / 180,
+          n = t.lat * i,
+          o = e.lat * i,
+          s = Math.sin((e.lat - t.lat) * i / 2),
+          e = Math.sin((e.lng - t.lng) * i / 2),
+          t = s * s + Math.cos(n) * Math.cos(o) * e * e,
+          i = 2 * Math.atan2(Math.sqrt(t), Math.sqrt(1 - t));
+        return this.R * i;
+      }
+    }),
+    rt = 6378137,
+    rt = {
+      R: rt,
+      MAX_LATITUDE: 85.0511287798,
+      project: function project(t) {
+        var e = Math.PI / 180,
+          i = this.MAX_LATITUDE,
+          i = Math.max(Math.min(i, t.lat), -i),
+          i = Math.sin(i * e);
+        return new p(this.R * t.lng * e, this.R * Math.log((1 + i) / (1 - i)) / 2);
+      },
+      unproject: function unproject(t) {
+        var e = 180 / Math.PI;
+        return new v((2 * Math.atan(Math.exp(t.y / this.R)) - Math.PI / 2) * e, t.x * e / this.R);
+      },
+      bounds: new f([-(rt = rt * Math.PI), -rt], [rt, rt])
+    };
+  function at(t, e, i, n) {
+    d(t) ? (this._a = t[0], this._b = t[1], this._c = t[2], this._d = t[3]) : (this._a = t, this._b = e, this._c = i, this._d = n);
+  }
+  function ht(t, e, i, n) {
+    return new at(t, e, i, n);
+  }
+  at.prototype = {
+    transform: function transform(t, e) {
+      return this._transform(t.clone(), e);
+    },
+    _transform: function _transform(t, e) {
+      return t.x = (e = e || 1) * (this._a * t.x + this._b), t.y = e * (this._c * t.y + this._d), t;
+    },
+    untransform: function untransform(t, e) {
+      return new p((t.x / (e = e || 1) - this._b) / this._a, (t.y / e - this._d) / this._c);
+    }
+  };
+  var lt = l({}, st, {
+      code: "EPSG:3857",
+      projection: rt,
+      transformation: ht(lt = .5 / (Math.PI * rt.R), .5, -lt, .5)
+    }),
+    ut = l({}, lt, {
+      code: "EPSG:900913"
+    });
+  function ct(t) {
+    return document.createElementNS("http://www.w3.org/2000/svg", t);
+  }
+  function dt(t, e) {
+    for (var i, n, o, s, r = "", a = 0, h = t.length; a < h; a++) {
+      for (i = 0, n = (o = t[a]).length; i < n; i++) r += (i ? "L" : "M") + (s = o[i]).x + " " + s.y;
+      r += e ? b.svg ? "z" : "x" : "";
+    }
+    return r || "M0 0";
+  }
+  var _t = document.documentElement.style,
+    pt = "ActiveXObject" in window,
+    mt = pt && !document.addEventListener,
+    n = "msLaunchUri" in navigator && !("documentMode" in document),
+    ft = y("webkit"),
+    gt = y("android"),
+    vt = y("android 2") || y("android 3"),
+    yt = parseInt(/WebKit\/([0-9]+)|$/.exec(navigator.userAgent)[1], 10),
+    yt = gt && y("Google") && yt < 537 && !("AudioNode" in window),
+    xt = !!window.opera,
+    wt = !n && y("chrome"),
+    bt = y("gecko") && !ft && !xt && !pt,
+    Pt = !wt && y("safari"),
+    Lt = y("phantom"),
+    o = "OTransition" in _t,
+    Tt = 0 === navigator.platform.indexOf("Win"),
+    Mt = pt && "transition" in _t,
+    zt = "WebKitCSSMatrix" in window && "m11" in new window.WebKitCSSMatrix() && !vt,
+    _t = "MozPerspective" in _t,
+    Ct = !window.L_DISABLE_3D && (Mt || zt || _t) && !o && !Lt,
+    Zt = "undefined" != typeof orientation || y("mobile"),
+    St = Zt && ft,
+    Et = Zt && zt,
+    kt = !window.PointerEvent && window.MSPointerEvent,
+    Ot = !(!window.PointerEvent && !kt),
+    At = "ontouchstart" in window || !!window.TouchEvent,
+    Bt = !window.L_NO_TOUCH && (At || Ot),
+    It = Zt && xt,
+    Rt = Zt && bt,
+    Nt = 1 < (window.devicePixelRatio || window.screen.deviceXDPI / window.screen.logicalXDPI),
+    Dt = function () {
+      var t = !1;
+      try {
+        var e = Object.defineProperty({}, "passive", {
+          get: function get() {
+            t = !0;
+          }
+        });
+        window.addEventListener("testPassiveEventSupport", u, e), window.removeEventListener("testPassiveEventSupport", u, e);
+      } catch (t) {}
+      return t;
+    }(),
+    jt = !!document.createElement("canvas").getContext,
+    Ht = !(!document.createElementNS || !ct("svg").createSVGRect),
+    Wt = !!Ht && ((Wt = document.createElement("div")).innerHTML = "<svg/>", "http://www.w3.org/2000/svg" === (Wt.firstChild && Wt.firstChild.namespaceURI));
+  function y(t) {
+    return 0 <= navigator.userAgent.toLowerCase().indexOf(t);
+  }
+  var b = {
+      ie: pt,
+      ielt9: mt,
+      edge: n,
+      webkit: ft,
+      android: gt,
+      android23: vt,
+      androidStock: yt,
+      opera: xt,
+      chrome: wt,
+      gecko: bt,
+      safari: Pt,
+      phantom: Lt,
+      opera12: o,
+      win: Tt,
+      ie3d: Mt,
+      webkit3d: zt,
+      gecko3d: _t,
+      any3d: Ct,
+      mobile: Zt,
+      mobileWebkit: St,
+      mobileWebkit3d: Et,
+      msPointer: kt,
+      pointer: Ot,
+      touch: Bt,
+      touchNative: At,
+      mobileOpera: It,
+      mobileGecko: Rt,
+      retina: Nt,
+      passiveEvents: Dt,
+      canvas: jt,
+      svg: Ht,
+      vml: !Ht && function () {
+        try {
+          var t = document.createElement("div"),
+            e = (t.innerHTML = '<v:shape adj="1"/>', t.firstChild);
+          return e.style.behavior = "url(#default#VML)", e && "object" == _typeof(e.adj);
+        } catch (t) {
+          return !1;
+        }
+      }(),
+      inlineSvg: Wt,
+      mac: 0 === navigator.platform.indexOf("Mac"),
+      linux: 0 === navigator.platform.indexOf("Linux")
+    },
+    Ft = b.msPointer ? "MSPointerDown" : "pointerdown",
+    Ut = b.msPointer ? "MSPointerMove" : "pointermove",
+    Vt = b.msPointer ? "MSPointerUp" : "pointerup",
+    qt = b.msPointer ? "MSPointerCancel" : "pointercancel",
+    Gt = {
+      touchstart: Ft,
+      touchmove: Ut,
+      touchend: Vt,
+      touchcancel: qt
+    },
+    Kt = {
+      touchstart: function touchstart(t, e) {
+        e.MSPOINTER_TYPE_TOUCH && e.pointerType === e.MSPOINTER_TYPE_TOUCH && O(e);
+        ee(t, e);
+      },
+      touchmove: ee,
+      touchend: ee,
+      touchcancel: ee
+    },
+    Yt = {},
+    Xt = !1;
+  function Jt(t, e, i) {
+    return "touchstart" !== e || Xt || (document.addEventListener(Ft, $t, !0), document.addEventListener(Ut, Qt, !0), document.addEventListener(Vt, te, !0), document.addEventListener(qt, te, !0), Xt = !0), Kt[e] ? (i = Kt[e].bind(this, i), t.addEventListener(Gt[e], i, !1), i) : (console.warn("wrong event specified:", e), u);
+  }
+  function $t(t) {
+    Yt[t.pointerId] = t;
+  }
+  function Qt(t) {
+    Yt[t.pointerId] && (Yt[t.pointerId] = t);
+  }
+  function te(t) {
+    delete Yt[t.pointerId];
+  }
+  function ee(t, e) {
+    if (e.pointerType !== (e.MSPOINTER_TYPE_MOUSE || "mouse")) {
+      for (var i in e.touches = [], Yt) e.touches.push(Yt[i]);
+      e.changedTouches = [e], t(e);
+    }
+  }
+  var ie = 200;
+  function ne(t, i) {
+    t.addEventListener("dblclick", i);
+    var n,
+      o = 0;
+    function e(t) {
+      var e;
+      1 !== t.detail ? n = t.detail : "mouse" === t.pointerType || t.sourceCapabilities && !t.sourceCapabilities.firesTouchEvents || (e = Ne(t)).some(function (t) {
+        return t instanceof HTMLLabelElement && t.attributes["for"];
+      }) && !e.some(function (t) {
+        return t instanceof HTMLInputElement || t instanceof HTMLSelectElement;
+      }) || ((e = Date.now()) - o <= ie ? 2 === ++n && i(function (t) {
+        var e,
+          i,
+          n = {};
+        for (i in t) e = t[i], n[i] = e && e.bind ? e.bind(t) : e;
+        return (t = n).type = "dblclick", n.detail = 2, n.isTrusted = !1, n._simulated = !0, n;
+      }(t)) : n = 1, o = e);
+    }
+    return t.addEventListener("click", e), {
+      dblclick: i,
+      simDblclick: e
+    };
+  }
+  var oe,
+    se,
+    re,
+    ae,
+    he,
+    le,
+    ue = we(["transform", "webkitTransform", "OTransform", "MozTransform", "msTransform"]),
+    ce = we(["webkitTransition", "transition", "OTransition", "MozTransition", "msTransition"]),
+    de = "webkitTransition" === ce || "OTransition" === ce ? ce + "End" : "transitionend";
+  function _e(t) {
+    return "string" == typeof t ? document.getElementById(t) : t;
+  }
+  function pe(t, e) {
+    var i = t.style[e] || t.currentStyle && t.currentStyle[e];
+    return "auto" === (i = i && "auto" !== i || !document.defaultView ? i : (t = document.defaultView.getComputedStyle(t, null)) ? t[e] : null) ? null : i;
+  }
+  function P(t, e, i) {
+    t = document.createElement(t);
+    return t.className = e || "", i && i.appendChild(t), t;
+  }
+  function T(t) {
+    var e = t.parentNode;
+    e && e.removeChild(t);
+  }
+  function me(t) {
+    for (; t.firstChild;) t.removeChild(t.firstChild);
+  }
+  function fe(t) {
+    var e = t.parentNode;
+    e && e.lastChild !== t && e.appendChild(t);
+  }
+  function ge(t) {
+    var e = t.parentNode;
+    e && e.firstChild !== t && e.insertBefore(t, e.firstChild);
+  }
+  function ve(t, e) {
+    return void 0 !== t.classList ? t.classList.contains(e) : 0 < (t = xe(t)).length && new RegExp("(^|\\s)" + e + "(\\s|$)").test(t);
+  }
+  function M(t, e) {
+    var i;
+    if (void 0 !== t.classList) for (var n = F(e), o = 0, s = n.length; o < s; o++) t.classList.add(n[o]);else ve(t, e) || ye(t, ((i = xe(t)) ? i + " " : "") + e);
+  }
+  function z(t, e) {
+    void 0 !== t.classList ? t.classList.remove(e) : ye(t, W((" " + xe(t) + " ").replace(" " + e + " ", " ")));
+  }
+  function ye(t, e) {
+    void 0 === t.className.baseVal ? t.className = e : t.className.baseVal = e;
+  }
+  function xe(t) {
+    return void 0 === (t = t.correspondingElement ? t.correspondingElement : t).className.baseVal ? t.className : t.className.baseVal;
+  }
+  function C(t, e) {
+    if ("opacity" in t.style) t.style.opacity = e;else if ("filter" in t.style) {
+      var i = !1,
+        n = "DXImageTransform.Microsoft.Alpha";
+      try {
+        i = t.filters.item(n);
+      } catch (t) {
+        if (1 === e) return;
+      }
+      e = Math.round(100 * e), i ? (i.Enabled = 100 !== e, i.Opacity = e) : t.style.filter += " progid:" + n + "(opacity=" + e + ")";
+    }
+  }
+  function we(t) {
+    for (var e = document.documentElement.style, i = 0; i < t.length; i++) if (t[i] in e) return t[i];
+    return !1;
+  }
+  function be(t, e, i) {
+    e = e || new p(0, 0);
+    t.style[ue] = (b.ie3d ? "translate(" + e.x + "px," + e.y + "px)" : "translate3d(" + e.x + "px," + e.y + "px,0)") + (i ? " scale(" + i + ")" : "");
+  }
+  function Z(t, e) {
+    t._leaflet_pos = e, b.any3d ? be(t, e) : (t.style.left = e.x + "px", t.style.top = e.y + "px");
+  }
+  function Pe(t) {
+    return t._leaflet_pos || new p(0, 0);
+  }
+  function Le() {
+    S(window, "dragstart", O);
+  }
+  function Te() {
+    k(window, "dragstart", O);
+  }
+  function Me(t) {
+    for (; -1 === t.tabIndex;) t = t.parentNode;
+    t.style && (ze(), le = (he = t).style.outlineStyle, t.style.outlineStyle = "none", S(window, "keydown", ze));
+  }
+  function ze() {
+    he && (he.style.outlineStyle = le, le = he = void 0, k(window, "keydown", ze));
+  }
+  function Ce(t) {
+    for (; !((t = t.parentNode).offsetWidth && t.offsetHeight || t === document.body););
+    return t;
+  }
+  function Ze(t) {
+    var e = t.getBoundingClientRect();
+    return {
+      x: e.width / t.offsetWidth || 1,
+      y: e.height / t.offsetHeight || 1,
+      boundingClientRect: e
+    };
+  }
+  ae = "onselectstart" in document ? (re = function re() {
+    S(window, "selectstart", O);
+  }, function () {
+    k(window, "selectstart", O);
+  }) : (se = we(["userSelect", "WebkitUserSelect", "OUserSelect", "MozUserSelect", "msUserSelect"]), re = function re() {
+    var t;
+    se && (t = document.documentElement.style, oe = t[se], t[se] = "none");
+  }, function () {
+    se && (document.documentElement.style[se] = oe, oe = void 0);
+  });
+  pt = {
+    __proto__: null,
+    TRANSFORM: ue,
+    TRANSITION: ce,
+    TRANSITION_END: de,
+    get: _e,
+    getStyle: pe,
+    create: P,
+    remove: T,
+    empty: me,
+    toFront: fe,
+    toBack: ge,
+    hasClass: ve,
+    addClass: M,
+    removeClass: z,
+    setClass: ye,
+    getClass: xe,
+    setOpacity: C,
+    testProp: we,
+    setTransform: be,
+    setPosition: Z,
+    getPosition: Pe,
+    get disableTextSelection() {
+      return re;
+    },
+    get enableTextSelection() {
+      return ae;
+    },
+    disableImageDrag: Le,
+    enableImageDrag: Te,
+    preventOutline: Me,
+    restoreOutline: ze,
+    getSizedParentNode: Ce,
+    getScale: Ze
+  };
+  function S(t, e, i, n) {
+    if (e && "object" == _typeof(e)) for (var o in e) ke(t, o, e[o], i);else for (var s = 0, r = (e = F(e)).length; s < r; s++) ke(t, e[s], i, n);
+    return this;
+  }
+  var E = "_leaflet_events";
+  function k(t, e, i, n) {
+    if (1 === arguments.length) Se(t), delete t[E];else if (e && "object" == _typeof(e)) for (var o in e) Oe(t, o, e[o], i);else if (e = F(e), 2 === arguments.length) Se(t, function (t) {
+      return -1 !== G(e, t);
+    });else for (var s = 0, r = e.length; s < r; s++) Oe(t, e[s], i, n);
+    return this;
+  }
+  function Se(t, e) {
+    for (var i in t[E]) {
+      var n = i.split(/\d/)[0];
+      e && !e(n) || Oe(t, n, null, null, i);
+    }
+  }
+  var Ee = {
+    mouseenter: "mouseover",
+    mouseleave: "mouseout",
+    wheel: !("onwheel" in window) && "mousewheel"
+  };
+  function ke(e, t, i, n) {
+    var o,
+      s,
+      r = t + h(i) + (n ? "_" + h(n) : "");
+    e[E] && e[E][r] || (s = o = function o(t) {
+      return i.call(n || e, t || window.event);
+    }, !b.touchNative && b.pointer && 0 === t.indexOf("touch") ? o = Jt(e, t, o) : b.touch && "dblclick" === t ? o = ne(e, o) : "addEventListener" in e ? "touchstart" === t || "touchmove" === t || "wheel" === t || "mousewheel" === t ? e.addEventListener(Ee[t] || t, o, !!b.passiveEvents && {
+      passive: !1
+    }) : "mouseenter" === t || "mouseleave" === t ? e.addEventListener(Ee[t], o = function o(t) {
+      t = t || window.event, We(e, t) && s(t);
+    }, !1) : e.addEventListener(t, s, !1) : e.attachEvent("on" + t, o), e[E] = e[E] || {}, e[E][r] = o);
+  }
+  function Oe(t, e, i, n, o) {
+    o = o || e + h(i) + (n ? "_" + h(n) : "");
+    var s,
+      r,
+      i = t[E] && t[E][o];
+    i && (!b.touchNative && b.pointer && 0 === e.indexOf("touch") ? (n = t, r = i, Gt[s = e] ? n.removeEventListener(Gt[s], r, !1) : console.warn("wrong event specified:", s)) : b.touch && "dblclick" === e ? (n = i, (r = t).removeEventListener("dblclick", n.dblclick), r.removeEventListener("click", n.simDblclick)) : "removeEventListener" in t ? t.removeEventListener(Ee[e] || e, i, !1) : t.detachEvent("on" + e, i), t[E][o] = null);
+  }
+  function Ae(t) {
+    return t.stopPropagation ? t.stopPropagation() : t.originalEvent ? t.originalEvent._stopped = !0 : t.cancelBubble = !0, this;
+  }
+  function Be(t) {
+    return ke(t, "wheel", Ae), this;
+  }
+  function Ie(t) {
+    return S(t, "mousedown touchstart dblclick contextmenu", Ae), t._leaflet_disable_click = !0, this;
+  }
+  function O(t) {
+    return t.preventDefault ? t.preventDefault() : t.returnValue = !1, this;
+  }
+  function Re(t) {
+    return O(t), Ae(t), this;
+  }
+  function Ne(t) {
+    if (t.composedPath) return t.composedPath();
+    for (var e = [], i = t.target; i;) e.push(i), i = i.parentNode;
+    return e;
+  }
+  function De(t, e) {
+    var i, n;
+    return e ? (n = (i = Ze(e)).boundingClientRect, new p((t.clientX - n.left) / i.x - e.clientLeft, (t.clientY - n.top) / i.y - e.clientTop)) : new p(t.clientX, t.clientY);
+  }
+  var je = b.linux && b.chrome ? window.devicePixelRatio : b.mac ? 3 * window.devicePixelRatio : 0 < window.devicePixelRatio ? 2 * window.devicePixelRatio : 1;
+  function He(t) {
+    return b.edge ? t.wheelDeltaY / 2 : t.deltaY && 0 === t.deltaMode ? -t.deltaY / je : t.deltaY && 1 === t.deltaMode ? 20 * -t.deltaY : t.deltaY && 2 === t.deltaMode ? 60 * -t.deltaY : t.deltaX || t.deltaZ ? 0 : t.wheelDelta ? (t.wheelDeltaY || t.wheelDelta) / 2 : t.detail && Math.abs(t.detail) < 32765 ? 20 * -t.detail : t.detail ? t.detail / -32765 * 60 : 0;
+  }
+  function We(t, e) {
+    var i = e.relatedTarget;
+    if (!i) return !0;
+    try {
+      for (; i && i !== t;) i = i.parentNode;
+    } catch (t) {
+      return !1;
+    }
+    return i !== t;
+  }
+  var mt = {
+      __proto__: null,
+      on: S,
+      off: k,
+      stopPropagation: Ae,
+      disableScrollPropagation: Be,
+      disableClickPropagation: Ie,
+      preventDefault: O,
+      stop: Re,
+      getPropagationPath: Ne,
+      getMousePosition: De,
+      getWheelDelta: He,
+      isExternalTarget: We,
+      addListener: S,
+      removeListener: k
+    },
+    Fe = it.extend({
+      run: function run(t, e, i, n) {
+        this.stop(), this._el = t, this._inProgress = !0, this._duration = i || .25, this._easeOutPower = 1 / Math.max(n || .5, .2), this._startPos = Pe(t), this._offset = e.subtract(this._startPos), this._startTime = +new Date(), this.fire("start"), this._animate();
+      },
+      stop: function stop() {
+        this._inProgress && (this._step(!0), this._complete());
+      },
+      _animate: function _animate() {
+        this._animId = x(this._animate, this), this._step();
+      },
+      _step: function _step(t) {
+        var e = +new Date() - this._startTime,
+          i = 1e3 * this._duration;
+        e < i ? this._runFrame(this._easeOut(e / i), t) : (this._runFrame(1), this._complete());
+      },
+      _runFrame: function _runFrame(t, e) {
+        t = this._startPos.add(this._offset.multiplyBy(t));
+        e && t._round(), Z(this._el, t), this.fire("step");
+      },
+      _complete: function _complete() {
+        r(this._animId), this._inProgress = !1, this.fire("end");
+      },
+      _easeOut: function _easeOut(t) {
+        return 1 - Math.pow(1 - t, this._easeOutPower);
+      }
+    }),
+    A = it.extend({
+      options: {
+        crs: lt,
+        center: void 0,
+        zoom: void 0,
+        minZoom: void 0,
+        maxZoom: void 0,
+        layers: [],
+        maxBounds: void 0,
+        renderer: void 0,
+        zoomAnimation: !0,
+        zoomAnimationThreshold: 4,
+        fadeAnimation: !0,
+        markerZoomAnimation: !0,
+        transform3DLimit: 8388608,
+        zoomSnap: 1,
+        zoomDelta: 1,
+        trackResize: !0
+      },
+      initialize: function initialize(t, e) {
+        e = c(this, e), this._handlers = [], this._layers = {}, this._zoomBoundLayers = {}, this._sizeChanged = !0, this._initContainer(t), this._initLayout(), this._onResize = a(this._onResize, this), this._initEvents(), e.maxBounds && this.setMaxBounds(e.maxBounds), void 0 !== e.zoom && (this._zoom = this._limitZoom(e.zoom)), e.center && void 0 !== e.zoom && this.setView(w(e.center), e.zoom, {
+          reset: !0
+        }), this.callInitHooks(), this._zoomAnimated = ce && b.any3d && !b.mobileOpera && this.options.zoomAnimation, this._zoomAnimated && (this._createAnimProxy(), S(this._proxy, de, this._catchTransitionEnd, this)), this._addLayers(this.options.layers);
+      },
+      setView: function setView(t, e, i) {
+        if ((e = void 0 === e ? this._zoom : this._limitZoom(e), t = this._limitCenter(w(t), e, this.options.maxBounds), i = i || {}, this._stop(), this._loaded && !i.reset && !0 !== i) && (void 0 !== i.animate && (i.zoom = l({
+          animate: i.animate
+        }, i.zoom), i.pan = l({
+          animate: i.animate,
+          duration: i.duration
+        }, i.pan)), this._zoom !== e ? this._tryAnimatedZoom && this._tryAnimatedZoom(t, e, i.zoom) : this._tryAnimatedPan(t, i.pan))) return clearTimeout(this._sizeTimer), this;
+        return this._resetView(t, e, i.pan && i.pan.noMoveStart), this;
+      },
+      setZoom: function setZoom(t, e) {
+        return this._loaded ? this.setView(this.getCenter(), t, {
+          zoom: e
+        }) : (this._zoom = t, this);
+      },
+      zoomIn: function zoomIn(t, e) {
+        return t = t || (b.any3d ? this.options.zoomDelta : 1), this.setZoom(this._zoom + t, e);
+      },
+      zoomOut: function zoomOut(t, e) {
+        return t = t || (b.any3d ? this.options.zoomDelta : 1), this.setZoom(this._zoom - t, e);
+      },
+      setZoomAround: function setZoomAround(t, e, i) {
+        var n = this.getZoomScale(e),
+          o = this.getSize().divideBy(2),
+          t = (t instanceof p ? t : this.latLngToContainerPoint(t)).subtract(o).multiplyBy(1 - 1 / n),
+          n = this.containerPointToLatLng(o.add(t));
+        return this.setView(n, e, {
+          zoom: i
+        });
+      },
+      _getBoundsCenterZoom: function _getBoundsCenterZoom(t, e) {
+        e = e || {}, t = t.getBounds ? t.getBounds() : g(t);
+        var i = m(e.paddingTopLeft || e.padding || [0, 0]),
+          n = m(e.paddingBottomRight || e.padding || [0, 0]),
+          o = this.getBoundsZoom(t, !1, i.add(n));
+        return (o = "number" == typeof e.maxZoom ? Math.min(e.maxZoom, o) : o) === 1 / 0 ? {
+          center: t.getCenter(),
+          zoom: o
+        } : (e = n.subtract(i).divideBy(2), n = this.project(t.getSouthWest(), o), i = this.project(t.getNorthEast(), o), {
+          center: this.unproject(n.add(i).divideBy(2).add(e), o),
+          zoom: o
+        });
+      },
+      fitBounds: function fitBounds(t, e) {
+        if ((t = g(t)).isValid()) return t = this._getBoundsCenterZoom(t, e), this.setView(t.center, t.zoom, e);
+        throw new Error("Bounds are not valid.");
+      },
+      fitWorld: function fitWorld(t) {
+        return this.fitBounds([[-90, -180], [90, 180]], t);
+      },
+      panTo: function panTo(t, e) {
+        return this.setView(t, this._zoom, {
+          pan: e
+        });
+      },
+      panBy: function panBy(t, e) {
+        var i;
+        return e = e || {}, (t = m(t).round()).x || t.y ? (!0 === e.animate || this.getSize().contains(t) ? (this._panAnim || (this._panAnim = new Fe(), this._panAnim.on({
+          step: this._onPanTransitionStep,
+          end: this._onPanTransitionEnd
+        }, this)), e.noMoveStart || this.fire("movestart"), !1 !== e.animate ? (M(this._mapPane, "leaflet-pan-anim"), i = this._getMapPanePos().subtract(t).round(), this._panAnim.run(this._mapPane, i, e.duration || .25, e.easeLinearity)) : (this._rawPanBy(t), this.fire("move").fire("moveend"))) : this._resetView(this.unproject(this.project(this.getCenter()).add(t)), this.getZoom()), this) : this.fire("moveend");
+      },
+      flyTo: function flyTo(n, o, t) {
+        if (!1 === (t = t || {}).animate || !b.any3d) return this.setView(n, o, t);
+        this._stop();
+        var s = this.project(this.getCenter()),
+          r = this.project(n),
+          e = this.getSize(),
+          a = this._zoom,
+          h = (n = w(n), o = void 0 === o ? a : o, Math.max(e.x, e.y)),
+          i = h * this.getZoomScale(a, o),
+          l = r.distanceTo(s) || 1,
+          u = 1.42,
+          c = u * u;
+        function d(t) {
+          t = (i * i - h * h + (t ? -1 : 1) * c * c * l * l) / (2 * (t ? i : h) * c * l), t = Math.sqrt(t * t + 1) - t;
+          return t < 1e-9 ? -18 : Math.log(t);
+        }
+        function _(t) {
+          return (Math.exp(t) - Math.exp(-t)) / 2;
+        }
+        function p(t) {
+          return (Math.exp(t) + Math.exp(-t)) / 2;
+        }
+        var m = d(0);
+        function f(t) {
+          return h * (p(m) * (_(t = m + u * t) / p(t)) - _(m)) / c;
+        }
+        var g = Date.now(),
+          v = (d(1) - m) / u,
+          y = t.duration ? 1e3 * t.duration : 1e3 * v * .8;
+        return this._moveStart(!0, t.noMoveStart), function t() {
+          var e = (Date.now() - g) / y,
+            i = (1 - Math.pow(1 - e, 1.5)) * v;
+          e <= 1 ? (this._flyToFrame = x(t, this), this._move(this.unproject(s.add(r.subtract(s).multiplyBy(f(i) / l)), a), this.getScaleZoom(h / (e = i, h * (p(m) / p(m + u * e))), a), {
+            flyTo: !0
+          })) : this._move(n, o)._moveEnd(!0);
+        }.call(this), this;
+      },
+      flyToBounds: function flyToBounds(t, e) {
+        t = this._getBoundsCenterZoom(t, e);
+        return this.flyTo(t.center, t.zoom, e);
+      },
+      setMaxBounds: function setMaxBounds(t) {
+        return t = g(t), this.listens("moveend", this._panInsideMaxBounds) && this.off("moveend", this._panInsideMaxBounds), t.isValid() ? (this.options.maxBounds = t, this._loaded && this._panInsideMaxBounds(), this.on("moveend", this._panInsideMaxBounds)) : (this.options.maxBounds = null, this);
+      },
+      setMinZoom: function setMinZoom(t) {
+        var e = this.options.minZoom;
+        return this.options.minZoom = t, this._loaded && e !== t && (this.fire("zoomlevelschange"), this.getZoom() < this.options.minZoom) ? this.setZoom(t) : this;
+      },
+      setMaxZoom: function setMaxZoom(t) {
+        var e = this.options.maxZoom;
+        return this.options.maxZoom = t, this._loaded && e !== t && (this.fire("zoomlevelschange"), this.getZoom() > this.options.maxZoom) ? this.setZoom(t) : this;
+      },
+      panInsideBounds: function panInsideBounds(t, e) {
+        this._enforcingBounds = !0;
+        var i = this.getCenter(),
+          t = this._limitCenter(i, this._zoom, g(t));
+        return i.equals(t) || this.panTo(t, e), this._enforcingBounds = !1, this;
+      },
+      panInside: function panInside(t, e) {
+        var i = m((e = e || {}).paddingTopLeft || e.padding || [0, 0]),
+          n = m(e.paddingBottomRight || e.padding || [0, 0]),
+          o = this.project(this.getCenter()),
+          t = this.project(t),
+          s = this.getPixelBounds(),
+          i = _([s.min.add(i), s.max.subtract(n)]),
+          s = i.getSize();
+        return i.contains(t) || (this._enforcingBounds = !0, n = t.subtract(i.getCenter()), i = i.extend(t).getSize().subtract(s), o.x += n.x < 0 ? -i.x : i.x, o.y += n.y < 0 ? -i.y : i.y, this.panTo(this.unproject(o), e), this._enforcingBounds = !1), this;
+      },
+      invalidateSize: function invalidateSize(t) {
+        if (!this._loaded) return this;
+        t = l({
+          animate: !1,
+          pan: !0
+        }, !0 === t ? {
+          animate: !0
+        } : t);
+        var e = this.getSize(),
+          i = (this._sizeChanged = !0, this._lastCenter = null, this.getSize()),
+          n = e.divideBy(2).round(),
+          o = i.divideBy(2).round(),
+          n = n.subtract(o);
+        return n.x || n.y ? (t.animate && t.pan ? this.panBy(n) : (t.pan && this._rawPanBy(n), this.fire("move"), t.debounceMoveend ? (clearTimeout(this._sizeTimer), this._sizeTimer = setTimeout(a(this.fire, this, "moveend"), 200)) : this.fire("moveend")), this.fire("resize", {
+          oldSize: e,
+          newSize: i
+        })) : this;
+      },
+      stop: function stop() {
+        return this.setZoom(this._limitZoom(this._zoom)), this.options.zoomSnap || this.fire("viewreset"), this._stop();
+      },
+      locate: function locate(t) {
+        var e, i;
+        return t = this._locateOptions = l({
+          timeout: 1e4,
+          watch: !1
+        }, t), "geolocation" in navigator ? (e = a(this._handleGeolocationResponse, this), i = a(this._handleGeolocationError, this), t.watch ? this._locationWatchId = navigator.geolocation.watchPosition(e, i, t) : navigator.geolocation.getCurrentPosition(e, i, t)) : this._handleGeolocationError({
+          code: 0,
+          message: "Geolocation not supported."
+        }), this;
+      },
+      stopLocate: function stopLocate() {
+        return navigator.geolocation && navigator.geolocation.clearWatch && navigator.geolocation.clearWatch(this._locationWatchId), this._locateOptions && (this._locateOptions.setView = !1), this;
+      },
+      _handleGeolocationError: function _handleGeolocationError(t) {
+        var e;
+        this._container._leaflet_id && (e = t.code, t = t.message || (1 === e ? "permission denied" : 2 === e ? "position unavailable" : "timeout"), this._locateOptions.setView && !this._loaded && this.fitWorld(), this.fire("locationerror", {
+          code: e,
+          message: "Geolocation error: " + t + "."
+        }));
+      },
+      _handleGeolocationResponse: function _handleGeolocationResponse(t) {
+        if (this._container._leaflet_id) {
+          var e,
+            i,
+            n = new v(t.coords.latitude, t.coords.longitude),
+            o = n.toBounds(2 * t.coords.accuracy),
+            s = this._locateOptions,
+            r = (s.setView && (e = this.getBoundsZoom(o), this.setView(n, s.maxZoom ? Math.min(e, s.maxZoom) : e)), {
+              latlng: n,
+              bounds: o,
+              timestamp: t.timestamp
+            });
+          for (i in t.coords) "number" == typeof t.coords[i] && (r[i] = t.coords[i]);
+          this.fire("locationfound", r);
+        }
+      },
+      addHandler: function addHandler(t, e) {
+        return e && (e = this[t] = new e(this), this._handlers.push(e), this.options[t] && e.enable()), this;
+      },
+      remove: function remove() {
+        if (this._initEvents(!0), this.options.maxBounds && this.off("moveend", this._panInsideMaxBounds), this._containerId !== this._container._leaflet_id) throw new Error("Map container is being reused by another instance");
+        try {
+          delete this._container._leaflet_id, delete this._containerId;
+        } catch (t) {
+          this._container._leaflet_id = void 0, this._containerId = void 0;
+        }
+        for (var t in void 0 !== this._locationWatchId && this.stopLocate(), this._stop(), T(this._mapPane), this._clearControlPos && this._clearControlPos(), this._resizeRequest && (r(this._resizeRequest), this._resizeRequest = null), this._clearHandlers(), this._loaded && this.fire("unload"), this._layers) this._layers[t].remove();
+        for (t in this._panes) T(this._panes[t]);
+        return this._layers = [], this._panes = [], delete this._mapPane, delete this._renderer, this;
+      },
+      createPane: function createPane(t, e) {
+        e = P("div", "leaflet-pane" + (t ? " leaflet-" + t.replace("Pane", "") + "-pane" : ""), e || this._mapPane);
+        return t && (this._panes[t] = e), e;
+      },
+      getCenter: function getCenter() {
+        return this._checkIfLoaded(), this._lastCenter && !this._moved() ? this._lastCenter.clone() : this.layerPointToLatLng(this._getCenterLayerPoint());
+      },
+      getZoom: function getZoom() {
+        return this._zoom;
+      },
+      getBounds: function getBounds() {
+        var t = this.getPixelBounds();
+        return new s(this.unproject(t.getBottomLeft()), this.unproject(t.getTopRight()));
+      },
+      getMinZoom: function getMinZoom() {
+        return void 0 === this.options.minZoom ? this._layersMinZoom || 0 : this.options.minZoom;
+      },
+      getMaxZoom: function getMaxZoom() {
+        return void 0 === this.options.maxZoom ? void 0 === this._layersMaxZoom ? 1 / 0 : this._layersMaxZoom : this.options.maxZoom;
+      },
+      getBoundsZoom: function getBoundsZoom(t, e, i) {
+        t = g(t), i = m(i || [0, 0]);
+        var n = this.getZoom() || 0,
+          o = this.getMinZoom(),
+          s = this.getMaxZoom(),
+          r = t.getNorthWest(),
+          t = t.getSouthEast(),
+          i = this.getSize().subtract(i),
+          t = _(this.project(t, n), this.project(r, n)).getSize(),
+          r = b.any3d ? this.options.zoomSnap : 1,
+          a = i.x / t.x,
+          i = i.y / t.y,
+          t = e ? Math.max(a, i) : Math.min(a, i),
+          n = this.getScaleZoom(t, n);
+        return r && (n = Math.round(n / (r / 100)) * (r / 100), n = e ? Math.ceil(n / r) * r : Math.floor(n / r) * r), Math.max(o, Math.min(s, n));
+      },
+      getSize: function getSize() {
+        return this._size && !this._sizeChanged || (this._size = new p(this._container.clientWidth || 0, this._container.clientHeight || 0), this._sizeChanged = !1), this._size.clone();
+      },
+      getPixelBounds: function getPixelBounds(t, e) {
+        t = this._getTopLeftPoint(t, e);
+        return new f(t, t.add(this.getSize()));
+      },
+      getPixelOrigin: function getPixelOrigin() {
+        return this._checkIfLoaded(), this._pixelOrigin;
+      },
+      getPixelWorldBounds: function getPixelWorldBounds(t) {
+        return this.options.crs.getProjectedBounds(void 0 === t ? this.getZoom() : t);
+      },
+      getPane: function getPane(t) {
+        return "string" == typeof t ? this._panes[t] : t;
+      },
+      getPanes: function getPanes() {
+        return this._panes;
+      },
+      getContainer: function getContainer() {
+        return this._container;
+      },
+      getZoomScale: function getZoomScale(t, e) {
+        var i = this.options.crs;
+        return e = void 0 === e ? this._zoom : e, i.scale(t) / i.scale(e);
+      },
+      getScaleZoom: function getScaleZoom(t, e) {
+        var i = this.options.crs,
+          t = (e = void 0 === e ? this._zoom : e, i.zoom(t * i.scale(e)));
+        return isNaN(t) ? 1 / 0 : t;
+      },
+      project: function project(t, e) {
+        return e = void 0 === e ? this._zoom : e, this.options.crs.latLngToPoint(w(t), e);
+      },
+      unproject: function unproject(t, e) {
+        return e = void 0 === e ? this._zoom : e, this.options.crs.pointToLatLng(m(t), e);
+      },
+      layerPointToLatLng: function layerPointToLatLng(t) {
+        t = m(t).add(this.getPixelOrigin());
+        return this.unproject(t);
+      },
+      latLngToLayerPoint: function latLngToLayerPoint(t) {
+        return this.project(w(t))._round()._subtract(this.getPixelOrigin());
+      },
+      wrapLatLng: function wrapLatLng(t) {
+        return this.options.crs.wrapLatLng(w(t));
+      },
+      wrapLatLngBounds: function wrapLatLngBounds(t) {
+        return this.options.crs.wrapLatLngBounds(g(t));
+      },
+      distance: function distance(t, e) {
+        return this.options.crs.distance(w(t), w(e));
+      },
+      containerPointToLayerPoint: function containerPointToLayerPoint(t) {
+        return m(t).subtract(this._getMapPanePos());
+      },
+      layerPointToContainerPoint: function layerPointToContainerPoint(t) {
+        return m(t).add(this._getMapPanePos());
+      },
+      containerPointToLatLng: function containerPointToLatLng(t) {
+        t = this.containerPointToLayerPoint(m(t));
+        return this.layerPointToLatLng(t);
+      },
+      latLngToContainerPoint: function latLngToContainerPoint(t) {
+        return this.layerPointToContainerPoint(this.latLngToLayerPoint(w(t)));
+      },
+      mouseEventToContainerPoint: function mouseEventToContainerPoint(t) {
+        return De(t, this._container);
+      },
+      mouseEventToLayerPoint: function mouseEventToLayerPoint(t) {
+        return this.containerPointToLayerPoint(this.mouseEventToContainerPoint(t));
+      },
+      mouseEventToLatLng: function mouseEventToLatLng(t) {
+        return this.layerPointToLatLng(this.mouseEventToLayerPoint(t));
+      },
+      _initContainer: function _initContainer(t) {
+        t = this._container = _e(t);
+        if (!t) throw new Error("Map container not found.");
+        if (t._leaflet_id) throw new Error("Map container is already initialized.");
+        S(t, "scroll", this._onScroll, this), this._containerId = h(t);
+      },
+      _initLayout: function _initLayout() {
+        var t = this._container,
+          e = (this._fadeAnimated = this.options.fadeAnimation && b.any3d, M(t, "leaflet-container" + (b.touch ? " leaflet-touch" : "") + (b.retina ? " leaflet-retina" : "") + (b.ielt9 ? " leaflet-oldie" : "") + (b.safari ? " leaflet-safari" : "") + (this._fadeAnimated ? " leaflet-fade-anim" : "")), pe(t, "position"));
+        "absolute" !== e && "relative" !== e && "fixed" !== e && "sticky" !== e && (t.style.position = "relative"), this._initPanes(), this._initControlPos && this._initControlPos();
+      },
+      _initPanes: function _initPanes() {
+        var t = this._panes = {};
+        this._paneRenderers = {}, this._mapPane = this.createPane("mapPane", this._container), Z(this._mapPane, new p(0, 0)), this.createPane("tilePane"), this.createPane("overlayPane"), this.createPane("shadowPane"), this.createPane("markerPane"), this.createPane("tooltipPane"), this.createPane("popupPane"), this.options.markerZoomAnimation || (M(t.markerPane, "leaflet-zoom-hide"), M(t.shadowPane, "leaflet-zoom-hide"));
+      },
+      _resetView: function _resetView(t, e, i) {
+        Z(this._mapPane, new p(0, 0));
+        var n = !this._loaded,
+          o = (this._loaded = !0, e = this._limitZoom(e), this.fire("viewprereset"), this._zoom !== e);
+        this._moveStart(o, i)._move(t, e)._moveEnd(o), this.fire("viewreset"), n && this.fire("load");
+      },
+      _moveStart: function _moveStart(t, e) {
+        return t && this.fire("zoomstart"), e || this.fire("movestart"), this;
+      },
+      _move: function _move(t, e, i, n) {
+        void 0 === e && (e = this._zoom);
+        var o = this._zoom !== e;
+        return this._zoom = e, this._lastCenter = t, this._pixelOrigin = this._getNewPixelOrigin(t), n ? i && i.pinch && this.fire("zoom", i) : ((o || i && i.pinch) && this.fire("zoom", i), this.fire("move", i)), this;
+      },
+      _moveEnd: function _moveEnd(t) {
+        return t && this.fire("zoomend"), this.fire("moveend");
+      },
+      _stop: function _stop() {
+        return r(this._flyToFrame), this._panAnim && this._panAnim.stop(), this;
+      },
+      _rawPanBy: function _rawPanBy(t) {
+        Z(this._mapPane, this._getMapPanePos().subtract(t));
+      },
+      _getZoomSpan: function _getZoomSpan() {
+        return this.getMaxZoom() - this.getMinZoom();
+      },
+      _panInsideMaxBounds: function _panInsideMaxBounds() {
+        this._enforcingBounds || this.panInsideBounds(this.options.maxBounds);
+      },
+      _checkIfLoaded: function _checkIfLoaded() {
+        if (!this._loaded) throw new Error("Set map center and zoom first.");
+      },
+      _initEvents: function _initEvents(t) {
+        this._targets = {};
+        var e = t ? k : S;
+        e((this._targets[h(this._container)] = this)._container, "click dblclick mousedown mouseup mouseover mouseout mousemove contextmenu keypress keydown keyup", this._handleDOMEvent, this), this.options.trackResize && e(window, "resize", this._onResize, this), b.any3d && this.options.transform3DLimit && (t ? this.off : this.on).call(this, "moveend", this._onMoveEnd);
+      },
+      _onResize: function _onResize() {
+        r(this._resizeRequest), this._resizeRequest = x(function () {
+          this.invalidateSize({
+            debounceMoveend: !0
+          });
+        }, this);
+      },
+      _onScroll: function _onScroll() {
+        this._container.scrollTop = 0, this._container.scrollLeft = 0;
+      },
+      _onMoveEnd: function _onMoveEnd() {
+        var t = this._getMapPanePos();
+        Math.max(Math.abs(t.x), Math.abs(t.y)) >= this.options.transform3DLimit && this._resetView(this.getCenter(), this.getZoom());
+      },
+      _findEventTargets: function _findEventTargets(t, e) {
+        for (var i, n = [], o = "mouseout" === e || "mouseover" === e, s = t.target || t.srcElement, r = !1; s;) {
+          if ((i = this._targets[h(s)]) && ("click" === e || "preclick" === e) && this._draggableMoved(i)) {
+            r = !0;
+            break;
+          }
+          if (i && i.listens(e, !0)) {
+            if (o && !We(s, t)) break;
+            if (n.push(i), o) break;
+          }
+          if (s === this._container) break;
+          s = s.parentNode;
+        }
+        return n = n.length || r || o || !this.listens(e, !0) ? n : [this];
+      },
+      _isClickDisabled: function _isClickDisabled(t) {
+        for (; t && t !== this._container;) {
+          if (t._leaflet_disable_click) return !0;
+          t = t.parentNode;
+        }
+      },
+      _handleDOMEvent: function _handleDOMEvent(t) {
+        var e,
+          i = t.target || t.srcElement;
+        !this._loaded || i._leaflet_disable_events || "click" === t.type && this._isClickDisabled(i) || ("mousedown" === (e = t.type) && Me(i), this._fireDOMEvent(t, e));
+      },
+      _mouseEvents: ["click", "dblclick", "mouseover", "mouseout", "contextmenu"],
+      _fireDOMEvent: function _fireDOMEvent(t, e, i) {
+        "click" === t.type && ((a = l({}, t)).type = "preclick", this._fireDOMEvent(a, a.type, i));
+        var n = this._findEventTargets(t, e);
+        if (i) {
+          for (var o = [], s = 0; s < i.length; s++) i[s].listens(e, !0) && o.push(i[s]);
+          n = o.concat(n);
+        }
+        if (n.length) {
+          "contextmenu" === e && O(t);
+          var r,
+            a = n[0],
+            h = {
+              originalEvent: t
+            };
+          for ("keypress" !== t.type && "keydown" !== t.type && "keyup" !== t.type && (r = a.getLatLng && (!a._radius || a._radius <= 10), h.containerPoint = r ? this.latLngToContainerPoint(a.getLatLng()) : this.mouseEventToContainerPoint(t), h.layerPoint = this.containerPointToLayerPoint(h.containerPoint), h.latlng = r ? a.getLatLng() : this.layerPointToLatLng(h.layerPoint)), s = 0; s < n.length; s++) if (n[s].fire(e, h, !0), h.originalEvent._stopped || !1 === n[s].options.bubblingMouseEvents && -1 !== G(this._mouseEvents, e)) return;
+        }
+      },
+      _draggableMoved: function _draggableMoved(t) {
+        return (t = t.dragging && t.dragging.enabled() ? t : this).dragging && t.dragging.moved() || this.boxZoom && this.boxZoom.moved();
+      },
+      _clearHandlers: function _clearHandlers() {
+        for (var t = 0, e = this._handlers.length; t < e; t++) this._handlers[t].disable();
+      },
+      whenReady: function whenReady(t, e) {
+        return this._loaded ? t.call(e || this, {
+          target: this
+        }) : this.on("load", t, e), this;
+      },
+      _getMapPanePos: function _getMapPanePos() {
+        return Pe(this._mapPane) || new p(0, 0);
+      },
+      _moved: function _moved() {
+        var t = this._getMapPanePos();
+        return t && !t.equals([0, 0]);
+      },
+      _getTopLeftPoint: function _getTopLeftPoint(t, e) {
+        return (t && void 0 !== e ? this._getNewPixelOrigin(t, e) : this.getPixelOrigin()).subtract(this._getMapPanePos());
+      },
+      _getNewPixelOrigin: function _getNewPixelOrigin(t, e) {
+        var i = this.getSize()._divideBy(2);
+        return this.project(t, e)._subtract(i)._add(this._getMapPanePos())._round();
+      },
+      _latLngToNewLayerPoint: function _latLngToNewLayerPoint(t, e, i) {
+        i = this._getNewPixelOrigin(i, e);
+        return this.project(t, e)._subtract(i);
+      },
+      _latLngBoundsToNewLayerBounds: function _latLngBoundsToNewLayerBounds(t, e, i) {
+        i = this._getNewPixelOrigin(i, e);
+        return _([this.project(t.getSouthWest(), e)._subtract(i), this.project(t.getNorthWest(), e)._subtract(i), this.project(t.getSouthEast(), e)._subtract(i), this.project(t.getNorthEast(), e)._subtract(i)]);
+      },
+      _getCenterLayerPoint: function _getCenterLayerPoint() {
+        return this.containerPointToLayerPoint(this.getSize()._divideBy(2));
+      },
+      _getCenterOffset: function _getCenterOffset(t) {
+        return this.latLngToLayerPoint(t).subtract(this._getCenterLayerPoint());
+      },
+      _limitCenter: function _limitCenter(t, e, i) {
+        var n, o;
+        return !i || (n = this.project(t, e), o = this.getSize().divideBy(2), o = new f(n.subtract(o), n.add(o)), o = this._getBoundsOffset(o, i, e), Math.abs(o.x) <= 1 && Math.abs(o.y) <= 1) ? t : this.unproject(n.add(o), e);
+      },
+      _limitOffset: function _limitOffset(t, e) {
+        var i;
+        return e ? (i = new f((i = this.getPixelBounds()).min.add(t), i.max.add(t)), t.add(this._getBoundsOffset(i, e))) : t;
+      },
+      _getBoundsOffset: function _getBoundsOffset(t, e, i) {
+        e = _(this.project(e.getNorthEast(), i), this.project(e.getSouthWest(), i)), i = e.min.subtract(t.min), e = e.max.subtract(t.max);
+        return new p(this._rebound(i.x, -e.x), this._rebound(i.y, -e.y));
+      },
+      _rebound: function _rebound(t, e) {
+        return 0 < t + e ? Math.round(t - e) / 2 : Math.max(0, Math.ceil(t)) - Math.max(0, Math.floor(e));
+      },
+      _limitZoom: function _limitZoom(t) {
+        var e = this.getMinZoom(),
+          i = this.getMaxZoom(),
+          n = b.any3d ? this.options.zoomSnap : 1;
+        return n && (t = Math.round(t / n) * n), Math.max(e, Math.min(i, t));
+      },
+      _onPanTransitionStep: function _onPanTransitionStep() {
+        this.fire("move");
+      },
+      _onPanTransitionEnd: function _onPanTransitionEnd() {
+        z(this._mapPane, "leaflet-pan-anim"), this.fire("moveend");
+      },
+      _tryAnimatedPan: function _tryAnimatedPan(t, e) {
+        t = this._getCenterOffset(t)._trunc();
+        return !(!0 !== (e && e.animate) && !this.getSize().contains(t)) && (this.panBy(t, e), !0);
+      },
+      _createAnimProxy: function _createAnimProxy() {
+        var t = this._proxy = P("div", "leaflet-proxy leaflet-zoom-animated");
+        this._panes.mapPane.appendChild(t), this.on("zoomanim", function (t) {
+          var e = ue,
+            i = this._proxy.style[e];
+          be(this._proxy, this.project(t.center, t.zoom), this.getZoomScale(t.zoom, 1)), i === this._proxy.style[e] && this._animatingZoom && this._onZoomTransitionEnd();
+        }, this), this.on("load moveend", this._animMoveEnd, this), this._on("unload", this._destroyAnimProxy, this);
+      },
+      _destroyAnimProxy: function _destroyAnimProxy() {
+        T(this._proxy), this.off("load moveend", this._animMoveEnd, this), delete this._proxy;
+      },
+      _animMoveEnd: function _animMoveEnd() {
+        var t = this.getCenter(),
+          e = this.getZoom();
+        be(this._proxy, this.project(t, e), this.getZoomScale(e, 1));
+      },
+      _catchTransitionEnd: function _catchTransitionEnd(t) {
+        this._animatingZoom && 0 <= t.propertyName.indexOf("transform") && this._onZoomTransitionEnd();
+      },
+      _nothingToAnimate: function _nothingToAnimate() {
+        return !this._container.getElementsByClassName("leaflet-zoom-animated").length;
+      },
+      _tryAnimatedZoom: function _tryAnimatedZoom(t, e, i) {
+        if (!this._animatingZoom) {
+          if (i = i || {}, !this._zoomAnimated || !1 === i.animate || this._nothingToAnimate() || Math.abs(e - this._zoom) > this.options.zoomAnimationThreshold) return !1;
+          var n = this.getZoomScale(e),
+            n = this._getCenterOffset(t)._divideBy(1 - 1 / n);
+          if (!0 !== i.animate && !this.getSize().contains(n)) return !1;
+          x(function () {
+            this._moveStart(!0, i.noMoveStart || !1)._animateZoom(t, e, !0);
+          }, this);
+        }
+        return !0;
+      },
+      _animateZoom: function _animateZoom(t, e, i, n) {
+        this._mapPane && (i && (this._animatingZoom = !0, this._animateToCenter = t, this._animateToZoom = e, M(this._mapPane, "leaflet-zoom-anim")), this.fire("zoomanim", {
+          center: t,
+          zoom: e,
+          noUpdate: n
+        }), this._tempFireZoomEvent || (this._tempFireZoomEvent = this._zoom !== this._animateToZoom), this._move(this._animateToCenter, this._animateToZoom, void 0, !0), setTimeout(a(this._onZoomTransitionEnd, this), 250));
+      },
+      _onZoomTransitionEnd: function _onZoomTransitionEnd() {
+        this._animatingZoom && (this._mapPane && z(this._mapPane, "leaflet-zoom-anim"), this._animatingZoom = !1, this._move(this._animateToCenter, this._animateToZoom, void 0, !0), this._tempFireZoomEvent && this.fire("zoom"), delete this._tempFireZoomEvent, this.fire("move"), this._moveEnd(!0));
+      }
+    });
+  function Ue(t) {
+    return new B(t);
+  }
+  var B = et.extend({
+      options: {
+        position: "topright"
+      },
+      initialize: function initialize(t) {
+        c(this, t);
+      },
+      getPosition: function getPosition() {
+        return this.options.position;
+      },
+      setPosition: function setPosition(t) {
+        var e = this._map;
+        return e && e.removeControl(this), this.options.position = t, e && e.addControl(this), this;
+      },
+      getContainer: function getContainer() {
+        return this._container;
+      },
+      addTo: function addTo(t) {
+        this.remove(), this._map = t;
+        var e = this._container = this.onAdd(t),
+          i = this.getPosition(),
+          t = t._controlCorners[i];
+        return M(e, "leaflet-control"), -1 !== i.indexOf("bottom") ? t.insertBefore(e, t.firstChild) : t.appendChild(e), this._map.on("unload", this.remove, this), this;
+      },
+      remove: function remove() {
+        return this._map && (T(this._container), this.onRemove && this.onRemove(this._map), this._map.off("unload", this.remove, this), this._map = null), this;
+      },
+      _refocusOnMap: function _refocusOnMap(t) {
+        this._map && t && 0 < t.screenX && 0 < t.screenY && this._map.getContainer().focus();
+      }
+    }),
+    Ve = (A.include({
+      addControl: function addControl(t) {
+        return t.addTo(this), this;
+      },
+      removeControl: function removeControl(t) {
+        return t.remove(), this;
+      },
+      _initControlPos: function _initControlPos() {
+        var i = this._controlCorners = {},
+          n = "leaflet-",
+          o = this._controlContainer = P("div", n + "control-container", this._container);
+        function t(t, e) {
+          i[t + e] = P("div", n + t + " " + n + e, o);
+        }
+        t("top", "left"), t("top", "right"), t("bottom", "left"), t("bottom", "right");
+      },
+      _clearControlPos: function _clearControlPos() {
+        for (var t in this._controlCorners) T(this._controlCorners[t]);
+        T(this._controlContainer), delete this._controlCorners, delete this._controlContainer;
+      }
+    }), B.extend({
+      options: {
+        collapsed: !0,
+        position: "topright",
+        autoZIndex: !0,
+        hideSingleBase: !1,
+        sortLayers: !1,
+        sortFunction: function sortFunction(t, e, i, n) {
+          return i < n ? -1 : n < i ? 1 : 0;
+        }
+      },
+      initialize: function initialize(t, e, i) {
+        for (var n in c(this, i), this._layerControlInputs = [], this._layers = [], this._lastZIndex = 0, this._handlingClick = !1, this._preventClick = !1, t) this._addLayer(t[n], n);
+        for (n in e) this._addLayer(e[n], n, !0);
+      },
+      onAdd: function onAdd(t) {
+        this._initLayout(), this._update(), (this._map = t).on("zoomend", this._checkDisabledLayers, this);
+        for (var e = 0; e < this._layers.length; e++) this._layers[e].layer.on("add remove", this._onLayerChange, this);
+        return this._container;
+      },
+      addTo: function addTo(t) {
+        return B.prototype.addTo.call(this, t), this._expandIfNotCollapsed();
+      },
+      onRemove: function onRemove() {
+        this._map.off("zoomend", this._checkDisabledLayers, this);
+        for (var t = 0; t < this._layers.length; t++) this._layers[t].layer.off("add remove", this._onLayerChange, this);
+      },
+      addBaseLayer: function addBaseLayer(t, e) {
+        return this._addLayer(t, e), this._map ? this._update() : this;
+      },
+      addOverlay: function addOverlay(t, e) {
+        return this._addLayer(t, e, !0), this._map ? this._update() : this;
+      },
+      removeLayer: function removeLayer(t) {
+        t.off("add remove", this._onLayerChange, this);
+        t = this._getLayer(h(t));
+        return t && this._layers.splice(this._layers.indexOf(t), 1), this._map ? this._update() : this;
+      },
+      expand: function expand() {
+        M(this._container, "leaflet-control-layers-expanded"), this._section.style.height = null;
+        var t = this._map.getSize().y - (this._container.offsetTop + 50);
+        return t < this._section.clientHeight ? (M(this._section, "leaflet-control-layers-scrollbar"), this._section.style.height = t + "px") : z(this._section, "leaflet-control-layers-scrollbar"), this._checkDisabledLayers(), this;
+      },
+      collapse: function collapse() {
+        return z(this._container, "leaflet-control-layers-expanded"), this;
+      },
+      _initLayout: function _initLayout() {
+        var t = "leaflet-control-layers",
+          e = this._container = P("div", t),
+          i = this.options.collapsed,
+          n = (e.setAttribute("aria-haspopup", !0), Ie(e), Be(e), this._section = P("section", t + "-list")),
+          o = (i && (this._map.on("click", this.collapse, this), S(e, {
+            mouseenter: this._expandSafely,
+            mouseleave: this.collapse
+          }, this)), this._layersLink = P("a", t + "-toggle", e));
+        o.href = "#", o.title = "Layers", o.setAttribute("role", "button"), S(o, {
+          keydown: function keydown(t) {
+            13 === t.keyCode && this._expandSafely();
+          },
+          click: function click(t) {
+            O(t), this._expandSafely();
+          }
+        }, this), i || this.expand(), this._baseLayersList = P("div", t + "-base", n), this._separator = P("div", t + "-separator", n), this._overlaysList = P("div", t + "-overlays", n), e.appendChild(n);
+      },
+      _getLayer: function _getLayer(t) {
+        for (var e = 0; e < this._layers.length; e++) if (this._layers[e] && h(this._layers[e].layer) === t) return this._layers[e];
+      },
+      _addLayer: function _addLayer(t, e, i) {
+        this._map && t.on("add remove", this._onLayerChange, this), this._layers.push({
+          layer: t,
+          name: e,
+          overlay: i
+        }), this.options.sortLayers && this._layers.sort(a(function (t, e) {
+          return this.options.sortFunction(t.layer, e.layer, t.name, e.name);
+        }, this)), this.options.autoZIndex && t.setZIndex && (this._lastZIndex++, t.setZIndex(this._lastZIndex)), this._expandIfNotCollapsed();
+      },
+      _update: function _update() {
+        if (this._container) {
+          me(this._baseLayersList), me(this._overlaysList), this._layerControlInputs = [];
+          for (var t, e, i, n = 0, o = 0; o < this._layers.length; o++) i = this._layers[o], this._addItem(i), e = e || i.overlay, t = t || !i.overlay, n += i.overlay ? 0 : 1;
+          this.options.hideSingleBase && (this._baseLayersList.style.display = (t = t && 1 < n) ? "" : "none"), this._separator.style.display = e && t ? "" : "none";
+        }
+        return this;
+      },
+      _onLayerChange: function _onLayerChange(t) {
+        this._handlingClick || this._update();
+        var e = this._getLayer(h(t.target)),
+          t = e.overlay ? "add" === t.type ? "overlayadd" : "overlayremove" : "add" === t.type ? "baselayerchange" : null;
+        t && this._map.fire(t, e);
+      },
+      _createRadioElement: function _createRadioElement(t, e) {
+        t = '<input type="radio" class="leaflet-control-layers-selector" name="' + t + '"' + (e ? ' checked="checked"' : "") + "/>", e = document.createElement("div");
+        return e.innerHTML = t, e.firstChild;
+      },
+      _addItem: function _addItem(t) {
+        var e,
+          i = document.createElement("label"),
+          n = this._map.hasLayer(t.layer),
+          n = (t.overlay ? ((e = document.createElement("input")).type = "checkbox", e.className = "leaflet-control-layers-selector", e.defaultChecked = n) : e = this._createRadioElement("leaflet-base-layers_" + h(this), n), this._layerControlInputs.push(e), e.layerId = h(t.layer), S(e, "click", this._onInputClick, this), document.createElement("span")),
+          o = (n.innerHTML = " " + t.name, document.createElement("span"));
+        return i.appendChild(o), o.appendChild(e), o.appendChild(n), (t.overlay ? this._overlaysList : this._baseLayersList).appendChild(i), this._checkDisabledLayers(), i;
+      },
+      _onInputClick: function _onInputClick() {
+        if (!this._preventClick) {
+          var t,
+            e,
+            i = this._layerControlInputs,
+            n = [],
+            o = [];
+          this._handlingClick = !0;
+          for (var s = i.length - 1; 0 <= s; s--) t = i[s], e = this._getLayer(t.layerId).layer, t.checked ? n.push(e) : t.checked || o.push(e);
+          for (s = 0; s < o.length; s++) this._map.hasLayer(o[s]) && this._map.removeLayer(o[s]);
+          for (s = 0; s < n.length; s++) this._map.hasLayer(n[s]) || this._map.addLayer(n[s]);
+          this._handlingClick = !1, this._refocusOnMap();
+        }
+      },
+      _checkDisabledLayers: function _checkDisabledLayers() {
+        for (var t, e, i = this._layerControlInputs, n = this._map.getZoom(), o = i.length - 1; 0 <= o; o--) t = i[o], e = this._getLayer(t.layerId).layer, t.disabled = void 0 !== e.options.minZoom && n < e.options.minZoom || void 0 !== e.options.maxZoom && n > e.options.maxZoom;
+      },
+      _expandIfNotCollapsed: function _expandIfNotCollapsed() {
+        return this._map && !this.options.collapsed && this.expand(), this;
+      },
+      _expandSafely: function _expandSafely() {
+        var t = this._section,
+          e = (this._preventClick = !0, S(t, "click", O), this.expand(), this);
+        setTimeout(function () {
+          k(t, "click", O), e._preventClick = !1;
+        });
+      }
+    })),
+    qe = B.extend({
+      options: {
+        position: "topleft",
+        zoomInText: '<span aria-hidden="true">+</span>',
+        zoomInTitle: "Zoom in",
+        zoomOutText: '<span aria-hidden="true">&#x2212;</span>',
+        zoomOutTitle: "Zoom out"
+      },
+      onAdd: function onAdd(t) {
+        var e = "leaflet-control-zoom",
+          i = P("div", e + " leaflet-bar"),
+          n = this.options;
+        return this._zoomInButton = this._createButton(n.zoomInText, n.zoomInTitle, e + "-in", i, this._zoomIn), this._zoomOutButton = this._createButton(n.zoomOutText, n.zoomOutTitle, e + "-out", i, this._zoomOut), this._updateDisabled(), t.on("zoomend zoomlevelschange", this._updateDisabled, this), i;
+      },
+      onRemove: function onRemove(t) {
+        t.off("zoomend zoomlevelschange", this._updateDisabled, this);
+      },
+      disable: function disable() {
+        return this._disabled = !0, this._updateDisabled(), this;
+      },
+      enable: function enable() {
+        return this._disabled = !1, this._updateDisabled(), this;
+      },
+      _zoomIn: function _zoomIn(t) {
+        !this._disabled && this._map._zoom < this._map.getMaxZoom() && this._map.zoomIn(this._map.options.zoomDelta * (t.shiftKey ? 3 : 1));
+      },
+      _zoomOut: function _zoomOut(t) {
+        !this._disabled && this._map._zoom > this._map.getMinZoom() && this._map.zoomOut(this._map.options.zoomDelta * (t.shiftKey ? 3 : 1));
+      },
+      _createButton: function _createButton(t, e, i, n, o) {
+        i = P("a", i, n);
+        return i.innerHTML = t, i.href = "#", i.title = e, i.setAttribute("role", "button"), i.setAttribute("aria-label", e), Ie(i), S(i, "click", Re), S(i, "click", o, this), S(i, "click", this._refocusOnMap, this), i;
+      },
+      _updateDisabled: function _updateDisabled() {
+        var t = this._map,
+          e = "leaflet-disabled";
+        z(this._zoomInButton, e), z(this._zoomOutButton, e), this._zoomInButton.setAttribute("aria-disabled", "false"), this._zoomOutButton.setAttribute("aria-disabled", "false"), !this._disabled && t._zoom !== t.getMinZoom() || (M(this._zoomOutButton, e), this._zoomOutButton.setAttribute("aria-disabled", "true")), !this._disabled && t._zoom !== t.getMaxZoom() || (M(this._zoomInButton, e), this._zoomInButton.setAttribute("aria-disabled", "true"));
+      }
+    }),
+    Ge = (A.mergeOptions({
+      zoomControl: !0
+    }), A.addInitHook(function () {
+      this.options.zoomControl && (this.zoomControl = new qe(), this.addControl(this.zoomControl));
+    }), B.extend({
+      options: {
+        position: "bottomleft",
+        maxWidth: 100,
+        metric: !0,
+        imperial: !0
+      },
+      onAdd: function onAdd(t) {
+        var e = "leaflet-control-scale",
+          i = P("div", e),
+          n = this.options;
+        return this._addScales(n, e + "-line", i), t.on(n.updateWhenIdle ? "moveend" : "move", this._update, this), t.whenReady(this._update, this), i;
+      },
+      onRemove: function onRemove(t) {
+        t.off(this.options.updateWhenIdle ? "moveend" : "move", this._update, this);
+      },
+      _addScales: function _addScales(t, e, i) {
+        t.metric && (this._mScale = P("div", e, i)), t.imperial && (this._iScale = P("div", e, i));
+      },
+      _update: function _update() {
+        var t = this._map,
+          e = t.getSize().y / 2,
+          t = t.distance(t.containerPointToLatLng([0, e]), t.containerPointToLatLng([this.options.maxWidth, e]));
+        this._updateScales(t);
+      },
+      _updateScales: function _updateScales(t) {
+        this.options.metric && t && this._updateMetric(t), this.options.imperial && t && this._updateImperial(t);
+      },
+      _updateMetric: function _updateMetric(t) {
+        var e = this._getRoundNum(t);
+        this._updateScale(this._mScale, e < 1e3 ? e + " m" : e / 1e3 + " km", e / t);
+      },
+      _updateImperial: function _updateImperial(t) {
+        var e,
+          i,
+          t = 3.2808399 * t;
+        5280 < t ? (i = this._getRoundNum(e = t / 5280), this._updateScale(this._iScale, i + " mi", i / e)) : (i = this._getRoundNum(t), this._updateScale(this._iScale, i + " ft", i / t));
+      },
+      _updateScale: function _updateScale(t, e, i) {
+        t.style.width = Math.round(this.options.maxWidth * i) + "px", t.innerHTML = e;
+      },
+      _getRoundNum: function _getRoundNum(t) {
+        var e = Math.pow(10, (Math.floor(t) + "").length - 1),
+          t = t / e;
+        return e * (t = 10 <= t ? 10 : 5 <= t ? 5 : 3 <= t ? 3 : 2 <= t ? 2 : 1);
+      }
+    })),
+    Ke = B.extend({
+      options: {
+        position: "bottomright",
+        prefix: '<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">' + (b.inlineSvg ? '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"/><path fill="#FFD500" d="M0 4h12v3H0z"/><path fill="#E0BC00" d="M0 7h12v1H0z"/></svg> ' : "") + "Leaflet</a>"
+      },
+      initialize: function initialize(t) {
+        c(this, t), this._attributions = {};
+      },
+      onAdd: function onAdd(t) {
+        for (var e in (t.attributionControl = this)._container = P("div", "leaflet-control-attribution"), Ie(this._container), t._layers) t._layers[e].getAttribution && this.addAttribution(t._layers[e].getAttribution());
+        return this._update(), t.on("layeradd", this._addAttribution, this), this._container;
+      },
+      onRemove: function onRemove(t) {
+        t.off("layeradd", this._addAttribution, this);
+      },
+      _addAttribution: function _addAttribution(t) {
+        t.layer.getAttribution && (this.addAttribution(t.layer.getAttribution()), t.layer.once("remove", function () {
+          this.removeAttribution(t.layer.getAttribution());
+        }, this));
+      },
+      setPrefix: function setPrefix(t) {
+        return this.options.prefix = t, this._update(), this;
+      },
+      addAttribution: function addAttribution(t) {
+        return t && (this._attributions[t] || (this._attributions[t] = 0), this._attributions[t]++, this._update()), this;
+      },
+      removeAttribution: function removeAttribution(t) {
+        return t && this._attributions[t] && (this._attributions[t]--, this._update()), this;
+      },
+      _update: function _update() {
+        if (this._map) {
+          var t,
+            e = [];
+          for (t in this._attributions) this._attributions[t] && e.push(t);
+          var i = [];
+          this.options.prefix && i.push(this.options.prefix), e.length && i.push(e.join(", ")), this._container.innerHTML = i.join(' <span aria-hidden="true">|</span> ');
+        }
+      }
+    }),
+    n = (A.mergeOptions({
+      attributionControl: !0
+    }), A.addInitHook(function () {
+      this.options.attributionControl && new Ke().addTo(this);
+    }), B.Layers = Ve, B.Zoom = qe, B.Scale = Ge, B.Attribution = Ke, Ue.layers = function (t, e, i) {
+      return new Ve(t, e, i);
+    }, Ue.zoom = function (t) {
+      return new qe(t);
+    }, Ue.scale = function (t) {
+      return new Ge(t);
+    }, Ue.attribution = function (t) {
+      return new Ke(t);
+    }, et.extend({
+      initialize: function initialize(t) {
+        this._map = t;
+      },
+      enable: function enable() {
+        return this._enabled || (this._enabled = !0, this.addHooks()), this;
+      },
+      disable: function disable() {
+        return this._enabled && (this._enabled = !1, this.removeHooks()), this;
+      },
+      enabled: function enabled() {
+        return !!this._enabled;
+      }
+    })),
+    ft = (n.addTo = function (t, e) {
+      return t.addHandler(e, this), this;
+    }, {
+      Events: e
+    }),
+    Ye = b.touch ? "touchstart mousedown" : "mousedown",
+    Xe = it.extend({
+      options: {
+        clickTolerance: 3
+      },
+      initialize: function initialize(t, e, i, n) {
+        c(this, n), this._element = t, this._dragStartTarget = e || t, this._preventOutline = i;
+      },
+      enable: function enable() {
+        this._enabled || (S(this._dragStartTarget, Ye, this._onDown, this), this._enabled = !0);
+      },
+      disable: function disable() {
+        this._enabled && (Xe._dragging === this && this.finishDrag(!0), k(this._dragStartTarget, Ye, this._onDown, this), this._enabled = !1, this._moved = !1);
+      },
+      _onDown: function _onDown(t) {
+        var e, i;
+        this._enabled && (this._moved = !1, ve(this._element, "leaflet-zoom-anim") || (t.touches && 1 !== t.touches.length ? Xe._dragging === this && this.finishDrag() : Xe._dragging || t.shiftKey || 1 !== t.which && 1 !== t.button && !t.touches || ((Xe._dragging = this)._preventOutline && Me(this._element), Le(), re(), this._moving || (this.fire("down"), i = t.touches ? t.touches[0] : t, e = Ce(this._element), this._startPoint = new p(i.clientX, i.clientY), this._startPos = Pe(this._element), this._parentScale = Ze(e), i = "mousedown" === t.type, S(document, i ? "mousemove" : "touchmove", this._onMove, this), S(document, i ? "mouseup" : "touchend touchcancel", this._onUp, this)))));
+      },
+      _onMove: function _onMove(t) {
+        var e;
+        this._enabled && (t.touches && 1 < t.touches.length ? this._moved = !0 : !(e = new p((e = t.touches && 1 === t.touches.length ? t.touches[0] : t).clientX, e.clientY)._subtract(this._startPoint)).x && !e.y || Math.abs(e.x) + Math.abs(e.y) < this.options.clickTolerance || (e.x /= this._parentScale.x, e.y /= this._parentScale.y, O(t), this._moved || (this.fire("dragstart"), this._moved = !0, M(document.body, "leaflet-dragging"), this._lastTarget = t.target || t.srcElement, window.SVGElementInstance && this._lastTarget instanceof window.SVGElementInstance && (this._lastTarget = this._lastTarget.correspondingUseElement), M(this._lastTarget, "leaflet-drag-target")), this._newPos = this._startPos.add(e), this._moving = !0, this._lastEvent = t, this._updatePosition()));
+      },
+      _updatePosition: function _updatePosition() {
+        var t = {
+          originalEvent: this._lastEvent
+        };
+        this.fire("predrag", t), Z(this._element, this._newPos), this.fire("drag", t);
+      },
+      _onUp: function _onUp() {
+        this._enabled && this.finishDrag();
+      },
+      finishDrag: function finishDrag(t) {
+        z(document.body, "leaflet-dragging"), this._lastTarget && (z(this._lastTarget, "leaflet-drag-target"), this._lastTarget = null), k(document, "mousemove touchmove", this._onMove, this), k(document, "mouseup touchend touchcancel", this._onUp, this), Te(), ae();
+        var e = this._moved && this._moving;
+        this._moving = !1, Xe._dragging = !1, e && this.fire("dragend", {
+          noInertia: t,
+          distance: this._newPos.distanceTo(this._startPos)
+        });
+      }
+    });
+  function Je(t, e, i) {
+    for (var n, o, s, r, a, h, l, u = [1, 4, 2, 8], c = 0, d = t.length; c < d; c++) t[c]._code = si(t[c], e);
+    for (s = 0; s < 4; s++) {
+      for (h = u[s], n = [], c = 0, o = (d = t.length) - 1; c < d; o = c++) r = t[c], a = t[o], r._code & h ? a._code & h || ((l = oi(a, r, h, e, i))._code = si(l, e), n.push(l)) : (a._code & h && ((l = oi(a, r, h, e, i))._code = si(l, e), n.push(l)), n.push(r));
+      t = n;
+    }
+    return t;
+  }
+  function $e(t, e) {
+    var i, n, o, s, r, a, h;
+    if (!t || 0 === t.length) throw new Error("latlngs not passed");
+    I(t) || (console.warn("latlngs are not flat! Only the first ring will be used"), t = t[0]);
+    for (var l = w([0, 0]), u = g(t), c = (u.getNorthWest().distanceTo(u.getSouthWest()) * u.getNorthEast().distanceTo(u.getNorthWest()) < 1700 && (l = Qe(t)), t.length), d = [], _ = 0; _ < c; _++) {
+      var p = w(t[_]);
+      d.push(e.project(w([p.lat - l.lat, p.lng - l.lng])));
+    }
+    for (_ = r = a = h = 0, i = c - 1; _ < c; i = _++) n = d[_], o = d[i], s = n.y * o.x - o.y * n.x, a += (n.x + o.x) * s, h += (n.y + o.y) * s, r += 3 * s;
+    u = 0 === r ? d[0] : [a / r, h / r], u = e.unproject(m(u));
+    return w([u.lat + l.lat, u.lng + l.lng]);
+  }
+  function Qe(t) {
+    for (var e = 0, i = 0, n = 0, o = 0; o < t.length; o++) {
+      var s = w(t[o]);
+      e += s.lat, i += s.lng, n++;
+    }
+    return w([e / n, i / n]);
+  }
+  var ti,
+    gt = {
+      __proto__: null,
+      clipPolygon: Je,
+      polygonCenter: $e,
+      centroid: Qe
+    };
+  function ei(t, e) {
+    if (e && t.length) {
+      var i = t = function (t, e) {
+          for (var i = [t[0]], n = 1, o = 0, s = t.length; n < s; n++) (function (t, e) {
+            var i = e.x - t.x,
+              e = e.y - t.y;
+            return i * i + e * e;
+          })(t[n], t[o]) > e && (i.push(t[n]), o = n);
+          o < s - 1 && i.push(t[s - 1]);
+          return i;
+        }(t, e = e * e),
+        n = i.length,
+        o = new ((typeof Uint8Array === "undefined" ? "undefined" : _typeof(Uint8Array)) != void 0 + "" ? Uint8Array : Array)(n);
+      o[0] = o[n - 1] = 1, function t(e, i, n, o, s) {
+        var r,
+          a,
+          h,
+          l = 0;
+        for (a = o + 1; a <= s - 1; a++) h = ri(e[a], e[o], e[s], !0), l < h && (r = a, l = h);
+        n < l && (i[r] = 1, t(e, i, n, o, r), t(e, i, n, r, s));
+      }(i, o, e, 0, n - 1);
+      var s,
+        r = [];
+      for (s = 0; s < n; s++) o[s] && r.push(i[s]);
+      return r;
+    }
+    return t.slice();
+  }
+  function ii(t, e, i) {
+    return Math.sqrt(ri(t, e, i, !0));
+  }
+  function ni(t, e, i, n, o) {
+    var s,
+      r,
+      a,
+      h = n ? ti : si(t, i),
+      l = si(e, i);
+    for (ti = l;;) {
+      if (!(h | l)) return [t, e];
+      if (h & l) return !1;
+      a = si(r = oi(t, e, s = h || l, i, o), i), s === h ? (t = r, h = a) : (e = r, l = a);
+    }
+  }
+  function oi(t, e, i, n, o) {
+    var s,
+      r,
+      a = e.x - t.x,
+      e = e.y - t.y,
+      h = n.min,
+      n = n.max;
+    return 8 & i ? (s = t.x + a * (n.y - t.y) / e, r = n.y) : 4 & i ? (s = t.x + a * (h.y - t.y) / e, r = h.y) : 2 & i ? (s = n.x, r = t.y + e * (n.x - t.x) / a) : 1 & i && (s = h.x, r = t.y + e * (h.x - t.x) / a), new p(s, r, o);
+  }
+  function si(t, e) {
+    var i = 0;
+    return t.x < e.min.x ? i |= 1 : t.x > e.max.x && (i |= 2), t.y < e.min.y ? i |= 4 : t.y > e.max.y && (i |= 8), i;
+  }
+  function ri(t, e, i, n) {
+    var o = e.x,
+      e = e.y,
+      s = i.x - o,
+      r = i.y - e,
+      a = s * s + r * r;
+    return 0 < a && (1 < (a = ((t.x - o) * s + (t.y - e) * r) / a) ? (o = i.x, e = i.y) : 0 < a && (o += s * a, e += r * a)), s = t.x - o, r = t.y - e, n ? s * s + r * r : new p(o, e);
+  }
+  function I(t) {
+    return !d(t[0]) || "object" != _typeof(t[0][0]) && void 0 !== t[0][0];
+  }
+  function ai(t) {
+    return console.warn("Deprecated use of _flat, please use L.LineUtil.isFlat instead."), I(t);
+  }
+  function hi(t, e) {
+    var i, n, o, s, r, a;
+    if (!t || 0 === t.length) throw new Error("latlngs not passed");
+    I(t) || (console.warn("latlngs are not flat! Only the first ring will be used"), t = t[0]);
+    for (var h = w([0, 0]), l = g(t), u = (l.getNorthWest().distanceTo(l.getSouthWest()) * l.getNorthEast().distanceTo(l.getNorthWest()) < 1700 && (h = Qe(t)), t.length), c = [], d = 0; d < u; d++) {
+      var _ = w(t[d]);
+      c.push(e.project(w([_.lat - h.lat, _.lng - h.lng])));
+    }
+    for (i = d = 0; d < u - 1; d++) i += c[d].distanceTo(c[d + 1]) / 2;
+    if (0 === i) a = c[0];else for (n = d = 0; d < u - 1; d++) if (o = c[d], s = c[d + 1], i < (n += r = o.distanceTo(s))) {
+      a = [s.x - (r = (n - i) / r) * (s.x - o.x), s.y - r * (s.y - o.y)];
+      break;
+    }
+    l = e.unproject(m(a));
+    return w([l.lat + h.lat, l.lng + h.lng]);
+  }
+  var vt = {
+      __proto__: null,
+      simplify: ei,
+      pointToSegmentDistance: ii,
+      closestPointOnSegment: function closestPointOnSegment(t, e, i) {
+        return ri(t, e, i);
+      },
+      clipSegment: ni,
+      _getEdgeIntersection: oi,
+      _getBitCode: si,
+      _sqClosestPointOnSegment: ri,
+      isFlat: I,
+      _flat: ai,
+      polylineCenter: hi
+    },
+    yt = {
+      project: function project(t) {
+        return new p(t.lng, t.lat);
+      },
+      unproject: function unproject(t) {
+        return new v(t.y, t.x);
+      },
+      bounds: new f([-180, -90], [180, 90])
+    },
+    xt = {
+      R: 6378137,
+      R_MINOR: 6356752.314245179,
+      bounds: new f([-20037508.34279, -15496570.73972], [20037508.34279, 18764656.23138]),
+      project: function project(t) {
+        var e = Math.PI / 180,
+          i = this.R,
+          n = t.lat * e,
+          o = this.R_MINOR / i,
+          o = Math.sqrt(1 - o * o),
+          s = o * Math.sin(n),
+          s = Math.tan(Math.PI / 4 - n / 2) / Math.pow((1 - s) / (1 + s), o / 2),
+          n = -i * Math.log(Math.max(s, 1e-10));
+        return new p(t.lng * e * i, n);
+      },
+      unproject: function unproject(t) {
+        for (var e, i = 180 / Math.PI, n = this.R, o = this.R_MINOR / n, s = Math.sqrt(1 - o * o), r = Math.exp(-t.y / n), a = Math.PI / 2 - 2 * Math.atan(r), h = 0, l = .1; h < 15 && 1e-7 < Math.abs(l); h++) e = s * Math.sin(a), e = Math.pow((1 - e) / (1 + e), s / 2), a += l = Math.PI / 2 - 2 * Math.atan(r * e) - a;
+        return new v(a * i, t.x * i / n);
+      }
+    },
+    wt = {
+      __proto__: null,
+      LonLat: yt,
+      Mercator: xt,
+      SphericalMercator: rt
+    },
+    Pt = l({}, st, {
+      code: "EPSG:3395",
+      projection: xt,
+      transformation: ht(bt = .5 / (Math.PI * xt.R), .5, -bt, .5)
+    }),
+    li = l({}, st, {
+      code: "EPSG:4326",
+      projection: yt,
+      transformation: ht(1 / 180, 1, -1 / 180, .5)
+    }),
+    Lt = l({}, ot, {
+      projection: yt,
+      transformation: ht(1, 0, -1, 0),
+      scale: function scale(t) {
+        return Math.pow(2, t);
+      },
+      zoom: function zoom(t) {
+        return Math.log(t) / Math.LN2;
+      },
+      distance: function distance(t, e) {
+        var i = e.lng - t.lng,
+          e = e.lat - t.lat;
+        return Math.sqrt(i * i + e * e);
+      },
+      infinite: !0
+    }),
+    o = (ot.Earth = st, ot.EPSG3395 = Pt, ot.EPSG3857 = lt, ot.EPSG900913 = ut, ot.EPSG4326 = li, ot.Simple = Lt, it.extend({
+      options: {
+        pane: "overlayPane",
+        attribution: null,
+        bubblingMouseEvents: !0
+      },
+      addTo: function addTo(t) {
+        return t.addLayer(this), this;
+      },
+      remove: function remove() {
+        return this.removeFrom(this._map || this._mapToAdd);
+      },
+      removeFrom: function removeFrom(t) {
+        return t && t.removeLayer(this), this;
+      },
+      getPane: function getPane(t) {
+        return this._map.getPane(t ? this.options[t] || t : this.options.pane);
+      },
+      addInteractiveTarget: function addInteractiveTarget(t) {
+        return this._map._targets[h(t)] = this;
+      },
+      removeInteractiveTarget: function removeInteractiveTarget(t) {
+        return delete this._map._targets[h(t)], this;
+      },
+      getAttribution: function getAttribution() {
+        return this.options.attribution;
+      },
+      _layerAdd: function _layerAdd(t) {
+        var e,
+          i = t.target;
+        i.hasLayer(this) && (this._map = i, this._zoomAnimated = i._zoomAnimated, this.getEvents && (e = this.getEvents(), i.on(e, this), this.once("remove", function () {
+          i.off(e, this);
+        }, this)), this.onAdd(i), this.fire("add"), i.fire("layeradd", {
+          layer: this
+        }));
+      }
+    })),
+    ui = (A.include({
+      addLayer: function addLayer(t) {
+        var e;
+        if (t._layerAdd) return e = h(t), this._layers[e] || ((this._layers[e] = t)._mapToAdd = this, t.beforeAdd && t.beforeAdd(this), this.whenReady(t._layerAdd, t)), this;
+        throw new Error("The provided object is not a Layer.");
+      },
+      removeLayer: function removeLayer(t) {
+        var e = h(t);
+        return this._layers[e] && (this._loaded && t.onRemove(this), delete this._layers[e], this._loaded && (this.fire("layerremove", {
+          layer: t
+        }), t.fire("remove")), t._map = t._mapToAdd = null), this;
+      },
+      hasLayer: function hasLayer(t) {
+        return h(t) in this._layers;
+      },
+      eachLayer: function eachLayer(t, e) {
+        for (var i in this._layers) t.call(e, this._layers[i]);
+        return this;
+      },
+      _addLayers: function _addLayers(t) {
+        for (var e = 0, i = (t = t ? d(t) ? t : [t] : []).length; e < i; e++) this.addLayer(t[e]);
+      },
+      _addZoomLimit: function _addZoomLimit(t) {
+        isNaN(t.options.maxZoom) && isNaN(t.options.minZoom) || (this._zoomBoundLayers[h(t)] = t, this._updateZoomLevels());
+      },
+      _removeZoomLimit: function _removeZoomLimit(t) {
+        t = h(t);
+        this._zoomBoundLayers[t] && (delete this._zoomBoundLayers[t], this._updateZoomLevels());
+      },
+      _updateZoomLevels: function _updateZoomLevels() {
+        var t,
+          e = 1 / 0,
+          i = -1 / 0,
+          n = this._getZoomSpan();
+        for (t in this._zoomBoundLayers) var o = this._zoomBoundLayers[t].options, e = void 0 === o.minZoom ? e : Math.min(e, o.minZoom), i = void 0 === o.maxZoom ? i : Math.max(i, o.maxZoom);
+        this._layersMaxZoom = i === -1 / 0 ? void 0 : i, this._layersMinZoom = e === 1 / 0 ? void 0 : e, n !== this._getZoomSpan() && this.fire("zoomlevelschange"), void 0 === this.options.maxZoom && this._layersMaxZoom && this.getZoom() > this._layersMaxZoom && this.setZoom(this._layersMaxZoom), void 0 === this.options.minZoom && this._layersMinZoom && this.getZoom() < this._layersMinZoom && this.setZoom(this._layersMinZoom);
+      }
+    }), o.extend({
+      initialize: function initialize(t, e) {
+        var i, n;
+        if (c(this, e), this._layers = {}, t) for (i = 0, n = t.length; i < n; i++) this.addLayer(t[i]);
+      },
+      addLayer: function addLayer(t) {
+        var e = this.getLayerId(t);
+        return this._layers[e] = t, this._map && this._map.addLayer(t), this;
+      },
+      removeLayer: function removeLayer(t) {
+        t = t in this._layers ? t : this.getLayerId(t);
+        return this._map && this._layers[t] && this._map.removeLayer(this._layers[t]), delete this._layers[t], this;
+      },
+      hasLayer: function hasLayer(t) {
+        return ("number" == typeof t ? t : this.getLayerId(t)) in this._layers;
+      },
+      clearLayers: function clearLayers() {
+        return this.eachLayer(this.removeLayer, this);
+      },
+      invoke: function invoke(t) {
+        var e,
+          i,
+          n = Array.prototype.slice.call(arguments, 1);
+        for (e in this._layers) (i = this._layers[e])[t] && i[t].apply(i, n);
+        return this;
+      },
+      onAdd: function onAdd(t) {
+        this.eachLayer(t.addLayer, t);
+      },
+      onRemove: function onRemove(t) {
+        this.eachLayer(t.removeLayer, t);
+      },
+      eachLayer: function eachLayer(t, e) {
+        for (var i in this._layers) t.call(e, this._layers[i]);
+        return this;
+      },
+      getLayer: function getLayer(t) {
+        return this._layers[t];
+      },
+      getLayers: function getLayers() {
+        var t = [];
+        return this.eachLayer(t.push, t), t;
+      },
+      setZIndex: function setZIndex(t) {
+        return this.invoke("setZIndex", t);
+      },
+      getLayerId: h
+    })),
+    ci = ui.extend({
+      addLayer: function addLayer(t) {
+        return this.hasLayer(t) ? this : (t.addEventParent(this), ui.prototype.addLayer.call(this, t), this.fire("layeradd", {
+          layer: t
+        }));
+      },
+      removeLayer: function removeLayer(t) {
+        return this.hasLayer(t) ? ((t = t in this._layers ? this._layers[t] : t).removeEventParent(this), ui.prototype.removeLayer.call(this, t), this.fire("layerremove", {
+          layer: t
+        })) : this;
+      },
+      setStyle: function setStyle(t) {
+        return this.invoke("setStyle", t);
+      },
+      bringToFront: function bringToFront() {
+        return this.invoke("bringToFront");
+      },
+      bringToBack: function bringToBack() {
+        return this.invoke("bringToBack");
+      },
+      getBounds: function getBounds() {
+        var t,
+          e = new s();
+        for (t in this._layers) {
+          var i = this._layers[t];
+          e.extend(i.getBounds ? i.getBounds() : i.getLatLng());
+        }
+        return e;
+      }
+    }),
+    di = et.extend({
+      options: {
+        popupAnchor: [0, 0],
+        tooltipAnchor: [0, 0],
+        crossOrigin: !1
+      },
+      initialize: function initialize(t) {
+        c(this, t);
+      },
+      createIcon: function createIcon(t) {
+        return this._createIcon("icon", t);
+      },
+      createShadow: function createShadow(t) {
+        return this._createIcon("shadow", t);
+      },
+      _createIcon: function _createIcon(t, e) {
+        var i = this._getIconUrl(t);
+        if (i) return i = this._createImg(i, e && "IMG" === e.tagName ? e : null), this._setIconStyles(i, t), !this.options.crossOrigin && "" !== this.options.crossOrigin || (i.crossOrigin = !0 === this.options.crossOrigin ? "" : this.options.crossOrigin), i;
+        if ("icon" === t) throw new Error("iconUrl not set in Icon options (see the docs).");
+        return null;
+      },
+      _setIconStyles: function _setIconStyles(t, e) {
+        var i = this.options,
+          n = i[e + "Size"],
+          n = m(n = "number" == typeof n ? [n, n] : n),
+          o = m("shadow" === e && i.shadowAnchor || i.iconAnchor || n && n.divideBy(2, !0));
+        t.className = "leaflet-marker-" + e + " " + (i.className || ""), o && (t.style.marginLeft = -o.x + "px", t.style.marginTop = -o.y + "px"), n && (t.style.width = n.x + "px", t.style.height = n.y + "px");
+      },
+      _createImg: function _createImg(t, e) {
+        return (e = e || document.createElement("img")).src = t, e;
+      },
+      _getIconUrl: function _getIconUrl(t) {
+        return b.retina && this.options[t + "RetinaUrl"] || this.options[t + "Url"];
+      }
+    });
+  var _i = di.extend({
+      options: {
+        iconUrl: "marker-icon.png",
+        iconRetinaUrl: "marker-icon-2x.png",
+        shadowUrl: "marker-shadow.png",
+        iconSize: [25, 41],
+        iconAnchor: [12, 41],
+        popupAnchor: [1, -34],
+        tooltipAnchor: [16, -28],
+        shadowSize: [41, 41]
+      },
+      _getIconUrl: function _getIconUrl(t) {
+        return "string" != typeof _i.imagePath && (_i.imagePath = this._detectIconPath()), (this.options.imagePath || _i.imagePath) + di.prototype._getIconUrl.call(this, t);
+      },
+      _stripUrl: function _stripUrl(t) {
+        function e(t, e, i) {
+          return (e = e.exec(t)) && e[i];
+        }
+        return (t = e(t, /^url\((['"])?(.+)\1\)$/, 2)) && e(t, /^(.*)marker-icon\.png$/, 1);
+      },
+      _detectIconPath: function _detectIconPath() {
+        var t = P("div", "leaflet-default-icon-path", document.body),
+          e = pe(t, "background-image") || pe(t, "backgroundImage");
+        return document.body.removeChild(t), (e = this._stripUrl(e)) ? e : (t = document.querySelector('link[href$="leaflet.css"]')) ? t.href.substring(0, t.href.length - "leaflet.css".length - 1) : "";
+      }
+    }),
+    pi = n.extend({
+      initialize: function initialize(t) {
+        this._marker = t;
+      },
+      addHooks: function addHooks() {
+        var t = this._marker._icon;
+        this._draggable || (this._draggable = new Xe(t, t, !0)), this._draggable.on({
+          dragstart: this._onDragStart,
+          predrag: this._onPreDrag,
+          drag: this._onDrag,
+          dragend: this._onDragEnd
+        }, this).enable(), M(t, "leaflet-marker-draggable");
+      },
+      removeHooks: function removeHooks() {
+        this._draggable.off({
+          dragstart: this._onDragStart,
+          predrag: this._onPreDrag,
+          drag: this._onDrag,
+          dragend: this._onDragEnd
+        }, this).disable(), this._marker._icon && z(this._marker._icon, "leaflet-marker-draggable");
+      },
+      moved: function moved() {
+        return this._draggable && this._draggable._moved;
+      },
+      _adjustPan: function _adjustPan(t) {
+        var e = this._marker,
+          i = e._map,
+          n = this._marker.options.autoPanSpeed,
+          o = this._marker.options.autoPanPadding,
+          s = Pe(e._icon),
+          r = i.getPixelBounds(),
+          a = i.getPixelOrigin(),
+          a = _(r.min._subtract(a).add(o), r.max._subtract(a).subtract(o));
+        a.contains(s) || (o = m((Math.max(a.max.x, s.x) - a.max.x) / (r.max.x - a.max.x) - (Math.min(a.min.x, s.x) - a.min.x) / (r.min.x - a.min.x), (Math.max(a.max.y, s.y) - a.max.y) / (r.max.y - a.max.y) - (Math.min(a.min.y, s.y) - a.min.y) / (r.min.y - a.min.y)).multiplyBy(n), i.panBy(o, {
+          animate: !1
+        }), this._draggable._newPos._add(o), this._draggable._startPos._add(o), Z(e._icon, this._draggable._newPos), this._onDrag(t), this._panRequest = x(this._adjustPan.bind(this, t)));
+      },
+      _onDragStart: function _onDragStart() {
+        this._oldLatLng = this._marker.getLatLng(), this._marker.closePopup && this._marker.closePopup(), this._marker.fire("movestart").fire("dragstart");
+      },
+      _onPreDrag: function _onPreDrag(t) {
+        this._marker.options.autoPan && (r(this._panRequest), this._panRequest = x(this._adjustPan.bind(this, t)));
+      },
+      _onDrag: function _onDrag(t) {
+        var e = this._marker,
+          i = e._shadow,
+          n = Pe(e._icon),
+          o = e._map.layerPointToLatLng(n);
+        i && Z(i, n), e._latlng = o, t.latlng = o, t.oldLatLng = this._oldLatLng, e.fire("move", t).fire("drag", t);
+      },
+      _onDragEnd: function _onDragEnd(t) {
+        r(this._panRequest), delete this._oldLatLng, this._marker.fire("moveend").fire("dragend", t);
+      }
+    }),
+    mi = o.extend({
+      options: {
+        icon: new _i(),
+        interactive: !0,
+        keyboard: !0,
+        title: "",
+        alt: "Marker",
+        zIndexOffset: 0,
+        opacity: 1,
+        riseOnHover: !1,
+        riseOffset: 250,
+        pane: "markerPane",
+        shadowPane: "shadowPane",
+        bubblingMouseEvents: !1,
+        autoPanOnFocus: !0,
+        draggable: !1,
+        autoPan: !1,
+        autoPanPadding: [50, 50],
+        autoPanSpeed: 10
+      },
+      initialize: function initialize(t, e) {
+        c(this, e), this._latlng = w(t);
+      },
+      onAdd: function onAdd(t) {
+        this._zoomAnimated = this._zoomAnimated && t.options.markerZoomAnimation, this._zoomAnimated && t.on("zoomanim", this._animateZoom, this), this._initIcon(), this.update();
+      },
+      onRemove: function onRemove(t) {
+        this.dragging && this.dragging.enabled() && (this.options.draggable = !0, this.dragging.removeHooks()), delete this.dragging, this._zoomAnimated && t.off("zoomanim", this._animateZoom, this), this._removeIcon(), this._removeShadow();
+      },
+      getEvents: function getEvents() {
+        return {
+          zoom: this.update,
+          viewreset: this.update
+        };
+      },
+      getLatLng: function getLatLng() {
+        return this._latlng;
+      },
+      setLatLng: function setLatLng(t) {
+        var e = this._latlng;
+        return this._latlng = w(t), this.update(), this.fire("move", {
+          oldLatLng: e,
+          latlng: this._latlng
+        });
+      },
+      setZIndexOffset: function setZIndexOffset(t) {
+        return this.options.zIndexOffset = t, this.update();
+      },
+      getIcon: function getIcon() {
+        return this.options.icon;
+      },
+      setIcon: function setIcon(t) {
+        return this.options.icon = t, this._map && (this._initIcon(), this.update()), this._popup && this.bindPopup(this._popup, this._popup.options), this;
+      },
+      getElement: function getElement() {
+        return this._icon;
+      },
+      update: function update() {
+        var t;
+        return this._icon && this._map && (t = this._map.latLngToLayerPoint(this._latlng).round(), this._setPos(t)), this;
+      },
+      _initIcon: function _initIcon() {
+        var t = this.options,
+          e = "leaflet-zoom-" + (this._zoomAnimated ? "animated" : "hide"),
+          i = t.icon.createIcon(this._icon),
+          n = !1,
+          i = (i !== this._icon && (this._icon && this._removeIcon(), n = !0, t.title && (i.title = t.title), "IMG" === i.tagName && (i.alt = t.alt || "")), M(i, e), t.keyboard && (i.tabIndex = "0", i.setAttribute("role", "button")), this._icon = i, t.riseOnHover && this.on({
+            mouseover: this._bringToFront,
+            mouseout: this._resetZIndex
+          }), this.options.autoPanOnFocus && S(i, "focus", this._panOnFocus, this), t.icon.createShadow(this._shadow)),
+          o = !1;
+        i !== this._shadow && (this._removeShadow(), o = !0), i && (M(i, e), i.alt = ""), this._shadow = i, t.opacity < 1 && this._updateOpacity(), n && this.getPane().appendChild(this._icon), this._initInteraction(), i && o && this.getPane(t.shadowPane).appendChild(this._shadow);
+      },
+      _removeIcon: function _removeIcon() {
+        this.options.riseOnHover && this.off({
+          mouseover: this._bringToFront,
+          mouseout: this._resetZIndex
+        }), this.options.autoPanOnFocus && k(this._icon, "focus", this._panOnFocus, this), T(this._icon), this.removeInteractiveTarget(this._icon), this._icon = null;
+      },
+      _removeShadow: function _removeShadow() {
+        this._shadow && T(this._shadow), this._shadow = null;
+      },
+      _setPos: function _setPos(t) {
+        this._icon && Z(this._icon, t), this._shadow && Z(this._shadow, t), this._zIndex = t.y + this.options.zIndexOffset, this._resetZIndex();
+      },
+      _updateZIndex: function _updateZIndex(t) {
+        this._icon && (this._icon.style.zIndex = this._zIndex + t);
+      },
+      _animateZoom: function _animateZoom(t) {
+        t = this._map._latLngToNewLayerPoint(this._latlng, t.zoom, t.center).round();
+        this._setPos(t);
+      },
+      _initInteraction: function _initInteraction() {
+        var t;
+        this.options.interactive && (M(this._icon, "leaflet-interactive"), this.addInteractiveTarget(this._icon), pi && (t = this.options.draggable, this.dragging && (t = this.dragging.enabled(), this.dragging.disable()), this.dragging = new pi(this), t && this.dragging.enable()));
+      },
+      setOpacity: function setOpacity(t) {
+        return this.options.opacity = t, this._map && this._updateOpacity(), this;
+      },
+      _updateOpacity: function _updateOpacity() {
+        var t = this.options.opacity;
+        this._icon && C(this._icon, t), this._shadow && C(this._shadow, t);
+      },
+      _bringToFront: function _bringToFront() {
+        this._updateZIndex(this.options.riseOffset);
+      },
+      _resetZIndex: function _resetZIndex() {
+        this._updateZIndex(0);
+      },
+      _panOnFocus: function _panOnFocus() {
+        var t,
+          e,
+          i = this._map;
+        i && (t = (e = this.options.icon.options).iconSize ? m(e.iconSize) : m(0, 0), e = e.iconAnchor ? m(e.iconAnchor) : m(0, 0), i.panInside(this._latlng, {
+          paddingTopLeft: e,
+          paddingBottomRight: t.subtract(e)
+        }));
+      },
+      _getPopupAnchor: function _getPopupAnchor() {
+        return this.options.icon.options.popupAnchor;
+      },
+      _getTooltipAnchor: function _getTooltipAnchor() {
+        return this.options.icon.options.tooltipAnchor;
+      }
+    });
+  var fi = o.extend({
+      options: {
+        stroke: !0,
+        color: "#3388ff",
+        weight: 3,
+        opacity: 1,
+        lineCap: "round",
+        lineJoin: "round",
+        dashArray: null,
+        dashOffset: null,
+        fill: !1,
+        fillColor: null,
+        fillOpacity: .2,
+        fillRule: "evenodd",
+        interactive: !0,
+        bubblingMouseEvents: !0
+      },
+      beforeAdd: function beforeAdd(t) {
+        this._renderer = t.getRenderer(this);
+      },
+      onAdd: function onAdd() {
+        this._renderer._initPath(this), this._reset(), this._renderer._addPath(this);
+      },
+      onRemove: function onRemove() {
+        this._renderer._removePath(this);
+      },
+      redraw: function redraw() {
+        return this._map && this._renderer._updatePath(this), this;
+      },
+      setStyle: function setStyle(t) {
+        return c(this, t), this._renderer && (this._renderer._updateStyle(this), this.options.stroke && t && Object.prototype.hasOwnProperty.call(t, "weight") && this._updateBounds()), this;
+      },
+      bringToFront: function bringToFront() {
+        return this._renderer && this._renderer._bringToFront(this), this;
+      },
+      bringToBack: function bringToBack() {
+        return this._renderer && this._renderer._bringToBack(this), this;
+      },
+      getElement: function getElement() {
+        return this._path;
+      },
+      _reset: function _reset() {
+        this._project(), this._update();
+      },
+      _clickTolerance: function _clickTolerance() {
+        return (this.options.stroke ? this.options.weight / 2 : 0) + (this._renderer.options.tolerance || 0);
+      }
+    }),
+    gi = fi.extend({
+      options: {
+        fill: !0,
+        radius: 10
+      },
+      initialize: function initialize(t, e) {
+        c(this, e), this._latlng = w(t), this._radius = this.options.radius;
+      },
+      setLatLng: function setLatLng(t) {
+        var e = this._latlng;
+        return this._latlng = w(t), this.redraw(), this.fire("move", {
+          oldLatLng: e,
+          latlng: this._latlng
+        });
+      },
+      getLatLng: function getLatLng() {
+        return this._latlng;
+      },
+      setRadius: function setRadius(t) {
+        return this.options.radius = this._radius = t, this.redraw();
+      },
+      getRadius: function getRadius() {
+        return this._radius;
+      },
+      setStyle: function setStyle(t) {
+        var e = t && t.radius || this._radius;
+        return fi.prototype.setStyle.call(this, t), this.setRadius(e), this;
+      },
+      _project: function _project() {
+        this._point = this._map.latLngToLayerPoint(this._latlng), this._updateBounds();
+      },
+      _updateBounds: function _updateBounds() {
+        var t = this._radius,
+          e = this._radiusY || t,
+          i = this._clickTolerance(),
+          t = [t + i, e + i];
+        this._pxBounds = new f(this._point.subtract(t), this._point.add(t));
+      },
+      _update: function _update() {
+        this._map && this._updatePath();
+      },
+      _updatePath: function _updatePath() {
+        this._renderer._updateCircle(this);
+      },
+      _empty: function _empty() {
+        return this._radius && !this._renderer._bounds.intersects(this._pxBounds);
+      },
+      _containsPoint: function _containsPoint(t) {
+        return t.distanceTo(this._point) <= this._radius + this._clickTolerance();
+      }
+    });
+  var vi = gi.extend({
+    initialize: function initialize(t, e, i) {
+      if (c(this, e = "number" == typeof e ? l({}, i, {
+        radius: e
+      }) : e), this._latlng = w(t), isNaN(this.options.radius)) throw new Error("Circle radius cannot be NaN");
+      this._mRadius = this.options.radius;
+    },
+    setRadius: function setRadius(t) {
+      return this._mRadius = t, this.redraw();
+    },
+    getRadius: function getRadius() {
+      return this._mRadius;
+    },
+    getBounds: function getBounds() {
+      var t = [this._radius, this._radiusY || this._radius];
+      return new s(this._map.layerPointToLatLng(this._point.subtract(t)), this._map.layerPointToLatLng(this._point.add(t)));
+    },
+    setStyle: fi.prototype.setStyle,
+    _project: function _project() {
+      var t,
+        e,
+        i,
+        n,
+        o,
+        s = this._latlng.lng,
+        r = this._latlng.lat,
+        a = this._map,
+        h = a.options.crs;
+      h.distance === st.distance ? (n = Math.PI / 180, o = this._mRadius / st.R / n, t = a.project([r + o, s]), e = a.project([r - o, s]), e = t.add(e).divideBy(2), i = a.unproject(e).lat, n = Math.acos((Math.cos(o * n) - Math.sin(r * n) * Math.sin(i * n)) / (Math.cos(r * n) * Math.cos(i * n))) / n, !isNaN(n) && 0 !== n || (n = o / Math.cos(Math.PI / 180 * r)), this._point = e.subtract(a.getPixelOrigin()), this._radius = isNaN(n) ? 0 : e.x - a.project([i, s - n]).x, this._radiusY = e.y - t.y) : (o = h.unproject(h.project(this._latlng).subtract([this._mRadius, 0])), this._point = a.latLngToLayerPoint(this._latlng), this._radius = this._point.x - a.latLngToLayerPoint(o).x), this._updateBounds();
+    }
+  });
+  var yi = fi.extend({
+    options: {
+      smoothFactor: 1,
+      noClip: !1
+    },
+    initialize: function initialize(t, e) {
+      c(this, e), this._setLatLngs(t);
+    },
+    getLatLngs: function getLatLngs() {
+      return this._latlngs;
+    },
+    setLatLngs: function setLatLngs(t) {
+      return this._setLatLngs(t), this.redraw();
+    },
+    isEmpty: function isEmpty() {
+      return !this._latlngs.length;
+    },
+    closestLayerPoint: function closestLayerPoint(t) {
+      for (var e = 1 / 0, i = null, n = ri, o = 0, s = this._parts.length; o < s; o++) for (var r = this._parts[o], a = 1, h = r.length; a < h; a++) {
+        var l,
+          u,
+          c = n(t, l = r[a - 1], u = r[a], !0);
+        c < e && (e = c, i = n(t, l, u));
+      }
+      return i && (i.distance = Math.sqrt(e)), i;
+    },
+    getCenter: function getCenter() {
+      if (this._map) return hi(this._defaultShape(), this._map.options.crs);
+      throw new Error("Must add layer to map before using getCenter()");
+    },
+    getBounds: function getBounds() {
+      return this._bounds;
+    },
+    addLatLng: function addLatLng(t, e) {
+      return e = e || this._defaultShape(), t = w(t), e.push(t), this._bounds.extend(t), this.redraw();
+    },
+    _setLatLngs: function _setLatLngs(t) {
+      this._bounds = new s(), this._latlngs = this._convertLatLngs(t);
+    },
+    _defaultShape: function _defaultShape() {
+      return I(this._latlngs) ? this._latlngs : this._latlngs[0];
+    },
+    _convertLatLngs: function _convertLatLngs(t) {
+      for (var e = [], i = I(t), n = 0, o = t.length; n < o; n++) i ? (e[n] = w(t[n]), this._bounds.extend(e[n])) : e[n] = this._convertLatLngs(t[n]);
+      return e;
+    },
+    _project: function _project() {
+      var t = new f();
+      this._rings = [], this._projectLatlngs(this._latlngs, this._rings, t), this._bounds.isValid() && t.isValid() && (this._rawPxBounds = t, this._updateBounds());
+    },
+    _updateBounds: function _updateBounds() {
+      var t = this._clickTolerance(),
+        t = new p(t, t);
+      this._rawPxBounds && (this._pxBounds = new f([this._rawPxBounds.min.subtract(t), this._rawPxBounds.max.add(t)]));
+    },
+    _projectLatlngs: function _projectLatlngs(t, e, i) {
+      var n,
+        o,
+        s = t[0] instanceof v,
+        r = t.length;
+      if (s) {
+        for (o = [], n = 0; n < r; n++) o[n] = this._map.latLngToLayerPoint(t[n]), i.extend(o[n]);
+        e.push(o);
+      } else for (n = 0; n < r; n++) this._projectLatlngs(t[n], e, i);
+    },
+    _clipPoints: function _clipPoints() {
+      var t = this._renderer._bounds;
+      if (this._parts = [], this._pxBounds && this._pxBounds.intersects(t)) if (this.options.noClip) this._parts = this._rings;else for (var e, i, n, o, s = this._parts, r = 0, a = 0, h = this._rings.length; r < h; r++) for (e = 0, i = (o = this._rings[r]).length; e < i - 1; e++) (n = ni(o[e], o[e + 1], t, e, !0)) && (s[a] = s[a] || [], s[a].push(n[0]), n[1] === o[e + 1] && e !== i - 2 || (s[a].push(n[1]), a++));
+    },
+    _simplifyPoints: function _simplifyPoints() {
+      for (var t = this._parts, e = this.options.smoothFactor, i = 0, n = t.length; i < n; i++) t[i] = ei(t[i], e);
+    },
+    _update: function _update() {
+      this._map && (this._clipPoints(), this._simplifyPoints(), this._updatePath());
+    },
+    _updatePath: function _updatePath() {
+      this._renderer._updatePoly(this);
+    },
+    _containsPoint: function _containsPoint(t, e) {
+      var i,
+        n,
+        o,
+        s,
+        r,
+        a,
+        h = this._clickTolerance();
+      if (this._pxBounds && this._pxBounds.contains(t)) for (i = 0, s = this._parts.length; i < s; i++) for (n = 0, o = (r = (a = this._parts[i]).length) - 1; n < r; o = n++) if ((e || 0 !== n) && ii(t, a[o], a[n]) <= h) return !0;
+      return !1;
+    }
+  });
+  yi._flat = ai;
+  var xi = yi.extend({
+    options: {
+      fill: !0
+    },
+    isEmpty: function isEmpty() {
+      return !this._latlngs.length || !this._latlngs[0].length;
+    },
+    getCenter: function getCenter() {
+      if (this._map) return $e(this._defaultShape(), this._map.options.crs);
+      throw new Error("Must add layer to map before using getCenter()");
+    },
+    _convertLatLngs: function _convertLatLngs(t) {
+      var t = yi.prototype._convertLatLngs.call(this, t),
+        e = t.length;
+      return 2 <= e && t[0] instanceof v && t[0].equals(t[e - 1]) && t.pop(), t;
+    },
+    _setLatLngs: function _setLatLngs(t) {
+      yi.prototype._setLatLngs.call(this, t), I(this._latlngs) && (this._latlngs = [this._latlngs]);
+    },
+    _defaultShape: function _defaultShape() {
+      return (I(this._latlngs[0]) ? this._latlngs : this._latlngs[0])[0];
+    },
+    _clipPoints: function _clipPoints() {
+      var t = this._renderer._bounds,
+        e = this.options.weight,
+        e = new p(e, e),
+        t = new f(t.min.subtract(e), t.max.add(e));
+      if (this._parts = [], this._pxBounds && this._pxBounds.intersects(t)) if (this.options.noClip) this._parts = this._rings;else for (var i, n = 0, o = this._rings.length; n < o; n++) (i = Je(this._rings[n], t, !0)).length && this._parts.push(i);
+    },
+    _updatePath: function _updatePath() {
+      this._renderer._updatePoly(this, !0);
+    },
+    _containsPoint: function _containsPoint(t) {
+      var e,
+        i,
+        n,
+        o,
+        s,
+        r,
+        a,
+        h,
+        l = !1;
+      if (!this._pxBounds || !this._pxBounds.contains(t)) return !1;
+      for (o = 0, a = this._parts.length; o < a; o++) for (s = 0, r = (h = (e = this._parts[o]).length) - 1; s < h; r = s++) i = e[s], n = e[r], i.y > t.y != n.y > t.y && t.x < (n.x - i.x) * (t.y - i.y) / (n.y - i.y) + i.x && (l = !l);
+      return l || yi.prototype._containsPoint.call(this, t, !0);
+    }
+  });
+  var wi = ci.extend({
+    initialize: function initialize(t, e) {
+      c(this, e), this._layers = {}, t && this.addData(t);
+    },
+    addData: function addData(t) {
+      var e,
+        i,
+        n,
+        o = d(t) ? t : t.features;
+      if (o) {
+        for (e = 0, i = o.length; e < i; e++) ((n = o[e]).geometries || n.geometry || n.features || n.coordinates) && this.addData(n);
+        return this;
+      }
+      var s,
+        r = this.options;
+      return (!r.filter || r.filter(t)) && (s = bi(t, r)) ? (s.feature = Zi(t), s.defaultOptions = s.options, this.resetStyle(s), r.onEachFeature && r.onEachFeature(t, s), this.addLayer(s)) : this;
+    },
+    resetStyle: function resetStyle(t) {
+      return void 0 === t ? this.eachLayer(this.resetStyle, this) : (t.options = l({}, t.defaultOptions), this._setLayerStyle(t, this.options.style), this);
+    },
+    setStyle: function setStyle(e) {
+      return this.eachLayer(function (t) {
+        this._setLayerStyle(t, e);
+      }, this);
+    },
+    _setLayerStyle: function _setLayerStyle(t, e) {
+      t.setStyle && ("function" == typeof e && (e = e(t.feature)), t.setStyle(e));
+    }
+  });
+  function bi(t, e) {
+    var i,
+      n,
+      o,
+      s,
+      r = "Feature" === t.type ? t.geometry : t,
+      a = r ? r.coordinates : null,
+      h = [],
+      l = e && e.pointToLayer,
+      u = e && e.coordsToLatLng || Li;
+    if (!a && !r) return null;
+    switch (r.type) {
+      case "Point":
+        return Pi(l, t, i = u(a), e);
+      case "MultiPoint":
+        for (o = 0, s = a.length; o < s; o++) i = u(a[o]), h.push(Pi(l, t, i, e));
+        return new ci(h);
+      case "LineString":
+      case "MultiLineString":
+        return n = Ti(a, "LineString" === r.type ? 0 : 1, u), new yi(n, e);
+      case "Polygon":
+      case "MultiPolygon":
+        return n = Ti(a, "Polygon" === r.type ? 1 : 2, u), new xi(n, e);
+      case "GeometryCollection":
+        for (o = 0, s = r.geometries.length; o < s; o++) {
+          var c = bi({
+            geometry: r.geometries[o],
+            type: "Feature",
+            properties: t.properties
+          }, e);
+          c && h.push(c);
+        }
+        return new ci(h);
+      case "FeatureCollection":
+        for (o = 0, s = r.features.length; o < s; o++) {
+          var d = bi(r.features[o], e);
+          d && h.push(d);
+        }
+        return new ci(h);
+      default:
+        throw new Error("Invalid GeoJSON object.");
+    }
+  }
+  function Pi(t, e, i, n) {
+    return t ? t(e, i) : new mi(i, n && n.markersInheritOptions && n);
+  }
+  function Li(t) {
+    return new v(t[1], t[0], t[2]);
+  }
+  function Ti(t, e, i) {
+    for (var n, o = [], s = 0, r = t.length; s < r; s++) n = e ? Ti(t[s], e - 1, i) : (i || Li)(t[s]), o.push(n);
+    return o;
+  }
+  function Mi(t, e) {
+    return void 0 !== (t = w(t)).alt ? [i(t.lng, e), i(t.lat, e), i(t.alt, e)] : [i(t.lng, e), i(t.lat, e)];
+  }
+  function zi(t, e, i, n) {
+    for (var o = [], s = 0, r = t.length; s < r; s++) o.push(e ? zi(t[s], I(t[s]) ? 0 : e - 1, i, n) : Mi(t[s], n));
+    return !e && i && 0 < o.length && o.push(o[0].slice()), o;
+  }
+  function Ci(t, e) {
+    return t.feature ? l({}, t.feature, {
+      geometry: e
+    }) : Zi(e);
+  }
+  function Zi(t) {
+    return "Feature" === t.type || "FeatureCollection" === t.type ? t : {
+      type: "Feature",
+      properties: {},
+      geometry: t
+    };
+  }
+  Tt = {
+    toGeoJSON: function toGeoJSON(t) {
+      return Ci(this, {
+        type: "Point",
+        coordinates: Mi(this.getLatLng(), t)
+      });
+    }
+  };
+  function Si(t, e) {
+    return new wi(t, e);
+  }
+  mi.include(Tt), vi.include(Tt), gi.include(Tt), yi.include({
+    toGeoJSON: function toGeoJSON(t) {
+      var e = !I(this._latlngs);
+      return Ci(this, {
+        type: (e ? "Multi" : "") + "LineString",
+        coordinates: zi(this._latlngs, e ? 1 : 0, !1, t)
+      });
+    }
+  }), xi.include({
+    toGeoJSON: function toGeoJSON(t) {
+      var e = !I(this._latlngs),
+        i = e && !I(this._latlngs[0]),
+        t = zi(this._latlngs, i ? 2 : e ? 1 : 0, !0, t);
+      return Ci(this, {
+        type: (i ? "Multi" : "") + "Polygon",
+        coordinates: t = e ? t : [t]
+      });
+    }
+  }), ui.include({
+    toMultiPoint: function toMultiPoint(e) {
+      var i = [];
+      return this.eachLayer(function (t) {
+        i.push(t.toGeoJSON(e).geometry.coordinates);
+      }), Ci(this, {
+        type: "MultiPoint",
+        coordinates: i
+      });
+    },
+    toGeoJSON: function toGeoJSON(e) {
+      var i,
+        n,
+        t = this.feature && this.feature.geometry && this.feature.geometry.type;
+      return "MultiPoint" === t ? this.toMultiPoint(e) : (i = "GeometryCollection" === t, n = [], this.eachLayer(function (t) {
+        t.toGeoJSON && (t = t.toGeoJSON(e), i ? n.push(t.geometry) : "FeatureCollection" === (t = Zi(t)).type ? n.push.apply(n, t.features) : n.push(t));
+      }), i ? Ci(this, {
+        geometries: n,
+        type: "GeometryCollection"
+      }) : {
+        type: "FeatureCollection",
+        features: n
+      });
+    }
+  });
+  var Mt = Si,
+    Ei = o.extend({
+      options: {
+        opacity: 1,
+        alt: "",
+        interactive: !1,
+        crossOrigin: !1,
+        errorOverlayUrl: "",
+        zIndex: 1,
+        className: ""
+      },
+      initialize: function initialize(t, e, i) {
+        this._url = t, this._bounds = g(e), c(this, i);
+      },
+      onAdd: function onAdd() {
+        this._image || (this._initImage(), this.options.opacity < 1 && this._updateOpacity()), this.options.interactive && (M(this._image, "leaflet-interactive"), this.addInteractiveTarget(this._image)), this.getPane().appendChild(this._image), this._reset();
+      },
+      onRemove: function onRemove() {
+        T(this._image), this.options.interactive && this.removeInteractiveTarget(this._image);
+      },
+      setOpacity: function setOpacity(t) {
+        return this.options.opacity = t, this._image && this._updateOpacity(), this;
+      },
+      setStyle: function setStyle(t) {
+        return t.opacity && this.setOpacity(t.opacity), this;
+      },
+      bringToFront: function bringToFront() {
+        return this._map && fe(this._image), this;
+      },
+      bringToBack: function bringToBack() {
+        return this._map && ge(this._image), this;
+      },
+      setUrl: function setUrl(t) {
+        return this._url = t, this._image && (this._image.src = t), this;
+      },
+      setBounds: function setBounds(t) {
+        return this._bounds = g(t), this._map && this._reset(), this;
+      },
+      getEvents: function getEvents() {
+        var t = {
+          zoom: this._reset,
+          viewreset: this._reset
+        };
+        return this._zoomAnimated && (t.zoomanim = this._animateZoom), t;
+      },
+      setZIndex: function setZIndex(t) {
+        return this.options.zIndex = t, this._updateZIndex(), this;
+      },
+      getBounds: function getBounds() {
+        return this._bounds;
+      },
+      getElement: function getElement() {
+        return this._image;
+      },
+      _initImage: function _initImage() {
+        var t = "IMG" === this._url.tagName,
+          e = this._image = t ? this._url : P("img");
+        M(e, "leaflet-image-layer"), this._zoomAnimated && M(e, "leaflet-zoom-animated"), this.options.className && M(e, this.options.className), e.onselectstart = u, e.onmousemove = u, e.onload = a(this.fire, this, "load"), e.onerror = a(this._overlayOnError, this, "error"), !this.options.crossOrigin && "" !== this.options.crossOrigin || (e.crossOrigin = !0 === this.options.crossOrigin ? "" : this.options.crossOrigin), this.options.zIndex && this._updateZIndex(), t ? this._url = e.src : (e.src = this._url, e.alt = this.options.alt);
+      },
+      _animateZoom: function _animateZoom(t) {
+        var e = this._map.getZoomScale(t.zoom),
+          t = this._map._latLngBoundsToNewLayerBounds(this._bounds, t.zoom, t.center).min;
+        be(this._image, t, e);
+      },
+      _reset: function _reset() {
+        var t = this._image,
+          e = new f(this._map.latLngToLayerPoint(this._bounds.getNorthWest()), this._map.latLngToLayerPoint(this._bounds.getSouthEast())),
+          i = e.getSize();
+        Z(t, e.min), t.style.width = i.x + "px", t.style.height = i.y + "px";
+      },
+      _updateOpacity: function _updateOpacity() {
+        C(this._image, this.options.opacity);
+      },
+      _updateZIndex: function _updateZIndex() {
+        this._image && void 0 !== this.options.zIndex && null !== this.options.zIndex && (this._image.style.zIndex = this.options.zIndex);
+      },
+      _overlayOnError: function _overlayOnError() {
+        this.fire("error");
+        var t = this.options.errorOverlayUrl;
+        t && this._url !== t && (this._url = t, this._image.src = t);
+      },
+      getCenter: function getCenter() {
+        return this._bounds.getCenter();
+      }
+    }),
+    ki = Ei.extend({
+      options: {
+        autoplay: !0,
+        loop: !0,
+        keepAspectRatio: !0,
+        muted: !1,
+        playsInline: !0
+      },
+      _initImage: function _initImage() {
+        var t = "VIDEO" === this._url.tagName,
+          e = this._image = t ? this._url : P("video");
+        if (M(e, "leaflet-image-layer"), this._zoomAnimated && M(e, "leaflet-zoom-animated"), this.options.className && M(e, this.options.className), e.onselectstart = u, e.onmousemove = u, e.onloadeddata = a(this.fire, this, "load"), t) {
+          for (var i = e.getElementsByTagName("source"), n = [], o = 0; o < i.length; o++) n.push(i[o].src);
+          this._url = 0 < i.length ? n : [e.src];
+        } else {
+          d(this._url) || (this._url = [this._url]), !this.options.keepAspectRatio && Object.prototype.hasOwnProperty.call(e.style, "objectFit") && (e.style.objectFit = "fill"), e.autoplay = !!this.options.autoplay, e.loop = !!this.options.loop, e.muted = !!this.options.muted, e.playsInline = !!this.options.playsInline;
+          for (var s = 0; s < this._url.length; s++) {
+            var r = P("source");
+            r.src = this._url[s], e.appendChild(r);
+          }
+        }
+      }
+    });
+  var Oi = Ei.extend({
+    _initImage: function _initImage() {
+      var t = this._image = this._url;
+      M(t, "leaflet-image-layer"), this._zoomAnimated && M(t, "leaflet-zoom-animated"), this.options.className && M(t, this.options.className), t.onselectstart = u, t.onmousemove = u;
+    }
+  });
+  var Ai = o.extend({
+      options: {
+        interactive: !1,
+        offset: [0, 0],
+        className: "",
+        pane: void 0,
+        content: ""
+      },
+      initialize: function initialize(t, e) {
+        t && (t instanceof v || d(t)) ? (this._latlng = w(t), c(this, e)) : (c(this, t), this._source = e), this.options.content && (this._content = this.options.content);
+      },
+      openOn: function openOn(t) {
+        return (t = arguments.length ? t : this._source._map).hasLayer(this) || t.addLayer(this), this;
+      },
+      close: function close() {
+        return this._map && this._map.removeLayer(this), this;
+      },
+      toggle: function toggle(t) {
+        return this._map ? this.close() : (arguments.length ? this._source = t : t = this._source, this._prepareOpen(), this.openOn(t._map)), this;
+      },
+      onAdd: function onAdd(t) {
+        this._zoomAnimated = t._zoomAnimated, this._container || this._initLayout(), t._fadeAnimated && C(this._container, 0), clearTimeout(this._removeTimeout), this.getPane().appendChild(this._container), this.update(), t._fadeAnimated && C(this._container, 1), this.bringToFront(), this.options.interactive && (M(this._container, "leaflet-interactive"), this.addInteractiveTarget(this._container));
+      },
+      onRemove: function onRemove(t) {
+        t._fadeAnimated ? (C(this._container, 0), this._removeTimeout = setTimeout(a(T, void 0, this._container), 200)) : T(this._container), this.options.interactive && (z(this._container, "leaflet-interactive"), this.removeInteractiveTarget(this._container));
+      },
+      getLatLng: function getLatLng() {
+        return this._latlng;
+      },
+      setLatLng: function setLatLng(t) {
+        return this._latlng = w(t), this._map && (this._updatePosition(), this._adjustPan()), this;
+      },
+      getContent: function getContent() {
+        return this._content;
+      },
+      setContent: function setContent(t) {
+        return this._content = t, this.update(), this;
+      },
+      getElement: function getElement() {
+        return this._container;
+      },
+      update: function update() {
+        this._map && (this._container.style.visibility = "hidden", this._updateContent(), this._updateLayout(), this._updatePosition(), this._container.style.visibility = "", this._adjustPan());
+      },
+      getEvents: function getEvents() {
+        var t = {
+          zoom: this._updatePosition,
+          viewreset: this._updatePosition
+        };
+        return this._zoomAnimated && (t.zoomanim = this._animateZoom), t;
+      },
+      isOpen: function isOpen() {
+        return !!this._map && this._map.hasLayer(this);
+      },
+      bringToFront: function bringToFront() {
+        return this._map && fe(this._container), this;
+      },
+      bringToBack: function bringToBack() {
+        return this._map && ge(this._container), this;
+      },
+      _prepareOpen: function _prepareOpen(t) {
+        if (!(i = this._source)._map) return !1;
+        if (i instanceof ci) {
+          var e,
+            i = null,
+            n = this._source._layers;
+          for (e in n) if (n[e]._map) {
+            i = n[e];
+            break;
+          }
+          if (!i) return !1;
+          this._source = i;
+        }
+        if (!t) if (i.getCenter) t = i.getCenter();else if (i.getLatLng) t = i.getLatLng();else {
+          if (!i.getBounds) throw new Error("Unable to get source layer LatLng.");
+          t = i.getBounds().getCenter();
+        }
+        return this.setLatLng(t), this._map && this.update(), !0;
+      },
+      _updateContent: function _updateContent() {
+        if (this._content) {
+          var t = this._contentNode,
+            e = "function" == typeof this._content ? this._content(this._source || this) : this._content;
+          if ("string" == typeof e) t.innerHTML = e;else {
+            for (; t.hasChildNodes();) t.removeChild(t.firstChild);
+            t.appendChild(e);
+          }
+          this.fire("contentupdate");
+        }
+      },
+      _updatePosition: function _updatePosition() {
+        var t, e, i;
+        this._map && (e = this._map.latLngToLayerPoint(this._latlng), t = m(this.options.offset), i = this._getAnchor(), this._zoomAnimated ? Z(this._container, e.add(i)) : t = t.add(e).add(i), e = this._containerBottom = -t.y, i = this._containerLeft = -Math.round(this._containerWidth / 2) + t.x, this._container.style.bottom = e + "px", this._container.style.left = i + "px");
+      },
+      _getAnchor: function _getAnchor() {
+        return [0, 0];
+      }
+    }),
+    Bi = (A.include({
+      _initOverlay: function _initOverlay(t, e, i, n) {
+        var o = e;
+        return o instanceof t || (o = new t(n).setContent(e)), i && o.setLatLng(i), o;
+      }
+    }), o.include({
+      _initOverlay: function _initOverlay(t, e, i, n) {
+        var o = i;
+        return o instanceof t ? (c(o, n), o._source = this) : (o = e && !n ? e : new t(n, this)).setContent(i), o;
+      }
+    }), Ai.extend({
+      options: {
+        pane: "popupPane",
+        offset: [0, 7],
+        maxWidth: 300,
+        minWidth: 50,
+        maxHeight: null,
+        autoPan: !0,
+        autoPanPaddingTopLeft: null,
+        autoPanPaddingBottomRight: null,
+        autoPanPadding: [5, 5],
+        keepInView: !1,
+        closeButton: !0,
+        autoClose: !0,
+        closeOnEscapeKey: !0,
+        className: ""
+      },
+      openOn: function openOn(t) {
+        return !(t = arguments.length ? t : this._source._map).hasLayer(this) && t._popup && t._popup.options.autoClose && t.removeLayer(t._popup), t._popup = this, Ai.prototype.openOn.call(this, t);
+      },
+      onAdd: function onAdd(t) {
+        Ai.prototype.onAdd.call(this, t), t.fire("popupopen", {
+          popup: this
+        }), this._source && (this._source.fire("popupopen", {
+          popup: this
+        }, !0), this._source instanceof fi || this._source.on("preclick", Ae));
+      },
+      onRemove: function onRemove(t) {
+        Ai.prototype.onRemove.call(this, t), t.fire("popupclose", {
+          popup: this
+        }), this._source && (this._source.fire("popupclose", {
+          popup: this
+        }, !0), this._source instanceof fi || this._source.off("preclick", Ae));
+      },
+      getEvents: function getEvents() {
+        var t = Ai.prototype.getEvents.call(this);
+        return (void 0 !== this.options.closeOnClick ? this.options.closeOnClick : this._map.options.closePopupOnClick) && (t.preclick = this.close), this.options.keepInView && (t.moveend = this._adjustPan), t;
+      },
+      _initLayout: function _initLayout() {
+        var t = "leaflet-popup",
+          e = this._container = P("div", t + " " + (this.options.className || "") + " leaflet-zoom-animated"),
+          i = this._wrapper = P("div", t + "-content-wrapper", e);
+        this._contentNode = P("div", t + "-content", i), Ie(e), Be(this._contentNode), S(e, "contextmenu", Ae), this._tipContainer = P("div", t + "-tip-container", e), this._tip = P("div", t + "-tip", this._tipContainer), this.options.closeButton && ((i = this._closeButton = P("a", t + "-close-button", e)).setAttribute("role", "button"), i.setAttribute("aria-label", "Close popup"), i.href = "#close", i.innerHTML = '<span aria-hidden="true">&#215;</span>', S(i, "click", function (t) {
+          O(t), this.close();
+        }, this));
+      },
+      _updateLayout: function _updateLayout() {
+        var t = this._contentNode,
+          e = t.style,
+          i = (e.width = "", e.whiteSpace = "nowrap", t.offsetWidth),
+          i = Math.min(i, this.options.maxWidth),
+          i = (i = Math.max(i, this.options.minWidth), e.width = i + 1 + "px", e.whiteSpace = "", e.height = "", t.offsetHeight),
+          n = this.options.maxHeight,
+          o = "leaflet-popup-scrolled";
+        (n && n < i ? (e.height = n + "px", M) : z)(t, o), this._containerWidth = this._container.offsetWidth;
+      },
+      _animateZoom: function _animateZoom(t) {
+        var t = this._map._latLngToNewLayerPoint(this._latlng, t.zoom, t.center),
+          e = this._getAnchor();
+        Z(this._container, t.add(e));
+      },
+      _adjustPan: function _adjustPan() {
+        var t, e, i, n, o, s, r, a;
+        this.options.autoPan && (this._map._panAnim && this._map._panAnim.stop(), this._autopanning ? this._autopanning = !1 : (t = this._map, e = parseInt(pe(this._container, "marginBottom"), 10) || 0, e = this._container.offsetHeight + e, a = this._containerWidth, (i = new p(this._containerLeft, -e - this._containerBottom))._add(Pe(this._container)), i = t.layerPointToContainerPoint(i), o = m(this.options.autoPanPadding), n = m(this.options.autoPanPaddingTopLeft || o), o = m(this.options.autoPanPaddingBottomRight || o), s = t.getSize(), r = 0, i.x + a + o.x > s.x && (r = i.x + a - s.x + o.x), i.x - r - n.x < (a = 0) && (r = i.x - n.x), i.y + e + o.y > s.y && (a = i.y + e - s.y + o.y), i.y - a - n.y < 0 && (a = i.y - n.y), (r || a) && (this.options.keepInView && (this._autopanning = !0), t.fire("autopanstart").panBy([r, a]))));
+      },
+      _getAnchor: function _getAnchor() {
+        return m(this._source && this._source._getPopupAnchor ? this._source._getPopupAnchor() : [0, 0]);
+      }
+    })),
+    Ii = (A.mergeOptions({
+      closePopupOnClick: !0
+    }), A.include({
+      openPopup: function openPopup(t, e, i) {
+        return this._initOverlay(Bi, t, e, i).openOn(this), this;
+      },
+      closePopup: function closePopup(t) {
+        return (t = arguments.length ? t : this._popup) && t.close(), this;
+      }
+    }), o.include({
+      bindPopup: function bindPopup(t, e) {
+        return this._popup = this._initOverlay(Bi, this._popup, t, e), this._popupHandlersAdded || (this.on({
+          click: this._openPopup,
+          keypress: this._onKeyPress,
+          remove: this.closePopup,
+          move: this._movePopup
+        }), this._popupHandlersAdded = !0), this;
+      },
+      unbindPopup: function unbindPopup() {
+        return this._popup && (this.off({
+          click: this._openPopup,
+          keypress: this._onKeyPress,
+          remove: this.closePopup,
+          move: this._movePopup
+        }), this._popupHandlersAdded = !1, this._popup = null), this;
+      },
+      openPopup: function openPopup(t) {
+        return this._popup && (this instanceof ci || (this._popup._source = this), this._popup._prepareOpen(t || this._latlng) && this._popup.openOn(this._map)), this;
+      },
+      closePopup: function closePopup() {
+        return this._popup && this._popup.close(), this;
+      },
+      togglePopup: function togglePopup() {
+        return this._popup && this._popup.toggle(this), this;
+      },
+      isPopupOpen: function isPopupOpen() {
+        return !!this._popup && this._popup.isOpen();
+      },
+      setPopupContent: function setPopupContent(t) {
+        return this._popup && this._popup.setContent(t), this;
+      },
+      getPopup: function getPopup() {
+        return this._popup;
+      },
+      _openPopup: function _openPopup(t) {
+        var e;
+        this._popup && this._map && (Re(t), e = t.layer || t.target, this._popup._source !== e || e instanceof fi ? (this._popup._source = e, this.openPopup(t.latlng)) : this._map.hasLayer(this._popup) ? this.closePopup() : this.openPopup(t.latlng));
+      },
+      _movePopup: function _movePopup(t) {
+        this._popup.setLatLng(t.latlng);
+      },
+      _onKeyPress: function _onKeyPress(t) {
+        13 === t.originalEvent.keyCode && this._openPopup(t);
+      }
+    }), Ai.extend({
+      options: {
+        pane: "tooltipPane",
+        offset: [0, 0],
+        direction: "auto",
+        permanent: !1,
+        sticky: !1,
+        opacity: .9
+      },
+      onAdd: function onAdd(t) {
+        Ai.prototype.onAdd.call(this, t), this.setOpacity(this.options.opacity), t.fire("tooltipopen", {
+          tooltip: this
+        }), this._source && (this.addEventParent(this._source), this._source.fire("tooltipopen", {
+          tooltip: this
+        }, !0));
+      },
+      onRemove: function onRemove(t) {
+        Ai.prototype.onRemove.call(this, t), t.fire("tooltipclose", {
+          tooltip: this
+        }), this._source && (this.removeEventParent(this._source), this._source.fire("tooltipclose", {
+          tooltip: this
+        }, !0));
+      },
+      getEvents: function getEvents() {
+        var t = Ai.prototype.getEvents.call(this);
+        return this.options.permanent || (t.preclick = this.close), t;
+      },
+      _initLayout: function _initLayout() {
+        var t = "leaflet-tooltip " + (this.options.className || "") + " leaflet-zoom-" + (this._zoomAnimated ? "animated" : "hide");
+        this._contentNode = this._container = P("div", t), this._container.setAttribute("role", "tooltip"), this._container.setAttribute("id", "leaflet-tooltip-" + h(this));
+      },
+      _updateLayout: function _updateLayout() {},
+      _adjustPan: function _adjustPan() {},
+      _setPosition: function _setPosition(t) {
+        var e,
+          i = this._map,
+          n = this._container,
+          o = i.latLngToContainerPoint(i.getCenter()),
+          i = i.layerPointToContainerPoint(t),
+          s = this.options.direction,
+          r = n.offsetWidth,
+          a = n.offsetHeight,
+          h = m(this.options.offset),
+          l = this._getAnchor(),
+          i = "top" === s ? (e = r / 2, a) : "bottom" === s ? (e = r / 2, 0) : (e = "center" === s ? r / 2 : "right" === s ? 0 : "left" === s ? r : i.x < o.x ? (s = "right", 0) : (s = "left", r + 2 * (h.x + l.x)), a / 2);
+        t = t.subtract(m(e, i, !0)).add(h).add(l), z(n, "leaflet-tooltip-right"), z(n, "leaflet-tooltip-left"), z(n, "leaflet-tooltip-top"), z(n, "leaflet-tooltip-bottom"), M(n, "leaflet-tooltip-" + s), Z(n, t);
+      },
+      _updatePosition: function _updatePosition() {
+        var t = this._map.latLngToLayerPoint(this._latlng);
+        this._setPosition(t);
+      },
+      setOpacity: function setOpacity(t) {
+        this.options.opacity = t, this._container && C(this._container, t);
+      },
+      _animateZoom: function _animateZoom(t) {
+        t = this._map._latLngToNewLayerPoint(this._latlng, t.zoom, t.center);
+        this._setPosition(t);
+      },
+      _getAnchor: function _getAnchor() {
+        return m(this._source && this._source._getTooltipAnchor && !this.options.sticky ? this._source._getTooltipAnchor() : [0, 0]);
+      }
+    })),
+    Ri = (A.include({
+      openTooltip: function openTooltip(t, e, i) {
+        return this._initOverlay(Ii, t, e, i).openOn(this), this;
+      },
+      closeTooltip: function closeTooltip(t) {
+        return t.close(), this;
+      }
+    }), o.include({
+      bindTooltip: function bindTooltip(t, e) {
+        return this._tooltip && this.isTooltipOpen() && this.unbindTooltip(), this._tooltip = this._initOverlay(Ii, this._tooltip, t, e), this._initTooltipInteractions(), this._tooltip.options.permanent && this._map && this._map.hasLayer(this) && this.openTooltip(), this;
+      },
+      unbindTooltip: function unbindTooltip() {
+        return this._tooltip && (this._initTooltipInteractions(!0), this.closeTooltip(), this._tooltip = null), this;
+      },
+      _initTooltipInteractions: function _initTooltipInteractions(t) {
+        var e, i;
+        !t && this._tooltipHandlersAdded || (e = t ? "off" : "on", i = {
+          remove: this.closeTooltip,
+          move: this._moveTooltip
+        }, this._tooltip.options.permanent ? i.add = this._openTooltip : (i.mouseover = this._openTooltip, i.mouseout = this.closeTooltip, i.click = this._openTooltip, this._map ? this._addFocusListeners() : i.add = this._addFocusListeners), this._tooltip.options.sticky && (i.mousemove = this._moveTooltip), this[e](i), this._tooltipHandlersAdded = !t);
+      },
+      openTooltip: function openTooltip(t) {
+        return this._tooltip && (this instanceof ci || (this._tooltip._source = this), this._tooltip._prepareOpen(t) && (this._tooltip.openOn(this._map), this.getElement ? this._setAriaDescribedByOnLayer(this) : this.eachLayer && this.eachLayer(this._setAriaDescribedByOnLayer, this))), this;
+      },
+      closeTooltip: function closeTooltip() {
+        if (this._tooltip) return this._tooltip.close();
+      },
+      toggleTooltip: function toggleTooltip() {
+        return this._tooltip && this._tooltip.toggle(this), this;
+      },
+      isTooltipOpen: function isTooltipOpen() {
+        return this._tooltip.isOpen();
+      },
+      setTooltipContent: function setTooltipContent(t) {
+        return this._tooltip && this._tooltip.setContent(t), this;
+      },
+      getTooltip: function getTooltip() {
+        return this._tooltip;
+      },
+      _addFocusListeners: function _addFocusListeners() {
+        this.getElement ? this._addFocusListenersOnLayer(this) : this.eachLayer && this.eachLayer(this._addFocusListenersOnLayer, this);
+      },
+      _addFocusListenersOnLayer: function _addFocusListenersOnLayer(t) {
+        var e = "function" == typeof t.getElement && t.getElement();
+        e && (S(e, "focus", function () {
+          this._tooltip._source = t, this.openTooltip();
+        }, this), S(e, "blur", this.closeTooltip, this));
+      },
+      _setAriaDescribedByOnLayer: function _setAriaDescribedByOnLayer(t) {
+        t = "function" == typeof t.getElement && t.getElement();
+        t && t.setAttribute("aria-describedby", this._tooltip._container.id);
+      },
+      _openTooltip: function _openTooltip(t) {
+        var e;
+        this._tooltip && this._map && (this._map.dragging && this._map.dragging.moving() && !this._openOnceFlag ? (this._openOnceFlag = !0, (e = this)._map.once("moveend", function () {
+          e._openOnceFlag = !1, e._openTooltip(t);
+        })) : (this._tooltip._source = t.layer || t.target, this.openTooltip(this._tooltip.options.sticky ? t.latlng : void 0)));
+      },
+      _moveTooltip: function _moveTooltip(t) {
+        var e = t.latlng;
+        this._tooltip.options.sticky && t.originalEvent && (t = this._map.mouseEventToContainerPoint(t.originalEvent), t = this._map.containerPointToLayerPoint(t), e = this._map.layerPointToLatLng(t)), this._tooltip.setLatLng(e);
+      }
+    }), di.extend({
+      options: {
+        iconSize: [12, 12],
+        html: !1,
+        bgPos: null,
+        className: "leaflet-div-icon"
+      },
+      createIcon: function createIcon(t) {
+        var t = t && "DIV" === t.tagName ? t : document.createElement("div"),
+          e = this.options;
+        return e.html instanceof Element ? (me(t), t.appendChild(e.html)) : t.innerHTML = !1 !== e.html ? e.html : "", e.bgPos && (e = m(e.bgPos), t.style.backgroundPosition = -e.x + "px " + -e.y + "px"), this._setIconStyles(t, "icon"), t;
+      },
+      createShadow: function createShadow() {
+        return null;
+      }
+    }));
+  di.Default = _i;
+  var Ni = o.extend({
+    options: {
+      tileSize: 256,
+      opacity: 1,
+      updateWhenIdle: b.mobile,
+      updateWhenZooming: !0,
+      updateInterval: 200,
+      zIndex: 1,
+      bounds: null,
+      minZoom: 0,
+      maxZoom: void 0,
+      maxNativeZoom: void 0,
+      minNativeZoom: void 0,
+      noWrap: !1,
+      pane: "tilePane",
+      className: "",
+      keepBuffer: 2
+    },
+    initialize: function initialize(t) {
+      c(this, t);
+    },
+    onAdd: function onAdd() {
+      this._initContainer(), this._levels = {}, this._tiles = {}, this._resetView();
+    },
+    beforeAdd: function beforeAdd(t) {
+      t._addZoomLimit(this);
+    },
+    onRemove: function onRemove(t) {
+      this._removeAllTiles(), T(this._container), t._removeZoomLimit(this), this._container = null, this._tileZoom = void 0;
+    },
+    bringToFront: function bringToFront() {
+      return this._map && (fe(this._container), this._setAutoZIndex(Math.max)), this;
+    },
+    bringToBack: function bringToBack() {
+      return this._map && (ge(this._container), this._setAutoZIndex(Math.min)), this;
+    },
+    getContainer: function getContainer() {
+      return this._container;
+    },
+    setOpacity: function setOpacity(t) {
+      return this.options.opacity = t, this._updateOpacity(), this;
+    },
+    setZIndex: function setZIndex(t) {
+      return this.options.zIndex = t, this._updateZIndex(), this;
+    },
+    isLoading: function isLoading() {
+      return this._loading;
+    },
+    redraw: function redraw() {
+      var t;
+      return this._map && (this._removeAllTiles(), (t = this._clampZoom(this._map.getZoom())) !== this._tileZoom && (this._tileZoom = t, this._updateLevels()), this._update()), this;
+    },
+    getEvents: function getEvents() {
+      var t = {
+        viewprereset: this._invalidateAll,
+        viewreset: this._resetView,
+        zoom: this._resetView,
+        moveend: this._onMoveEnd
+      };
+      return this.options.updateWhenIdle || (this._onMove || (this._onMove = j(this._onMoveEnd, this.options.updateInterval, this)), t.move = this._onMove), this._zoomAnimated && (t.zoomanim = this._animateZoom), t;
+    },
+    createTile: function createTile() {
+      return document.createElement("div");
+    },
+    getTileSize: function getTileSize() {
+      var t = this.options.tileSize;
+      return t instanceof p ? t : new p(t, t);
+    },
+    _updateZIndex: function _updateZIndex() {
+      this._container && void 0 !== this.options.zIndex && null !== this.options.zIndex && (this._container.style.zIndex = this.options.zIndex);
+    },
+    _setAutoZIndex: function _setAutoZIndex(t) {
+      for (var e, i = this.getPane().children, n = -t(-1 / 0, 1 / 0), o = 0, s = i.length; o < s; o++) e = i[o].style.zIndex, i[o] !== this._container && e && (n = t(n, +e));
+      isFinite(n) && (this.options.zIndex = n + t(-1, 1), this._updateZIndex());
+    },
+    _updateOpacity: function _updateOpacity() {
+      if (this._map && !b.ielt9) {
+        C(this._container, this.options.opacity);
+        var t,
+          e = +new Date(),
+          i = !1,
+          n = !1;
+        for (t in this._tiles) {
+          var o,
+            s = this._tiles[t];
+          s.current && s.loaded && (o = Math.min(1, (e - s.loaded) / 200), C(s.el, o), o < 1 ? i = !0 : (s.active ? n = !0 : this._onOpaqueTile(s), s.active = !0));
+        }
+        n && !this._noPrune && this._pruneTiles(), i && (r(this._fadeFrame), this._fadeFrame = x(this._updateOpacity, this));
+      }
+    },
+    _onOpaqueTile: u,
+    _initContainer: function _initContainer() {
+      this._container || (this._container = P("div", "leaflet-layer " + (this.options.className || "")), this._updateZIndex(), this.options.opacity < 1 && this._updateOpacity(), this.getPane().appendChild(this._container));
+    },
+    _updateLevels: function _updateLevels() {
+      var t = this._tileZoom,
+        e = this.options.maxZoom;
+      if (void 0 !== t) {
+        for (var i in this._levels) i = Number(i), this._levels[i].el.children.length || i === t ? (this._levels[i].el.style.zIndex = e - Math.abs(t - i), this._onUpdateLevel(i)) : (T(this._levels[i].el), this._removeTilesAtZoom(i), this._onRemoveLevel(i), delete this._levels[i]);
+        var n = this._levels[t],
+          o = this._map;
+        return n || ((n = this._levels[t] = {}).el = P("div", "leaflet-tile-container leaflet-zoom-animated", this._container), n.el.style.zIndex = e, n.origin = o.project(o.unproject(o.getPixelOrigin()), t).round(), n.zoom = t, this._setZoomTransform(n, o.getCenter(), o.getZoom()), u(n.el.offsetWidth), this._onCreateLevel(n)), this._level = n;
+      }
+    },
+    _onUpdateLevel: u,
+    _onRemoveLevel: u,
+    _onCreateLevel: u,
+    _pruneTiles: function _pruneTiles() {
+      if (this._map) {
+        var t,
+          e,
+          i,
+          n = this._map.getZoom();
+        if (n > this.options.maxZoom || n < this.options.minZoom) this._removeAllTiles();else {
+          for (t in this._tiles) (i = this._tiles[t]).retain = i.current;
+          for (t in this._tiles) (i = this._tiles[t]).current && !i.active && (e = i.coords, this._retainParent(e.x, e.y, e.z, e.z - 5) || this._retainChildren(e.x, e.y, e.z, e.z + 2));
+          for (t in this._tiles) this._tiles[t].retain || this._removeTile(t);
+        }
+      }
+    },
+    _removeTilesAtZoom: function _removeTilesAtZoom(t) {
+      for (var e in this._tiles) this._tiles[e].coords.z === t && this._removeTile(e);
+    },
+    _removeAllTiles: function _removeAllTiles() {
+      for (var t in this._tiles) this._removeTile(t);
+    },
+    _invalidateAll: function _invalidateAll() {
+      for (var t in this._levels) T(this._levels[t].el), this._onRemoveLevel(Number(t)), delete this._levels[t];
+      this._removeAllTiles(), this._tileZoom = void 0;
+    },
+    _retainParent: function _retainParent(t, e, i, n) {
+      var t = Math.floor(t / 2),
+        e = Math.floor(e / 2),
+        i = i - 1,
+        o = new p(+t, +e),
+        o = (o.z = i, this._tileCoordsToKey(o)),
+        o = this._tiles[o];
+      return o && o.active ? o.retain = !0 : (o && o.loaded && (o.retain = !0), n < i && this._retainParent(t, e, i, n));
+    },
+    _retainChildren: function _retainChildren(t, e, i, n) {
+      for (var o = 2 * t; o < 2 * t + 2; o++) for (var s = 2 * e; s < 2 * e + 2; s++) {
+        var r = new p(o, s),
+          r = (r.z = i + 1, this._tileCoordsToKey(r)),
+          r = this._tiles[r];
+        r && r.active ? r.retain = !0 : (r && r.loaded && (r.retain = !0), i + 1 < n && this._retainChildren(o, s, i + 1, n));
+      }
+    },
+    _resetView: function _resetView(t) {
+      t = t && (t.pinch || t.flyTo);
+      this._setView(this._map.getCenter(), this._map.getZoom(), t, t);
+    },
+    _animateZoom: function _animateZoom(t) {
+      this._setView(t.center, t.zoom, !0, t.noUpdate);
+    },
+    _clampZoom: function _clampZoom(t) {
+      var e = this.options;
+      return void 0 !== e.minNativeZoom && t < e.minNativeZoom ? e.minNativeZoom : void 0 !== e.maxNativeZoom && e.maxNativeZoom < t ? e.maxNativeZoom : t;
+    },
+    _setView: function _setView(t, e, i, n) {
+      var o = Math.round(e),
+        o = void 0 !== this.options.maxZoom && o > this.options.maxZoom || void 0 !== this.options.minZoom && o < this.options.minZoom ? void 0 : this._clampZoom(o),
+        s = this.options.updateWhenZooming && o !== this._tileZoom;
+      n && !s || (this._tileZoom = o, this._abortLoading && this._abortLoading(), this._updateLevels(), this._resetGrid(), void 0 !== o && this._update(t), i || this._pruneTiles(), this._noPrune = !!i), this._setZoomTransforms(t, e);
+    },
+    _setZoomTransforms: function _setZoomTransforms(t, e) {
+      for (var i in this._levels) this._setZoomTransform(this._levels[i], t, e);
+    },
+    _setZoomTransform: function _setZoomTransform(t, e, i) {
+      var n = this._map.getZoomScale(i, t.zoom),
+        e = t.origin.multiplyBy(n).subtract(this._map._getNewPixelOrigin(e, i)).round();
+      b.any3d ? be(t.el, e, n) : Z(t.el, e);
+    },
+    _resetGrid: function _resetGrid() {
+      var t = this._map,
+        e = t.options.crs,
+        i = this._tileSize = this.getTileSize(),
+        n = this._tileZoom,
+        o = this._map.getPixelWorldBounds(this._tileZoom);
+      o && (this._globalTileRange = this._pxBoundsToTileRange(o)), this._wrapX = e.wrapLng && !this.options.noWrap && [Math.floor(t.project([0, e.wrapLng[0]], n).x / i.x), Math.ceil(t.project([0, e.wrapLng[1]], n).x / i.y)], this._wrapY = e.wrapLat && !this.options.noWrap && [Math.floor(t.project([e.wrapLat[0], 0], n).y / i.x), Math.ceil(t.project([e.wrapLat[1], 0], n).y / i.y)];
+    },
+    _onMoveEnd: function _onMoveEnd() {
+      this._map && !this._map._animatingZoom && this._update();
+    },
+    _getTiledPixelBounds: function _getTiledPixelBounds(t) {
+      var e = this._map,
+        i = e._animatingZoom ? Math.max(e._animateToZoom, e.getZoom()) : e.getZoom(),
+        i = e.getZoomScale(i, this._tileZoom),
+        t = e.project(t, this._tileZoom).floor(),
+        e = e.getSize().divideBy(2 * i);
+      return new f(t.subtract(e), t.add(e));
+    },
+    _update: function _update(t) {
+      var e = this._map;
+      if (e) {
+        var i = this._clampZoom(e.getZoom());
+        if (void 0 === t && (t = e.getCenter()), void 0 !== this._tileZoom) {
+          var n,
+            e = this._getTiledPixelBounds(t),
+            o = this._pxBoundsToTileRange(e),
+            s = o.getCenter(),
+            r = [],
+            e = this.options.keepBuffer,
+            a = new f(o.getBottomLeft().subtract([e, -e]), o.getTopRight().add([e, -e]));
+          if (!(isFinite(o.min.x) && isFinite(o.min.y) && isFinite(o.max.x) && isFinite(o.max.y))) throw new Error("Attempted to load an infinite number of tiles");
+          for (n in this._tiles) {
+            var h = this._tiles[n].coords;
+            h.z === this._tileZoom && a.contains(new p(h.x, h.y)) || (this._tiles[n].current = !1);
+          }
+          if (1 < Math.abs(i - this._tileZoom)) this._setView(t, i);else {
+            for (var l = o.min.y; l <= o.max.y; l++) for (var u = o.min.x; u <= o.max.x; u++) {
+              var c,
+                d = new p(u, l);
+              d.z = this._tileZoom, this._isValidTile(d) && ((c = this._tiles[this._tileCoordsToKey(d)]) ? c.current = !0 : r.push(d));
+            }
+            if (r.sort(function (t, e) {
+              return t.distanceTo(s) - e.distanceTo(s);
+            }), 0 !== r.length) {
+              this._loading || (this._loading = !0, this.fire("loading"));
+              for (var _ = document.createDocumentFragment(), u = 0; u < r.length; u++) this._addTile(r[u], _);
+              this._level.el.appendChild(_);
+            }
+          }
+        }
+      }
+    },
+    _isValidTile: function _isValidTile(t) {
+      var e = this._map.options.crs;
+      if (!e.infinite) {
+        var i = this._globalTileRange;
+        if (!e.wrapLng && (t.x < i.min.x || t.x > i.max.x) || !e.wrapLat && (t.y < i.min.y || t.y > i.max.y)) return !1;
+      }
+      return !this.options.bounds || (e = this._tileCoordsToBounds(t), g(this.options.bounds).overlaps(e));
+    },
+    _keyToBounds: function _keyToBounds(t) {
+      return this._tileCoordsToBounds(this._keyToTileCoords(t));
+    },
+    _tileCoordsToNwSe: function _tileCoordsToNwSe(t) {
+      var e = this._map,
+        i = this.getTileSize(),
+        n = t.scaleBy(i),
+        i = n.add(i);
+      return [e.unproject(n, t.z), e.unproject(i, t.z)];
+    },
+    _tileCoordsToBounds: function _tileCoordsToBounds(t) {
+      t = this._tileCoordsToNwSe(t), t = new s(t[0], t[1]);
+      return t = this.options.noWrap ? t : this._map.wrapLatLngBounds(t);
+    },
+    _tileCoordsToKey: function _tileCoordsToKey(t) {
+      return t.x + ":" + t.y + ":" + t.z;
+    },
+    _keyToTileCoords: function _keyToTileCoords(t) {
+      var t = t.split(":"),
+        e = new p(+t[0], +t[1]);
+      return e.z = +t[2], e;
+    },
+    _removeTile: function _removeTile(t) {
+      var e = this._tiles[t];
+      e && (T(e.el), delete this._tiles[t], this.fire("tileunload", {
+        tile: e.el,
+        coords: this._keyToTileCoords(t)
+      }));
+    },
+    _initTile: function _initTile(t) {
+      M(t, "leaflet-tile");
+      var e = this.getTileSize();
+      t.style.width = e.x + "px", t.style.height = e.y + "px", t.onselectstart = u, t.onmousemove = u, b.ielt9 && this.options.opacity < 1 && C(t, this.options.opacity);
+    },
+    _addTile: function _addTile(t, e) {
+      var i = this._getTilePos(t),
+        n = this._tileCoordsToKey(t),
+        o = this.createTile(this._wrapCoords(t), a(this._tileReady, this, t));
+      this._initTile(o), this.createTile.length < 2 && x(a(this._tileReady, this, t, null, o)), Z(o, i), this._tiles[n] = {
+        el: o,
+        coords: t,
+        current: !0
+      }, e.appendChild(o), this.fire("tileloadstart", {
+        tile: o,
+        coords: t
+      });
+    },
+    _tileReady: function _tileReady(t, e, i) {
+      e && this.fire("tileerror", {
+        error: e,
+        tile: i,
+        coords: t
+      });
+      var n = this._tileCoordsToKey(t);
+      (i = this._tiles[n]) && (i.loaded = +new Date(), this._map._fadeAnimated ? (C(i.el, 0), r(this._fadeFrame), this._fadeFrame = x(this._updateOpacity, this)) : (i.active = !0, this._pruneTiles()), e || (M(i.el, "leaflet-tile-loaded"), this.fire("tileload", {
+        tile: i.el,
+        coords: t
+      })), this._noTilesToLoad() && (this._loading = !1, this.fire("load"), b.ielt9 || !this._map._fadeAnimated ? x(this._pruneTiles, this) : setTimeout(a(this._pruneTiles, this), 250)));
+    },
+    _getTilePos: function _getTilePos(t) {
+      return t.scaleBy(this.getTileSize()).subtract(this._level.origin);
+    },
+    _wrapCoords: function _wrapCoords(t) {
+      var e = new p(this._wrapX ? H(t.x, this._wrapX) : t.x, this._wrapY ? H(t.y, this._wrapY) : t.y);
+      return e.z = t.z, e;
+    },
+    _pxBoundsToTileRange: function _pxBoundsToTileRange(t) {
+      var e = this.getTileSize();
+      return new f(t.min.unscaleBy(e).floor(), t.max.unscaleBy(e).ceil().subtract([1, 1]));
+    },
+    _noTilesToLoad: function _noTilesToLoad() {
+      for (var t in this._tiles) if (!this._tiles[t].loaded) return !1;
+      return !0;
+    }
+  });
+  var Di = Ni.extend({
+    options: {
+      minZoom: 0,
+      maxZoom: 18,
+      subdomains: "abc",
+      errorTileUrl: "",
+      zoomOffset: 0,
+      tms: !1,
+      zoomReverse: !1,
+      detectRetina: !1,
+      crossOrigin: !1,
+      referrerPolicy: !1
+    },
+    initialize: function initialize(t, e) {
+      this._url = t, (e = c(this, e)).detectRetina && b.retina && 0 < e.maxZoom ? (e.tileSize = Math.floor(e.tileSize / 2), e.zoomReverse ? (e.zoomOffset--, e.minZoom = Math.min(e.maxZoom, e.minZoom + 1)) : (e.zoomOffset++, e.maxZoom = Math.max(e.minZoom, e.maxZoom - 1)), e.minZoom = Math.max(0, e.minZoom)) : e.zoomReverse ? e.minZoom = Math.min(e.maxZoom, e.minZoom) : e.maxZoom = Math.max(e.minZoom, e.maxZoom), "string" == typeof e.subdomains && (e.subdomains = e.subdomains.split("")), this.on("tileunload", this._onTileRemove);
+    },
+    setUrl: function setUrl(t, e) {
+      return this._url === t && void 0 === e && (e = !0), this._url = t, e || this.redraw(), this;
+    },
+    createTile: function createTile(t, e) {
+      var i = document.createElement("img");
+      return S(i, "load", a(this._tileOnLoad, this, e, i)), S(i, "error", a(this._tileOnError, this, e, i)), !this.options.crossOrigin && "" !== this.options.crossOrigin || (i.crossOrigin = !0 === this.options.crossOrigin ? "" : this.options.crossOrigin), "string" == typeof this.options.referrerPolicy && (i.referrerPolicy = this.options.referrerPolicy), i.alt = "", i.src = this.getTileUrl(t), i;
+    },
+    getTileUrl: function getTileUrl(t) {
+      var e = {
+        r: b.retina ? "@2x" : "",
+        s: this._getSubdomain(t),
+        x: t.x,
+        y: t.y,
+        z: this._getZoomForUrl()
+      };
+      return this._map && !this._map.options.crs.infinite && (t = this._globalTileRange.max.y - t.y, this.options.tms && (e.y = t), e["-y"] = t), q(this._url, l(e, this.options));
+    },
+    _tileOnLoad: function _tileOnLoad(t, e) {
+      b.ielt9 ? setTimeout(a(t, this, null, e), 0) : t(null, e);
+    },
+    _tileOnError: function _tileOnError(t, e, i) {
+      var n = this.options.errorTileUrl;
+      n && e.getAttribute("src") !== n && (e.src = n), t(i, e);
+    },
+    _onTileRemove: function _onTileRemove(t) {
+      t.tile.onload = null;
+    },
+    _getZoomForUrl: function _getZoomForUrl() {
+      var t = this._tileZoom,
+        e = this.options.maxZoom;
+      return (t = this.options.zoomReverse ? e - t : t) + this.options.zoomOffset;
+    },
+    _getSubdomain: function _getSubdomain(t) {
+      t = Math.abs(t.x + t.y) % this.options.subdomains.length;
+      return this.options.subdomains[t];
+    },
+    _abortLoading: function _abortLoading() {
+      var t, e, i;
+      for (t in this._tiles) this._tiles[t].coords.z !== this._tileZoom && ((i = this._tiles[t].el).onload = u, i.onerror = u, i.complete || (i.src = K, e = this._tiles[t].coords, T(i), delete this._tiles[t], this.fire("tileabort", {
+        tile: i,
+        coords: e
+      })));
+    },
+    _removeTile: function _removeTile(t) {
+      var e = this._tiles[t];
+      if (e) return e.el.setAttribute("src", K), Ni.prototype._removeTile.call(this, t);
+    },
+    _tileReady: function _tileReady(t, e, i) {
+      if (this._map && (!i || i.getAttribute("src") !== K)) return Ni.prototype._tileReady.call(this, t, e, i);
+    }
+  });
+  function ji(t, e) {
+    return new Di(t, e);
+  }
+  var Hi = Di.extend({
+    defaultWmsParams: {
+      service: "WMS",
+      request: "GetMap",
+      layers: "",
+      styles: "",
+      format: "image/jpeg",
+      transparent: !1,
+      version: "1.1.1"
+    },
+    options: {
+      crs: null,
+      uppercase: !1
+    },
+    initialize: function initialize(t, e) {
+      this._url = t;
+      var i,
+        n = l({}, this.defaultWmsParams);
+      for (i in e) i in this.options || (n[i] = e[i]);
+      var t = (e = c(this, e)).detectRetina && b.retina ? 2 : 1,
+        o = this.getTileSize();
+      n.width = o.x * t, n.height = o.y * t, this.wmsParams = n;
+    },
+    onAdd: function onAdd(t) {
+      this._crs = this.options.crs || t.options.crs, this._wmsVersion = parseFloat(this.wmsParams.version);
+      var e = 1.3 <= this._wmsVersion ? "crs" : "srs";
+      this.wmsParams[e] = this._crs.code, Di.prototype.onAdd.call(this, t);
+    },
+    getTileUrl: function getTileUrl(t) {
+      var e = this._tileCoordsToNwSe(t),
+        i = this._crs,
+        i = _(i.project(e[0]), i.project(e[1])),
+        e = i.min,
+        i = i.max,
+        e = (1.3 <= this._wmsVersion && this._crs === li ? [e.y, e.x, i.y, i.x] : [e.x, e.y, i.x, i.y]).join(","),
+        i = Di.prototype.getTileUrl.call(this, t);
+      return i + U(this.wmsParams, i, this.options.uppercase) + (this.options.uppercase ? "&BBOX=" : "&bbox=") + e;
+    },
+    setParams: function setParams(t, e) {
+      return l(this.wmsParams, t), e || this.redraw(), this;
+    }
+  });
+  Di.WMS = Hi, ji.wms = function (t, e) {
+    return new Hi(t, e);
+  };
+  var Wi = o.extend({
+      options: {
+        padding: .1
+      },
+      initialize: function initialize(t) {
+        c(this, t), h(this), this._layers = this._layers || {};
+      },
+      onAdd: function onAdd() {
+        this._container || (this._initContainer(), M(this._container, "leaflet-zoom-animated")), this.getPane().appendChild(this._container), this._update(), this.on("update", this._updatePaths, this);
+      },
+      onRemove: function onRemove() {
+        this.off("update", this._updatePaths, this), this._destroyContainer();
+      },
+      getEvents: function getEvents() {
+        var t = {
+          viewreset: this._reset,
+          zoom: this._onZoom,
+          moveend: this._update,
+          zoomend: this._onZoomEnd
+        };
+        return this._zoomAnimated && (t.zoomanim = this._onAnimZoom), t;
+      },
+      _onAnimZoom: function _onAnimZoom(t) {
+        this._updateTransform(t.center, t.zoom);
+      },
+      _onZoom: function _onZoom() {
+        this._updateTransform(this._map.getCenter(), this._map.getZoom());
+      },
+      _updateTransform: function _updateTransform(t, e) {
+        var i = this._map.getZoomScale(e, this._zoom),
+          n = this._map.getSize().multiplyBy(.5 + this.options.padding),
+          o = this._map.project(this._center, e),
+          n = n.multiplyBy(-i).add(o).subtract(this._map._getNewPixelOrigin(t, e));
+        b.any3d ? be(this._container, n, i) : Z(this._container, n);
+      },
+      _reset: function _reset() {
+        for (var t in this._update(), this._updateTransform(this._center, this._zoom), this._layers) this._layers[t]._reset();
+      },
+      _onZoomEnd: function _onZoomEnd() {
+        for (var t in this._layers) this._layers[t]._project();
+      },
+      _updatePaths: function _updatePaths() {
+        for (var t in this._layers) this._layers[t]._update();
+      },
+      _update: function _update() {
+        var t = this.options.padding,
+          e = this._map.getSize(),
+          i = this._map.containerPointToLayerPoint(e.multiplyBy(-t)).round();
+        this._bounds = new f(i, i.add(e.multiplyBy(1 + 2 * t)).round()), this._center = this._map.getCenter(), this._zoom = this._map.getZoom();
+      }
+    }),
+    Fi = Wi.extend({
+      options: {
+        tolerance: 0
+      },
+      getEvents: function getEvents() {
+        var t = Wi.prototype.getEvents.call(this);
+        return t.viewprereset = this._onViewPreReset, t;
+      },
+      _onViewPreReset: function _onViewPreReset() {
+        this._postponeUpdatePaths = !0;
+      },
+      onAdd: function onAdd() {
+        Wi.prototype.onAdd.call(this), this._draw();
+      },
+      _initContainer: function _initContainer() {
+        var t = this._container = document.createElement("canvas");
+        S(t, "mousemove", this._onMouseMove, this), S(t, "click dblclick mousedown mouseup contextmenu", this._onClick, this), S(t, "mouseout", this._handleMouseOut, this), t._leaflet_disable_events = !0, this._ctx = t.getContext("2d");
+      },
+      _destroyContainer: function _destroyContainer() {
+        r(this._redrawRequest), delete this._ctx, T(this._container), k(this._container), delete this._container;
+      },
+      _updatePaths: function _updatePaths() {
+        if (!this._postponeUpdatePaths) {
+          for (var t in this._redrawBounds = null, this._layers) this._layers[t]._update();
+          this._redraw();
+        }
+      },
+      _update: function _update() {
+        var t, e, i, n;
+        this._map._animatingZoom && this._bounds || (Wi.prototype._update.call(this), t = this._bounds, e = this._container, i = t.getSize(), n = b.retina ? 2 : 1, Z(e, t.min), e.width = n * i.x, e.height = n * i.y, e.style.width = i.x + "px", e.style.height = i.y + "px", b.retina && this._ctx.scale(2, 2), this._ctx.translate(-t.min.x, -t.min.y), this.fire("update"));
+      },
+      _reset: function _reset() {
+        Wi.prototype._reset.call(this), this._postponeUpdatePaths && (this._postponeUpdatePaths = !1, this._updatePaths());
+      },
+      _initPath: function _initPath(t) {
+        this._updateDashArray(t);
+        t = (this._layers[h(t)] = t)._order = {
+          layer: t,
+          prev: this._drawLast,
+          next: null
+        };
+        this._drawLast && (this._drawLast.next = t), this._drawLast = t, this._drawFirst = this._drawFirst || this._drawLast;
+      },
+      _addPath: function _addPath(t) {
+        this._requestRedraw(t);
+      },
+      _removePath: function _removePath(t) {
+        var e = t._order,
+          i = e.next,
+          e = e.prev;
+        i ? i.prev = e : this._drawLast = e, e ? e.next = i : this._drawFirst = i, delete t._order, delete this._layers[h(t)], this._requestRedraw(t);
+      },
+      _updatePath: function _updatePath(t) {
+        this._extendRedrawBounds(t), t._project(), t._update(), this._requestRedraw(t);
+      },
+      _updateStyle: function _updateStyle(t) {
+        this._updateDashArray(t), this._requestRedraw(t);
+      },
+      _updateDashArray: function _updateDashArray(t) {
+        if ("string" == typeof t.options.dashArray) {
+          for (var e, i = t.options.dashArray.split(/[, ]+/), n = [], o = 0; o < i.length; o++) {
+            if (e = Number(i[o]), isNaN(e)) return;
+            n.push(e);
+          }
+          t.options._dashArray = n;
+        } else t.options._dashArray = t.options.dashArray;
+      },
+      _requestRedraw: function _requestRedraw(t) {
+        this._map && (this._extendRedrawBounds(t), this._redrawRequest = this._redrawRequest || x(this._redraw, this));
+      },
+      _extendRedrawBounds: function _extendRedrawBounds(t) {
+        var e;
+        t._pxBounds && (e = (t.options.weight || 0) + 1, this._redrawBounds = this._redrawBounds || new f(), this._redrawBounds.extend(t._pxBounds.min.subtract([e, e])), this._redrawBounds.extend(t._pxBounds.max.add([e, e])));
+      },
+      _redraw: function _redraw() {
+        this._redrawRequest = null, this._redrawBounds && (this._redrawBounds.min._floor(), this._redrawBounds.max._ceil()), this._clear(), this._draw(), this._redrawBounds = null;
+      },
+      _clear: function _clear() {
+        var t,
+          e = this._redrawBounds;
+        e ? (t = e.getSize(), this._ctx.clearRect(e.min.x, e.min.y, t.x, t.y)) : (this._ctx.save(), this._ctx.setTransform(1, 0, 0, 1, 0, 0), this._ctx.clearRect(0, 0, this._container.width, this._container.height), this._ctx.restore());
+      },
+      _draw: function _draw() {
+        var t,
+          e,
+          i = this._redrawBounds;
+        this._ctx.save(), i && (e = i.getSize(), this._ctx.beginPath(), this._ctx.rect(i.min.x, i.min.y, e.x, e.y), this._ctx.clip()), this._drawing = !0;
+        for (var n = this._drawFirst; n; n = n.next) t = n.layer, (!i || t._pxBounds && t._pxBounds.intersects(i)) && t._updatePath();
+        this._drawing = !1, this._ctx.restore();
+      },
+      _updatePoly: function _updatePoly(t, e) {
+        if (this._drawing) {
+          var i,
+            n,
+            o,
+            s,
+            r = t._parts,
+            a = r.length,
+            h = this._ctx;
+          if (a) {
+            for (h.beginPath(), i = 0; i < a; i++) {
+              for (n = 0, o = r[i].length; n < o; n++) s = r[i][n], h[n ? "lineTo" : "moveTo"](s.x, s.y);
+              e && h.closePath();
+            }
+            this._fillStroke(h, t);
+          }
+        }
+      },
+      _updateCircle: function _updateCircle(t) {
+        var e, i, n, o;
+        this._drawing && !t._empty() && (e = t._point, i = this._ctx, n = Math.max(Math.round(t._radius), 1), 1 != (o = (Math.max(Math.round(t._radiusY), 1) || n) / n) && (i.save(), i.scale(1, o)), i.beginPath(), i.arc(e.x, e.y / o, n, 0, 2 * Math.PI, !1), 1 != o && i.restore(), this._fillStroke(i, t));
+      },
+      _fillStroke: function _fillStroke(t, e) {
+        var i = e.options;
+        i.fill && (t.globalAlpha = i.fillOpacity, t.fillStyle = i.fillColor || i.color, t.fill(i.fillRule || "evenodd")), i.stroke && 0 !== i.weight && (t.setLineDash && t.setLineDash(e.options && e.options._dashArray || []), t.globalAlpha = i.opacity, t.lineWidth = i.weight, t.strokeStyle = i.color, t.lineCap = i.lineCap, t.lineJoin = i.lineJoin, t.stroke());
+      },
+      _onClick: function _onClick(t) {
+        for (var e, i, n = this._map.mouseEventToLayerPoint(t), o = this._drawFirst; o; o = o.next) (e = o.layer).options.interactive && e._containsPoint(n) && (("click" === t.type || "preclick" === t.type) && this._map._draggableMoved(e) || (i = e));
+        this._fireEvent(!!i && [i], t);
+      },
+      _onMouseMove: function _onMouseMove(t) {
+        var e;
+        !this._map || this._map.dragging.moving() || this._map._animatingZoom || (e = this._map.mouseEventToLayerPoint(t), this._handleMouseHover(t, e));
+      },
+      _handleMouseOut: function _handleMouseOut(t) {
+        var e = this._hoveredLayer;
+        e && (z(this._container, "leaflet-interactive"), this._fireEvent([e], t, "mouseout"), this._hoveredLayer = null, this._mouseHoverThrottled = !1);
+      },
+      _handleMouseHover: function _handleMouseHover(t, e) {
+        if (!this._mouseHoverThrottled) {
+          for (var i, n, o = this._drawFirst; o; o = o.next) (i = o.layer).options.interactive && i._containsPoint(e) && (n = i);
+          n !== this._hoveredLayer && (this._handleMouseOut(t), n && (M(this._container, "leaflet-interactive"), this._fireEvent([n], t, "mouseover"), this._hoveredLayer = n)), this._fireEvent(!!this._hoveredLayer && [this._hoveredLayer], t), this._mouseHoverThrottled = !0, setTimeout(a(function () {
+            this._mouseHoverThrottled = !1;
+          }, this), 32);
+        }
+      },
+      _fireEvent: function _fireEvent(t, e, i) {
+        this._map._fireDOMEvent(e, i || e.type, t);
+      },
+      _bringToFront: function _bringToFront(t) {
+        var e,
+          i,
+          n = t._order;
+        n && (e = n.next, i = n.prev, e && ((e.prev = i) ? i.next = e : e && (this._drawFirst = e), n.prev = this._drawLast, (this._drawLast.next = n).next = null, this._drawLast = n, this._requestRedraw(t)));
+      },
+      _bringToBack: function _bringToBack(t) {
+        var e,
+          i,
+          n = t._order;
+        n && (e = n.next, (i = n.prev) && ((i.next = e) ? e.prev = i : i && (this._drawLast = i), n.prev = null, n.next = this._drawFirst, this._drawFirst.prev = n, this._drawFirst = n, this._requestRedraw(t)));
+      }
+    });
+  function Ui(t) {
+    return b.canvas ? new Fi(t) : null;
+  }
+  var Vi = function () {
+      try {
+        return document.namespaces.add("lvml", "urn:schemas-microsoft-com:vml"), function (t) {
+          return document.createElement("<lvml:" + t + ' class="lvml">');
+        };
+      } catch (t) {}
+      return function (t) {
+        return document.createElement("<" + t + ' xmlns="urn:schemas-microsoft.com:vml" class="lvml">');
+      };
+    }(),
+    zt = {
+      _initContainer: function _initContainer() {
+        this._container = P("div", "leaflet-vml-container");
+      },
+      _update: function _update() {
+        this._map._animatingZoom || (Wi.prototype._update.call(this), this.fire("update"));
+      },
+      _initPath: function _initPath(t) {
+        var e = t._container = Vi("shape");
+        M(e, "leaflet-vml-shape " + (this.options.className || "")), e.coordsize = "1 1", t._path = Vi("path"), e.appendChild(t._path), this._updateStyle(t), this._layers[h(t)] = t;
+      },
+      _addPath: function _addPath(t) {
+        var e = t._container;
+        this._container.appendChild(e), t.options.interactive && t.addInteractiveTarget(e);
+      },
+      _removePath: function _removePath(t) {
+        var e = t._container;
+        T(e), t.removeInteractiveTarget(e), delete this._layers[h(t)];
+      },
+      _updateStyle: function _updateStyle(t) {
+        var e = t._stroke,
+          i = t._fill,
+          n = t.options,
+          o = t._container;
+        o.stroked = !!n.stroke, o.filled = !!n.fill, n.stroke ? (e = e || (t._stroke = Vi("stroke")), o.appendChild(e), e.weight = n.weight + "px", e.color = n.color, e.opacity = n.opacity, n.dashArray ? e.dashStyle = d(n.dashArray) ? n.dashArray.join(" ") : n.dashArray.replace(/( *, *)/g, " ") : e.dashStyle = "", e.endcap = n.lineCap.replace("butt", "flat"), e.joinstyle = n.lineJoin) : e && (o.removeChild(e), t._stroke = null), n.fill ? (i = i || (t._fill = Vi("fill")), o.appendChild(i), i.color = n.fillColor || n.color, i.opacity = n.fillOpacity) : i && (o.removeChild(i), t._fill = null);
+      },
+      _updateCircle: function _updateCircle(t) {
+        var e = t._point.round(),
+          i = Math.round(t._radius),
+          n = Math.round(t._radiusY || i);
+        this._setPath(t, t._empty() ? "M0 0" : "AL " + e.x + "," + e.y + " " + i + "," + n + " 0,23592600");
+      },
+      _setPath: function _setPath(t, e) {
+        t._path.v = e;
+      },
+      _bringToFront: function _bringToFront(t) {
+        fe(t._container);
+      },
+      _bringToBack: function _bringToBack(t) {
+        ge(t._container);
+      }
+    },
+    qi = b.vml ? Vi : ct,
+    Gi = Wi.extend({
+      _initContainer: function _initContainer() {
+        this._container = qi("svg"), this._container.setAttribute("pointer-events", "none"), this._rootGroup = qi("g"), this._container.appendChild(this._rootGroup);
+      },
+      _destroyContainer: function _destroyContainer() {
+        T(this._container), k(this._container), delete this._container, delete this._rootGroup, delete this._svgSize;
+      },
+      _update: function _update() {
+        var t, e, i;
+        this._map._animatingZoom && this._bounds || (Wi.prototype._update.call(this), e = (t = this._bounds).getSize(), i = this._container, this._svgSize && this._svgSize.equals(e) || (this._svgSize = e, i.setAttribute("width", e.x), i.setAttribute("height", e.y)), Z(i, t.min), i.setAttribute("viewBox", [t.min.x, t.min.y, e.x, e.y].join(" ")), this.fire("update"));
+      },
+      _initPath: function _initPath(t) {
+        var e = t._path = qi("path");
+        t.options.className && M(e, t.options.className), t.options.interactive && M(e, "leaflet-interactive"), this._updateStyle(t), this._layers[h(t)] = t;
+      },
+      _addPath: function _addPath(t) {
+        this._rootGroup || this._initContainer(), this._rootGroup.appendChild(t._path), t.addInteractiveTarget(t._path);
+      },
+      _removePath: function _removePath(t) {
+        T(t._path), t.removeInteractiveTarget(t._path), delete this._layers[h(t)];
+      },
+      _updatePath: function _updatePath(t) {
+        t._project(), t._update();
+      },
+      _updateStyle: function _updateStyle(t) {
+        var e = t._path,
+          t = t.options;
+        e && (t.stroke ? (e.setAttribute("stroke", t.color), e.setAttribute("stroke-opacity", t.opacity), e.setAttribute("stroke-width", t.weight), e.setAttribute("stroke-linecap", t.lineCap), e.setAttribute("stroke-linejoin", t.lineJoin), t.dashArray ? e.setAttribute("stroke-dasharray", t.dashArray) : e.removeAttribute("stroke-dasharray"), t.dashOffset ? e.setAttribute("stroke-dashoffset", t.dashOffset) : e.removeAttribute("stroke-dashoffset")) : e.setAttribute("stroke", "none"), t.fill ? (e.setAttribute("fill", t.fillColor || t.color), e.setAttribute("fill-opacity", t.fillOpacity), e.setAttribute("fill-rule", t.fillRule || "evenodd")) : e.setAttribute("fill", "none"));
+      },
+      _updatePoly: function _updatePoly(t, e) {
+        this._setPath(t, dt(t._parts, e));
+      },
+      _updateCircle: function _updateCircle(t) {
+        var e = t._point,
+          i = Math.max(Math.round(t._radius), 1),
+          n = "a" + i + "," + (Math.max(Math.round(t._radiusY), 1) || i) + " 0 1,0 ",
+          e = t._empty() ? "M0 0" : "M" + (e.x - i) + "," + e.y + n + 2 * i + ",0 " + n + 2 * -i + ",0 ";
+        this._setPath(t, e);
+      },
+      _setPath: function _setPath(t, e) {
+        t._path.setAttribute("d", e);
+      },
+      _bringToFront: function _bringToFront(t) {
+        fe(t._path);
+      },
+      _bringToBack: function _bringToBack(t) {
+        ge(t._path);
+      }
+    });
+  function Ki(t) {
+    return b.svg || b.vml ? new Gi(t) : null;
+  }
+  b.vml && Gi.include(zt), A.include({
+    getRenderer: function getRenderer(t) {
+      t = (t = t.options.renderer || this._getPaneRenderer(t.options.pane) || this.options.renderer || this._renderer) || (this._renderer = this._createRenderer());
+      return this.hasLayer(t) || this.addLayer(t), t;
+    },
+    _getPaneRenderer: function _getPaneRenderer(t) {
+      var e;
+      return "overlayPane" !== t && void 0 !== t && (void 0 === (e = this._paneRenderers[t]) && (e = this._createRenderer({
+        pane: t
+      }), this._paneRenderers[t] = e), e);
+    },
+    _createRenderer: function _createRenderer(t) {
+      return this.options.preferCanvas && Ui(t) || Ki(t);
+    }
+  });
+  var Yi = xi.extend({
+    initialize: function initialize(t, e) {
+      xi.prototype.initialize.call(this, this._boundsToLatLngs(t), e);
+    },
+    setBounds: function setBounds(t) {
+      return this.setLatLngs(this._boundsToLatLngs(t));
+    },
+    _boundsToLatLngs: function _boundsToLatLngs(t) {
+      return [(t = g(t)).getSouthWest(), t.getNorthWest(), t.getNorthEast(), t.getSouthEast()];
+    }
+  });
+  Gi.create = qi, Gi.pointsToPath = dt, wi.geometryToLayer = bi, wi.coordsToLatLng = Li, wi.coordsToLatLngs = Ti, wi.latLngToCoords = Mi, wi.latLngsToCoords = zi, wi.getFeature = Ci, wi.asFeature = Zi, A.mergeOptions({
+    boxZoom: !0
+  });
+  var _t = n.extend({
+      initialize: function initialize(t) {
+        this._map = t, this._container = t._container, this._pane = t._panes.overlayPane, this._resetStateTimeout = 0, t.on("unload", this._destroy, this);
+      },
+      addHooks: function addHooks() {
+        S(this._container, "mousedown", this._onMouseDown, this);
+      },
+      removeHooks: function removeHooks() {
+        k(this._container, "mousedown", this._onMouseDown, this);
+      },
+      moved: function moved() {
+        return this._moved;
+      },
+      _destroy: function _destroy() {
+        T(this._pane), delete this._pane;
+      },
+      _resetState: function _resetState() {
+        this._resetStateTimeout = 0, this._moved = !1;
+      },
+      _clearDeferredResetState: function _clearDeferredResetState() {
+        0 !== this._resetStateTimeout && (clearTimeout(this._resetStateTimeout), this._resetStateTimeout = 0);
+      },
+      _onMouseDown: function _onMouseDown(t) {
+        if (!t.shiftKey || 1 !== t.which && 1 !== t.button) return !1;
+        this._clearDeferredResetState(), this._resetState(), re(), Le(), this._startPoint = this._map.mouseEventToContainerPoint(t), S(document, {
+          contextmenu: Re,
+          mousemove: this._onMouseMove,
+          mouseup: this._onMouseUp,
+          keydown: this._onKeyDown
+        }, this);
+      },
+      _onMouseMove: function _onMouseMove(t) {
+        this._moved || (this._moved = !0, this._box = P("div", "leaflet-zoom-box", this._container), M(this._container, "leaflet-crosshair"), this._map.fire("boxzoomstart")), this._point = this._map.mouseEventToContainerPoint(t);
+        var t = new f(this._point, this._startPoint),
+          e = t.getSize();
+        Z(this._box, t.min), this._box.style.width = e.x + "px", this._box.style.height = e.y + "px";
+      },
+      _finish: function _finish() {
+        this._moved && (T(this._box), z(this._container, "leaflet-crosshair")), ae(), Te(), k(document, {
+          contextmenu: Re,
+          mousemove: this._onMouseMove,
+          mouseup: this._onMouseUp,
+          keydown: this._onKeyDown
+        }, this);
+      },
+      _onMouseUp: function _onMouseUp(t) {
+        1 !== t.which && 1 !== t.button || (this._finish(), this._moved && (this._clearDeferredResetState(), this._resetStateTimeout = setTimeout(a(this._resetState, this), 0), t = new s(this._map.containerPointToLatLng(this._startPoint), this._map.containerPointToLatLng(this._point)), this._map.fitBounds(t).fire("boxzoomend", {
+          boxZoomBounds: t
+        })));
+      },
+      _onKeyDown: function _onKeyDown(t) {
+        27 === t.keyCode && (this._finish(), this._clearDeferredResetState(), this._resetState());
+      }
+    }),
+    Ct = (A.addInitHook("addHandler", "boxZoom", _t), A.mergeOptions({
+      doubleClickZoom: !0
+    }), n.extend({
+      addHooks: function addHooks() {
+        this._map.on("dblclick", this._onDoubleClick, this);
+      },
+      removeHooks: function removeHooks() {
+        this._map.off("dblclick", this._onDoubleClick, this);
+      },
+      _onDoubleClick: function _onDoubleClick(t) {
+        var e = this._map,
+          i = e.getZoom(),
+          n = e.options.zoomDelta,
+          i = t.originalEvent.shiftKey ? i - n : i + n;
+        "center" === e.options.doubleClickZoom ? e.setZoom(i) : e.setZoomAround(t.containerPoint, i);
+      }
+    })),
+    Zt = (A.addInitHook("addHandler", "doubleClickZoom", Ct), A.mergeOptions({
+      dragging: !0,
+      inertia: !0,
+      inertiaDeceleration: 3400,
+      inertiaMaxSpeed: 1 / 0,
+      easeLinearity: .2,
+      worldCopyJump: !1,
+      maxBoundsViscosity: 0
+    }), n.extend({
+      addHooks: function addHooks() {
+        var t;
+        this._draggable || (t = this._map, this._draggable = new Xe(t._mapPane, t._container), this._draggable.on({
+          dragstart: this._onDragStart,
+          drag: this._onDrag,
+          dragend: this._onDragEnd
+        }, this), this._draggable.on("predrag", this._onPreDragLimit, this), t.options.worldCopyJump && (this._draggable.on("predrag", this._onPreDragWrap, this), t.on("zoomend", this._onZoomEnd, this), t.whenReady(this._onZoomEnd, this))), M(this._map._container, "leaflet-grab leaflet-touch-drag"), this._draggable.enable(), this._positions = [], this._times = [];
+      },
+      removeHooks: function removeHooks() {
+        z(this._map._container, "leaflet-grab"), z(this._map._container, "leaflet-touch-drag"), this._draggable.disable();
+      },
+      moved: function moved() {
+        return this._draggable && this._draggable._moved;
+      },
+      moving: function moving() {
+        return this._draggable && this._draggable._moving;
+      },
+      _onDragStart: function _onDragStart() {
+        var t,
+          e = this._map;
+        e._stop(), this._map.options.maxBounds && this._map.options.maxBoundsViscosity ? (t = g(this._map.options.maxBounds), this._offsetLimit = _(this._map.latLngToContainerPoint(t.getNorthWest()).multiplyBy(-1), this._map.latLngToContainerPoint(t.getSouthEast()).multiplyBy(-1).add(this._map.getSize())), this._viscosity = Math.min(1, Math.max(0, this._map.options.maxBoundsViscosity))) : this._offsetLimit = null, e.fire("movestart").fire("dragstart"), e.options.inertia && (this._positions = [], this._times = []);
+      },
+      _onDrag: function _onDrag(t) {
+        var e, i;
+        this._map.options.inertia && (e = this._lastTime = +new Date(), i = this._lastPos = this._draggable._absPos || this._draggable._newPos, this._positions.push(i), this._times.push(e), this._prunePositions(e)), this._map.fire("move", t).fire("drag", t);
+      },
+      _prunePositions: function _prunePositions(t) {
+        for (; 1 < this._positions.length && 50 < t - this._times[0];) this._positions.shift(), this._times.shift();
+      },
+      _onZoomEnd: function _onZoomEnd() {
+        var t = this._map.getSize().divideBy(2),
+          e = this._map.latLngToLayerPoint([0, 0]);
+        this._initialWorldOffset = e.subtract(t).x, this._worldWidth = this._map.getPixelWorldBounds().getSize().x;
+      },
+      _viscousLimit: function _viscousLimit(t, e) {
+        return t - (t - e) * this._viscosity;
+      },
+      _onPreDragLimit: function _onPreDragLimit() {
+        var t, e;
+        this._viscosity && this._offsetLimit && (t = this._draggable._newPos.subtract(this._draggable._startPos), e = this._offsetLimit, t.x < e.min.x && (t.x = this._viscousLimit(t.x, e.min.x)), t.y < e.min.y && (t.y = this._viscousLimit(t.y, e.min.y)), t.x > e.max.x && (t.x = this._viscousLimit(t.x, e.max.x)), t.y > e.max.y && (t.y = this._viscousLimit(t.y, e.max.y)), this._draggable._newPos = this._draggable._startPos.add(t));
+      },
+      _onPreDragWrap: function _onPreDragWrap() {
+        var t = this._worldWidth,
+          e = Math.round(t / 2),
+          i = this._initialWorldOffset,
+          n = this._draggable._newPos.x,
+          o = (n - e + i) % t + e - i,
+          n = (n + e + i) % t - e - i,
+          t = Math.abs(o + i) < Math.abs(n + i) ? o : n;
+        this._draggable._absPos = this._draggable._newPos.clone(), this._draggable._newPos.x = t;
+      },
+      _onDragEnd: function _onDragEnd(t) {
+        var e,
+          i,
+          n,
+          o,
+          s = this._map,
+          r = s.options,
+          a = !r.inertia || t.noInertia || this._times.length < 2;
+        s.fire("dragend", t), !a && (this._prunePositions(+new Date()), t = this._lastPos.subtract(this._positions[0]), a = (this._lastTime - this._times[0]) / 1e3, e = r.easeLinearity, a = (t = t.multiplyBy(e / a)).distanceTo([0, 0]), i = Math.min(r.inertiaMaxSpeed, a), t = t.multiplyBy(i / a), n = i / (r.inertiaDeceleration * e), (o = t.multiplyBy(-n / 2).round()).x || o.y) ? (o = s._limitOffset(o, s.options.maxBounds), x(function () {
+          s.panBy(o, {
+            duration: n,
+            easeLinearity: e,
+            noMoveStart: !0,
+            animate: !0
+          });
+        })) : s.fire("moveend");
+      }
+    })),
+    St = (A.addInitHook("addHandler", "dragging", Zt), A.mergeOptions({
+      keyboard: !0,
+      keyboardPanDelta: 80
+    }), n.extend({
+      keyCodes: {
+        left: [37],
+        right: [39],
+        down: [40],
+        up: [38],
+        zoomIn: [187, 107, 61, 171],
+        zoomOut: [189, 109, 54, 173]
+      },
+      initialize: function initialize(t) {
+        this._map = t, this._setPanDelta(t.options.keyboardPanDelta), this._setZoomDelta(t.options.zoomDelta);
+      },
+      addHooks: function addHooks() {
+        var t = this._map._container;
+        t.tabIndex <= 0 && (t.tabIndex = "0"), S(t, {
+          focus: this._onFocus,
+          blur: this._onBlur,
+          mousedown: this._onMouseDown
+        }, this), this._map.on({
+          focus: this._addHooks,
+          blur: this._removeHooks
+        }, this);
+      },
+      removeHooks: function removeHooks() {
+        this._removeHooks(), k(this._map._container, {
+          focus: this._onFocus,
+          blur: this._onBlur,
+          mousedown: this._onMouseDown
+        }, this), this._map.off({
+          focus: this._addHooks,
+          blur: this._removeHooks
+        }, this);
+      },
+      _onMouseDown: function _onMouseDown() {
+        var t, e, i;
+        this._focused || (i = document.body, t = document.documentElement, e = i.scrollTop || t.scrollTop, i = i.scrollLeft || t.scrollLeft, this._map._container.focus(), window.scrollTo(i, e));
+      },
+      _onFocus: function _onFocus() {
+        this._focused = !0, this._map.fire("focus");
+      },
+      _onBlur: function _onBlur() {
+        this._focused = !1, this._map.fire("blur");
+      },
+      _setPanDelta: function _setPanDelta(t) {
+        for (var e = this._panKeys = {}, i = this.keyCodes, n = 0, o = i.left.length; n < o; n++) e[i.left[n]] = [-1 * t, 0];
+        for (n = 0, o = i.right.length; n < o; n++) e[i.right[n]] = [t, 0];
+        for (n = 0, o = i.down.length; n < o; n++) e[i.down[n]] = [0, t];
+        for (n = 0, o = i.up.length; n < o; n++) e[i.up[n]] = [0, -1 * t];
+      },
+      _setZoomDelta: function _setZoomDelta(t) {
+        for (var e = this._zoomKeys = {}, i = this.keyCodes, n = 0, o = i.zoomIn.length; n < o; n++) e[i.zoomIn[n]] = t;
+        for (n = 0, o = i.zoomOut.length; n < o; n++) e[i.zoomOut[n]] = -t;
+      },
+      _addHooks: function _addHooks() {
+        S(document, "keydown", this._onKeyDown, this);
+      },
+      _removeHooks: function _removeHooks() {
+        k(document, "keydown", this._onKeyDown, this);
+      },
+      _onKeyDown: function _onKeyDown(t) {
+        if (!(t.altKey || t.ctrlKey || t.metaKey)) {
+          var e,
+            i,
+            n = t.keyCode,
+            o = this._map;
+          if (n in this._panKeys) o._panAnim && o._panAnim._inProgress || (i = this._panKeys[n], t.shiftKey && (i = m(i).multiplyBy(3)), o.options.maxBounds && (i = o._limitOffset(m(i), o.options.maxBounds)), o.options.worldCopyJump ? (e = o.wrapLatLng(o.unproject(o.project(o.getCenter()).add(i))), o.panTo(e)) : o.panBy(i));else if (n in this._zoomKeys) o.setZoom(o.getZoom() + (t.shiftKey ? 3 : 1) * this._zoomKeys[n]);else {
+            if (27 !== n || !o._popup || !o._popup.options.closeOnEscapeKey) return;
+            o.closePopup();
+          }
+          Re(t);
+        }
+      }
+    })),
+    Et = (A.addInitHook("addHandler", "keyboard", St), A.mergeOptions({
+      scrollWheelZoom: !0,
+      wheelDebounceTime: 40,
+      wheelPxPerZoomLevel: 60
+    }), n.extend({
+      addHooks: function addHooks() {
+        S(this._map._container, "wheel", this._onWheelScroll, this), this._delta = 0;
+      },
+      removeHooks: function removeHooks() {
+        k(this._map._container, "wheel", this._onWheelScroll, this);
+      },
+      _onWheelScroll: function _onWheelScroll(t) {
+        var e = He(t),
+          i = this._map.options.wheelDebounceTime,
+          e = (this._delta += e, this._lastMousePos = this._map.mouseEventToContainerPoint(t), this._startTime || (this._startTime = +new Date()), Math.max(i - (+new Date() - this._startTime), 0));
+        clearTimeout(this._timer), this._timer = setTimeout(a(this._performZoom, this), e), Re(t);
+      },
+      _performZoom: function _performZoom() {
+        var t = this._map,
+          e = t.getZoom(),
+          i = this._map.options.zoomSnap || 0,
+          n = (t._stop(), this._delta / (4 * this._map.options.wheelPxPerZoomLevel)),
+          n = 4 * Math.log(2 / (1 + Math.exp(-Math.abs(n)))) / Math.LN2,
+          i = i ? Math.ceil(n / i) * i : n,
+          n = t._limitZoom(e + (0 < this._delta ? i : -i)) - e;
+        this._delta = 0, this._startTime = null, n && ("center" === t.options.scrollWheelZoom ? t.setZoom(e + n) : t.setZoomAround(this._lastMousePos, e + n));
+      }
+    })),
+    kt = (A.addInitHook("addHandler", "scrollWheelZoom", Et), A.mergeOptions({
+      tapHold: b.touchNative && b.safari && b.mobile,
+      tapTolerance: 15
+    }), n.extend({
+      addHooks: function addHooks() {
+        S(this._map._container, "touchstart", this._onDown, this);
+      },
+      removeHooks: function removeHooks() {
+        k(this._map._container, "touchstart", this._onDown, this);
+      },
+      _onDown: function _onDown(t) {
+        var e;
+        clearTimeout(this._holdTimeout), 1 === t.touches.length && (e = t.touches[0], this._startPos = this._newPos = new p(e.clientX, e.clientY), this._holdTimeout = setTimeout(a(function () {
+          this._cancel(), this._isTapValid() && (S(document, "touchend", O), S(document, "touchend touchcancel", this._cancelClickPrevent), this._simulateEvent("contextmenu", e));
+        }, this), 600), S(document, "touchend touchcancel contextmenu", this._cancel, this), S(document, "touchmove", this._onMove, this));
+      },
+      _cancelClickPrevent: function t() {
+        k(document, "touchend", O), k(document, "touchend touchcancel", t);
+      },
+      _cancel: function _cancel() {
+        clearTimeout(this._holdTimeout), k(document, "touchend touchcancel contextmenu", this._cancel, this), k(document, "touchmove", this._onMove, this);
+      },
+      _onMove: function _onMove(t) {
+        t = t.touches[0];
+        this._newPos = new p(t.clientX, t.clientY);
+      },
+      _isTapValid: function _isTapValid() {
+        return this._newPos.distanceTo(this._startPos) <= this._map.options.tapTolerance;
+      },
+      _simulateEvent: function _simulateEvent(t, e) {
+        t = new MouseEvent(t, {
+          bubbles: !0,
+          cancelable: !0,
+          view: window,
+          screenX: e.screenX,
+          screenY: e.screenY,
+          clientX: e.clientX,
+          clientY: e.clientY
+        });
+        t._simulated = !0, e.target.dispatchEvent(t);
+      }
+    })),
+    Ot = (A.addInitHook("addHandler", "tapHold", kt), A.mergeOptions({
+      touchZoom: b.touch,
+      bounceAtZoomLimits: !0
+    }), n.extend({
+      addHooks: function addHooks() {
+        M(this._map._container, "leaflet-touch-zoom"), S(this._map._container, "touchstart", this._onTouchStart, this);
+      },
+      removeHooks: function removeHooks() {
+        z(this._map._container, "leaflet-touch-zoom"), k(this._map._container, "touchstart", this._onTouchStart, this);
+      },
+      _onTouchStart: function _onTouchStart(t) {
+        var e,
+          i,
+          n = this._map;
+        !t.touches || 2 !== t.touches.length || n._animatingZoom || this._zooming || (e = n.mouseEventToContainerPoint(t.touches[0]), i = n.mouseEventToContainerPoint(t.touches[1]), this._centerPoint = n.getSize()._divideBy(2), this._startLatLng = n.containerPointToLatLng(this._centerPoint), "center" !== n.options.touchZoom && (this._pinchStartLatLng = n.containerPointToLatLng(e.add(i)._divideBy(2))), this._startDist = e.distanceTo(i), this._startZoom = n.getZoom(), this._moved = !1, this._zooming = !0, n._stop(), S(document, "touchmove", this._onTouchMove, this), S(document, "touchend touchcancel", this._onTouchEnd, this), O(t));
+      },
+      _onTouchMove: function _onTouchMove(t) {
+        if (t.touches && 2 === t.touches.length && this._zooming) {
+          var e = this._map,
+            i = e.mouseEventToContainerPoint(t.touches[0]),
+            n = e.mouseEventToContainerPoint(t.touches[1]),
+            o = i.distanceTo(n) / this._startDist;
+          if (this._zoom = e.getScaleZoom(o, this._startZoom), !e.options.bounceAtZoomLimits && (this._zoom < e.getMinZoom() && o < 1 || this._zoom > e.getMaxZoom() && 1 < o) && (this._zoom = e._limitZoom(this._zoom)), "center" === e.options.touchZoom) {
+            if (this._center = this._startLatLng, 1 == o) return;
+          } else {
+            i = i._add(n)._divideBy(2)._subtract(this._centerPoint);
+            if (1 == o && 0 === i.x && 0 === i.y) return;
+            this._center = e.unproject(e.project(this._pinchStartLatLng, this._zoom).subtract(i), this._zoom);
+          }
+          this._moved || (e._moveStart(!0, !1), this._moved = !0), r(this._animRequest);
+          n = a(e._move, e, this._center, this._zoom, {
+            pinch: !0,
+            round: !1
+          }, void 0);
+          this._animRequest = x(n, this, !0), O(t);
+        }
+      },
+      _onTouchEnd: function _onTouchEnd() {
+        this._moved && this._zooming ? (this._zooming = !1, r(this._animRequest), k(document, "touchmove", this._onTouchMove, this), k(document, "touchend touchcancel", this._onTouchEnd, this), this._map.options.zoomAnimation ? this._map._animateZoom(this._center, this._map._limitZoom(this._zoom), !0, this._map.options.zoomSnap) : this._map._resetView(this._center, this._map._limitZoom(this._zoom))) : this._zooming = !1;
+      }
+    })),
+    Xi = (A.addInitHook("addHandler", "touchZoom", Ot), A.BoxZoom = _t, A.DoubleClickZoom = Ct, A.Drag = Zt, A.Keyboard = St, A.ScrollWheelZoom = Et, A.TapHold = kt, A.TouchZoom = Ot, t.Bounds = f, t.Browser = b, t.CRS = ot, t.Canvas = Fi, t.Circle = vi, t.CircleMarker = gi, t.Class = et, t.Control = B, t.DivIcon = Ri, t.DivOverlay = Ai, t.DomEvent = mt, t.DomUtil = pt, t.Draggable = Xe, t.Evented = it, t.FeatureGroup = ci, t.GeoJSON = wi, t.GridLayer = Ni, t.Handler = n, t.Icon = di, t.ImageOverlay = Ei, t.LatLng = v, t.LatLngBounds = s, t.Layer = o, t.LayerGroup = ui, t.LineUtil = vt, t.Map = A, t.Marker = mi, t.Mixin = ft, t.Path = fi, t.Point = p, t.PolyUtil = gt, t.Polygon = xi, t.Polyline = yi, t.Popup = Bi, t.PosAnimation = Fe, t.Projection = wt, t.Rectangle = Yi, t.Renderer = Wi, t.SVG = Gi, t.SVGOverlay = Oi, t.TileLayer = Di, t.Tooltip = Ii, t.Transformation = at, t.Util = tt, t.VideoOverlay = ki, t.bind = a, t.bounds = _, t.canvas = Ui, t.circle = function (t, e, i) {
+      return new vi(t, e, i);
+    }, t.circleMarker = function (t, e) {
+      return new gi(t, e);
+    }, t.control = Ue, t.divIcon = function (t) {
+      return new Ri(t);
+    }, t.extend = l, t.featureGroup = function (t, e) {
+      return new ci(t, e);
+    }, t.geoJSON = Si, t.geoJson = Mt, t.gridLayer = function (t) {
+      return new Ni(t);
+    }, t.icon = function (t) {
+      return new di(t);
+    }, t.imageOverlay = function (t, e, i) {
+      return new Ei(t, e, i);
+    }, t.latLng = w, t.latLngBounds = g, t.layerGroup = function (t, e) {
+      return new ui(t, e);
+    }, t.map = function (t, e) {
+      return new A(t, e);
+    }, t.marker = function (t, e) {
+      return new mi(t, e);
+    }, t.point = m, t.polygon = function (t, e) {
+      return new xi(t, e);
+    }, t.polyline = function (t, e) {
+      return new yi(t, e);
+    }, t.popup = function (t, e) {
+      return new Bi(t, e);
+    }, t.rectangle = function (t, e) {
+      return new Yi(t, e);
+    }, t.setOptions = c, t.stamp = h, t.svg = Ki, t.svgOverlay = function (t, e, i) {
+      return new Oi(t, e, i);
+    }, t.tileLayer = ji, t.tooltip = function (t, e) {
+      return new Ii(t, e);
+    }, t.transformation = ht, t.version = "1.9.4", t.videoOverlay = function (t, e, i) {
+      return new ki(t, e, i);
+    }, window.L);
+  t.noConflict = function () {
+    return window.L = Xi, this;
+  }, window.L = t;
+});
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js ***!
+  \************************************************************************************************/
+() {
+
+(function (global, doc, React, ReactDOMClient, ibexa) {
+  var contentTreeContainer = doc.querySelector('.ibexa-content-tree-container');
+  if (!contentTreeContainer) {
+    return;
+  }
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var contentTreeRootElement = doc.querySelector('.ibexa-content-tree-container__root');
+  var _contentTreeContainer = contentTreeContainer.dataset,
+    currentLocationPath = _contentTreeContainer.currentLocationPath,
+    treeRootLocationId = _contentTreeContainer.treeRootLocationId;
+  var userId = window.ibexa.helpers.user.getId();
+  var removeContentTreeContainerWidth = function removeContentTreeContainerWidth(event) {
+    if (event.detail.id !== 'ibexa-content-tree') {
+      return;
+    }
+    contentTreeContainer.style.width = null;
+  };
+  var renderTree = function renderTree() {
+    var contentTreeRoot = ReactDOMClient.createRoot(contentTreeRootElement);
+    contentTreeRoot.render(React.createElement(ibexa.modules.ContentTree, {
+      userId: userId,
+      currentLocationPath: currentLocationPath,
+      rootLocationId: parseInt(treeRootLocationId, 10),
+      restInfo: {
+        token: token,
+        siteaccess: siteaccess
+      }
+    }));
+  };
+  doc.body.addEventListener('ibexa-tb-rendered', removeContentTreeContainerWidth);
+  renderTree();
+})(window, window.document, window.React, window.ReactDOMClient, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.custom_url.js"
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.custom_url.js ***!
+  \***********************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var modal = doc.querySelector('#ibexa-modal--custom-url-alias');
+  if (modal) {
+    var discardBtns = modal.querySelectorAll('[data-bs-dismiss="modal"]');
+    var submitBtn = modal.querySelector('#custom_url_add_add');
+    var input = modal.querySelector('#custom_url_add_path') || modal.querySelector('[name="custom_url_add[path]"]');
+    var siteRootCheckbox = modal.querySelector('[name="custom_url_add[site_root]"]');
+    var toggleButtonState = function toggleButtonState() {
+      if (!input || !submitBtn) {
+        return;
+      }
+      var hasValue = input.value.trim().length !== 0;
+      var methodName = hasValue ? 'removeAttribute' : 'setAttribute';
+      submitBtn[methodName]('disabled', true);
+    };
+    var clearValues = function clearValues() {
+      if (!input) {
+        return;
+      }
+      input.value = '';
+      toggleButtonState();
+    };
+    var toggleSiteAccessSelect = function toggleSiteAccessSelect(event) {
+      var isChecked = event.target.checked;
+      var siteAccessSelect = modal.querySelector('.ibexa-custom-url-from__item--siteacces .ibexa-dropdown, .ibexa-custom-url-from__item--siteacces .ids-dropdown');
+      var sourceSelect = siteAccessSelect === null || siteAccessSelect === void 0 ? void 0 : siteAccessSelect.querySelector('.ibexa-input--select, .ids-dropdown__source select');
+      if (siteAccessSelect !== null && siteAccessSelect !== void 0 && siteAccessSelect.classList.contains('ibexa-dropdown')) {
+        siteAccessSelect.classList.toggle('ibexa-dropdown--disabled', isChecked);
+      } else if (siteAccessSelect !== null && siteAccessSelect !== void 0 && siteAccessSelect.classList.contains('ids-dropdown')) {
+        siteAccessSelect.classList.toggle('ids-dropdown--disabled', isChecked);
+      }
+      if (sourceSelect) {
+        sourceSelect.disabled = isChecked;
+      }
+    };
+    toggleSiteAccessSelect({
+      target: siteRootCheckbox
+    });
+    if (input) {
+      input.addEventListener('input', toggleButtonState, false);
+    }
+    if (siteRootCheckbox) {
+      siteRootCheckbox.addEventListener('change', toggleSiteAccessSelect, false);
+    }
+    discardBtns.forEach(function (btn) {
+      return btn.addEventListener('click', clearValues, false);
+    });
+  }
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.bookmark.js"
+/*!*****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.bookmark.js ***!
+  \*****************************************************************************************************/
+() {
+
+(function (global, doc, ibexa) {
+  var ENDPOINT_BOOKMARK = '/api/ibexa/v2/bookmark';
+  var SELECTOR_BOOKMARK_WRAPPER = '.ibexa-add-to-bookmarks';
+  var CLASS_BOOKMARK_CHECKED = 'ibexa-add-to-bookmarks--checked';
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var bookmarkWrapper = doc.querySelector(SELECTOR_BOOKMARK_WRAPPER);
+  if (!bookmarkWrapper) {
+    return;
+  }
+  var currentLocationId = parseInt(bookmarkWrapper.getAttribute('data-location-id'), 10);
+  var handleUpdateError = ibexa.helpers.notification.showErrorNotification;
+  var isUpdatingBookmark = false;
+  var getResponseStatus = function getResponseStatus(response) {
+    if (!response.ok) {
+      throw Error(response.statusText);
+    }
+    return response.status;
+  };
+  var handleBookmarkUpdated = function handleBookmarkUpdated(isBookmarked) {
+    ibexa.helpers.tooltips.hideAll();
+    isUpdatingBookmark = false;
+    doc.body.dispatchEvent(new CustomEvent('ibexa-bookmark-change', {
+      detail: {
+        bookmarked: isBookmarked,
+        locationId: currentLocationId
+      }
+    }));
+  };
+  var updateBookmark = function updateBookmark(addBookmark) {
+    if (isUpdatingBookmark) {
+      return;
+    }
+    isUpdatingBookmark = true;
+    var method = addBookmark ? 'POST' : 'DELETE';
+    var request = new Request("".concat(ENDPOINT_BOOKMARK, "/").concat(currentLocationId), {
+      method: method,
+      headers: {
+        'X-Siteaccess': siteaccess,
+        'X-CSRF-Token': token
+      },
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    });
+    fetch(request).then(getResponseStatus).then(handleBookmarkUpdated.bind(null, addBookmark))["catch"](handleUpdateError);
+  };
+  var isCurrentLocation = function isCurrentLocation(locationId) {
+    return parseInt(locationId, 10) === currentLocationId;
+  };
+  var toggleBookmarkIconState = function toggleBookmarkIconState(isBookmarked) {
+    bookmarkWrapper.classList.toggle(CLASS_BOOKMARK_CHECKED, isBookmarked);
+  };
+  var updateBookmarkIconState = function updateBookmarkIconState(_ref) {
+    var detail = _ref.detail;
+    var bookmarked = detail.bookmarked,
+      locationId = detail.locationId;
+    if (isCurrentLocation(locationId)) {
+      toggleBookmarkIconState(bookmarked);
+    }
+  };
+  var handleBookmarkClick = function handleBookmarkClick() {
+    var isBookmarked = bookmarkWrapper.classList.contains(CLASS_BOOKMARK_CHECKED);
+    updateBookmark(!isBookmarked);
+  };
+  doc.body.addEventListener('ibexa-bookmark-change', updateBookmarkIconState, false);
+  if (bookmarkWrapper) {
+    bookmarkWrapper.addEventListener('click', handleBookmarkClick, false);
+  }
+})(window, window.document, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js"
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js ***!
+  \************************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var changeLocationLanguage = function changeLocationLanguage(event) {
+    global.location = event.currentTarget.value;
+  };
+  var locationLanguageSwitchers = doc.querySelectorAll('.ibexa-location-language-change');
+  locationLanguageSwitchers.forEach(function (locationLanguageSwitcher) {
+    locationLanguageSwitcher.addEventListener('change', changeLocationLanguage, false);
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.load.map.js"
+/*!*****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.load.map.js ***!
+  \*****************************************************************************************************/
+() {
+
+(function (global, doc, Leaflet) {
+  doc.querySelectorAll('.ibexa-gmaplocation__map').forEach(function (mapLocation) {
+    var latitude = parseFloat(mapLocation.dataset.latitude);
+    var longitude = parseFloat(mapLocation.dataset.longitude);
+    var map = Leaflet.map(mapLocation, {
+      zoom: 15,
+      zoomControl: false,
+      scrollWheelZoom: false,
+      dragging: false,
+      tap: false,
+      center: [latitude, longitude]
+    });
+    Leaflet.marker([latitude, longitude], {
+      icon: new Leaflet.Icon.Default({
+        imagePath: '/bundles/ibexaadminuiassets/vendors/leaflet/dist/images/'
+      })
+    }).addTo(map);
+    Leaflet.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+  });
+})(window, window.document, window.L);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.update.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.update.js ***!
+  \***************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var updateMainLocation = function updateMainLocation(event) {
+    doc.querySelector('#content_main_location_update_location').value = event.target.value;
+    doc.querySelector('form[name="content_main_location_update"]').submit();
+  };
+  doc.querySelectorAll('input[name="updateMainLocation"]').forEach(function (input) {
+    return input.addEventListener('change', updateMainLocation, false);
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.view.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.view.js ***!
+  \*************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helpers/content.type.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t && r && "number" == typeof r.length) { e && (r = e); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, i = !1; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = !0, o = r; }, f: function f() { try { if (!a) { var r = e["return"]; if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
+
+(function (global, doc, localStorage, bootstrap, React, ReactDOMClient, ibexa, Routing, Translator) {
+  var SELECTOR_MODAL_BULK_ACTION_FAIL = '#bulk-action-failed-modal';
+  var listContainers = doc.querySelectorAll('.ibexa-sil');
+  var mfuContainer = doc.querySelector('#ibexa-mfu');
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var emdedItemsUpdateChannel = new BroadcastChannel('ibexa-emded-item-live-update');
+  var queryString = window.location.search;
+  var urlParams = new URLSearchParams(queryString);
+  var publishedContentId = urlParams.get('publishedContentId');
+  var sendForm = function sendForm() {
+    doc.querySelector('#form_subitems_content_edit_create').click();
+  };
+  var updateForm = function updateForm(contentId, languageCode) {
+    doc.querySelector('#form_subitems_content_edit_content_info').value = contentId;
+    doc.querySelector("#form_subitems_content_edit_language_".concat(languageCode)).checked = true;
+  };
+  var handleEditItem = function handleEditItem(content, location, isLanguageSelectorOpened) {
+    var contentId = content._id;
+    var locationId = location._id;
+    var languageCode = content.mainLanguageCode;
+    var checkVersionDraftLink = Routing.generate('ibexa.version_draft.has_no_conflict', {
+      contentId: contentId,
+      languageCode: languageCode,
+      locationId: locationId
+    });
+    var addDraft = function addDraft() {
+      updateForm(contentId, languageCode);
+      sendForm();
+      bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
+    };
+    var attachModalListeners = function attachModalListeners(wrapper) {
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
+      var conflictModal = doc.querySelector('#version-draft-conflict-modal');
+      if (addDraftButton) {
+        addDraftButton.addEventListener('click', addDraft, false);
+      }
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
+        return btn.addEventListener('click', function (event) {
+          return event.preventDefault();
+        }, false);
+      });
+      if (conflictModal) {
+        bootstrap.Modal.getOrCreateInstance(conflictModal).show();
+        conflictModal.addEventListener('shown.bs.modal', function () {
+          return ibexa.helpers.tooltips.parse();
+        });
+        conflictModal.addEventListener('hide.bs.modal', function () {
+          doc.body.dispatchEvent(new CustomEvent('ibexa:edit-content-reset-language-selector'));
+        });
+      }
+    };
+    var showModal = function showModal(modalHtml) {
+      var wrapper = doc.querySelector('.ibexa-modal-wrapper');
+      wrapper.innerHTML = modalHtml;
+      attachModalListeners(wrapper);
+    };
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: content.mainLanguageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(checkVersionDraftLink, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(function (response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        response.text().then(showModal);
+      } else if (response.status === 200) {
+        updateForm(contentId, languageCode);
+        if (!isLanguageSelectorOpened) {
+          sendForm();
+        }
+      }
+    })["catch"](ibexa.helpers.notification.showErrorNotification);
+  };
+  var generateLink = function generateLink(locationId, contentId) {
+    return Routing.generate('ibexa.content.view', {
+      contentId: contentId,
+      locationId: locationId
+    });
+  };
+  var setModalTableTitle = function setModalTableTitle(title) {
+    var modalTableTitleNode = doc.querySelector("".concat(SELECTOR_MODAL_BULK_ACTION_FAIL, " .ibexa-table-header__headline"));
+    modalTableTitleNode.innerHTML = title;
+    modalTableTitleNode.setAttribute('title', title);
+    modalTableTitleNode.dataset.originalTitle = title;
+  };
+  var setModalTableBody = function setModalTableBody(failedItemsData) {
+    var modal = doc.querySelector(SELECTOR_MODAL_BULK_ACTION_FAIL);
+    var table = modal.querySelector('.ibexa-bulk-action-failed-modal__table');
+    var tableBody = table.querySelector('.ibexa-bulk-action-failed-modal__table-body');
+    var rowTemplate = table.dataset.rowTemplate;
+    var fragment = doc.createDocumentFragment();
+    failedItemsData.forEach(function (_ref) {
+      var contentName = _ref.contentName,
+        contentTypeName = _ref.contentTypeName;
+      var container = doc.createElement('tbody');
+      var renderedItem = rowTemplate.replace('{{ content_name }}', (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentName)).replace('{{ content_type_name }}', (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypeName));
+      container.insertAdjacentHTML('beforeend', renderedItem);
+      var tableRowNode = container.querySelector('tr');
+      fragment.append(tableRowNode);
+    });
+    removeNodeChildren(tableBody);
+    tableBody.append(fragment);
+  };
+  var removeNodeChildren = function removeNodeChildren(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  };
+  var showBulkActionFailedModal = function showBulkActionFailedModal(tableTitle, failedItemsData) {
+    setModalTableBody(failedItemsData);
+    setModalTableTitle(tableTitle);
+    bootstrap.Modal.getOrCreateInstance(doc.querySelector(SELECTOR_MODAL_BULK_ACTION_FAIL)).show();
+  };
+  var getLocationActiveView = function getLocationActiveView(parentLocationId) {
+    var mediaLocationId = ibexa.adminUiConfig.locations.media;
+    var defaultActiveView = parentLocationId === mediaLocationId ? 'grid' : 'table';
+    var activeView = localStorage.getItem("ibexa-subitems-active-view-location-".concat(parentLocationId));
+    return activeView || defaultActiveView;
+  };
+  listContainers.forEach(function (container) {
+    var sortField = container.getAttribute('data-sort-field');
+    var sortOrder = container.getAttribute('data-sort-order');
+    var subitemsRoot = ReactDOMClient.createRoot(container);
+    var parentLocationId = parseInt(container.dataset.location, 10);
+    var activeView = getLocationActiveView(parentLocationId);
+    var subItemsList = JSON.parse(container.dataset.items).SubitemsList;
+    var items = subItemsList.SubitemsRow.map(function (item) {
+      return {
+        content: item.Content,
+        location: item.Location
+      };
+    });
+    var contentTypes = JSON.parse(container.dataset.contentTypes).ContentTypeInfoList.ContentType;
+    var contentTypesMap = contentTypes.reduce(function (total, item) {
+      total[item._href] = item;
+      return total;
+    }, {});
+    var udwConfigBulkMoveItems = JSON.parse(container.dataset.udwConfigBulkMoveItems);
+    var udwConfigBulkAddLocation = JSON.parse(container.dataset.udwConfigBulkAddLocation);
+    var mfuContentTypesMap = Object.values(ibexa.adminUiConfig.contentTypes).reduce(function (contentTypeDataMap, contentTypeGroup) {
+      var _iterator = _createForOfIteratorHelper(contentTypeGroup),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var contentTypeData = _step.value;
+          contentTypeDataMap[contentTypeData.href] = contentTypeData;
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      return contentTypeDataMap;
+    }, {});
+    var mfuAttrs = {
+      adminUiConfig: _objectSpread(_objectSpread({}, ibexa.adminUiConfig), {}, {
+        token: token,
+        siteaccess: siteaccess
+      }),
+      parentInfo: {
+        contentTypeIdentifier: mfuContainer.dataset.parentContentTypeIdentifier,
+        locationPath: mfuContainer.dataset.parentLocationPath,
+        name: mfuContainer.dataset.parentName,
+        language: mfuContainer.dataset.parentContentLanguage
+      },
+      currentLanguage: mfuContainer.dataset.currentLanguage
+    };
+    subitemsRoot.render(React.createElement(ibexa.modules.SubItems, {
+      handleEditItem: handleEditItem,
+      generateLink: generateLink,
+      activeView: activeView,
+      parentLocationId: parentLocationId,
+      sortClauses: _defineProperty({}, sortField, sortOrder),
+      restInfo: {
+        token: token,
+        siteaccess: siteaccess
+      },
+      extraActions: [{
+        component: ibexa.modules.MultiFileUpload,
+        attrs: _objectSpread(_objectSpread({}, mfuAttrs), {}, {
+          onPopupClose: function onPopupClose(itemsUploaded) {
+            return itemsUploaded.length && global.location.reload(true);
+          },
+          contentCreatePermissionsConfig: JSON.parse(container.dataset.mfuCreatePermissionsConfig),
+          contentTypesMap: mfuContentTypesMap,
+          withUploadButton: (0,_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_0__.checkIsContainer)(mfuContainer.dataset.parentContentTypeIdentifier)
+        })
+      }],
+      items: items,
+      contentTypesMap: contentTypesMap,
+      totalCount: subItemsList.ChildrenCount,
+      udwConfigBulkMoveItems: udwConfigBulkMoveItems,
+      udwConfigBulkAddLocation: udwConfigBulkAddLocation,
+      showBulkActionFailedModal: showBulkActionFailedModal
+    }));
+  });
+  doc.body.addEventListener('ibexa-sub-items:submit-version-edit-form', function () {
+    sendForm();
+  }, false);
+  if (publishedContentId) {
+    emdedItemsUpdateChannel.postMessage({
+      contentId: publishedContentId
+    });
+  }
+  doc.body.addEventListener('ibexa:tabs:hash-tab-activated', function () {
+    var contentColumn = doc.querySelector('.ibexa-main-container__content-column');
+    setTimeout(function () {
+      contentColumn.scrollTo(0, 0);
+    }, 0);
+  });
+})(window, window.document, window.localStorage, window.bootstrap, window.React, window.ReactDOMClient, window.ibexa, window.Routing, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.visibility.js"
+/*!*******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.visibility.js ***!
+  \*******************************************************************************************************/
+() {
+
+(function (global, doc, ibexa) {
+  var SELECTOR_VISIBILITY_CHECKBOXES = '#ibexa-tab-location-view-locations .ibexa-content-locations__visibility-checkbox';
+  var SELECTOR_VISIBILITY_FORM = 'form[name="location_update_visibility_data"]';
+  var form = doc.querySelector(SELECTOR_VISIBILITY_FORM);
+  var visibilityCheckboxes = doc.querySelectorAll(SELECTOR_VISIBILITY_CHECKBOXES);
+  var refreshContentTree = function refreshContentTree() {
+    doc.body.dispatchEvent(new CustomEvent('ibexa-content-tree-refresh'));
+  };
+  var onVisibilityUpdated = function onVisibilityUpdated(_ref) {
+    var target = _ref.target;
+    var toggleLabel = target.closest('.ibexa-content-locations__visibility-toggler').querySelector('.ibexa-content-locations__visibility-toggler-label');
+    toggleLabel.classList.toggle('ibexa-content-locations__visibility-toggler-label--hidden');
+  };
+  var handleUpdateError = ibexa.helpers.notification.showErrorNotification;
+  var handleUpdateSuccess = function handleUpdateSuccess(event, _ref2) {
+    var message = _ref2.message;
+    onVisibilityUpdated(event);
+    ibexa.helpers.notification.showSuccessNotification(message);
+    refreshContentTree();
+  };
+  var handleUpdateResponse = function handleUpdateResponse(response) {
+    if (response.status !== 200) {
+      throw new Error(response.statusText);
+    }
+    return response.json();
+  };
+  var updateVisibility = function updateVisibility(event) {
+    form.querySelector('#location_update_visibility_data_location').value = event.target.value;
+    form.querySelector('#location_update_visibility_data_hidden').checked = !event.target.checked;
+    var request = new Request(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    });
+    fetch(request).then(handleUpdateResponse).then(handleUpdateSuccess.bind(null, event))["catch"](handleUpdateError);
+  };
+  visibilityCheckboxes.forEach(function (checkbox) {
+    checkbox.addEventListener('change', updateVisibility, false);
+  });
+})(window, window.document, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.main.translation.update.js"
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.main.translation.update.js ***!
+  \***********************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var updateMainTranslation = function updateMainTranslation(event) {
+    doc.querySelector('#main_translation_update_language_code').value = event.target.value;
+    doc.querySelector('form[name="main_translation_update"]').submit();
+  };
+  var inputs = doc.querySelectorAll('input[name="main_translation_update"]');
+  inputs.forEach(function (input) {
+    return input.addEventListener('change', updateMainTranslation, false);
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js ***!
+  \*********************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap, ibexa, Translator, Routing) {
+  var editVersion = function editVersion(event) {
+    var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+    var _event$currentTarget$ = event.currentTarget.dataset,
+      contentDraftEditUrl = _event$currentTarget$.contentDraftEditUrl,
+      versionHasConflictUrl = _event$currentTarget$.versionHasConflictUrl,
+      contentId = _event$currentTarget$.contentId,
+      languageCode = _event$currentTarget$.languageCode;
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(versionHasConflictUrl, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    var handleVersionDraftConflict = function handleVersionDraftConflict(response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        doc.querySelector('#edit-conflicted-draft').href = contentDraftEditUrl;
+        bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-conflict-modal')).show();
+      }
+      if (response.status === 403) {
+        response.text().then(showErrorNotification);
+      }
+      if (response.status === 200) {
+        global.location.href = contentDraftEditUrl;
+      }
+    };
+    event.preventDefault();
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleVersionDraftConflict)["catch"](showErrorNotification);
+  };
+  doc.querySelectorAll('.ids-btn--content-draft-edit').forEach(function (button) {
+    return button.addEventListener('click', editVersion, false);
+  });
+})(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js ***!
+  \*************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap, ibexa, Translator, Routing) {
+  var FORM_EDIT = 'form.ibexa-edit-content-form';
+  var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+  var editVersion = function editVersion(event) {
+    var versionEditForm = doc.querySelector(FORM_EDIT);
+    var versionEditFormName = versionEditForm.name;
+    var _event$currentTarget$ = event.currentTarget.dataset,
+      contentId = _event$currentTarget$.contentId,
+      versionNo = _event$currentTarget$.versionNo,
+      languageCode = _event$currentTarget$.languageCode,
+      withConfirm = _event$currentTarget$.withConfirm;
+    var contentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[content_info]\"]"));
+    var versionInfoContentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][content_info]\"]"));
+    var versionInfoVersionNoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][version_no]\"]"));
+    var languageInput = versionEditForm.querySelector("#".concat(versionEditFormName, "_language_").concat(languageCode));
+    var checkVersionDraftLink = Routing.generate('ibexa.version_draft.has_no_conflict', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var submitVersionEditForm = function submitVersionEditForm() {
+      contentInfoInput.value = contentId;
+      versionInfoContentInfoInput.value = contentId;
+      versionInfoVersionNoInput.value = versionNo !== undefined ? versionNo : null;
+      languageInput.checked = true;
+      versionEditForm.submit();
+    };
+    var addDraft = function addDraft() {
+      submitVersionEditForm();
+      bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
+    };
+    var showModal = function showModal(modalHtml) {
+      var wrapper = doc.querySelector('.ibexa-modal-wrapper');
+      wrapper.innerHTML = modalHtml;
+      var conflictModal = doc.querySelector('#version-draft-conflict-modal');
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
+      if (addDraftButton) {
+        addDraftButton.addEventListener('click', addDraft, false);
+      }
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
+        return btn.addEventListener('click', function (wrapperBtnEvent) {
+          return wrapperBtnEvent.preventDefault();
+        }, false);
+      });
+      bootstrap.Modal.getOrCreateInstance(conflictModal).show();
+      conflictModal.addEventListener('hide.bs.modal', function () {
+        doc.body.dispatchEvent(new CustomEvent('ibexa:edit-content-reset-language-selector'));
+      });
+    };
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(checkVersionDraftLink, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    var handleDraftConflict = function handleDraftConflict(response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        response.text().then(showModal);
+      } else if (response.status === 403) {
+        response.text().then(showErrorNotification);
+      } else if (response.status === 200) {
+        if (!withConfirm) {
+          submitVersionEditForm();
+        }
+      }
+    };
+    event.preventDefault();
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleDraftConflict)["catch"](showErrorNotification);
+  };
+  doc.querySelectorAll('.ids-btn--content-edit').forEach(function (button) {
+    return button.addEventListener('click', editVersion, false);
+  });
+})(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js ***!
+  \*************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var SELECTOR_TABLE_CHECKBOX = '.ids-input--checkbox';
+  var toggleForms = doc.querySelectorAll('.ibexa-toggle-btn-state');
+  toggleForms.forEach(function (toggleForm) {
+    var checkboxes = _toConsumableArray(toggleForm.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(SELECTOR_TABLE_CHECKBOX)));
+    var buttonRemove = doc.querySelector(toggleForm.dataset.toggleButtonId);
+    if (!buttonRemove) {
+      return;
+    }
+    var toggleButtonState = function toggleButtonState() {
+      var isAnythingSelected = checkboxes.some(function (el) {
+        return el.checked;
+      });
+      buttonRemove.disabled = !isAnythingSelected;
+    };
+    toggleButtonState();
+    checkboxes.forEach(function (checkbox) {
+      return checkbox.addEventListener('change', toggleButtonState, false);
+    });
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js"
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js ***!
+  \*********************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkIsContainer: () => (/* binding */ checkIsContainer),
+/* harmony export */   createContentTypeDataMapByHref: () => (/* binding */ createContentTypeDataMapByHref),
+/* harmony export */   getContentTypeData: () => (/* binding */ getContentTypeData),
+/* harmony export */   getContentTypeDataByHref: () => (/* binding */ getContentTypeDataByHref),
+/* harmony export */   getContentTypeDataMapByHref: () => (/* binding */ getContentTypeDataMapByHref),
+/* harmony export */   getContentTypeIconUrl: () => (/* binding */ getContentTypeIconUrl),
+/* harmony export */   getContentTypeIconUrlByHref: () => (/* binding */ getContentTypeIconUrlByHref),
+/* harmony export */   getContentTypeIdentifierByHref: () => (/* binding */ getContentTypeIdentifierByHref),
+/* harmony export */   getContentTypeName: () => (/* binding */ getContentTypeName),
+/* harmony export */   getContentTypeNameByHref: () => (/* binding */ getContentTypeNameByHref)
+/* harmony export */ });
+/* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t && r && "number" == typeof r.length) { e && (r = e); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, i = !1; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = !0, o = r; }, f: function f() { try { if (!a) { var r = e["return"]; if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
+
+var contentTypesDataMap = null;
+var contentTypesDataMapByHref = null;
+
+/**
+ * Creates map with content types identifiers as keys for faster lookup
+ *
+ * @function createContentTypeDataMap
+ * @returns {Object} contentTypesDataMap
+ */
+var createContentTypeDataMap = function createContentTypeDataMap() {
+  return Object.values((0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)().contentTypes).reduce(function (contentTypeDataMap, contentTypeGroup) {
+    var _iterator = _createForOfIteratorHelper(contentTypeGroup),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var contentTypeData = _step.value;
+        contentTypeDataMap[contentTypeData.identifier] = contentTypeData;
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    return contentTypeDataMap;
+  }, {});
+};
+var createContentTypeDataMapByHref = function createContentTypeDataMapByHref() {
+  return Object.values((0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)().contentTypes).reduce(function (contentTypeDataMapByHref, contentTypeGroup) {
+    var _iterator2 = _createForOfIteratorHelper(contentTypeGroup),
+      _step2;
+    try {
+      for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+        var contentTypeData = _step2.value;
+        contentTypeDataMapByHref[contentTypeData.href] = contentTypeData;
+      }
+    } catch (err) {
+      _iterator2.e(err);
+    } finally {
+      _iterator2.f();
+    }
+    return contentTypeDataMapByHref;
+  }, {});
+};
+var getContentTypeDataMapByHref = function getContentTypeDataMapByHref() {
+  if (!contentTypesDataMapByHref) {
+    contentTypesDataMapByHref = createContentTypeDataMapByHref();
+  }
+  return contentTypesDataMapByHref;
+};
+
+/**
+ * Returns an URL to a content type icon
+ *
+ * @function getContentTypeIconUrl
+ * @param {String} contentTypeIdentifier
+ * @returns {String|null} url to icon
+ */
+var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier) {
+  if (!contentTypesDataMap) {
+    contentTypesDataMap = createContentTypeDataMap();
+  }
+  if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
+    return null;
+  }
+  var iconUrl = contentTypesDataMap[contentTypeIdentifier].thumbnail;
+  return iconUrl;
+};
+
+/**
+ * Returns contentType name from contentType identifier
+ *
+ * @function getContentTypeName
+ * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
+ * @returns {String|null} contentType name
+ */
+var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  if (!contentTypesDataMap) {
+    contentTypesDataMap = createContentTypeDataMap();
+  }
+  if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
+    return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
+  }
+  return contentTypesDataMap[contentTypeIdentifier].name;
+};
+var getContentTypeData = function getContentTypeData(contentTypeIdentifier) {
+  var _contentTypesDataMap$;
+  if (!contentTypesDataMap) {
+    contentTypesDataMap = createContentTypeDataMap();
+  }
+  return (_contentTypesDataMap$ = contentTypesDataMap[contentTypeIdentifier]) !== null && _contentTypesDataMap$ !== void 0 ? _contentTypesDataMap$ : null;
+};
+var getContentTypeIconUrlByHref = function getContentTypeIconUrlByHref(contentTypeHref) {
+  if (!contentTypesDataMapByHref) {
+    contentTypesDataMapByHref = createContentTypeDataMapByHref();
+  }
+  if (!contentTypeHref || !contentTypesDataMapByHref[contentTypeHref]) {
+    return null;
+  }
+  var iconUrl = contentTypesDataMapByHref[contentTypeHref].thumbnail;
+  return iconUrl;
+};
+var getContentTypeNameByHref = function getContentTypeNameByHref(contentTypeHref) {
+  var _getContentTypeDataBy, _getContentTypeDataBy2;
+  return (_getContentTypeDataBy = (_getContentTypeDataBy2 = getContentTypeDataByHref(contentTypeHref)) === null || _getContentTypeDataBy2 === void 0 ? void 0 : _getContentTypeDataBy2.name) !== null && _getContentTypeDataBy !== void 0 ? _getContentTypeDataBy : null;
+};
+var getContentTypeIdentifierByHref = function getContentTypeIdentifierByHref(contentTypeHref) {
+  var _getContentTypeDataBy3, _getContentTypeDataBy4;
+  return (_getContentTypeDataBy3 = (_getContentTypeDataBy4 = getContentTypeDataByHref(contentTypeHref)) === null || _getContentTypeDataBy4 === void 0 ? void 0 : _getContentTypeDataBy4.identifier) !== null && _getContentTypeDataBy3 !== void 0 ? _getContentTypeDataBy3 : null;
+};
+var getContentTypeDataByHref = function getContentTypeDataByHref(contentTypeHref) {
+  if (!contentTypesDataMapByHref) {
+    contentTypesDataMapByHref = createContentTypeDataMapByHref();
+  }
+  if (!contentTypeHref || !contentTypesDataMapByHref[contentTypeHref]) {
+    return null;
+  }
+  return contentTypesDataMapByHref[contentTypeHref];
+};
+var checkIsContainer = function checkIsContainer(contentTypeIdentifier) {
+  var _contentTypesDataMap$2, _contentTypesDataMap$3;
+  if (!contentTypesDataMap) {
+    contentTypesDataMap = createContentTypeDataMap();
+  }
+  return (_contentTypesDataMap$2 = (_contentTypesDataMap$3 = contentTypesDataMap[contentTypeIdentifier]) === null || _contentTypesDataMap$3 === void 0 ? void 0 : _contentTypesDataMap$3.isContainer) !== null && _contentTypesDataMap$2 !== void 0 ? _contentTypesDataMap$2 : false;
+};
+
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js"
+/*!****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js ***!
+  \****************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   SYSTEM_ROOT_LOCATION: () => (/* binding */ SYSTEM_ROOT_LOCATION),
+/* harmony export */   SYSTEM_ROOT_LOCATION_ID: () => (/* binding */ SYSTEM_ROOT_LOCATION_ID),
+/* harmony export */   SYSTEM_ROOT_LOCATION_PATH: () => (/* binding */ SYSTEM_ROOT_LOCATION_PATH),
+/* harmony export */   getAdminUiConfig: () => (/* binding */ getAdminUiConfig),
+/* harmony export */   getBootstrap: () => (/* binding */ getBootstrap),
+/* harmony export */   getFlatpickr: () => (/* binding */ getFlatpickr),
+/* harmony export */   getMoment: () => (/* binding */ getMoment),
+/* harmony export */   getPopper: () => (/* binding */ getPopper),
+/* harmony export */   getRestInfo: () => (/* binding */ getRestInfo),
+/* harmony export */   getRootDOMElement: () => (/* binding */ getRootDOMElement),
+/* harmony export */   getRouting: () => (/* binding */ getRouting),
+/* harmony export */   getTranslator: () => (/* binding */ getTranslator),
+/* harmony export */   isExternalInstance: () => (/* binding */ isExternalInstance),
+/* harmony export */   setAdminUiConfig: () => (/* binding */ setAdminUiConfig),
+/* harmony export */   setBootstrap: () => (/* binding */ setBootstrap),
+/* harmony export */   setFlatpickr: () => (/* binding */ setFlatpickr),
+/* harmony export */   setMoment: () => (/* binding */ setMoment),
+/* harmony export */   setPopper: () => (/* binding */ setPopper),
+/* harmony export */   setRestInfo: () => (/* binding */ setRestInfo),
+/* harmony export */   setRootDOMElement: () => (/* binding */ setRootDOMElement),
+/* harmony export */   setRouting: () => (/* binding */ setRouting),
+/* harmony export */   setTranslator: () => (/* binding */ setTranslator)
+/* harmony export */ });
+var _window$ibexa, _document$querySelect, _document$querySelect2;
+var _window = window,
+  bootstrap = _window.bootstrap,
+  flatpickr = _window.flatpickr,
+  moment = _window.moment,
+  Popper = _window.Popper,
+  Routing = _window.Routing,
+  Translator = _window.Translator;
+var adminUiConfig = (_window$ibexa = window.ibexa) === null || _window$ibexa === void 0 ? void 0 : _window$ibexa.adminUiConfig;
+var rootDOMElement = document.body;
+var restInfo = {
+  accessToken: null,
+  instanceUrl: window.location.origin,
+  token: (_document$querySelect = document.querySelector('meta[name="CSRF-Token"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.content,
+  siteaccess: (_document$querySelect2 = document.querySelector('meta[name="SiteAccess"]')) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.content
+};
+var SYSTEM_ROOT_LOCATION_ID = 1;
+var SYSTEM_ROOT_LOCATION_PATH = "/".concat(SYSTEM_ROOT_LOCATION_ID, "/");
+var SYSTEM_ROOT_LOCATION = {
+  pathString: SYSTEM_ROOT_LOCATION_PATH
+};
+var setRestInfo = function setRestInfo(_ref) {
+  var instanceUrl = _ref.instanceUrl,
+    accessToken = _ref.accessToken,
+    token = _ref.token,
+    siteaccess = _ref.siteaccess;
+  restInfo.instanceUrl = instanceUrl !== null && instanceUrl !== void 0 ? instanceUrl : restInfo.instanceUrl;
+  restInfo.accessToken = accessToken !== null && accessToken !== void 0 ? accessToken : restInfo.accessToken;
+  restInfo.token = token !== null && token !== void 0 ? token : restInfo.token;
+  restInfo.siteaccess = siteaccess !== null && siteaccess !== void 0 ? siteaccess : restInfo.siteaccess;
+};
+var setAdminUiConfig = function setAdminUiConfig(loadedAdminUiConfig) {
+  return adminUiConfig = loadedAdminUiConfig;
+};
+var setBootstrap = function setBootstrap(bootstrapInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!bootstrap || forceSet) {
+    bootstrap = bootstrapInstance;
+  }
+};
+var setFlatpickr = function setFlatpickr(flatpickrInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!flatpickr || forceSet) {
+    flatpickr = flatpickrInstance;
+  }
+};
+var setMoment = function setMoment(momentInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!moment || forceSet) {
+    moment = momentInstance;
+  }
+};
+var setPopper = function setPopper(PopperInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!Popper || forceSet) {
+    Popper = PopperInstance;
+  }
+};
+var setRouting = function setRouting(RoutingInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!Routing || forceSet) {
+    Routing = RoutingInstance;
+  }
+};
+var setTranslator = function setTranslator(TranslatorInstance) {
+  var forceSet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!Translator || forceSet) {
+    Translator = TranslatorInstance;
+  }
+};
+var setRootDOMElement = function setRootDOMElement(rootDOMElementParam) {
+  return rootDOMElement = rootDOMElementParam;
+};
+var getAdminUiConfig = function getAdminUiConfig() {
+  return adminUiConfig;
+};
+var getBootstrap = function getBootstrap() {
+  return bootstrap;
+};
+var getFlatpickr = function getFlatpickr() {
+  return flatpickr;
+};
+var getMoment = function getMoment() {
+  return moment;
+};
+var getPopper = function getPopper() {
+  return Popper;
+};
+var getRouting = function getRouting() {
+  return Routing;
+};
+var getTranslator = function getTranslator() {
+  return Translator;
+};
+var getRestInfo = function getRestInfo() {
+  return restInfo;
+};
+var getRootDOMElement = function getRootDOMElement() {
+  return rootDOMElement;
+};
+var isExternalInstance = function isExternalInstance() {
+  var instanceUrl = restInfo.instanceUrl;
+  return window.origin !== instanceUrl;
+};
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances.js"
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances.js ***!
+  \******************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   clearInstance: () => (/* binding */ clearInstance),
+/* harmony export */   getInstance: () => (/* binding */ getInstance),
+/* harmony export */   setInstance: () => (/* binding */ setInstance)
+/* harmony export */ });
+var setInstance = function setInstance(domElement, instance) {
+  if (domElement.ibexaInstance) {
+    throw new Error('Instance for this DOM element already exists!');
+  }
+  domElement.ibexaInstance = instance;
+};
+var getInstance = function getInstance(domElement) {
+  return domElement.ibexaInstance;
+};
+var clearInstance = function clearInstance(domElement) {
+  delete domElement.ibexaInstance;
+};
+
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.edit.js"
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.edit.js ***!
+  \******************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var editButtons = doc.querySelectorAll('.ids-btn--edit');
+  editButtons.forEach(function (editButton) {
+    var languageRadioOption = doc.querySelector(".ibexa-extra-actions--edit.ibexa-extra-actions--prevent-show[data-actions=\"".concat(editButton.dataset.actions, "\"] .ids-input--radio"));
+    if (!languageRadioOption) {
+      return;
+    }
+    editButton.addEventListener('click', function () {
+      languageRadioOption.checked = true;
+      languageRadioOption.dispatchEvent(new CustomEvent('change', {
+        detail: {
+          sendImmediately: true
+        }
+      }));
+    }, false);
+  });
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.hide.js"
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.hide.js ***!
+  \******************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap) {
+  var hideButton = doc.querySelector('.ids-btn--hide');
+  var modal = doc.querySelector('#hide-content-modal');
+  var form = doc.querySelector('form[name="content_visibility_update"]');
+  var visiblity = doc.querySelector('#content_visibility_update_visible');
+  if (!hideButton) {
+    return;
+  }
+  if (modal) {
+    modal.querySelector('.ids-btn--confirm').addEventListener('click', function () {
+      visiblity.value = 0;
+      form.submit();
+    });
+  }
+  hideButton.addEventListener('click', function () {
+    if (modal) {
+      bootstrap.Modal.getOrCreateInstance(modal).show();
+    } else {
+      visiblity.value = 0;
+      form.submit();
+    }
+  }, false);
+})(window, window.document, window.bootstrap);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.reveal.js"
+/*!********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.reveal.js ***!
+  \********************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var revealButton = doc.querySelector('.ids-btn--reveal');
+  var form = doc.querySelector('form[name="content_visibility_update"]');
+  var visiblity = doc.querySelector('#content_visibility_update_visible');
+  if (!revealButton) {
+    return;
+  }
+  revealButton.addEventListener('click', function () {
+    visiblity.value = 1;
+    form.submit();
+  }, false);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.create.js"
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.create.js ***!
+  \*********************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var createActions = doc.querySelectorAll('.ibexa-extra-actions--create');
+  var bindCreateActionsEvents = function bindCreateActionsEvents(container) {
+    var radioInputs = container.querySelectorAll('.form-check [type="radio"]');
+    var submitBtn = container.querySelector('.ibexa-extra-actions__btn--confirm');
+    radioInputs.forEach(function (radioInput) {
+      return radioInput.addEventListener('change', function (event) {
+        var selectedItems = container.querySelectorAll('.ibexa-instant-filter__group-item--selected');
+        var itemToSelect = event.currentTarget.closest('.ibexa-instant-filter__group-item');
+        selectedItems.forEach(function (selectedItem) {
+          return selectedItem.classList.remove('ibexa-instant-filter__group-item--selected');
+        });
+        itemToSelect.classList.add('ibexa-instant-filter__group-item--selected');
+        submitBtn.removeAttribute('disabled');
+      }, false);
+    });
+  };
+  doc.body.addEventListener('ibexa-instant-filters:add-group', function (event) {
+    var createActionsContainer = event.detail.container.closest('.ibexa-extra-actions--create');
+    bindCreateActionsEvents(createActionsContainer);
+  });
+  if (!createActions.length) {
+    return;
+  }
+  createActions.forEach(bindCreateActionsEvents);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.edit.js"
+/*!*******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.edit.js ***!
+  \*******************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc, ibexa, bootstrap, Routing) {
+  var editActions = doc.querySelectorAll('.ibexa-extra-actions--edit, .ibexa-extra-actions--edit-user');
+  var resetRadioButtons = function resetRadioButtons(btns) {
+    return btns.forEach(function (btn) {
+      btn.checked = false;
+    });
+  };
+  var addDraft = function addDraft(form) {
+    form.submit();
+    bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
+  };
+  var redirectToUserEdit = function redirectToUserEdit(languageCode, contentId, form) {
+    var versionNo = form.querySelector('#user_edit_version_info_version_no').value;
+    window.location.href = Routing.generate('ibexa.user.update', {
+      contentId: contentId,
+      versionNo: versionNo,
+      language: languageCode
+    });
+  };
+  var onModalHidden = function onModalHidden(btns) {
+    resetRadioButtons(btns);
+    var event = new CustomEvent('ibexa-draft-conflict-modal-hidden');
+    doc.body.dispatchEvent(event);
+  };
+  var attachModalListeners = function attachModalListeners(wrapper, form, btns) {
+    var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
+    var conflictModal = doc.querySelector('#version-draft-conflict-modal');
+    if (addDraftButton) {
+      addDraftButton.addEventListener('click', addDraft.bind(null, form), false);
+    }
+    wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
+      return btn.addEventListener('click', function (event) {
+        return event.preventDefault();
+      }, false);
+    });
+    if (conflictModal) {
+      bootstrap.Modal.getOrCreateInstance(conflictModal).show();
+      conflictModal.addEventListener('hidden.bs.modal', onModalHidden.bind(null, btns));
+      conflictModal.addEventListener('shown.bs.modal', function () {
+        return ibexa.helpers.tooltips.parse();
+      });
+    }
+  };
+  var showModal = function showModal(form, btns, modalHtml) {
+    var wrapper = doc.querySelector('.ibexa-modal-wrapper');
+    wrapper.innerHTML = modalHtml;
+    attachModalListeners(wrapper, form, btns);
+  };
+  var changeHandler = function changeHandler(form, btns, event) {
+    var _event$detail$sendImm, _event$detail, _event$target$closest;
+    var sendImmediately = (_event$detail$sendImm = event === null || event === void 0 || (_event$detail = event.detail) === null || _event$detail === void 0 ? void 0 : _event$detail.sendImmediately) !== null && _event$detail$sendImm !== void 0 ? _event$detail$sendImm : false;
+    var contentIdInput = form.querySelector('.ibexa-extra-actions__form-field--content-info');
+    var locationInput = form.querySelector('.ibexa-extra-actions__form-field--location');
+    var contentId = contentIdInput.value;
+    var locationId = locationInput.value;
+    var checkedBtn = event.currentTarget;
+    var languageCode = checkedBtn.value;
+    var checkVersionDraftLink = Routing.generate('ibexa.version_draft.has_no_conflict', {
+      contentId: contentId,
+      languageCode: languageCode,
+      locationId: locationId
+    });
+    var activeLanguageItem = (_event$target$closest = event.target.closest('.form-check')) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.querySelector('.ids-choice-input-field__label');
+    var allLanguageItems = form.querySelectorAll('.form-check .ids-choice-input-field__label');
+    var submitBtn = form.querySelector('.ibexa-extra-actions__confirm-btn');
+    allLanguageItems.forEach(function (item) {
+      item.classList.remove('ids-choice-input-field__label--active');
+    });
+    fetch(checkVersionDraftLink, {
+      credentials: 'same-origin'
+    }).then(function (response) {
+      if (response.status === 409) {
+        response.text().then(showModal.bind(null, form, btns));
+        submitBtn.disabled = true;
+        return;
+      } else if (response.status === 200) {
+        if (form.querySelector('#user_edit_version_info')) {
+          redirectToUserEdit(languageCode, contentId, form);
+          return;
+        }
+        if (sendImmediately) {
+          form.submit();
+        }
+      }
+      submitBtn.disabled = false;
+      activeLanguageItem === null || activeLanguageItem === void 0 || activeLanguageItem.classList.add('ids-choice-input-field__label--active');
+    });
+  };
+  var attachEventsToEditActionsWidget = function attachEventsToEditActionsWidget(container) {
+    var btns = _toConsumableArray(container.querySelectorAll('.form-check [type="radio"]'));
+    var form = container.querySelector('form');
+    btns.forEach(function (btn) {
+      return btn.addEventListener('change', changeHandler.bind(null, form, btns), false);
+    });
+  };
+  _toConsumableArray(editActions).forEach(attachEventsToEditActionsWidget);
+})(window, window.document, window.ibexa, window.bootstrap, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/user.edit.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/user.edit.js ***!
+  \***************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var editButton = doc.querySelector('.ids-btn--edit-user');
+  var languageRadioOption = doc.querySelector('.ibexa-extra-actions--edit-user.ibexa-extra-actions--prevent-show .ids-input--radio');
+  var editActions = doc.querySelector('.ibexa-extra-actions--edit-user');
+  if (!editActions || !languageRadioOption) {
+    return;
+  }
+  editButton.addEventListener('click', function () {
+    languageRadioOption.checked = true;
+    languageRadioOption.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        sendImmediately: true
+      }
+    }));
+  }, false);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js ***!
+  \***************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
+(function (global, doc, ibexa) {
+  var CLASS_HIDDEN = 'ibexa-extra-actions--hidden';
+  var CLASS_EXPANDED = 'ibexa-context-menu--expanded';
+  var CLASS_PREVENT_SHOW = 'ibexa-extra-actions--prevent-show';
+  var closeBtns = doc.querySelectorAll('.ibexa-extra-actions .ids-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel');
+  var btns = _toConsumableArray(doc.querySelectorAll('.ibexa-btn--extra-actions, .ids-btn--extra-actions'));
+  var menu = doc.querySelector('.ibexa-context-menu');
+  var backdrop = new ibexa.core.Backdrop();
+  var formsInitialData = new Map();
+  var saveInitialFormData = function saveInitialFormData(extraActionsContainer) {
+    var extraActionsInputs = extraActionsContainer.querySelectorAll('input, select');
+    extraActionsInputs.forEach(function (node) {
+      var value = node.type === 'radio' || node.type === 'checkbox' ? node.checked : node.value;
+      formsInitialData.set(node, value);
+    });
+  };
+  var restoreInitialFormData = function restoreInitialFormData(extraActionsContainer) {
+    if (formsInitialData.size === 0) {
+      return;
+    }
+    var extraActionsInputs = extraActionsContainer.querySelectorAll('input, select');
+    extraActionsInputs.forEach(function (node) {
+      var value = formsInitialData.get(node);
+      var prevValue = node.value;
+      if (node.type === 'radio' || node.type === 'checkbox') {
+        prevValue = node.checked;
+        node.checked = value;
+      } else if (node.tagName === 'SELECT') {
+        var dropdownContainer = node.closest('.ibexa-dropdown, .ids-dropdown');
+        if (dropdownContainer) {
+          var dropdownInstance = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__.getInstance)(dropdownContainer);
+          dropdownInstance.selectOption(value);
+        } else {
+          node.value = value;
+        }
+      } else {
+        node.value = value;
+      }
+      if (value !== prevValue) {
+        node.dispatchEvent(new CustomEvent('change'));
+      }
+    });
+    formsInitialData.clear();
+  };
+  var haveHiddenPart = function haveHiddenPart(element) {
+    return element.classList.contains(CLASS_HIDDEN) && !element.classList.contains(CLASS_PREVENT_SHOW);
+  };
+  var removeBackdrop = function removeBackdrop() {
+    backdrop.hide();
+    doc.body.classList.remove('ibexa-scroll-disabled');
+  };
+  var closeExtraActions = function closeExtraActions(actions) {
+    actions.classList.add(CLASS_HIDDEN);
+    if (menu) {
+      menu.classList.remove(CLASS_EXPANDED);
+    }
+    doc.body.dispatchEvent(new CustomEvent('ibexa-extra-actions:after-close'));
+    removeBackdrop();
+    restoreInitialFormData(actions);
+  };
+  var dispatchAfterOpenEvent = function dispatchAfterOpenEvent(actions) {
+    actions.addEventListener('transitionend', function (event) {
+      if (event.propertyName !== 'transform') {
+        return;
+      }
+      doc.body.dispatchEvent(new CustomEvent('ibexa-extra-actions:after-open'));
+    }, {
+      once: true
+    });
+  };
+  var toggleExtraActionsWidget = function toggleExtraActionsWidget(widgetData) {
+    var actions = doc.querySelector(".ibexa-extra-actions[data-actions=\"".concat(widgetData.actions, "\"]"));
+    if (widgetData.validate && !parseInt(widgetData.isFormValid, 10)) {
+      return;
+    }
+    var isHidden = haveHiddenPart(actions);
+    var focusElement = actions.querySelector(widgetData.focusElement);
+    var _detectClickOutside = function detectClickOutside(event) {
+      if (event.target.classList.contains('ibexa-backdrop')) {
+        closeExtraActions(actions);
+        doc.body.removeEventListener('click', _detectClickOutside, false);
+      }
+    };
+    actions.classList.toggle(CLASS_HIDDEN, !isHidden);
+    if (menu) {
+      menu.classList.toggle(CLASS_EXPANDED, isHidden);
+    }
+    if (!actions.classList.contains(CLASS_HIDDEN)) {
+      dispatchAfterOpenEvent(actions);
+      backdrop.show();
+      doc.body.addEventListener('click', _detectClickOutside, false);
+      doc.body.classList.add('ibexa-scroll-disabled');
+      saveInitialFormData(actions);
+    } else {
+      doc.body.removeEventListener('click', _detectClickOutside);
+      removeBackdrop();
+      restoreInitialFormData(actions);
+    }
+    if (focusElement) {
+      focusElement.focus();
+    }
+  };
+  var initExtraActionsWidget = function initExtraActionsWidget(dataset) {
+    var hashes = window.location.hash.split('#');
+    if (hashes.includes(dataset.actions)) {
+      toggleExtraActionsWidget(dataset);
+    }
+  };
+  var hideMenu = function hideMenu(btn) {
+    var menuBranch = btn.closest('.ibexa-multilevel-popup-menu__branch');
+    if (!(menuBranch !== null && menuBranch !== void 0 && menuBranch.menuInstanceElement)) {
+      return;
+    }
+    var menuInstance = ibexa.helpers.objectInstances.getInstance(menuBranch.menuInstanceElement);
+    menuInstance.closeMenu();
+  };
+  btns.forEach(function (btn) {
+    var dataset = btn.dataset;
+    btn.addEventListener('click', function () {
+      toggleExtraActionsWidget(dataset);
+      hideMenu(btn);
+    }, false);
+    initExtraActionsWidget(dataset);
+  });
+  doc.body.addEventListener('ibexa-extra-actions:toggle-widget', function (event) {
+    return toggleExtraActionsWidget(event.detail);
+  }, false);
+  closeBtns.forEach(function (closeBtn) {
+    return closeBtn.addEventListener('click', function (event) {
+      closeExtraActions(event.currentTarget.closest('.ibexa-extra-actions'));
+    }, false);
+  });
+})(window, window.document, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/instant.filter.js"
+/*!****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/instant.filter.js ***!
+  \****************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var filterTimeout;
+  var SELECTOR_ITEM = '.ibexa-instant-filter__group-item';
+  var timeout = 200;
+  var filters = doc.querySelectorAll('.ibexa-instant-filter');
+  var toggleGroupDisplay = function toggleGroupDisplay(group) {
+    var areChildrenHidden = _toConsumableArray(group.querySelectorAll(SELECTOR_ITEM)).every(function (item) {
+      return item.hasAttribute('hidden');
+    });
+    group.toggleAttribute('hidden', areChildrenHidden);
+  };
+  var filterItems = function filterItems(itemsMap, groups, event) {
+    window.clearTimeout(filterTimeout);
+    filterTimeout = window.setTimeout(function () {
+      var query = event.target.value.toLowerCase();
+      var results = itemsMap.filter(function (item) {
+        return item.label.includes(query);
+      });
+      itemsMap.forEach(function (item) {
+        return item.element.setAttribute('hidden', true);
+      });
+      results.forEach(function (item) {
+        return item.element.removeAttribute('hidden');
+      });
+      groups.forEach(toggleGroupDisplay);
+    }, timeout);
+  };
+  var initFilter = function initFilter(filter) {
+    var filterInput = filter.querySelector('.ibexa-instant-filter__input');
+    var groups = _toConsumableArray(filter.querySelectorAll('.ibexa-instant-filter__group'));
+    var items = _toConsumableArray(filter.querySelectorAll(SELECTOR_ITEM));
+    var itemsMap = items.reduce(function (total, item) {
+      return [].concat(_toConsumableArray(total), [{
+        label: item.textContent.toLowerCase(),
+        element: item
+      }]);
+    }, []);
+    filterInput.addEventListener('change', filterItems.bind(filter, itemsMap, groups), false);
+    filterInput.addEventListener('blur', filterItems.bind(filter, itemsMap, groups), false);
+    filterInput.addEventListener('keyup', filterItems.bind(filter, itemsMap, groups), false);
+    filterInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+      }
+    }, false);
+  };
+  doc.body.addEventListener('ibexa-instant-filters:add-group', function (event) {
+    var filterContainer = event.detail.container.closest('.ibexa-instant-filter');
+    initFilter(filterContainer);
+  });
+  filters.forEach(initFilter);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy.js"
+/*!**************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy.js ***!
+  \**************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var btns = doc.querySelectorAll('.ids-btn--udw-copy');
+  var form = doc.querySelector('form[name="location_copy"]');
+  var input = form.querySelector('#location_copy_new_parent_location');
+  var udwContainer = doc.getElementById('react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(items) {
+    closeUDW();
+    input.value = items[0].id;
+    form.submit();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Select Location") */'copy.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      title: title,
+      multiple: false,
+      containersOnly: true
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy_subtree.js"
+/*!**********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy_subtree.js ***!
+  \**********************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var btns = doc.querySelectorAll('.ids-btn--udw-copy-subtree');
+  var form = doc.querySelector('form[name="location_copy_subtree"]');
+  var input = form.querySelector('#location_copy_subtree_new_parent_location');
+  var udwContainer = doc.querySelector('#react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(items) {
+    closeUDW();
+    input.value = items[0].id;
+    form.submit();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var title = Translator.trans(/* @Desc("Select Location") */'subtree.title', {}, 'ibexa_universal_discovery_widget');
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      title: title,
+      multiple: false,
+      containersOnly: true
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/locations.tab.js"
+/*!***********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/locations.tab.js ***!
+  \***********************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var btns = doc.querySelectorAll('.ibexa-btn--udw-add');
+  var submitButton = doc.querySelector('#content_location_add_add');
+  var form = doc.querySelector('form[name="content_location_add"]');
+  if (!form) {
+    return;
+  }
+  var input = form.querySelector('#content_location_add_new_locations');
+  var udwContainer = doc.getElementById('react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(items) {
+    closeUDW();
+    input.value = items[0].id;
+    submitButton.click();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Select Location") */'add_location.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      containersOnly: true,
+      title: title,
+      multiple: false
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/move.js"
+/*!**************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/move.js ***!
+  \**************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var btns = doc.querySelectorAll('.ids-btn--udw-move');
+  var form = doc.querySelector('form[name="location_move"]');
+  if (!form) {
+    return;
+  }
+  var input = form.querySelector('#location_move_new_parent_location');
+  var udwContainer = doc.getElementById('react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(items) {
+    closeUDW();
+    input.value = items[0].id;
+    form.submit();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Select destination") */'move.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      title: title,
+      multiple: false,
+      containersOnly: true
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/swap.js"
+/*!**************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/swap.js ***!
+  \**************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var btns = doc.querySelectorAll('.ids-btn--udw-swap');
+  var form = doc.querySelector('form[name="location_swap"]');
+  if (!form) {
+    return;
+  }
+  var input = form.querySelector('#location_swap_new_location');
+  var udwContainer = doc.getElementById('react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var onConfirm = function onConfirm(items) {
+    closeUDW();
+    input.value = items[0].id;
+    form.submit();
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Select Location to swap with") */'swap.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      title: title,
+      multiple: false
+    }, config)));
+  };
+  btns.forEach(function (btn) {
+    return btn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.group.invitation.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.group.invitation.js ***!
+  \***************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _user_invitation_modal__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./user.invitation.modal */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.invitation.modal.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, o) { if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
+(function (global, doc, ibexa) {
+  var modal = doc.querySelector('.ibexa-user-group-invitation');
+  if (!modal) {
+    return;
+  }
+  var UserGroupInvitationModal = /*#__PURE__*/function (_UserInvitationModal) {
+    function UserGroupInvitationModal() {
+      _classCallCheck(this, UserGroupInvitationModal);
+      return _callSuper(this, UserGroupInvitationModal, arguments);
+    }
+    _inherits(UserGroupInvitationModal, _UserInvitationModal);
+    return _createClass(UserGroupInvitationModal, [{
+      key: "processCSVInvitationFile",
+      value: function processCSVInvitationFile(file) {
+        return file.text().then(function (text) {
+          var lineRegexp = /^([^;\r\n]+)$/gm;
+          var matchedData = _toConsumableArray(text.matchAll(lineRegexp));
+          var invitationsData = matchedData.map(function (_ref) {
+            var _ref2 = _slicedToArray(_ref, 1),
+              email = _ref2[0];
+            return {
+              email: email
+            };
+          });
+          return invitationsData;
+        });
+      }
+    }, {
+      key: "resetEntry",
+      value: function resetEntry(entry) {
+        _superPropGet(UserGroupInvitationModal, "resetEntry", this, 3)([entry]);
+        var emailInput = entry.querySelector('.ibexa-user-group-invitation__entry-email');
+        ibexa.helpers.objectInstances.getInstance(emailInput.closest('.ids-input-text')).changeValue('');
+      }
+    }, {
+      key: "isEntryEmpty",
+      value: function isEntryEmpty(entry) {
+        var emailInput = entry.querySelector('.ibexa-user-group-invitation__entry-email');
+        return !emailInput.value;
+      }
+    }, {
+      key: "addEntry",
+      value: function addEntry() {
+        var _invitationData$email;
+        var isFileRelated = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+        var invitationData = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+        var addEntryData = _superPropGet(UserGroupInvitationModal, "addEntry", this, 3)([isFileRelated, invitationData]);
+        var insertedEntry = addEntryData.insertedEntry;
+        var email = (_invitationData$email = invitationData === null || invitationData === void 0 ? void 0 : invitationData.email) !== null && _invitationData$email !== void 0 ? _invitationData$email : '';
+        var emailInput = insertedEntry.querySelector('.ibexa-user-group-invitation__entry-email');
+        ibexa.helpers.objectInstances.getInstance(emailInput.closest('.ids-input-text')).changeValue(email);
+        return addEntryData;
+      }
+    }, {
+      key: "checkEntryMatchesSearch",
+      value: function checkEntryMatchesSearch(entry, searchText) {
+        var emailInput = entry.querySelector('.ibexa-user-group-invitation__entry-email');
+        var email = emailInput.value;
+        return email.includes(searchText);
+      }
+    }, {
+      key: "checkIsEntryDuplicate",
+      value: function checkIsEntryDuplicate(invitationData, entryToCompare) {
+        var entryToCompareEmailInput = entryToCompare.querySelector('.ibexa-user-group-invitation__entry-email');
+        return invitationData.email === entryToCompareEmailInput.value;
+      }
+    }]);
+  }(_user_invitation_modal__WEBPACK_IMPORTED_MODULE_0__.UserInvitationModal);
+  var userInvitationModal = new UserGroupInvitationModal({
+    modal: modal
+  });
+  userInvitationModal.init();
+})(window, window.document, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.invitation.modal.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.invitation.modal.js ***!
+  \***************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   UserInvitationModal: () => (/* binding */ UserInvitationModal)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t && r && "number" == typeof r.length) { e && (r = e); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, i = !1; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = !0, o = r; }, f: function f() { try { if (!a) { var r = e["return"]; if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, o) { if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+var _window = window,
+  ibexa = _window.ibexa,
+  Translator = _window.Translator;
+var UserInvitationModal = /*#__PURE__*/function () {
+  function UserInvitationModal() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    _classCallCheck(this, UserInvitationModal);
+    if (!options.modal) {
+      throw new Error('No valid modal option provided');
+    }
+    this.modal = options.modal;
+    this.stickyTopContainer = this.modal.querySelector('.ibexa-user-invitation-modal__sticky-top');
+    this.searchInput = this.modal.querySelector('.ibexa-user-invitation-modal__search-input');
+    this.searchBtn = this.modal.querySelector('.ids-input-text__search-btn, .ibexa-input-text-wrapper__action-btn--search');
+    this.searchNoEntries = this.modal.querySelector('.ibexa-user-invitation-modal__search-no-entries');
+    this.badFileAlert = this.modal.querySelector('.ibexa-user-invitation-modal__bad-file-alert');
+    this.issuesAlert = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert');
+    this.issuesAlertIssuesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert-issues');
+    this.goToNextIssueBtn = this.issuesAlert.querySelector('.ibexa-user-invitation-modal__next-issue-btn');
+    this.addNextBtn = this.modal.querySelector('.ibexa-user-invitation-modal__add-next-btn');
+    this.entriesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__entries');
+    this.entryPrototype = this.entriesContainer.dataset.prototype;
+    this.fileUploadMessage = this.modal.querySelector('.ibexa-user-invitation-modal__upload-file-message');
+    this.dropZone = this.modal.querySelector('.ibexa-user-invitation-modal__drop');
+    this.uploadLocalFileBtn = this.modal.querySelector('.ibexa-user-invitation-modal__file-select');
+    this.fileInput = this.modal.querySelector('.ibexa-user-invitation-modal__file-input');
+    this.fakeSubmitBtn = this.modal.querySelector('.ibexa-user-invitation-modal__fake-submit-btn');
+    this.realSubmitBtn = this.modal.querySelector('.ibexa-user-invitation-modal__real-submit-btn');
+    this.form = this.modal.querySelector('.ibexa-user-invitation-modal__form');
+    this.lastScrolledToEntryWithIssue = null;
+    this.attachEntryListeners = this.attachEntryListeners.bind(this);
+    this.preventDefaultAction = this.preventDefaultAction.bind(this);
+    this.handleEntryAdd = this.handleEntryAdd.bind(this);
+    this.handleEntryDelete = this.handleEntryDelete.bind(this);
+    this.handleDropUpload = this.handleDropUpload.bind(this);
+    this.handleInputUpload = this.handleInputUpload.bind(this);
+    this.handleSearch = this.handleSearch.bind(this);
+    this.handleEmailValidation = this.handleEmailValidation.bind(this);
+    this.scrollToNextIssue = this.scrollToNextIssue.bind(this);
+    this.handleBadFileAlertDismiss = this.handleBadFileAlertDismiss.bind(this);
+    this.handleIssuesAlertDismiss = this.handleIssuesAlertDismiss.bind(this);
+  }
+
+  // eslint-disable-next-line no-unused-vars
+  return _createClass(UserInvitationModal, [{
+    key: "processCSVInvitationFile",
+    value: function processCSVInvitationFile(file) {
+      throw new Error('processCSVInvitationFile should be overridden in subclass.');
+    }
+  }, {
+    key: "countFilledLinesInFile",
+    value: function countFilledLinesInFile(file) {
+      return file.text().then(function (text) {
+        var nonEmptyLineRegexp = /^([^\r\n]+)$/gm;
+        var matchedData = _toConsumableArray(text.matchAll(nonEmptyLineRegexp));
+        return matchedData.length;
+      });
+    }
+  }, {
+    key: "resetEntry",
+    value: function resetEntry(entry) {
+      this.toggleInvalidEmailState(entry, {
+        isEmptyError: false,
+        isInvalidFormatError: false
+      });
+      this.toggleDuplicateEntryState(entry, false);
+    }
+
+    // eslint-disable-next-line no-unused-vars
+  }, {
+    key: "isEntryEmpty",
+    value: function isEntryEmpty(entry) {
+      throw new Error('isEntryEmpty should be overridden in subclass.');
+    }
+
+    // eslint-disable-next-line no-unused-vars
+  }, {
+    key: "checkEntryMatchesSearch",
+    value: function checkEntryMatchesSearch(entry, searchText) {
+      throw new Error('checkEntryMatchesSearch should be overridden in subclass.');
+    }
+
+    // eslint-disable-next-line no-unused-vars
+  }, {
+    key: "checkIsEntryDuplicate",
+    value: function checkIsEntryDuplicate(invitationData, entryToCompare) {
+      throw new Error('checkIsEntryDuplicate should be overridden in subclass.');
+    }
+  }, {
+    key: "checkHasEntryIssue",
+    value: function checkHasEntryIssue(entry) {
+      var hasEmptyEmailIssue = !!entry.querySelector('.ibexa-user-invitation-modal__issue-email-empty');
+      var hasInvalidEmailIssue = !!entry.querySelector('.ibexa-user-invitation-modal__issue-email-invalid-format');
+      var hasDuplicateIssue = !!entry.querySelector('.ibexa-user-invitation-modal__issue-duplicate');
+      return hasEmptyEmailIssue || hasInvalidEmailIssue || hasDuplicateIssue;
+    }
+  }, {
+    key: "findDuplicateEntry",
+    value: function findDuplicateEntry(invitationData, entriesToCompare) {
+      var _iterator = _createForOfIteratorHelper(entriesToCompare),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var entryToCompare = _step.value;
+          if (this.checkIsEntryDuplicate(invitationData, entryToCompare)) {
+            return entryToCompare;
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      return null;
+    }
+  }, {
+    key: "toggleIssueNode",
+    value: function toggleIssueNode(entry, issueNode, show, position, template) {
+      var entryIssuesContainer = entry.querySelector('.ibexa-user-invitation-modal__entry-issues');
+      if (show) {
+        if (!issueNode) {
+          entryIssuesContainer.insertAdjacentHTML(position, template);
+        }
+      } else {
+        if (issueNode) {
+          issueNode.remove();
+        }
+      }
+    }
+  }, {
+    key: "toggleDuplicateEntryState",
+    value: function toggleDuplicateEntryState(entry, isDuplicate) {
+      var duplicateEntryIssueNode = entry.querySelector('.ibexa-user-invitation-modal__issue-duplicate');
+      var issueDuplicateInfoTemplate = this.entriesContainer.dataset.issueDuplicateInfoTemplate;
+      this.toggleIssueNode(entry, duplicateEntryIssueNode, isDuplicate, 'beforeend', issueDuplicateInfoTemplate);
+    }
+  }, {
+    key: "toggleInvalidEmailState",
+    value: function toggleInvalidEmailState(entry, _ref) {
+      var isEmptyError = _ref.isEmptyError,
+        isInvalidFormatError = _ref.isInvalidFormatError;
+      var emptyEmailIssueNode = entry.querySelector('.ibexa-user-invitation-modal__issue-email-empty');
+      var invalidEmailIssueNode = entry.querySelector('.ibexa-user-invitation-modal__issue-email-invalid-format');
+      var _this$entriesContaine = this.entriesContainer.dataset,
+        issueInvalidEmailTemplate = _this$entriesContaine.issueInvalidEmailTemplate,
+        issueEmptyEmailTemplate = _this$entriesContaine.issueEmptyEmailTemplate;
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
+      emailInput.classList.toggle('is-invalid', isEmptyError || isInvalidFormatError);
+      this.toggleIssueNode(entry, emptyEmailIssueNode, isEmptyError, 'afterbegin', issueEmptyEmailTemplate);
+      this.toggleIssueNode(entry, invalidEmailIssueNode, isInvalidFormatError, 'afterbegin', issueInvalidEmailTemplate);
+    }
+  }, {
+    key: "validateEmail",
+    value: function validateEmail(emailInput) {
+      var isEmpty = !emailInput.value.trim();
+      if (isEmpty) {
+        return {
+          isEmptyError: isEmpty,
+          isInvalidFormatError: false
+        };
+      }
+      var isValid = ibexa.errors.emailRegexp.test(emailInput.value);
+      return {
+        isEmptyError: false,
+        isInvalidFormatError: !isValid
+      };
+    }
+  }, {
+    key: "validateEntryEmail",
+    value: function validateEntryEmail(entry) {
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
+      var errors = this.validateEmail(emailInput);
+      this.toggleInvalidEmailState(entry, errors);
+      this.manageIssuesAlert();
+      return errors.isEmptyError || errors.isInvalidFormatError;
+    }
+  }, {
+    key: "handleEmailValidation",
+    value: function handleEmailValidation(event) {
+      var emailInput = event.currentTarget;
+      var entry = emailInput.closest('.ibexa-user-invitation-modal__entry');
+      this.validateEntryEmail(entry);
+    }
+  }, {
+    key: "prepareIssuesAlert",
+    value: function prepareIssuesAlert(emptyEmailsCount, invalidEmailsCount, duplicateEntryCount) {
+      var messages = [];
+      if (emptyEmailsCount) {
+        var emptyEmailsMessage = Translator.trans(/* @Desc("Empty emails (%count%)") */'modal.entry_issues.alert.empty_emails', {
+          count: emptyEmailsCount
+        }, 'ibexa_user_invitation');
+        messages.push(emptyEmailsMessage);
+      }
+      if (invalidEmailsCount) {
+        var invalidEmailsMessage = Translator.trans(/* @Desc("Invalid emails (%count%)") */'modal.entry_issues.alert.invalid_emails', {
+          count: invalidEmailsCount
+        }, 'ibexa_user_invitation');
+        messages.push(invalidEmailsMessage);
+      }
+      if (duplicateEntryCount) {
+        var duplicatedEmailsMessage = Translator.trans(/* @Desc("Duplicated emails (%count%)") */'modal.entry_issues.alert.duplicate_emails', {
+          count: duplicateEntryCount
+        }, 'ibexa_user_invitation');
+        messages.push(duplicatedEmailsMessage);
+      }
+      this.issuesAlertIssuesContainer.innerText = messages.join(' | ');
+    }
+  }, {
+    key: "manageIssuesAlert",
+    value: function manageIssuesAlert() {
+      var emptyEmailsCount = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__issue-email-empty').length;
+      var invalidEmailsCount = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__issue-email-invalid-format').length;
+      var duplicateEntryCount = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__issue-duplicate').length;
+      var isAnyIssue = emptyEmailsCount || invalidEmailsCount || duplicateEntryCount;
+      if (isAnyIssue) {
+        this.prepareIssuesAlert(emptyEmailsCount, invalidEmailsCount, duplicateEntryCount);
+      }
+      this.toggleIssuesAlert(isAnyIssue);
+    }
+  }, {
+    key: "handleBadFileAlertDismiss",
+    value: function handleBadFileAlertDismiss(event) {
+      event.preventDefault();
+      this.toggleBadFileAlert(false);
+    }
+  }, {
+    key: "handleIssuesAlertDismiss",
+    value: function handleIssuesAlertDismiss(event) {
+      event.preventDefault();
+      this.toggleIssuesAlert(false);
+    }
+  }, {
+    key: "toggleIssuesAlert",
+    value: function toggleIssuesAlert(show) {
+      this.issuesAlert.classList.toggle('ibexa-user-invitation-modal__issues-alert--hidden', !show);
+    }
+  }, {
+    key: "toggleBadFileAlert",
+    value: function toggleBadFileAlert(show) {
+      this.badFileAlert.classList.toggle('ibexa-user-invitation-modal__bad-file-alert--hidden', !show);
+    }
+
+    // eslint-disable-next-line no-unused-vars
+  }, {
+    key: "addEntry",
+    value: function addEntry() {
+      var isFileRelated = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+      var invitationData = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var entryPrototypeRendered = this.entryPrototype.replaceAll('__name__', this.entryCounter);
+      this.entryCounter = this.entryCounter + 1;
+      this.entriesContainer.insertAdjacentHTML('beforeend', entryPrototypeRendered);
+      var insertedEntry = this.entriesContainer.querySelector(':scope > :last-child');
+      if (isFileRelated) {
+        insertedEntry.classList.add('ibexa-user-invitation-modal__entry--file-related');
+      }
+      this.attachEntryListeners(insertedEntry);
+      document.body.dispatchEvent(new CustomEvent('ibexa-inputs:added'));
+      return {
+        insertedEntry: insertedEntry
+      };
+    }
+  }, {
+    key: "deleteEntry",
+    value: function deleteEntry(entry) {
+      var isForceRemove = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+      var entryNodes = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+      var isLastEntry = entryNodes.length === 1;
+      if (isLastEntry && !isForceRemove) {
+        this.resetEntry(entry);
+      } else {
+        if (entry === this.lastScrolledToEntryWithIssue) {
+          this.lastScrolledToEntryWithIssue = this.lastScrolledToEntryWithIssue.previousElementSibling;
+        }
+        entry.remove();
+      }
+    }
+  }, {
+    key: "deleteTrailingEntriesIfEmpty",
+    value: function deleteTrailingEntriesIfEmpty() {
+      var lastEntry = this.entriesContainer.querySelector(':scope > :last-child');
+      if (!lastEntry) {
+        return;
+      }
+      if (this.isEntryEmpty(lastEntry)) {
+        this.deleteEntry(lastEntry, true);
+        this.deleteTrailingEntriesIfEmpty();
+        this.manageIssuesAlert();
+        this.updateModalTitle();
+      }
+    }
+  }, {
+    key: "handleEntryAdd",
+    value: function handleEntryAdd() {
+      this.addEntry();
+      this.manageIssuesAlert();
+      this.updateModalTitle();
+    }
+  }, {
+    key: "handleEntryDelete",
+    value: function handleEntryDelete(event) {
+      var deleteBtn = event.currentTarget;
+      var entry = deleteBtn.closest('.ibexa-user-invitation-modal__entry');
+      this.deleteEntry(entry);
+      this.manageIssuesAlert();
+      this.updateModalTitle();
+    }
+  }, {
+    key: "attachEntryListeners",
+    value: function attachEntryListeners(entry) {
+      var deleteEntryBtn = entry.querySelector('.ibexa-user-invitation-modal__entry-delete-btn');
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
+      deleteEntryBtn.addEventListener('click', this.handleEntryDelete, false);
+      emailInput.addEventListener('blur', this.handleEmailValidation, false);
+    }
+  }, {
+    key: "getNextEntryWithIssue",
+    value: function getNextEntryWithIssue() {
+      var entries = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+      var firstEntryWithIssue = _toConsumableArray(entries).find(this.checkHasEntryIssue);
+      if (!firstEntryWithIssue) {
+        return;
+      }
+      var nextEntryWithIssue = null;
+      if (!this.lastScrolledToEntryWithIssue) {
+        nextEntryWithIssue = firstEntryWithIssue;
+      } else {
+        var currentlyCheckedEntry = this.lastScrolledToEntryWithIssue;
+        while (currentlyCheckedEntry.nextElementSibling) {
+          currentlyCheckedEntry = currentlyCheckedEntry.nextElementSibling;
+          if (this.checkHasEntryIssue(currentlyCheckedEntry)) {
+            nextEntryWithIssue = currentlyCheckedEntry;
+            break;
+          }
+        }
+        if (!nextEntryWithIssue) {
+          nextEntryWithIssue = firstEntryWithIssue;
+        }
+      }
+      return nextEntryWithIssue;
+    }
+  }, {
+    key: "scrollToNextIssue",
+    value: function scrollToNextIssue() {
+      var nextEntryWithIssue = this.getNextEntryWithIssue();
+      var scrollTopOffset = this.stickyTopContainer.offsetHeight;
+      var entryScrollPosition = nextEntryWithIssue.getBoundingClientRect().top + window.pageYOffset - scrollTopOffset;
+      this.modal.scrollTo({
+        top: entryScrollPosition,
+        behavior: 'smooth'
+      });
+      this.lastScrolledToEntryWithIssue = nextEntryWithIssue;
+    }
+  }, {
+    key: "searchEntries",
+    value: function searchEntries(searchText) {
+      var _this = this;
+      var entries = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+      entries.forEach(function (entry) {
+        var doesEntryMatchSearch = _this.checkEntryMatchesSearch(entry, searchText);
+        entry.classList.toggle('ibexa-user-invitation-modal__entry--not-matching-search', !doesEntryMatchSearch);
+      });
+    }
+  }, {
+    key: "toggleSearchNoEntriesBasedOnSearch",
+    value: function toggleSearchNoEntriesBasedOnSearch() {
+      var isAnyEntryShowed = !!this.modal.querySelectorAll('.ibexa-user-invitation-modal__entry:not(.ibexa-user-invitation-modal__entry--not-matching-search)').length;
+      this.searchNoEntries.classList.toggle('ibexa-user-invitation-modal__search-no-entries--hidden', isAnyEntryShowed);
+    }
+  }, {
+    key: "toggleUpload",
+    value: function toggleUpload(isForceHide) {
+      this.fileUploadMessage.classList.toggle('ibexa-user-invitation-modal__upload-file-message--hidden', isForceHide);
+      this.dropZone.classList.toggle('ibexa-user-invitation-modal__drop--hidden', isForceHide);
+    }
+  }, {
+    key: "showUploadedFileNotification",
+    value: function showUploadedFileNotification(fileName) {
+      var message = Translator.trans(/* @Desc("File %fileName% was uploaded") */'modal.file_uploaded.message', {
+        fileName: fileName
+      }, 'ibexa_user_invitation');
+      ibexa.helpers.notification.showInfoNotification(message);
+    }
+  }, {
+    key: "clearForm",
+    value: function clearForm() {
+      var _this2 = this;
+      var entries = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+      entries.forEach(function (entry) {
+        return _this2.deleteEntry(entry);
+      });
+      this.manageIssuesAlert();
+      this.updateModalTitle();
+      this.toggleUpload(false);
+    }
+  }, {
+    key: "preventDefaultAction",
+    value: function preventDefaultAction(event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, {
+    key: "handleInvitationFile",
+    value: function () {
+      var _handleInvitationFile = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(file) {
+        var _this3 = this;
+        var numberOfNonEmptyLines, invitationsData, entriesBeforeFileAdded;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.n) {
+            case 0:
+              this.toggleUpload(true);
+              this.showUploadedFileNotification(file.name);
+              _context.n = 1;
+              return this.countFilledLinesInFile(file);
+            case 1:
+              numberOfNonEmptyLines = _context.v;
+              _context.n = 2;
+              return this.processCSVInvitationFile(file);
+            case 2:
+              invitationsData = _context.v;
+              if (!(numberOfNonEmptyLines === 0 || numberOfNonEmptyLines !== invitationsData.length)) {
+                _context.n = 3;
+                break;
+              }
+              this.toggleBadFileAlert(true);
+              this.toggleUpload(false);
+              return _context.a(2);
+            case 3:
+              this.toggleBadFileAlert(false);
+              this.deleteTrailingEntriesIfEmpty();
+              entriesBeforeFileAdded = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+              invitationsData.forEach(function (invitationData) {
+                var duplicateEntry = _this3.findDuplicateEntry(invitationData, entriesBeforeFileAdded);
+                if (duplicateEntry) {
+                  _this3.toggleDuplicateEntryState(duplicateEntry, true);
+                  _this3.manageIssuesAlert();
+                } else {
+                  var _this3$addEntry = _this3.addEntry(true, invitationData),
+                    insertedEntry = _this3$addEntry.insertedEntry;
+                  _this3.validateEntryEmail(insertedEntry);
+                }
+              });
+              this.updateModalTitle();
+            case 4:
+              return _context.a(2);
+          }
+        }, _callee, this);
+      }));
+      function handleInvitationFile(_x) {
+        return _handleInvitationFile.apply(this, arguments);
+      }
+      return handleInvitationFile;
+    }()
+  }, {
+    key: "handleInputUpload",
+    value: function handleInputUpload(event) {
+      this.preventDefaultAction(event);
+      var file = this.fileInput.files[0];
+      if (file) {
+        this.handleInvitationFile(file);
+      }
+    }
+  }, {
+    key: "handleDropUpload",
+    value: function handleDropUpload(event) {
+      this.preventDefaultAction(event);
+      var file = event.dataTransfer.files[0];
+      if (file) {
+        this.handleInvitationFile(file);
+      }
+    }
+  }, {
+    key: "handleSearch",
+    value: function handleSearch() {
+      this.searchEntries(this.searchInput.value);
+      this.toggleSearchNoEntriesBasedOnSearch();
+    }
+  }, {
+    key: "updateModalTitle",
+    value: function updateModalTitle() {
+      var titleNode = this.modal.querySelector('.modal-title');
+      var invitationsCount = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry').length;
+      titleNode.innerText = Translator.trans(/* @Desc("Invite members (%invitations_count%)") */'modal.title', {
+        invitations_count: invitationsCount
+      }, 'ibexa_user_invitation');
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      var _this4 = this,
+        _this$searchBtn;
+      var ENTER_KEY_CODE = 13;
+      this.initialEntries = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
+      this.entryCounter = this.initialEntries.length;
+      this.initialEntries.forEach(function (initialEntry) {
+        _this4.attachEntryListeners(initialEntry);
+        var emailInput = initialEntry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
+        var isEmailEmpty = !emailInput.value;
+        if (!isEmailEmpty) {
+          _this4.validateEntryEmail(initialEntry);
+        }
+      });
+      this.modal.addEventListener('shown.bs.modal', function () {
+        window.addEventListener('drop', _this4.preventDefaultAction, false);
+        window.addEventListener('dragover', _this4.preventDefaultAction, false);
+      });
+      this.modal.addEventListener('hidden.bs.modal', function () {
+        window.removeEventListener('drop', _this4.preventDefaultAction, false);
+        window.removeEventListener('dragover', _this4.preventDefaultAction, false);
+        _this4.clearForm();
+      });
+      this.addNextBtn.addEventListener('click', this.handleEntryAdd, false);
+      this.dropZone.addEventListener('drop', this.handleDropUpload, false);
+      this.uploadLocalFileBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        _this4.fileInput.value = '';
+        _this4.fileInput.click();
+      }, false);
+      this.fileInput.addEventListener('change', this.handleInputUpload, false);
+      this.badFileAlert.addEventListener('ids:alert:dismiss:before', this.handleBadFileAlertDismiss, false);
+      this.issuesAlert.addEventListener('ids:alert:dismiss:before', this.handleIssuesAlertDismiss, false);
+      this.goToNextIssueBtn.addEventListener('click', this.scrollToNextIssue, false);
+      this.searchInput.addEventListener('keyup', this.handleSearch, false);
+      (_this$searchBtn = this.searchBtn) === null || _this$searchBtn === void 0 || _this$searchBtn.addEventListener('keyup', this.handleSearch, false);
+      this.fakeSubmitBtn.addEventListener('click', function () {
+        var allEntries = _toConsumableArray(_this4.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry'));
+        var isFormValid = allEntries.map(function (entry) {
+          return _this4.validateEntryEmail(entry);
+        }).every(function (isError) {
+          return !isError;
+        });
+        if (isFormValid) {
+          _this4.realSubmitBtn.click();
+        }
+      }, false);
+      this.updateModalTitle();
+      this.form.addEventListener('keydown', function (event) {
+        if (event.keyCode === ENTER_KEY_CODE) {
+          event.preventDefault();
+        }
+      }, false);
+    }
+  }]);
+}();
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
+  \*************************************************************************************************/
+(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+var _window = window,
+  doc = _window.document;
+var escapeHTML = function escapeHTML(str) {
+  var stringTempNode = doc.createElement('div');
+  stringTempNode.appendChild(doc.createTextNode(str));
+  return stringTempNode.innerHTML;
+};
+exports.escapeHTML = escapeHTML;
+var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
+  if (str === null || str === undefined) {
+    return '';
+  }
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};
+exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.view.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.visibility.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/move.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/swap.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy_subtree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/locations.tab.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/user.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.create.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/instant.filter.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.load.map.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.hide.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.reveal.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.custom_url.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.bookmark.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.main.translation.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.group.invitation.js"));
+/******/ }
+]);

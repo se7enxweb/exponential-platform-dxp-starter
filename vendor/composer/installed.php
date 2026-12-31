@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => null,
+        'pretty_version' => 'dev-welcome-page-names-2.x',
+        'version' => 'dev-welcome-page-names-2.x',
+        'reference' => '6c65e2fb56417a1a46d334e3e25b4beda3e6a02f',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => null,
+            'pretty_version' => 'dev-welcome-page-names-2.x',
+            'version' => 'dev-welcome-page-names-2.x',
+            'reference' => '6c65e2fb56417a1a46d334e3e25b4beda3e6a02f',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -1211,9 +1211,9 @@
             ),
         ),
         'se7enxweb/admin-ui' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => '76e716e13914fa46ed2c62b62a0712bea56bca78',
+            'pretty_version' => 'v6.0.0.3',
+            'version' => '6.0.0.3',
+            'reference' => '4bc1ac5b56f8c299b1fb7fc54a20ede7f6f6db7c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../se7enxweb/admin-ui',
             'aliases' => array(),
@@ -1274,9 +1274,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/design-system-twig' => array(
-            'pretty_version' => 'v6.0.0.1',
-            'version' => '6.0.0.1',
-            'reference' => 'da9ba20455fae43adee3bc229c7426c6693163ae',
+            'pretty_version' => 'v6.0.0.2',
+            'version' => '6.0.0.2',
+            'reference' => 'd0de78b36efd26d29d05333a627220bd53df3d70',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/design-system-twig',
             'aliases' => array(),

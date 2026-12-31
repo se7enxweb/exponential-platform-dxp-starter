@@ -1,1 +1,45 @@
-"use strict";(self.webpackChunk=self.webpackChunk||[]).push([[8222],{4384(){},7030(){},6387(){}},e=>{var s=s=>e(s);s(4384),s(7030),s(6387)}]);
+"use strict";
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-security-base-css"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-bootstrap.scss"
+/*!*****************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-bootstrap.scss ***!
+  \*****************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-ids-assets.scss"
+/*!******************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-ids-assets.scss ***!
+  \******************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa.scss"
+/*!*******************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa.scss ***!
+  \*******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-bootstrap.scss"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa-ids-assets.scss"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/scss/ibexa.scss"));
+/******/ }
+]);

@@ -1,1 +1,102 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[6220],{62(){var e,n,t,o,r,i,a;window,e=window.document,n=window.bootstrap,t=window.ibexa,o=window.Translator,r=window.Routing,i=t.helpers.notification.showErrorNotification,a=function(a){var c=e.querySelector("form.ibexa-edit-content-form"),d=c.name,s=a.currentTarget.dataset,u=s.contentId,l=s.versionNo,f=s.languageCode,h=s.withConfirm,v=c.querySelector('input[name="'.concat(d,'[content_info]"]')),m=c.querySelector('input[name="'.concat(d,'[version_info][content_info]"]')),g=c.querySelector('input[name="'.concat(d,'[version_info][version_no]"]')),w=c.querySelector("#".concat(d,"_language_").concat(f)),p=r.generate("ibexa.version_draft.has_no_conflict",{contentId:u,languageCode:f}),b=r.generate("ibexa.content.check_edit_permission",{contentId:u,languageCode:f}),_=o.trans("content.edit.permission.error",{},"ibexa_content"),q=function(){v.value=u,m.value=u,g.value=void 0!==l?l:null,w.checked=!0,c.submit()},y=function(){q(),n.Modal.getOrCreateInstance(e.querySelector("#version-draft-conflict-modal")).hide()},E=function(t){var o=e.querySelector(".ibexa-modal-wrapper");o.innerHTML=t;var r=e.querySelector("#version-draft-conflict-modal"),i=o.querySelector(".ids-btn--add-draft");i&&i.addEventListener("click",y,!1),o.querySelectorAll(".ids-btn--prevented").forEach(function(e){return e.addEventListener("click",function(e){return e.preventDefault()},!1)}),n.Modal.getOrCreateInstance(r).show(),r.addEventListener("hide.bs.modal",function(){e.body.dispatchEvent(new CustomEvent("ibexa:edit-content-reset-language-selector"))})};a.preventDefault(),fetch(b,{mode:"same-origin",credentials:"same-origin"}).then(t.helpers.request.getJsonFromResponse).then(function(e){if(e.canEdit)return fetch(p,{mode:"same-origin",credentials:"same-origin"});throw new Error(_)}).then(function(e){409===e.status?e.text().then(E):403===e.status?e.text().then(i):200===e.status&&(h||q())}).catch(i)},e.querySelectorAll(".ids-btn--content-edit").forEach(function(e){return e.addEventListener("click",a,!1)})}},e=>{e(62)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-link-manager-view-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js ***!
+  \*************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap, ibexa, Translator, Routing) {
+  var FORM_EDIT = 'form.ibexa-edit-content-form';
+  var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+  var editVersion = function editVersion(event) {
+    var versionEditForm = doc.querySelector(FORM_EDIT);
+    var versionEditFormName = versionEditForm.name;
+    var _event$currentTarget$ = event.currentTarget.dataset,
+      contentId = _event$currentTarget$.contentId,
+      versionNo = _event$currentTarget$.versionNo,
+      languageCode = _event$currentTarget$.languageCode,
+      withConfirm = _event$currentTarget$.withConfirm;
+    var contentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[content_info]\"]"));
+    var versionInfoContentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][content_info]\"]"));
+    var versionInfoVersionNoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][version_no]\"]"));
+    var languageInput = versionEditForm.querySelector("#".concat(versionEditFormName, "_language_").concat(languageCode));
+    var checkVersionDraftLink = Routing.generate('ibexa.version_draft.has_no_conflict', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var submitVersionEditForm = function submitVersionEditForm() {
+      contentInfoInput.value = contentId;
+      versionInfoContentInfoInput.value = contentId;
+      versionInfoVersionNoInput.value = versionNo !== undefined ? versionNo : null;
+      languageInput.checked = true;
+      versionEditForm.submit();
+    };
+    var addDraft = function addDraft() {
+      submitVersionEditForm();
+      bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
+    };
+    var showModal = function showModal(modalHtml) {
+      var wrapper = doc.querySelector('.ibexa-modal-wrapper');
+      wrapper.innerHTML = modalHtml;
+      var conflictModal = doc.querySelector('#version-draft-conflict-modal');
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
+      if (addDraftButton) {
+        addDraftButton.addEventListener('click', addDraft, false);
+      }
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
+        return btn.addEventListener('click', function (wrapperBtnEvent) {
+          return wrapperBtnEvent.preventDefault();
+        }, false);
+      });
+      bootstrap.Modal.getOrCreateInstance(conflictModal).show();
+      conflictModal.addEventListener('hide.bs.modal', function () {
+        doc.body.dispatchEvent(new CustomEvent('ibexa:edit-content-reset-language-selector'));
+      });
+    };
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(checkVersionDraftLink, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    var handleDraftConflict = function handleDraftConflict(response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        response.text().then(showModal);
+      } else if (response.status === 403) {
+        response.text().then(showErrorNotification);
+      } else if (response.status === 200) {
+        if (!withConfirm) {
+          submitVersionEditForm();
+        }
+      }
+    };
+    event.preventDefault();
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleDraftConflict)["catch"](showErrorNotification);
+  };
+  doc.querySelectorAll('.ids-btn--content-edit').forEach(function (button) {
+    return button.addEventListener('click', editVersion, false);
+  });
+})(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"));
+/******/ }
+]);

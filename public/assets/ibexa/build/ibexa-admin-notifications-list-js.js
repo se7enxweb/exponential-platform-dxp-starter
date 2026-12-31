@@ -1,2 +1,435 @@
-/*! For license information please see ibexa-admin-notifications-list-js.js.LICENSE.txt */
-(self.webpackChunk=self.webpackChunk||[]).push([[4908],{7977(){function e(e){var n=function(e){var t="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return e;if(null!=t){for(var n,i=[],r=t.call(e);!(n=r.next()).done;)i.push(n.value);return i}}(e);return n===e?t(e):n||function(e,n){if(e){if("string"==typeof e)return t(e,n);var i={}.toString.call(e).slice(8,-1);return"Object"===i&&e.constructor&&(i=e.constructor.name),"Map"===i||"Set"===i?Array.from(e):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?t(e,n):void 0}}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function t(e,t){(null==t||t>e.length)&&(t=e.length);for(var n=0,i=Array(t);n<t;n++)i[n]=e[n];return i}var n,i,r,o,a,c,l,s,u,f,d,b,v,_,m;window,n=window.document,r='.ids-input--checkbox:not([name="dropdown-checkbox"])',o=n.querySelector(".ibexa-list-search-form"),a=n.querySelector(".ibexa-list-filters"),c=a.querySelector(".ids-btn--apply"),l=a.querySelector(".ids-btn--clear"),s=a.querySelector(".ibexa-list-filters__item--statuses"),u=a.querySelector(".ibexa-list-filters__item--type"),f=a.querySelectorAll(".ibexa-list-filters__item--date-time .ibexa-picker"),d=function(e){if(e){var t=e.querySelector(".ibexa-list-filters__item-content .ibexa-dropdown__source .ibexa-input--select, .ibexa-list-filters__item-content .ids-dropdown__source select"),n=e.querySelectorAll(".ibexa-list-filters__item-content ".concat(r)),i=e.querySelector(".ibexa-date-time-picker__input");if(t){var o=t.querySelectorAll("option");o.forEach(function(e){e.selected=!1}),b(e)&&(o[0].selected=!0)}else if(n.length)n.forEach(function(e){return e.checked=!1});else if(i.value.length){var a=e.querySelector(".ibexa-picker__form-input");i.value="",a.value="",i.dispatchEvent(new Event("input")),a.dispatchEvent(new Event("input"))}}},b=function(e){return e.classList.contains("ibexa-picker")},v=function(e){if(e){var t=e.querySelector(".ibexa-dropdown__source .ibexa-input--select, .ids-dropdown__source select"),n=e.querySelectorAll("".concat(r,":checked"));return b(e)?!!e.querySelector(".ibexa-date-time-picker__input").dataset.timestamp:!!(null!=t&&t.value||null!=n&&n.length)}},_=function(e){var t=e.target;if(t.classList.contains("is-invalid")){t.classList.remove("is-invalid");var n=t.closest(".form-group").querySelector(".ibexa-form-error");n&&(n.innerText="")}m()},m=function(){var t,n,i,r=(t=v(s),n=v(u),i=e(f).some(v),t||n||i);c.disabled=!1,l.disabled=!r},(i=s)&&i.querySelectorAll(".ibexa-list-filters__item-content ".concat(r)).forEach(function(e){e.addEventListener("change",m,!1)}),function(e){if(e){var t=e.querySelector(".ibexa-list-filters__item-content .ibexa-dropdown__source .ibexa-input--select, .ibexa-list-filters__item-content .ids-dropdown__source select");null==t||t.addEventListener("change",m,!1)}}(u),f.forEach(function(e){return function(e){if(e){var t=e.querySelector(".ibexa-input--date");null==t||t.addEventListener("change",_,!1)}}(e)}),l.addEventListener("click",function(){d(s),d(u),f.forEach(function(e){return d(e)}),o.submit()},!1)},5779(){var e,t,n,i;window,e=window.document.querySelector(".ibexa-list-filters__sidebar"),t=e.querySelector(".ibexa-list-filters__expand-btn"),n=t.querySelector(".ibexa-list-filters__collapse-icon"),i=t.querySelector(".ibexa-list-filters__expand-icon"),t.addEventListener("click",function(){var r="true"===t.getAttribute("aria-expanded");e.classList.toggle("ibexa-list-filters__sidebar--collapsed",r),t.setAttribute("aria-expanded",(!r).toString()),i.toggleAttribute("hidden",!r),n.toggleAttribute("hidden",r)},!1)},2892(e,t,n){"use strict";var i=n(677);function r(e){var t=function(e){var t="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return e;if(null!=t){for(var n,i=[],r=t.call(e);!(n=r.next()).done;)i.push(n.value);return i}}(e);return t===e?o(e):t||function(e,t){if(e){if("string"==typeof e)return o(e,t);var n={}.toString.call(e).slice(8,-1);return"Object"===n&&e.constructor&&(n=e.constructor.name),"Map"===n||"Set"===n?Array.from(e):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?o(e,t):void 0}}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function o(e,t){(null==t||t>e.length)&&(t=e.length);for(var n=0,i=Array(t);n<t;n++)i[n]=e[n];return i}!function(e,t,n,o,a){var c=".ibexa-notifications-modal__item",l=n.helpers.notification.showErrorNotification,s=n.helpers.request.getJsonFromResponse,u=t.querySelector(".ibexa-notification-list__mark-all-as-read"),f=t.querySelector(".ibexa-notification-list__btn-mark-as-read"),d=t.querySelector(".ibexa-notification-list__btn-delete"),b=r(t.querySelectorAll(".ibexa-notification-list .ibexa-table__cell--has-checkbox ".concat(".ibexa-notification-list__mark-row-checkbox"))),v=t.querySelector(".ibexa-table--notifications"),_=new CustomEvent("ibexa-uncheck-checkboxes",{detail:{table:v}}),m=function(t){var n=arguments.length>1&&void 0!==arguments[1]&&arguments[1],i=t.target.closest(c);i&&function(t){var n=arguments.length>1&&void 0!==arguments[1]&&arguments[1],i=t.closest(".ibexa-table__row"),r=t.classList.contains("ibexa-notifications-modal__item--read"),a=n&&r?i.dataset.notificationUnread:i.dataset.notificationRead,c=new Request(a,{mode:"cors",credentials:"same-origin"});fetch(c).then(s).then(function(a){if("success"===a.status){if(t.classList.toggle("ibexa-notifications-modal__item--read",!r),n){var c,s;null===(c=t.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-open"))||void 0===c||c.classList.toggle("ibexa-notification-view-all__icon-hidden"),null===(s=t.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-closed"))||void 0===s||s.classList.toggle("ibexa-notification-view-all__icon-hidden");var u=r?o.trans("notification.unread",{},"ibexa_notifications"):o.trans("notification.read",{},"ibexa_notifications");return i.querySelectorAll(".ibexa-notification-view-all__notice-dot").forEach(function(e){e.setAttribute("data-is-read",(!r).toString())}),i.querySelector(".ibexa-notification-view-all__read").innerHTML=u,p(),void h()}!n&&a.redirect&&(e.location=a.redirect)}else{var f=o.trans("notifications.modal.message.error.update",{},"ibexa_notifications");l(f)}}).catch(l)}(i,n)},p=function(){var e=v.dataset.notificationsCount,t=new Request(e,{mode:"cors",credentials:"same-origin",headers:{"X-Requested-With":"XMLHttpRequest"}});return fetch(t).then(s).then(function(e){u.disabled=0===e.pending})};p(),t.querySelector(".ibexa-notifications-modal").dataset.closeReload="true",t.querySelectorAll(c).forEach(function(e){var t,n,i=e.classList.contains("ibexa-notifications-modal__item--read");null===(t=e.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-closed"))||void 0===t||t.classList.toggle("ibexa-notification-view-all__icon-hidden",!i),null===(n=e.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-open"))||void 0===n||n.classList.toggle("ibexa-notification-view-all__icon-hidden",i)},!1),t.querySelectorAll(".ibexa-notification-view-all__show").forEach(function(e){return e.addEventListener("click",m,!1)}),t.querySelectorAll(".ibexa-notification-view-all__mail").forEach(function(e){return e.addEventListener("click",function(e){return m(e,!0)},!1)}),u.addEventListener("click",function(){var t=a.generate("ibexa.notifications.mark_all_as_read"),n=o.trans("notifications.modal.message.error.mark_all_as_read",{},"ibexa_notifications");fetch(t,{mode:"same-origin",credentials:"same-origin"}).then(s).then(function(t){"success"===t.status?((0,i.gm)()&&document.body.dispatchEvent(_),e.location.reload()):l(n)}).catch(function(){l(n)})},!1),f.addEventListener("click",function(){var t=r(b).filter(function(e){return e.checked}).map(function(e){return e.dataset.notificationId}),n=a.generate("ibexa.notifications.mark_multiple_as_read"),c=new Request(n,{method:"POST",headers:{"Content-Type":"application/json"},mode:"same-origin",credentials:"same-origin",body:JSON.stringify({ids:t})}),u=o.trans("notifications.modal.message.error.mark_selected_as_read",{},"ibexa_notifications");fetch(c).then(s).then(function(t){"success"===t.status?((0,i.gm)()&&document.body.dispatchEvent(_),e.location.reload()):l(u)}).catch(function(){l(u)})},!1);var h=function(){var e=b.filter(function(e){return e.checked}),t=e.length>0;d.disabled=!t,f.disabled=!t||!e.some(function(e){return"false"===e.closest(".ibexa-table__row").querySelector(".ibexa-notification-view-all__notice-dot").dataset.isRead})};b.forEach(function(e){return e.addEventListener("change",function(){return function(e){var n,i=null===(n=e.dataset)||void 0===n?void 0:n.formCheckboxId,r=t.querySelector('[data-toggle-button-id="#confirm-selection_remove"] input#'.concat(i));r&&(r.checked=e.checked),h()}(e)},!1)})}(window,window.document,window.ibexa,window.Translator,window.Routing)},677(e,t,n){"use strict";function i(){var e,t,n="function"==typeof Symbol?Symbol:{},o=n.iterator||"@@iterator",a=n.toStringTag||"@@toStringTag";function c(n,i,o,a){var c=i&&i.prototype instanceof s?i:s,u=Object.create(c.prototype);return r(u,"_invoke",function(n,i,r){var o,a,c,s=0,u=r||[],f=!1,d={p:0,n:0,v:e,a:b,f:b.bind(e,4),d:function(t,n){return o=t,a=0,c=e,d.n=n,l}};function b(n,i){for(a=n,c=i,t=0;!f&&s&&!r&&t<u.length;t++){var r,o=u[t],b=d.p,v=o[2];n>3?(r=v===i)&&(c=o[(a=o[4])?5:(a=3,3)],o[4]=o[5]=e):o[0]<=b&&((r=n<2&&b<o[1])?(a=0,d.v=i,d.n=o[1]):b<v&&(r=n<3||o[0]>i||i>v)&&(o[4]=n,o[5]=i,d.n=v,a=0))}if(r||n>1)return l;throw f=!0,i}return function(r,u,v){if(s>1)throw TypeError("Generator is already running");for(f&&1===u&&b(u,v),a=u,c=v;(t=a<2?e:c)||!f;){o||(a?(a>1&&(d.n=a<3?-1:c),b(a,c)):d.v=c);try{if(s=2,o){if(a||(r="next"),t=o[r]){if(!(t=t.call(o,c)))throw TypeError("iterator result is not an object");if(!t.done)return t;c=t.value,a<2&&(a=0)}else 1===a&&(t=o.return)&&t.call(o),a<2&&(c=TypeError("The iterator does not provide a '"+r+"' method"),a=1);o=e}else if((t=(f=d.n<0)?c:n.call(i,d))!==l)break}catch(t){o=e,a=1,c=t}finally{s=1}}return{value:t,done:f}}}(n,o,a),!0),u}var l={};function s(){}function u(){}function f(){}t=Object.getPrototypeOf;var d=[][o]?t(t([][o]())):(r(t={},o,function(){return this}),t),b=f.prototype=s.prototype=Object.create(d);function v(e){return Object.setPrototypeOf?Object.setPrototypeOf(e,f):(e.__proto__=f,r(e,a,"GeneratorFunction")),e.prototype=Object.create(b),e}return u.prototype=f,r(b,"constructor",f),r(f,"constructor",u),u.displayName="GeneratorFunction",r(f,a,"GeneratorFunction"),r(b),r(b,a,"Generator"),r(b,o,function(){return this}),r(b,"toString",function(){return"[object Generator]"}),(i=function(){return{w:c,m:v}})()}function r(e,t,n,i){var o=Object.defineProperty;try{o({},"",{})}catch(e){o=0}r=function(e,t,n,i){function a(t,n){r(e,t,function(e){return this._invoke(t,n,e)})}t?o?o(e,t,{value:n,enumerable:!i,configurable:!i,writable:!i}):e[t]=n:(a("next",0),a("throw",1),a("return",2))},r(e,t,n,i)}function o(e,t,n,i,r,o,a){try{var c=e[o](a),l=c.value}catch(e){return void n(e)}c.done?t(l):Promise.resolve(l).then(i,r)}function a(e){return function(){var t=this,n=arguments;return new Promise(function(i,r){var a=e.apply(t,n);function c(e){o(a,i,r,c,l,"next",e)}function l(e){o(a,i,r,c,l,"throw",e)}c(void 0)})}}n.r(t),n.d(t,{H8:()=>s,UP:()=>l,_:()=>d,gm:()=>u,nr:()=>f});var c=window.navigator.userAgent,l=function(){return c.includes("Edg")},s=function(){return c.includes("Chrome")&&!l()},u=function(){return c.includes("Firefox")},f=function(){return c.includes("Safari")&&!s()&&!l()},d=function(){var e=a(i().m(function e(){var t,n;return i().w(function(e){for(;;)switch(e.n){case 0:if(null!==(t=navigator.clipboard)&&void 0!==t&&t.writeText){e.n=1;break}return e.a(2,!1);case 1:return e.n=2,b("clipboard-write");case 2:return n=e.v,e.a(2,n)}},e)}));return function(){return e.apply(this,arguments)}}(),b=function(){var e=a(i().m(function e(t){var n,r;return i().w(function(e){for(;;)switch(e.p=e.n){case 0:return e.p=0,e.n=1,navigator.permissions.query({name:t});case 1:return n=e.v,e.a(2,"granted"===n.state);case 2:return e.p=2,r=e.v,console.warn('Permission check failed for "'.concat(t,'":'),r.message),e.a(2,!1)}},e,null,[[0,2]])}));return function(t){return e.apply(this,arguments)}}()}},e=>{var t=t=>e(t);t(5779),t(2892),t(7977)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-notifications-list-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.js"
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.js ***!
+  \*********************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var SELECTOR_FILTER_CHECKBOX = '.ids-input--checkbox:not([name="dropdown-checkbox"])';
+  var searchForm = doc.querySelector('.ibexa-list-search-form');
+  var filtersContainerNode = doc.querySelector('.ibexa-list-filters');
+  var applyFiltersBtn = filtersContainerNode.querySelector('.ids-btn--apply');
+  var clearFiltersBtn = filtersContainerNode.querySelector('.ids-btn--clear');
+  var statusFilterNode = filtersContainerNode.querySelector('.ibexa-list-filters__item--statuses');
+  var typeFilterNode = filtersContainerNode.querySelector('.ibexa-list-filters__item--type');
+  var datetimeFilterNodes = filtersContainerNode.querySelectorAll('.ibexa-list-filters__item--date-time .ibexa-picker');
+  var clearFilter = function clearFilter(filterNode) {
+    if (!filterNode) {
+      return;
+    }
+    var sourceSelect = filterNode.querySelector('.ibexa-list-filters__item-content .ibexa-dropdown__source .ibexa-input--select, .ibexa-list-filters__item-content .ids-dropdown__source select');
+    var checkboxes = filterNode.querySelectorAll(".ibexa-list-filters__item-content ".concat(SELECTOR_FILTER_CHECKBOX));
+    var timePicker = filterNode.querySelector('.ibexa-date-time-picker__input');
+    if (sourceSelect) {
+      var sourceSelectOptions = sourceSelect.querySelectorAll('option');
+      sourceSelectOptions.forEach(function (option) {
+        option.selected = false;
+      });
+      if (isNodeDatePicker(filterNode)) {
+        sourceSelectOptions[0].selected = true;
+      }
+    } else if (checkboxes.length) {
+      checkboxes.forEach(function (checkbox) {
+        return checkbox.checked = false;
+      });
+    } else if (timePicker.value.length) {
+      var formInput = filterNode.querySelector('.ibexa-picker__form-input');
+      timePicker.value = '';
+      formInput.value = '';
+      timePicker.dispatchEvent(new Event('input'));
+      formInput.dispatchEvent(new Event('input'));
+    }
+  };
+  var attachStatusFilterEvents = function attachStatusFilterEvents(filterNode) {
+    if (!filterNode) {
+      return;
+    }
+    var checkboxes = filterNode.querySelectorAll(".ibexa-list-filters__item-content ".concat(SELECTOR_FILTER_CHECKBOX));
+    checkboxes.forEach(function (checkbox) {
+      checkbox.addEventListener('change', filterChange, false);
+    });
+  };
+  var attachTypeFilterEvents = function attachTypeFilterEvents(filterNode) {
+    if (!filterNode) {
+      return;
+    }
+    var sourceSelect = filterNode.querySelector('.ibexa-list-filters__item-content .ibexa-dropdown__source .ibexa-input--select, .ibexa-list-filters__item-content .ids-dropdown__source select');
+    sourceSelect === null || sourceSelect === void 0 || sourceSelect.addEventListener('change', filterChange, false);
+  };
+  var attachDateFilterEvents = function attachDateFilterEvents(filterNode) {
+    if (!filterNode) {
+      return;
+    }
+    var picker = filterNode.querySelector('.ibexa-input--date');
+    picker === null || picker === void 0 || picker.addEventListener('change', dateFilterChange, false);
+  };
+  var isNodeDatePicker = function isNodeDatePicker(filterNode) {
+    return filterNode.classList.contains('ibexa-picker');
+  };
+  var hasFilterValue = function hasFilterValue(filterNode) {
+    if (!filterNode) {
+      return;
+    }
+    var select = filterNode.querySelector('.ibexa-dropdown__source .ibexa-input--select, .ids-dropdown__source select');
+    var checkedCheckboxes = filterNode.querySelectorAll("".concat(SELECTOR_FILTER_CHECKBOX, ":checked"));
+    if (isNodeDatePicker(filterNode)) {
+      var timePicker = filterNode.querySelector('.ibexa-date-time-picker__input');
+      return !!timePicker.dataset.timestamp;
+    }
+    return !!(select !== null && select !== void 0 && select.value || checkedCheckboxes !== null && checkedCheckboxes !== void 0 && checkedCheckboxes.length);
+  };
+  var isSomeFilterSet = function isSomeFilterSet() {
+    var hasStatusFilterValue = hasFilterValue(statusFilterNode);
+    var hasTypeFilterValue = hasFilterValue(typeFilterNode);
+    var hasDatetimeFilterValue = _toConsumableArray(datetimeFilterNodes).some(hasFilterValue);
+    return hasStatusFilterValue || hasTypeFilterValue || hasDatetimeFilterValue;
+  };
+  var attachInitEvents = function attachInitEvents() {
+    attachStatusFilterEvents(statusFilterNode);
+    attachTypeFilterEvents(typeFilterNode);
+    datetimeFilterNodes.forEach(function (input) {
+      return attachDateFilterEvents(input);
+    });
+  };
+  var dateFilterChange = function dateFilterChange(event) {
+    var dateInput = event.target;
+    if (dateInput.classList.contains('is-invalid')) {
+      dateInput.classList.remove('is-invalid');
+      var errorWrapper = dateInput.closest('.form-group').querySelector('.ibexa-form-error');
+      if (errorWrapper) {
+        errorWrapper.innerText = '';
+      }
+    }
+    filterChange();
+  };
+  var filterChange = function filterChange() {
+    var hasFiltersSetValue = isSomeFilterSet();
+    applyFiltersBtn.disabled = false;
+    clearFiltersBtn.disabled = !hasFiltersSetValue;
+  };
+  var clearAllFilters = function clearAllFilters() {
+    clearFilter(statusFilterNode);
+    clearFilter(typeFilterNode);
+    datetimeFilterNodes.forEach(function (input) {
+      return clearFilter(input);
+    });
+    searchForm.submit();
+  };
+  attachInitEvents();
+  clearFiltersBtn.addEventListener('click', clearAllFilters, false);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.sidebar.js"
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.sidebar.js ***!
+  \*****************************************************************************************************************/
+() {
+
+(function (global, doc) {
+  var sidebar = doc.querySelector('.ibexa-list-filters__sidebar');
+  var toggleBtn = sidebar.querySelector('.ibexa-list-filters__expand-btn');
+  var toggleCollapseIcon = toggleBtn.querySelector('.ibexa-list-filters__collapse-icon');
+  var toggleExpandIcon = toggleBtn.querySelector('.ibexa-list-filters__expand-icon');
+  var toggleSidebar = function toggleSidebar() {
+    var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    sidebar.classList.toggle('ibexa-list-filters__sidebar--collapsed', isExpanded);
+    toggleBtn.setAttribute('aria-expanded', (!isExpanded).toString());
+    toggleExpandIcon.toggleAttribute('hidden', !isExpanded);
+    toggleCollapseIcon.toggleAttribute('hidden', isExpanded);
+  };
+  toggleBtn.addEventListener('click', toggleSidebar, false);
+})(window, window.document);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.list.js"
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.list.js ***!
+  \******************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_browser_helper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
+(function (global, doc, ibexa, Translator, Routing) {
+  var SELECTOR_NOTIFICATION_CHECKBOX = '.ibexa-notification-list__mark-row-checkbox';
+  var SELECTOR_MODAL_ITEM = '.ibexa-notifications-modal__item';
+  var SELECTOR_GO_TO_NOTIFICATION = '.ibexa-notification-view-all__show';
+  var SELECTOR_TOGGLE_NOTIFICATION = '.ibexa-notification-view-all__mail';
+  var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+  var getJsonFromResponse = ibexa.helpers.request.getJsonFromResponse;
+  var markAllAsReadBtn = doc.querySelector('.ibexa-notification-list__mark-all-as-read');
+  var markAsReadBtn = doc.querySelector('.ibexa-notification-list__btn-mark-as-read');
+  var deleteBtn = doc.querySelector('.ibexa-notification-list__btn-delete');
+  var notificationsCheckboxes = _toConsumableArray(doc.querySelectorAll(".ibexa-notification-list .ibexa-table__cell--has-checkbox ".concat(SELECTOR_NOTIFICATION_CHECKBOX)));
+  var notificationsTable = doc.querySelector('.ibexa-table--notifications');
+  var uncheckCheckboxesEvent = new CustomEvent('ibexa-uncheck-checkboxes', {
+    detail: {
+      table: notificationsTable
+    }
+  });
+  var markAllAsRead = function markAllAsRead() {
+    var markAllAsReadLink = Routing.generate('ibexa.notifications.mark_all_as_read');
+    var message = Translator.trans(/* @Desc("Cannot mark all notifications as read") */'notifications.modal.message.error.mark_all_as_read', {}, 'ibexa_notifications');
+    fetch(markAllAsReadLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(getJsonFromResponse).then(function (response) {
+      if (response.status === 'success') {
+        if ((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_browser_helper_js__WEBPACK_IMPORTED_MODULE_0__.isFirefox)()) {
+          document.body.dispatchEvent(uncheckCheckboxesEvent);
+        }
+        global.location.reload();
+      } else {
+        showErrorNotification(message);
+      }
+    })["catch"](function () {
+      showErrorNotification(message);
+    });
+  };
+  var markSelectedAsRead = function markSelectedAsRead() {
+    var selectedNotifications = _toConsumableArray(notificationsCheckboxes).filter(function (checkbox) {
+      return checkbox.checked;
+    }).map(function (checkbox) {
+      return checkbox.dataset.notificationId;
+    });
+    var markAsReadLink = Routing.generate('ibexa.notifications.mark_multiple_as_read');
+    var request = new Request(markAsReadLink, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      mode: 'same-origin',
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        ids: selectedNotifications
+      })
+    });
+    var message = Translator.trans(/* @Desc("Cannot mark selected notifications as read") */
+    'notifications.modal.message.error.mark_selected_as_read', {}, 'ibexa_notifications');
+    fetch(request).then(getJsonFromResponse).then(function (response) {
+      if (response.status === 'success') {
+        if ((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_browser_helper_js__WEBPACK_IMPORTED_MODULE_0__.isFirefox)()) {
+          document.body.dispatchEvent(uncheckCheckboxesEvent);
+        }
+        global.location.reload();
+      } else {
+        showErrorNotification(message);
+      }
+    })["catch"](function () {
+      showErrorNotification(message);
+    });
+  };
+  var handleNotificationClick = function handleNotificationClick(notification) {
+    var isToggle = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    var notificationRow = notification.closest('.ibexa-table__row');
+    var isRead = notification.classList.contains('ibexa-notifications-modal__item--read');
+    var notificationReadLink = isToggle && isRead ? notificationRow.dataset.notificationUnread : notificationRow.dataset.notificationRead;
+    var request = new Request(notificationReadLink, {
+      mode: 'cors',
+      credentials: 'same-origin'
+    });
+    fetch(request).then(getJsonFromResponse).then(function (response) {
+      if (response.status === 'success') {
+        notification.classList.toggle('ibexa-notifications-modal__item--read', !isRead);
+        if (isToggle) {
+          var _notification$querySe, _notification$querySe2;
+          (_notification$querySe = notification.querySelector('.ibexa-table__cell .ibexa-notification-view-all__mail-open')) === null || _notification$querySe === void 0 || _notification$querySe.classList.toggle('ibexa-notification-view-all__icon-hidden');
+          (_notification$querySe2 = notification.querySelector('.ibexa-table__cell .ibexa-notification-view-all__mail-closed')) === null || _notification$querySe2 === void 0 || _notification$querySe2.classList.toggle('ibexa-notification-view-all__icon-hidden');
+          var statusText = isRead ? Translator.trans(/*@Desc("Unread")*/'notification.unread', {}, 'ibexa_notifications') : Translator.trans(/*@Desc("Read")*/'notification.read', {}, 'ibexa_notifications');
+          notificationRow.querySelectorAll('.ibexa-notification-view-all__notice-dot').forEach(function (noticeDot) {
+            noticeDot.setAttribute('data-is-read', (!isRead).toString());
+          });
+          notificationRow.querySelector('.ibexa-notification-view-all__read').innerHTML = statusText;
+          getNotificationsStatus();
+          toggleActionButtonState();
+          return;
+        }
+        if (!isToggle && response.redirect) {
+          global.location = response.redirect;
+        }
+      } else {
+        var message = Translator.trans(/* @Desc("Cannot update this notification") */
+        'notifications.modal.message.error.update', {}, 'ibexa_notifications');
+        showErrorNotification(message);
+      }
+    })["catch"](showErrorNotification);
+  };
+  var handleNotificationActionClick = function handleNotificationActionClick(event) {
+    var isToggle = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    var notification = event.target.closest(SELECTOR_MODAL_ITEM);
+    if (!notification) {
+      return;
+    }
+    handleNotificationClick(notification, isToggle);
+  };
+  var getNotificationsStatus = function getNotificationsStatus() {
+    var notificationsStatusLink = notificationsTable.dataset.notificationsCount;
+    var request = new Request(notificationsStatusLink, {
+      mode: 'cors',
+      credentials: 'same-origin',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    });
+    return fetch(request).then(getJsonFromResponse).then(function (notificationsInfo) {
+      markAllAsReadBtn.disabled = notificationsInfo.pending === 0;
+    });
+  };
+  var init = function init() {
+    getNotificationsStatus();
+    doc.querySelector('.ibexa-notifications-modal').dataset.closeReload = 'true';
+    doc.querySelectorAll(SELECTOR_MODAL_ITEM).forEach(function (item) {
+      var _item$querySelector, _item$querySelector2;
+      var isRead = item.classList.contains('ibexa-notifications-modal__item--read');
+      (_item$querySelector = item.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-closed")) === null || _item$querySelector === void 0 || _item$querySelector.classList.toggle('ibexa-notification-view-all__icon-hidden', !isRead);
+      (_item$querySelector2 = item.querySelector(".ibexa-table__cell .ibexa-notification-view-all__mail-open")) === null || _item$querySelector2 === void 0 || _item$querySelector2.classList.toggle('ibexa-notification-view-all__icon-hidden', isRead);
+    }, false);
+  };
+  init();
+  doc.querySelectorAll(SELECTOR_GO_TO_NOTIFICATION).forEach(function (link) {
+    return link.addEventListener('click', handleNotificationActionClick, false);
+  });
+  doc.querySelectorAll(SELECTOR_TOGGLE_NOTIFICATION).forEach(function (link) {
+    return link.addEventListener('click', function (event) {
+      return handleNotificationActionClick(event, true);
+    }, false);
+  });
+  markAllAsReadBtn.addEventListener('click', markAllAsRead, false);
+  markAsReadBtn.addEventListener('click', markSelectedAsRead, false);
+  var toggleActionButtonState = function toggleActionButtonState() {
+    var checkedNotifications = notificationsCheckboxes.filter(function (el) {
+      return el.checked;
+    });
+    var isAnythingSelected = checkedNotifications.length > 0;
+    deleteBtn.disabled = !isAnythingSelected;
+    markAsReadBtn.disabled = !isAnythingSelected || !checkedNotifications.some(function (checkbox) {
+      return checkbox.closest('.ibexa-table__row').querySelector('.ibexa-notification-view-all__notice-dot').dataset.isRead === 'false';
+    });
+  };
+  var handleCheckboxChange = function handleCheckboxChange(checkbox) {
+    var _checkbox$dataset;
+    var checkboxFormId = (_checkbox$dataset = checkbox.dataset) === null || _checkbox$dataset === void 0 ? void 0 : _checkbox$dataset.formCheckboxId;
+    var formRemoveCheckbox = doc.querySelector("[data-toggle-button-id=\"#confirm-selection_remove\"] input#".concat(checkboxFormId));
+    if (formRemoveCheckbox) {
+      formRemoveCheckbox.checked = checkbox.checked;
+    }
+    toggleActionButtonState();
+  };
+  notificationsCheckboxes.forEach(function (checkbox) {
+    return checkbox.addEventListener('change', function () {
+      return handleCheckboxChange(checkbox);
+    }, false);
+  });
+})(window, window.document, window.ibexa, window.Translator, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js"
+/*!****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js ***!
+  \****************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkIsClipboardWriteSupported: () => (/* binding */ checkIsClipboardWriteSupported),
+/* harmony export */   isChrome: () => (/* binding */ isChrome),
+/* harmony export */   isEdge: () => (/* binding */ isEdge),
+/* harmony export */   isFirefox: () => (/* binding */ isFirefox),
+/* harmony export */   isSafari: () => (/* binding */ isSafari)
+/* harmony export */ });
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var userAgent = window.navigator.userAgent;
+var isEdge = function isEdge() {
+  return userAgent.includes('Edg');
+}; // Edge previously had Edge but they changed to Edg
+var isChrome = function isChrome() {
+  return userAgent.includes('Chrome') && !isEdge();
+};
+var isFirefox = function isFirefox() {
+  return userAgent.includes('Firefox');
+};
+var isSafari = function isSafari() {
+  return userAgent.includes('Safari') && !isChrome() && !isEdge();
+};
+var checkIsClipboardWriteSupported = /*#__PURE__*/function () {
+  var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var _navigator$clipboard;
+    var isClipboardWriteSupported;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          if ((_navigator$clipboard = navigator.clipboard) !== null && _navigator$clipboard !== void 0 && _navigator$clipboard.writeText) {
+            _context.n = 1;
+            break;
+          }
+          return _context.a(2, false);
+        case 1:
+          _context.n = 2;
+          return checkGrantedPermissions('clipboard-write');
+        case 2:
+          isClipboardWriteSupported = _context.v;
+          return _context.a(2, isClipboardWriteSupported);
+      }
+    }, _callee);
+  }));
+  return function checkIsClipboardWriteSupported() {
+    return _ref.apply(this, arguments);
+  };
+}();
+var checkGrantedPermissions = /*#__PURE__*/function () {
+  var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(permissionName) {
+    var result, _t;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.p = _context2.n) {
+        case 0:
+          _context2.p = 0;
+          _context2.n = 1;
+          return navigator.permissions.query({
+            name: permissionName
+          });
+        case 1:
+          result = _context2.v;
+          return _context2.a(2, result.state === 'granted');
+        case 2:
+          _context2.p = 2;
+          _t = _context2.v;
+          console.warn("Permission check failed for \"".concat(permissionName, "\":"), _t.message);
+          return _context2.a(2, false);
+      }
+    }, _callee2, null, [[0, 2]]);
+  }));
+  return function checkGrantedPermissions(_x) {
+    return _ref2.apply(this, arguments);
+  };
+}();
+
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.sidebar.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.list.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.filters.js"));
+/******/ }
+]);

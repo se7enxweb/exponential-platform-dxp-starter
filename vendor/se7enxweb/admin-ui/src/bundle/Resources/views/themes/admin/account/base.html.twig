@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8" />
-        <title>Cohesivo</title>
+        <title>Exponential Platform DXP</title>
         {{ encore_entry_link_tags('ibexa-admin-ui-security-base-css', null, 'ibexa') }}
         <link rel="icon" type="image/x-icon" href="{{ asset('bundles/ibexaadminui/img/favicon.ico') }}" />
 
@@ -12,20 +12,15 @@
     <body class="ibexa-login-view">
         <div class="ibexa-main-container">
             <div class="ibexa-login">
-                {{ include('@ibexadesign/ui/component/app_switcher/app_switcher.html.twig', {
-                    modifier: 'login',
-                    active_app_name: 'Cohesivo',
-                    attr: { 'aria-hidden': 'true' },
-                }, with_context = false) }}
                 <div class="ibexa-login__panel">
                     <div class="ibexa-login__actions">
-                        <img class="ibexa-login__logo" src="{{ asset('bundles/ibexaadminui/img/cohesivo-logo-alt.svg') }}" alt="Cohesivo" />
+                        <img class="ibexa-login__logo" src="{{ asset('bundles/ibexaadminui/img/exponential-platform-dxp-logo-alt.svg') }}" alt="Exponential Platform DXP" />
                         <div class="ibexa-login__form">
                             {%- block content -%} {%- endblock content -%}
                         </div>
                         <div class="ibexa-login__panel-footer">
-                            <a href="https://doc.ibexa.co/en/latest/" target="_blank" rel="noopener noreferrer">{{ 'base.documentation'|trans|desc('Documentation') }}</a>
-                            <a href="https://support.ibexa.co/login" target="_blank" rel="noopener noreferrer">{{ 'base.support'|trans|desc('Support') }}</a>
+                            <a href="https://developers.ibexa.co/documentation-hub" target="_blank" rel="noopener noreferrer">{{ 'base.documentation'|trans|desc('Documentation') }}</a>
+                            <a href="https://se7enx.com/contact" target="_blank" rel="noopener noreferrer">{{ 'base.support'|trans|desc('Support') }}</a>
                         </div>
                     </div>
                 </div>

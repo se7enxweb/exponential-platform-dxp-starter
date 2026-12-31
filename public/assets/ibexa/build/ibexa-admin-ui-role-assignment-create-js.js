@@ -1,1 +1,116 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[4917],{3421(){function e(t){return e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e(t)}function t(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),n.push.apply(n,r)}return n}function n(e){for(var n=1;n<arguments.length;n++){var i=null!=arguments[n]?arguments[n]:{};n%2?t(Object(i),!0).forEach(function(t){r(e,t,i[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(i)):t(Object(i)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(i,t))})}return e}function r(t,n,r){return(n=function(t){var n=i(t,"string");return"symbol"==e(n)?n:n+""}(n))in t?Object.defineProperty(t,n,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[n]=r,t}function i(t,n){if("object"!=e(t)&&"function"!=typeof t||!t)return t;for(var r,o,a=i.call,c="undefined"!=typeof Symbol&&null!=(r=t[Symbol.toPrimitive]),l=c?1:2;l--;)if((c||"function"==typeof(r="string"===n==!l?t.valueOf:t.toString))&&("object"!=e(o=c?a.call(r,t,n||"default"):a.call(r,t))&&"function"!=typeof o||!o))return o;throw new TypeError(c?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}!function(e,t,i,o,a){var c=this,l=t.getElementById("react-udw"),u=t.querySelectorAll(".ibexa-assign__limitations-item-radio"),s=new i.core.TagViewSelect({fieldContainer:t.querySelector(".ibexa-assign__limitations-item-subtree")}),f=new i.core.TagViewSelect({fieldContainer:t.querySelector(".ibexa-assign__users")}),d=new i.core.TagViewSelect({fieldContainer:t.querySelector(".ibexa-assign__groups")}),b=t.querySelector(".ibexa-assign__limitations-item-select-subtree"),p=t.querySelector("#role_assignment_create_users__btn"),m=t.querySelector("#role_assignment_create_groups__btn"),y=null,g=function(){return y.unmount()},v=function(e){i.helpers.tagViewSelect.buildItemsFromUDWResponse(e,function(e){return e.id},function(e){s.addItems(e,!0),g()})},w=function(e,t){i.helpers.tagViewSelect.buildItemsFromUDWResponse(t,function(e){return e.ContentInfo.Content._id},function(i){var o=t.reduce(function(e,t){return n(n({},e),{},r({},t.ContentInfo.Content._id,t.id))},{});e.addItems(i,!0),e.selectBtn.setAttribute("data-items-map",JSON.stringify(o)),g()})},S=function(e,t){t.preventDefault();var r=t.currentTarget,u=JSON.parse(r.dataset.udwConfig),s=JSON.parse(r.dataset.itemsMap),f=e.inputField.value,d=(f?f.split(","):[]).map(function(e){return s[e]});(y=a.createRoot(l)).render(o.createElement(i.modules.UniversalDiscovery,n({onConfirm:w.bind(c,e),onCancel:function(){return y.unmount()},title:r.dataset.universaldiscoveryTitle,multiple:!0,selectedLocations:d},u)))},O=function(){u.forEach(function(e){var t=e.closest(".ibexa-assign__limitations-item").querySelector(e.dataset.disableSelector);t&&(e.dataset.disableClass?t.classList.toggle(e.dataset.disableClass,!e.checked):t.toggleAttribute("disabled",!e.checked))})};b.addEventListener("click",function(e){e.preventDefault();var t=JSON.parse(e.currentTarget.dataset.udwConfig),r=s.inputField.value,u=r?r.split(","):[];(y=a.createRoot(l)).render(o.createElement(i.modules.UniversalDiscovery,n({onConfirm:v.bind(c),onCancel:g,multiple:!0,selectedLocations:u},t)))},!1),p.addEventListener("click",S.bind(null,f),!1),m.addEventListener("click",S.bind(null,d),!1),u.forEach(function(e){return e.addEventListener("change",O,!1)})}(window,window.document,window.ibexa,window.React,window.ReactDOMClient)}},e=>{e(3421)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-role-assignment-create-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.role_assignment.add.js"
+/*!*******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.role_assignment.add.js ***!
+  \*******************************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+(function (global, doc, ibexa, React, ReactDOMClient) {
+  var _this = this;
+  var udwContainer = doc.getElementById('react-udw');
+  var limitationsRadio = doc.querySelectorAll('.ibexa-assign__limitations-item-radio');
+  var selectSubtreeWidget = new ibexa.core.TagViewSelect({
+    fieldContainer: doc.querySelector('.ibexa-assign__limitations-item-subtree')
+  });
+  var selectUsersWidget = new ibexa.core.TagViewSelect({
+    fieldContainer: doc.querySelector('.ibexa-assign__users')
+  });
+  var selectGroupsWidget = new ibexa.core.TagViewSelect({
+    fieldContainer: doc.querySelector('.ibexa-assign__groups')
+  });
+  var selectSubtreeBtn = doc.querySelector('.ibexa-assign__limitations-item-select-subtree');
+  var selectUsersBtn = doc.querySelector('#role_assignment_create_users__btn');
+  var selectGroupsBtn = doc.querySelector('#role_assignment_create_groups__btn');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var confirmSubtreeUDW = function confirmSubtreeUDW(data) {
+    ibexa.helpers.tagViewSelect.buildItemsFromUDWResponse(data, function (item) {
+      return item.id;
+    }, function (items) {
+      selectSubtreeWidget.addItems(items, true);
+      closeUDW();
+    });
+  };
+  var openSubtreeUDW = function openSubtreeUDW(event) {
+    event.preventDefault();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var selectedLocations = selectSubtreeWidget.inputField.value;
+    var selectedLocationsIds = selectedLocations ? selectedLocations.split(',') : [];
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: confirmSubtreeUDW.bind(_this),
+      onCancel: closeUDW,
+      multiple: true,
+      selectedLocations: selectedLocationsIds
+    }, config)));
+  };
+  var confirmUsersAndGroupsUDW = function confirmUsersAndGroupsUDW(widget, selectedItems) {
+    ibexa.helpers.tagViewSelect.buildItemsFromUDWResponse(selectedItems, function (item) {
+      return item.ContentInfo.Content._id;
+    }, function (items) {
+      var itemsMap = selectedItems.reduce(function (output, item) {
+        return _objectSpread(_objectSpread({}, output), {}, _defineProperty({}, item.ContentInfo.Content._id, item.id));
+      }, {});
+      widget.addItems(items, true);
+      widget.selectBtn.setAttribute('data-items-map', JSON.stringify(itemsMap));
+      closeUDW();
+    });
+  };
+  var openUsersAndGroupsUDW = function openUsersAndGroupsUDW(widget, event) {
+    event.preventDefault();
+    var selectBtn = event.currentTarget;
+    var config = JSON.parse(selectBtn.dataset.udwConfig);
+    var itemsMap = JSON.parse(selectBtn.dataset.itemsMap);
+    var selectedContent = widget.inputField.value;
+    var selectedContentIds = selectedContent ? selectedContent.split(',') : [];
+    var selectedLocationsIds = selectedContentIds.map(function (contentId) {
+      return itemsMap[contentId];
+    });
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: confirmUsersAndGroupsUDW.bind(_this, widget),
+      onCancel: function onCancel() {
+        return udwRoot.unmount();
+      },
+      title: selectBtn.dataset.universaldiscoveryTitle,
+      multiple: true,
+      selectedLocations: selectedLocationsIds
+    }, config)));
+  };
+  var toggleDisabledState = function toggleDisabledState() {
+    limitationsRadio.forEach(function (radio) {
+      var disableNode = radio.closest('.ibexa-assign__limitations-item').querySelector(radio.dataset.disableSelector);
+      if (disableNode) {
+        if (radio.dataset.disableClass) {
+          disableNode.classList.toggle(radio.dataset.disableClass, !radio.checked);
+        } else {
+          disableNode.toggleAttribute('disabled', !radio.checked);
+        }
+      }
+    });
+  };
+  selectSubtreeBtn.addEventListener('click', openSubtreeUDW, false);
+  selectUsersBtn.addEventListener('click', openUsersAndGroupsUDW.bind(null, selectUsersWidget), false);
+  selectGroupsBtn.addEventListener('click', openUsersAndGroupsUDW.bind(null, selectGroupsWidget), false);
+  limitationsRadio.forEach(function (radio) {
+    return radio.addEventListener('change', toggleDisabledState, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.role_assignment.add.js"));
+/******/ }
+]);

@@ -92,8 +92,8 @@
         <note>key: base.registration</note>
       </trans-unit>
       <trans-unit id="b5305384fa0fd949ec756891f50f093fd26dd06c" resname="base.sign_in">
-        <source>Sign in to Cohesivo</source>
-        <target state="new">Sign in to Cohesivo</target>
+        <source>Sign in to Exponential Platform DXP</source>
+        <target state="new">Sign in to Exponential Platform DXP</target>
         <note>key: base.sign_in</note>
       </trans-unit>
       <trans-unit id="88a1ca3feeca0c47f32329bac911563a1120b8eb" resname="base.support">
@@ -332,8 +332,8 @@
         <note>key: ezplatform.reset_user_password.requirements_intro</note>
       </trans-unit>
       <trans-unit id="5149c594d64197e519d38a1a2e7368140716bb81" resname="ezplatform.reset_user_password.success">
-        <source><![CDATA[Your password has been changed. You can <a class="ibexa-login__reset-password-alert-link" href="%login%">log in</a> to Cohesivo.]]></source>
-        <target state="new"><![CDATA[Your password has been changed. You can <a class="ibexa-login__reset-password-alert-link" href="%login%">log in</a> to Cohesivo.]]></target>
+        <source><![CDATA[Your password has been changed. You can <a class="ibexa-login__reset-password-alert-link" href="%login%">log in</a> to Exponential Platform DXP.]]></source>
+        <target state="new"><![CDATA[Your password has been changed. You can <a class="ibexa-login__reset-password-alert-link" href="%login%">log in</a> to Exponential Platform DXP.]]></target>
         <note>key: ezplatform.reset_user_password.success</note>
       </trans-unit>
       <trans-unit id="5cf420af18fd4a8d856fd30bc13aea5039369f9b" resname="form.cancel">

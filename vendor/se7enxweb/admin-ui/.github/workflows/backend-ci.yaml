@@ -1,9 +1,15 @@
 name: Backend CI
 
+# A push runs only the quick jobs. Pull requests and runs started by hand run all jobs.
+# Before every release: start this workflow by hand on the branch while the release commit is its newest commit,
+# and publish only when that run is green.
 on:
   push:
     branches:
-      - '[0-9]+.[0-9]+'
+      - main
+      - master
+      - ibexa6
+      - '[0-9]+.*'
   pull_request: ~
   workflow_dispatch:
     inputs:
@@ -98,6 +104,7 @@ jobs:
         run: composer run-script phpstan
 
   integration-tests-postgres:
+    if: github.event_name != 'push'
     name: PostgreSQL integration tests (${{ matrix.php }}${{ !matrix.schema_builder_event && ', Doctrine Migrations' || '' }})
     needs: tests
     services:
@@ -154,13 +161,13 @@ jobs:
             DATABASE_URL: "pgsql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/testdb?serverVersion=10"
 
   integration-tests-mysql:
-    if: github.repository_owner == 'ibexa'
+    if: github.event_name != 'push'
     name: MySQL integration tests (${{ matrix.php }}${{ !matrix.schema_builder_event && ', Doctrine Migrations' || '' }})
     needs: tests
 
     services:
       mysql:
-        image: ghcr.io/ibexa/core/mysql
+        image: mysql:8.0
         ports:
           - 3306/tcp
         env:

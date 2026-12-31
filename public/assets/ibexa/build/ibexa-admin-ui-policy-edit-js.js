@@ -1,1 +1,217 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[4215,5461],{3595(){function e(t){return e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e(t)}function t(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),n.push.apply(n,r)}return n}function n(t,n,o){return(n=function(t){var n=r(t,"string");return"symbol"==e(n)?n:n+""}(n))in t?Object.defineProperty(t,n,{value:o,enumerable:!0,configurable:!0,writable:!0}):t[n]=o,t}function r(t,n){if("object"!=e(t)&&"function"!=typeof t||!t)return t;for(var o,i,a=r.call,c="undefined"!=typeof Symbol&&null!=(o=t[Symbol.toPrimitive]),u=c?1:2;u--;)if((c||"function"==typeof(o="string"===n==!u?t.valueOf:t.toString))&&("object"!=e(i=c?a.call(o,t,n||"default"):a.call(o,t))&&"function"!=typeof i||!i))return i;throw new TypeError(c?"@@toPrimitive must return a primitive value.":"Cannot convert object to primitive value")}function o(e,t){return function(e,t){var n=null==e?null:"undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==n||n===("undefined"!=typeof Symbol&&[][Symbol.iterator])||n===[]["@@iterator"]))return e;if(null!=n){var r,o,i,a,c=[],u=!0,l=!1;try{if(i=(n=n.call(e)).next,0===t){if(Object(n)!==n)return;u=!1}else for(;!(u=(r=i.call(n)).done)&&(c.push(r.value),c.length!==t);u=!0);}catch(e){l=!0,o=e}finally{try{if(!u&&null!=(a=n.return)&&(a=a.call(n),Object(a)!==a))return}finally{if(l)throw o}}return c}}(e,t)||function(e,t){if(e){if("string"==typeof e)return i(e,t);var n={}.toString.call(e).slice(8,-1);return"Object"===n&&e.constructor&&(n=e.constructor.name),"Map"===n||"Set"===n?Array.from(e):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?i(e,t):void 0}}(e,t)||function(){throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function i(e,t){(null==t||t>e.length)&&(t=e.length);for(var n=0,r=Array(t);n<t;n++)r[n]=e[n];return r}!function(e,r,i,a,c,u){var l=this,s=".ibexa-tag",f=",",p=r.querySelector('meta[name="CSRF-Token"]').content,d=r.querySelector('meta[name="SiteAccess"]').content,y=r.getElementById("react-udw"),b=r.querySelectorAll(".ibexa-pick-location-limitation-button"),m=null,v=function(e){return e.reduce(function(e,t){return e[t[t.length-1]]={uri:"/api/ibexa/v2/views",method:"POST",headers:{Accept:"application/vnd.ibexa.api.View+json; version=1.1","Content-Type":"application/vnd.ibexa.api.ViewInput+json; version=1.1","X-Requested-With":"XMLHttpRequest"},content:JSON.stringify({ViewInput:{identifier:"udw-locations-by-path-string-".concat(t.join("-")),public:!1,LocationQuery:{FacetBuilders:{},SortClauses:{SectionIdentifier:"ascending"},Filter:{LocationIdCriterion:t.join(f)},limit:50,offset:0}}})},e},{})},S=function(e,t){!function(e,t){var n=v(e),r=new Request("/api/ibexa/v2/bulk",{method:"POST",headers:{Accept:"application/vnd.ibexa.api.BulkOperationResponse+json","Content-Type":"application/vnd.ibexa.api.BulkOperation+json","X-Siteaccess":d,"X-CSRF-Token":p},body:JSON.stringify({bulkOperations:{operations:n}}),mode:"same-origin",credentials:"same-origin"}),o=u.trans("limitation.pick.error",{},"ibexa_universal_discovery_widget");fetch(r).then(i.helpers.request.getJsonFromResponse).then(t).catch(function(){return i.helpers.notification.showErrorNotification(o)})}(t.map(h),function(t){var n=t.BulkOperationResponse.operations;Object.entries(n).forEach(function(t){var n=o(t,2),r=n[0],i=n[1].content,a=JSON.parse(i),c=e.querySelector('[data-location-id="'.concat(r,'"]')),u=c.querySelector(".ibexa-tag__content"),l=c.querySelector(".ibexa-tag__spinner");u.innerText=function(e){return e.View.Result.searchHits.searchHit.map(function(e){return e.value.Location.ContentInfo.Content.TranslatedName}).join(" / ")}(a),l.hidden=!0,u.hidden=!1})})},h=function(e){var t=function(e){return e.split("/").filter(function(e){return e})}(e.pathString),n=function(e){return e.slice(1)}(t);return n},g=function(e,t){var n=t.dataset.locationId;!function(e,t){var n=r.querySelector(e),o=n.value.split(f).filter(function(e){return e!==t});n.value=o.join(f)}(e.dataset.locationInputSelector,n),t.remove()},w=function(e,t){var n=t.querySelector(".ibexa-tag__remove-btn");null!==n&&n.addEventListener("click",function(){return g(e,t)},!1)},O=function(){return m.unmount()},j=function(e,t){t.length&&(function(e,t){var n=r.querySelector(e.dataset.locationInputSelector),o=t.map(function(e){return e.id}).join(f);n.value=o}(e,t),function(e,t){var n=r.querySelector(e.dataset.selectedLocationListSelector),o=e.dataset.valueTemplate,i=r.createDocumentFragment();t.forEach(function(t){var n=t.id,a=r.createElement("ul");a.insertAdjacentHTML("beforeend",o);var c=a.innerHTML.replace("{{ location_id }}",n);a.innerHTML="",a.insertAdjacentHTML("beforeend",c);var u=a.querySelector("li"),l=u.querySelector(s);w(e,l),i.append(u)}),n.innerHTML="",n.append(i),S(n,t)}(e,t)),O()},T=function(e){e.preventDefault();var o=e.currentTarget,s=r.querySelector(o.dataset.locationInputSelector).value.split(f).filter(function(e){return!!e}).map(function(e){return parseInt(e,10)}),p=JSON.parse(e.currentTarget.dataset.udwConfig),d=u.trans("subtree_limitation.title",{},"ibexa_universal_discovery_widget");(m=c.createRoot(y)).render(a.createElement(i.modules.UniversalDiscovery,function(e){for(var r=1;r<arguments.length;r++){var o=null!=arguments[r]?arguments[r]:{};r%2?t(Object(o),!0).forEach(function(t){n(e,t,o[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(o)):t(Object(o)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(o,t))})}return e}({onConfirm:j.bind(l,e.currentTarget),onCancel:O,title:d,multiple:!0,selectedLocations:s},p)))};b.forEach(function(e){r.querySelector(e.dataset.selectedLocationListSelector).querySelectorAll(s).forEach(w.bind(null,e)),e.addEventListener("click",T,!1)})}(window,window.document,window.ibexa,window.React,window.ReactDOMClient,window.Translator)}},e=>{e(3595)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-policy-edit-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.limitation.pick.js"
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.limitation.pick.js ***!
+  \***************************************************************************************************/
+() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+(function (global, doc, ibexa, React, ReactDOMClient, Translator) {
+  var _this = this;
+  var SELECTOR_LOCATION_LIMITATION_BTN = '.ibexa-pick-location-limitation-button';
+  var SELECTOR_IBEXA_TAG = '.ibexa-tag';
+  var IDS_SEPARATOR = ',';
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var udwContainer = doc.getElementById('react-udw');
+  var limitationBtns = doc.querySelectorAll(SELECTOR_LOCATION_LIMITATION_BTN);
+  var udwRoot = null;
+  var findLocationsByIdList = function findLocationsByIdList(pathArraysWithoutRoot, callback) {
+    var bulkOperations = getBulkOperations(pathArraysWithoutRoot);
+    var request = new Request('/api/ibexa/v2/bulk', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/vnd.ibexa.api.BulkOperationResponse+json',
+        'Content-Type': 'application/vnd.ibexa.api.BulkOperation+json',
+        'X-Siteaccess': siteaccess,
+        'X-CSRF-Token': token
+      },
+      body: JSON.stringify({
+        bulkOperations: {
+          operations: bulkOperations
+        }
+      }),
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    });
+    var errorMessage = Translator.trans(/* @Desc("Could not fetch content names") */'limitation.pick.error', {}, 'ibexa_universal_discovery_widget');
+    fetch(request).then(ibexa.helpers.request.getJsonFromResponse).then(callback)["catch"](function () {
+      return ibexa.helpers.notification.showErrorNotification(errorMessage);
+    });
+  };
+  var getBulkOperations = function getBulkOperations(pathArraysWithoutRoot) {
+    return pathArraysWithoutRoot.reduce(function (operations, pathArray) {
+      var locationId = pathArray[pathArray.length - 1];
+      operations[locationId] = {
+        uri: '/api/ibexa/v2/views',
+        method: 'POST',
+        headers: {
+          Accept: 'application/vnd.ibexa.api.View+json; version=1.1',
+          'Content-Type': 'application/vnd.ibexa.api.ViewInput+json; version=1.1',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        content: JSON.stringify({
+          ViewInput: {
+            identifier: "udw-locations-by-path-string-".concat(pathArray.join('-')),
+            "public": false,
+            LocationQuery: {
+              FacetBuilders: {},
+              SortClauses: {
+                SectionIdentifier: 'ascending'
+              },
+              Filter: {
+                LocationIdCriterion: pathArray.join(IDS_SEPARATOR)
+              },
+              limit: 50,
+              offset: 0
+            }
+          }
+        })
+      };
+      return operations;
+    }, {});
+  };
+  var removeRootLocation = function removeRootLocation(pathArray) {
+    return pathArray.slice(1);
+  };
+  var pathStringToPathArray = function pathStringToPathArray(pathString) {
+    return pathString.split('/').filter(function (el) {
+      return el;
+    });
+  };
+  var buildContentBreadcrumbs = function buildContentBreadcrumbs(viewData) {
+    var searchHitList = viewData.View.Result.searchHits.searchHit;
+    return searchHitList.map(function (searchHit) {
+      return searchHit.value.Location.ContentInfo.Content.TranslatedName;
+    }).join(' / ');
+  };
+  var addLocationsToInput = function addLocationsToInput(limitationBtn, selectedItems) {
+    var input = doc.querySelector(limitationBtn.dataset.locationInputSelector);
+    var selectedLocationsIds = selectedItems.map(function (item) {
+      return item.id;
+    }).join(IDS_SEPARATOR);
+    input.value = selectedLocationsIds;
+  };
+  var removeLocationFromInput = function removeLocationFromInput(locationInputSelector, removedLocationId) {
+    var input = doc.querySelector(locationInputSelector);
+    var locationsIdsWithoutRemoved = input.value.split(IDS_SEPARATOR).filter(function (locationId) {
+      return locationId !== removedLocationId;
+    });
+    input.value = locationsIdsWithoutRemoved.join(IDS_SEPARATOR);
+  };
+  var addLocationsTags = function addLocationsTags(limitationBtn, selectedItems) {
+    var tagsList = doc.querySelector(limitationBtn.dataset.selectedLocationListSelector);
+    var tagTemplate = limitationBtn.dataset.valueTemplate;
+    var fragment = doc.createDocumentFragment();
+    selectedItems.forEach(function (location) {
+      var locationId = location.id;
+      var container = doc.createElement('ul');
+      container.insertAdjacentHTML('beforeend', tagTemplate);
+      var tagTemplateUnescaped = container.innerHTML;
+      var renderedItem = tagTemplateUnescaped.replace('{{ location_id }}', locationId);
+      container.innerHTML = '';
+      container.insertAdjacentHTML('beforeend', renderedItem);
+      var listItemNode = container.querySelector('li');
+      var tagNode = listItemNode.querySelector(SELECTOR_IBEXA_TAG);
+      attachTagEventHandlers(limitationBtn, tagNode);
+      fragment.append(listItemNode);
+    });
+    tagsList.innerHTML = '';
+    tagsList.append(fragment);
+    setTagsBreadcrumbs(tagsList, selectedItems);
+  };
+  var setTagsBreadcrumbs = function setTagsBreadcrumbs(tagsList, selectedItems) {
+    var pathArraysWithoutRoot = selectedItems.map(getLocationPathArray);
+    findLocationsByIdList(pathArraysWithoutRoot, function (response) {
+      var operations = response.BulkOperationResponse.operations;
+      Object.entries(operations).forEach(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+          locationId = _ref2[0],
+          content = _ref2[1].content;
+        var viewData = JSON.parse(content);
+        var tag = tagsList.querySelector("[data-location-id=\"".concat(locationId, "\"]"));
+        var tagContent = tag.querySelector('.ibexa-tag__content');
+        var tagSpinner = tag.querySelector('.ibexa-tag__spinner');
+        tagContent.innerText = buildContentBreadcrumbs(viewData);
+        tagSpinner.hidden = true;
+        tagContent.hidden = false;
+      });
+    });
+  };
+  var getLocationPathArray = function getLocationPathArray(_ref3) {
+    var pathString = _ref3.pathString;
+    var pathArray = pathStringToPathArray(pathString);
+    var pathArrayWithoutRoot = removeRootLocation(pathArray);
+    return pathArrayWithoutRoot;
+  };
+  var handleTagRemove = function handleTagRemove(limitationBtn, tag) {
+    var removedLocationId = tag.dataset.locationId;
+    var locationInputSelector = limitationBtn.dataset.locationInputSelector;
+    removeLocationFromInput(locationInputSelector, removedLocationId);
+    tag.remove();
+  };
+  var attachTagEventHandlers = function attachTagEventHandlers(limitationBtn, tag) {
+    var removeTagBtn = tag.querySelector('.ibexa-tag__remove-btn');
+    if (removeTagBtn !== null) {
+      removeTagBtn.addEventListener('click', function () {
+        return handleTagRemove(limitationBtn, tag);
+      }, false);
+    }
+  };
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var handleUdwConfirm = function handleUdwConfirm(limitationBtn, selectedItems) {
+    if (selectedItems.length) {
+      addLocationsToInput(limitationBtn, selectedItems);
+      addLocationsTags(limitationBtn, selectedItems);
+    }
+    closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var limitationBtn = event.currentTarget;
+    var input = doc.querySelector(limitationBtn.dataset.locationInputSelector);
+    var selectedLocationsIds = input.value.split(IDS_SEPARATOR).filter(function (idString) {
+      return !!idString;
+    }).map(function (idString) {
+      return parseInt(idString, 10);
+    });
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    var title = Translator.trans(/* @Desc("Choose Locations") */'subtree_limitation.title', {}, 'ibexa_universal_discovery_widget');
+    udwRoot = ReactDOMClient.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: handleUdwConfirm.bind(_this, event.currentTarget),
+      onCancel: closeUDW,
+      title: title,
+      multiple: true,
+      selectedLocations: selectedLocationsIds
+    }, config)));
+  };
+  limitationBtns.forEach(function (limitationBtn) {
+    var tagsList = doc.querySelector(limitationBtn.dataset.selectedLocationListSelector);
+    var tags = tagsList.querySelectorAll(SELECTOR_IBEXA_TAG);
+    tags.forEach(attachTagEventHandlers.bind(null, limitationBtn));
+    limitationBtn.addEventListener('click', openUDW, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOMClient, window.Translator);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.limitation.pick.js"));
+/******/ }
+]);

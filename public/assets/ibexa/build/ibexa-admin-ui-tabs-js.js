@@ -1,1 +1,163 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[4612],{7255(){function t(t){var a=function(t){var e="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(Array.isArray(t)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return t;if(null!=e){for(var a,n=[],r=e.call(t);!(a=r.next()).done;)n.push(a.value);return n}}(t);return a===t?e(t):a||function(t,a){if(t){if("string"==typeof t)return e(t,a);var n={}.toString.call(t).slice(8,-1);return"Object"===n&&t.constructor&&(n=t.constructor.name),"Map"===n||"Set"===n?Array.from(t):"Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)?e(t,a):void 0}}(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function e(t,e){(null==e||e>t.length)&&(e=t.length);for(var a=0,n=Array(e);a<e;a++)n[a]=t[a];return n}var a,n,r,o;window,a=window.document,n=window.ibexa,r=window.bootstrap,o=function(t){var e=t.target,a=e.closest(".ibexa-header").parentElement.querySelector(".ibexa-tab-content");e.classList.toggle("ibexa-tabs__toggler--rolled-up"),a.classList.toggle("ibexa-tab-content--rolled-up")},a.querySelectorAll(".ibexa-tabs__toggler").forEach(function(t){t.addEventListener("click",o,!1)}),a.querySelectorAll(".ibexa-tabs").forEach(function(e){var a=e.querySelector(".ibexa-tabs__list"),o=a.querySelector(".ibexa-tabs__tab--more");if(o){var i=t(a.querySelectorAll(":scope > .ibexa-tabs__tab:not(.ibexa-tabs__tab--more)")),s=t(a.querySelectorAll(".ibexa-tabs__link:not(.ibexa-tabs__tab--more)")),c=e.querySelector(".ibexa-popup-menu"),l=new n.core.PopupMenu({popupMenuElement:c,triggerElement:o,onItemClick:function(t){var e=t.currentTarget.dataset.tabLinkId,n=a.querySelector(".ibexa-tabs__link#".concat(e));r.Tab.getOrCreateInstance(n).show()},position:function(){var t=o.offsetLeft+a.offsetLeft-c.offsetWidth+o.offsetWidth+20;c.style.left="".concat(t,"px")}}),b=i.map(function(t){var e=t.querySelector(".ibexa-tabs__link");return{label:e.textContent,tabLinkId:e.id}});l.generateItems(b,function(t,e){t.dataset.tabLinkId=e.tabLinkId}),l.updatePosition();var u=new n.core.AdaptiveItems({itemHiddenClass:"ibexa-tabs__tab--hidden",container:a,selectorFocusableElement:o.querySelector(".ids-tabs__tab"),getActiveItem:function(){var t=s.find(function(t){return t.classList.contains("active")});return t?t.closest(".ibexa-tabs__tab"):null},onAdapted:function(e,a){var n=t(a).map(function(t){return t.querySelector(".ibexa-tabs__link").id});l.toggleItems(function(t){return!n.includes(t.dataset.tabLinkId)}),l.updatePosition(),a.size>0&&o.classList.add("ibexa-tabs__tab--more-visible")}});u.init(),s.forEach(function(t){t.addEventListener("shown.bs.tab",function(){u.adapt()})})}}),a.querySelectorAll(".ibexa-tabs--switcher .ibexa-tabs__link").forEach(function(t){var e=t.parentElement;t.addEventListener("focus",function(){e.focus()})})},3952(){var t,e,a,n,r,o,i,s;t=window,e=window.document,a=window.bootstrap,n=".ibexa-tabs__tab",r=function(t,e){var a;t.classList.toggle("ibexa-tabs__tab--active",e),null===(a=t.querySelector(".ibexa-tabs__link"))||void 0===a||a.classList.toggle("ids-tabs__tab--selected",e)},o=function(t,e){e&&r(e,!1),r(t,!0)},i=function(e){t.history.replaceState(null,"","".concat(e,"#tab"))},s=function(t){var e=t.target,a=t.relatedTarget,r=e.closest(n),s=a.closest(n);i(t.target.hash),o(r,s)},function(){var r=e.querySelector('.ibexa-tabs a[href="#'.concat(t.location.hash.split("#")[1],'"]'));if(r){var s=r.closest(n),c=s.closest(".ibexa-tabs").querySelector(".ibexa-tabs__tab--active");a.Tab.getOrCreateInstance(r).show(),o(s,c),i(r.hash),e.body.dispatchEvent(new CustomEvent("ibexa:tabs:hash-tab-activated"))}}(),e.querySelectorAll(".ibexa-tabs a").forEach(function(t){return t.addEventListener("shown.bs.tab",s)})}},t=>{var e=e=>t(e);e(3952),e(7255)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-tabs-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.adaptive.tabs.js"
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.adaptive.tabs.js ***!
+  \**********************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc, ibexa, bootstrap) {
+  var TABS_SELECTOR = '.ibexa-tabs';
+  var SELECTOR_TABS_LIST = '.ibexa-tabs__list';
+  var SELECTOR_TAB_MORE = '.ibexa-tabs__tab--more';
+  var toggleContainer = function toggleContainer(event) {
+    var toggler = event.target;
+    var header = toggler.closest('.ibexa-header');
+    var headerContainer = header.parentElement;
+    var tabContent = headerContainer.querySelector('.ibexa-tab-content');
+    toggler.classList.toggle('ibexa-tabs__toggler--rolled-up');
+    tabContent.classList.toggle('ibexa-tab-content--rolled-up');
+  };
+  doc.querySelectorAll('.ibexa-tabs__toggler').forEach(function (toggler) {
+    toggler.addEventListener('click', toggleContainer, false);
+  });
+  doc.querySelectorAll(TABS_SELECTOR).forEach(function (tabsContainer) {
+    var tabsList = tabsContainer.querySelector(SELECTOR_TABS_LIST);
+    var tabMore = tabsList.querySelector(SELECTOR_TAB_MORE);
+    if (tabMore) {
+      var tabs = _toConsumableArray(tabsList.querySelectorAll(':scope > .ibexa-tabs__tab:not(.ibexa-tabs__tab--more)'));
+      var tabsLinks = _toConsumableArray(tabsList.querySelectorAll('.ibexa-tabs__link:not(.ibexa-tabs__tab--more)'));
+      var popupMenuElement = tabsContainer.querySelector('.ibexa-popup-menu');
+      var popupMenu = new ibexa.core.PopupMenu({
+        popupMenuElement: popupMenuElement,
+        triggerElement: tabMore,
+        onItemClick: function onItemClick(event) {
+          var itemElement = event.currentTarget;
+          var tabLinkId = itemElement.dataset.tabLinkId;
+          var tabToShow = tabsList.querySelector(".ibexa-tabs__link#".concat(tabLinkId));
+          bootstrap.Tab.getOrCreateInstance(tabToShow).show();
+        },
+        position: function position() {
+          var popupMenuLeftPosition = tabMore.offsetLeft + tabsList.offsetLeft - popupMenuElement.offsetWidth + tabMore.offsetWidth + 20;
+          popupMenuElement.style.left = "".concat(popupMenuLeftPosition, "px");
+        }
+      });
+      var popupItemsToGenerate = tabs.map(function (tab) {
+        var tabLink = tab.querySelector('.ibexa-tabs__link');
+        var tabLinkLabel = tabLink.textContent;
+        return {
+          label: tabLinkLabel,
+          tabLinkId: tabLink.id
+        };
+      });
+      popupMenu.generateItems(popupItemsToGenerate, function (itemElement, item) {
+        itemElement.dataset.tabLinkId = item.tabLinkId;
+      });
+      popupMenu.updatePosition();
+      var adaptiveItems = new ibexa.core.AdaptiveItems({
+        itemHiddenClass: 'ibexa-tabs__tab--hidden',
+        container: tabsList,
+        selectorFocusableElement: tabMore.querySelector('.ids-tabs__tab'),
+        getActiveItem: function getActiveItem() {
+          var activeTabLink = tabsLinks.find(function (tabLink) {
+            return tabLink.classList.contains('active');
+          });
+          var activeTab = activeTabLink ? activeTabLink.closest('.ibexa-tabs__tab') : null;
+          return activeTab;
+        },
+        onAdapted: function onAdapted(visibleTabsWithoutSelector, hiddenTabsWithoutSelector) {
+          var hiddenTabsLinksIds = _toConsumableArray(hiddenTabsWithoutSelector).map(function (tab) {
+            return tab.querySelector('.ibexa-tabs__link').id;
+          });
+          popupMenu.toggleItems(function (popupMenuItem) {
+            return !hiddenTabsLinksIds.includes(popupMenuItem.dataset.tabLinkId);
+          });
+          popupMenu.updatePosition();
+          if (hiddenTabsWithoutSelector.size > 0) {
+            tabMore.classList.add('ibexa-tabs__tab--more-visible');
+          }
+        }
+      });
+      adaptiveItems.init();
+      tabsLinks.forEach(function (tabLink) {
+        tabLink.addEventListener('shown.bs.tab', function () {
+          adaptiveItems.adapt();
+        });
+      });
+    }
+  });
+  doc.querySelectorAll('.ibexa-tabs--switcher .ibexa-tabs__link').forEach(function (tabLink) {
+    var tab = tabLink.parentElement;
+    tabLink.addEventListener('focus', function () {
+      tab.focus();
+    });
+  });
+})(window, window.document, window.ibexa, window.bootstrap);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tab.js"
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tab.js ***!
+  \************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap) {
+  var SELECTOR_TABS = '.ibexa-tabs';
+  var SELECTOR_TAB = '.ibexa-tabs__tab';
+  var SELECTOR_TAB_ACTIVE = '.ibexa-tabs__tab--active';
+  var CLASS_TAB_ACTIVE = 'ibexa-tabs__tab--active';
+  var toggleTabSelected = function toggleTabSelected(tab, isSelected) {
+    var _tab$querySelector;
+    tab.classList.toggle(CLASS_TAB_ACTIVE, isSelected);
+    (_tab$querySelector = tab.querySelector('.ibexa-tabs__link')) === null || _tab$querySelector === void 0 || _tab$querySelector.classList.toggle('ids-tabs__tab--selected', isSelected);
+  };
+  var switchActiveTabs = function switchActiveTabs(currentTab, previousTab) {
+    if (previousTab) {
+      toggleTabSelected(previousTab, false);
+    }
+    toggleTabSelected(currentTab, true);
+  };
+  var changeHashForPageReload = function changeHashForPageReload(hash) {
+    global.history.replaceState(null, '', "".concat(hash, "#tab"));
+  };
+  var handleTabShown = function handleTabShown(event) {
+    var target = event.target,
+      relatedTarget = event.relatedTarget;
+    var currentTab = target.closest(SELECTOR_TAB);
+    var previousTab = relatedTarget.closest(SELECTOR_TAB);
+    changeHashForPageReload(event.target.hash);
+    switchActiveTabs(currentTab, previousTab);
+  };
+  var setActiveHashTab = function setActiveHashTab() {
+    var activeHashTabLink = doc.querySelector(".ibexa-tabs a[href=\"#".concat(global.location.hash.split('#')[1], "\"]"));
+    if (!activeHashTabLink) {
+      return;
+    }
+    var activeHashTab = activeHashTabLink.closest(SELECTOR_TAB);
+    var parentTabs = activeHashTab.closest(SELECTOR_TABS);
+    var currentActiveTab = parentTabs.querySelector(SELECTOR_TAB_ACTIVE);
+    bootstrap.Tab.getOrCreateInstance(activeHashTabLink).show();
+    switchActiveTabs(activeHashTab, currentActiveTab);
+    changeHashForPageReload(activeHashTabLink.hash);
+    doc.body.dispatchEvent(new CustomEvent('ibexa:tabs:hash-tab-activated'));
+  };
+  setActiveHashTab();
+  doc.querySelectorAll('.ibexa-tabs a').forEach(function (tab) {
+    return tab.addEventListener('shown.bs.tab', handleTabShown);
+  });
+})(window, window.document, window.bootstrap);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tab.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.adaptive.tabs.js"));
+/******/ }
+]);

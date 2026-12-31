@@ -134,7 +134,6 @@ return array(
     'Ibexa\\Contracts\\FieldTypeQuery\\' => array($vendorDir . '/se7enxweb/fieldtype-query/src/contracts'),
     'Ibexa\\Contracts\\DoctrineSchema\\' => array($vendorDir . '/se7enxweb/doctrine-schema/src/contracts'),
     'Ibexa\\Contracts\\DoctrineMigrations\\' => array($vendorDir . '/se7enxweb/doctrine-migrations/src/contracts'),
-    'Ibexa\\Contracts\\DesignSystemTwig\\' => array($vendorDir . '/se7enxweb/design-system-twig/src/contracts'),
     'Ibexa\\Contracts\\DesignEngine\\' => array($vendorDir . '/se7enxweb/design-engine/src/contracts'),
     'Ibexa\\Contracts\\Cron\\' => array($vendorDir . '/se7enxweb/cron/src/contracts'),
     'Ibexa\\Contracts\\Core\\' => array($vendorDir . '/se7enxweb/exponential-platform-dxp-core/src/contracts'),

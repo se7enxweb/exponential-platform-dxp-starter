@@ -1,1 +1,234 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[342,365,864,2577,6220,7026,8595,9118,9795],{343(){!function(e,t,n,r,o){var a=t.querySelector(".ibexa-content-tree-container");if(a){var i=t.querySelector('meta[name="CSRF-Token"]').content,c=t.querySelector('meta[name="SiteAccess"]').content,d=t.querySelector(".ibexa-content-tree-container__root"),s=a.dataset,l=s.currentLocationPath,u=s.treeRootLocationId,f=window.ibexa.helpers.user.getId();t.body.addEventListener("ibexa-tb-rendered",function(e){"ibexa-content-tree"===e.detail.id&&(a.style.width=null)}),r.createRoot(d).render(n.createElement(o.modules.ContentTree,{userId:f,currentLocationPath:l,rootLocationId:parseInt(u,10),restInfo:{token:i,siteaccess:c}}))}}(window,window.document,window.React,window.ReactDOMClient,window.ibexa)},2262(){var e,t,n,r,o,a,i;e=window,t=window.document,n=window.bootstrap,r=window.ibexa,o=window.Translator,a=window.Routing,i=function(i){var c=r.helpers.notification.showErrorNotification,d=i.currentTarget.dataset,s=d.contentDraftEditUrl,l=d.versionHasConflictUrl,u=d.contentId,f=d.languageCode,h=a.generate("ibexa.content.check_edit_permission",{contentId:u,languageCode:f}),w=o.trans("content.edit.permission.error",{},"ibexa_content");i.preventDefault(),fetch(h,{mode:"same-origin",credentials:"same-origin"}).then(r.helpers.request.getJsonFromResponse).then(function(e){if(e.canEdit)return fetch(l,{mode:"same-origin",credentials:"same-origin"});throw new Error(w)}).then(function(r){409===r.status&&(t.querySelector("#edit-conflicted-draft").href=s,n.Modal.getOrCreateInstance(t.querySelector("#version-conflict-modal")).show()),403===r.status&&r.text().then(c),200===r.status&&(e.location.href=s)}).catch(c)},t.querySelectorAll(".ids-btn--content-draft-edit").forEach(function(e){return e.addEventListener("click",i,!1)})},62(){var e,t,n,r,o,a,i;window,e=window.document,t=window.bootstrap,n=window.ibexa,r=window.Translator,o=window.Routing,a=n.helpers.notification.showErrorNotification,i=function(i){var c=e.querySelector("form.ibexa-edit-content-form"),d=c.name,s=i.currentTarget.dataset,l=s.contentId,u=s.versionNo,f=s.languageCode,h=s.withConfirm,w=c.querySelector('input[name="'.concat(d,'[content_info]"]')),m=c.querySelector('input[name="'.concat(d,'[version_info][content_info]"]')),v=c.querySelector('input[name="'.concat(d,'[version_info][version_no]"]')),b=c.querySelector("#".concat(d,"_language_").concat(f)),g=o.generate("ibexa.version_draft.has_no_conflict",{contentId:l,languageCode:f}),y=o.generate("ibexa.content.check_edit_permission",{contentId:l,languageCode:f}),p=r.trans("content.edit.permission.error",{},"ibexa_content"),S=function(){w.value=l,m.value=l,v.value=void 0!==u?u:null,b.checked=!0,c.submit()},x=function(){S(),t.Modal.getOrCreateInstance(e.querySelector("#version-draft-conflict-modal")).hide()},q=function(n){var r=e.querySelector(".ibexa-modal-wrapper");r.innerHTML=n;var o=e.querySelector("#version-draft-conflict-modal"),a=r.querySelector(".ids-btn--add-draft");a&&a.addEventListener("click",x,!1),r.querySelectorAll(".ids-btn--prevented").forEach(function(e){return e.addEventListener("click",function(e){return e.preventDefault()},!1)}),t.Modal.getOrCreateInstance(o).show(),o.addEventListener("hide.bs.modal",function(){e.body.dispatchEvent(new CustomEvent("ibexa:edit-content-reset-language-selector"))})};i.preventDefault(),fetch(y,{mode:"same-origin",credentials:"same-origin"}).then(n.helpers.request.getJsonFromResponse).then(function(e){if(e.canEdit)return fetch(g,{mode:"same-origin",credentials:"same-origin"});throw new Error(p)}).then(function(e){409===e.status?e.text().then(q):403===e.status?e.text().then(a):200===e.status&&(h||S())}).catch(a)},e.querySelectorAll(".ids-btn--content-edit").forEach(function(e){return e.addEventListener("click",i,!1)})},8114(){function e(e){var n=function(e){var t="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(Array.isArray(e)&&(null==t||t===("undefined"!=typeof Symbol&&[][Symbol.iterator])||t===[]["@@iterator"]))return e;if(null!=t){for(var n,r=[],o=t.call(e);!(n=o.next()).done;)r.push(n.value);return r}}(e);return n===e?t(e):n||function(e,n){if(e){if("string"==typeof e)return t(e,n);var r={}.toString.call(e).slice(8,-1);return"Object"===r&&e.constructor&&(r=e.constructor.name),"Map"===r||"Set"===r?Array.from(e):"Arguments"===r||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)?t(e,n):void 0}}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function t(e,t){(null==t||t>e.length)&&(t=e.length);for(var n=0,r=Array(t);n<t;n++)r[n]=e[n];return r}var n;window,(n=window.document).querySelectorAll(".ibexa-toggle-btn-state").forEach(function(t){var r=e(t.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(".ids-input--checkbox"))),o=n.querySelector(t.dataset.toggleButtonId);if(o){var a=function(){var e=r.some(function(e){return e.checked});o.disabled=!e};a(),r.forEach(function(e){return e.addEventListener("change",a,!1)})}})}},e=>{var t=t=>e(t);t(8114),t(62),t(2262),t(343)}]);
+(self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-bookmark-list-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js ***!
+  \************************************************************************************************/
+() {
+
+(function (global, doc, React, ReactDOMClient, ibexa) {
+  var contentTreeContainer = doc.querySelector('.ibexa-content-tree-container');
+  if (!contentTreeContainer) {
+    return;
+  }
+  var token = doc.querySelector('meta[name="CSRF-Token"]').content;
+  var siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
+  var contentTreeRootElement = doc.querySelector('.ibexa-content-tree-container__root');
+  var _contentTreeContainer = contentTreeContainer.dataset,
+    currentLocationPath = _contentTreeContainer.currentLocationPath,
+    treeRootLocationId = _contentTreeContainer.treeRootLocationId;
+  var userId = window.ibexa.helpers.user.getId();
+  var removeContentTreeContainerWidth = function removeContentTreeContainerWidth(event) {
+    if (event.detail.id !== 'ibexa-content-tree') {
+      return;
+    }
+    contentTreeContainer.style.width = null;
+  };
+  var renderTree = function renderTree() {
+    var contentTreeRoot = ReactDOMClient.createRoot(contentTreeRootElement);
+    contentTreeRoot.render(React.createElement(ibexa.modules.ContentTree, {
+      userId: userId,
+      currentLocationPath: currentLocationPath,
+      rootLocationId: parseInt(treeRootLocationId, 10),
+      restInfo: {
+        token: token,
+        siteaccess: siteaccess
+      }
+    }));
+  };
+  doc.body.addEventListener('ibexa-tb-rendered', removeContentTreeContainerWidth);
+  renderTree();
+})(window, window.document, window.React, window.ReactDOMClient, window.ibexa);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js ***!
+  \*********************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap, ibexa, Translator, Routing) {
+  var editVersion = function editVersion(event) {
+    var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+    var _event$currentTarget$ = event.currentTarget.dataset,
+      contentDraftEditUrl = _event$currentTarget$.contentDraftEditUrl,
+      versionHasConflictUrl = _event$currentTarget$.versionHasConflictUrl,
+      contentId = _event$currentTarget$.contentId,
+      languageCode = _event$currentTarget$.languageCode;
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(versionHasConflictUrl, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    var handleVersionDraftConflict = function handleVersionDraftConflict(response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        doc.querySelector('#edit-conflicted-draft').href = contentDraftEditUrl;
+        bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-conflict-modal')).show();
+      }
+      if (response.status === 403) {
+        response.text().then(showErrorNotification);
+      }
+      if (response.status === 200) {
+        global.location.href = contentDraftEditUrl;
+      }
+    };
+    event.preventDefault();
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleVersionDraftConflict)["catch"](showErrorNotification);
+  };
+  doc.querySelectorAll('.ids-btn--content-draft-edit').forEach(function (button) {
+    return button.addEventListener('click', editVersion, false);
+  });
+})(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js ***!
+  \*************************************************************************************************/
+() {
+
+(function (global, doc, bootstrap, ibexa, Translator, Routing) {
+  var FORM_EDIT = 'form.ibexa-edit-content-form';
+  var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
+  var editVersion = function editVersion(event) {
+    var versionEditForm = doc.querySelector(FORM_EDIT);
+    var versionEditFormName = versionEditForm.name;
+    var _event$currentTarget$ = event.currentTarget.dataset,
+      contentId = _event$currentTarget$.contentId,
+      versionNo = _event$currentTarget$.versionNo,
+      languageCode = _event$currentTarget$.languageCode,
+      withConfirm = _event$currentTarget$.withConfirm;
+    var contentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[content_info]\"]"));
+    var versionInfoContentInfoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][content_info]\"]"));
+    var versionInfoVersionNoInput = versionEditForm.querySelector("input[name=\"".concat(versionEditFormName, "[version_info][version_no]\"]"));
+    var languageInput = versionEditForm.querySelector("#".concat(versionEditFormName, "_language_").concat(languageCode));
+    var checkVersionDraftLink = Routing.generate('ibexa.version_draft.has_no_conflict', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var checkEditPermissionLink = Routing.generate('ibexa.content.check_edit_permission', {
+      contentId: contentId,
+      languageCode: languageCode
+    });
+    var errorMessage = Translator.trans(/* @Desc("You don't have permission to edit this Content item") */'content.edit.permission.error', {}, 'ibexa_content');
+    var submitVersionEditForm = function submitVersionEditForm() {
+      contentInfoInput.value = contentId;
+      versionInfoContentInfoInput.value = contentId;
+      versionInfoVersionNoInput.value = versionNo !== undefined ? versionNo : null;
+      languageInput.checked = true;
+      versionEditForm.submit();
+    };
+    var addDraft = function addDraft() {
+      submitVersionEditForm();
+      bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
+    };
+    var showModal = function showModal(modalHtml) {
+      var wrapper = doc.querySelector('.ibexa-modal-wrapper');
+      wrapper.innerHTML = modalHtml;
+      var conflictModal = doc.querySelector('#version-draft-conflict-modal');
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
+      if (addDraftButton) {
+        addDraftButton.addEventListener('click', addDraft, false);
+      }
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
+        return btn.addEventListener('click', function (wrapperBtnEvent) {
+          return wrapperBtnEvent.preventDefault();
+        }, false);
+      });
+      bootstrap.Modal.getOrCreateInstance(conflictModal).show();
+      conflictModal.addEventListener('hide.bs.modal', function () {
+        doc.body.dispatchEvent(new CustomEvent('ibexa:edit-content-reset-language-selector'));
+      });
+    };
+    var handleCanEditCheck = function handleCanEditCheck(response) {
+      if (response.canEdit) {
+        return fetch(checkVersionDraftLink, {
+          mode: 'same-origin',
+          credentials: 'same-origin'
+        });
+      }
+      throw new Error(errorMessage);
+    };
+    var handleDraftConflict = function handleDraftConflict(response) {
+      // Status 409 means that a draft conflict has occurred and the modal must be displayed.
+      // Otherwise we can go to Content Item edit page.
+      if (response.status === 409) {
+        response.text().then(showModal);
+      } else if (response.status === 403) {
+        response.text().then(showErrorNotification);
+      } else if (response.status === 200) {
+        if (!withConfirm) {
+          submitVersionEditForm();
+        }
+      }
+    };
+    event.preventDefault();
+    fetch(checkEditPermissionLink, {
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleDraftConflict)["catch"](showErrorNotification);
+  };
+  doc.querySelectorAll('.ids-btn--content-edit').forEach(function (button) {
+    return button.addEventListener('click', editVersion, false);
+  });
+})(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
+
+/***/ },
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js ***!
+  \*************************************************************************************************/
+() {
+
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+(function (global, doc) {
+  var SELECTOR_TABLE_CHECKBOX = '.ids-input--checkbox';
+  var toggleForms = doc.querySelectorAll('.ibexa-toggle-btn-state');
+  toggleForms.forEach(function (toggleForm) {
+    var checkboxes = _toConsumableArray(toggleForm.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(SELECTOR_TABLE_CHECKBOX)));
+    var buttonRemove = doc.querySelector(toggleForm.dataset.toggleButtonId);
+    if (!buttonRemove) {
+      return;
+    }
+    var toggleButtonState = function toggleButtonState() {
+      var isAnythingSelected = checkboxes.some(function (el) {
+        return el.checked;
+      });
+      buttonRemove.disabled = !isAnythingSelected;
+    };
+    toggleButtonState();
+    checkboxes.forEach(function (checkbox) {
+      return checkbox.addEventListener('change', toggleButtonState, false);
+    });
+  });
+})(window, window.document);
+
+/***/ }
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"));
+/******/ }
+]);
