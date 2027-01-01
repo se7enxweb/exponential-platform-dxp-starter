@@ -17,6 +17,7 @@
 /var/logs/
 /var/share/
 /var/sessions/
+/var/storage/flysystem/
 /var/*.html
 /var/*.log
 ###< symfony/framework-bundle ###
