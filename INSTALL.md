@@ -1650,7 +1650,7 @@ DATABASE_VERSION=mariadb-10.6.0
 
 ### 21f. SQL Server and Oracle
 
-Both are in preparation. Do not use them for a site yet: no released version of this line, up to 5.1.6, works on them.
+Both are in preparation. Do not use them for a site yet: no released version of this line, up to 5.1.7, works on them.
 
 To move data from Oracle, [ora2pg](https://github.com/darold/ora2pg) (GPL v3) copies it to PostgreSQL. This guide does not
 describe such a move.
