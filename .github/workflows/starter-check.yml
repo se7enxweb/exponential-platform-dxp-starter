@@ -89,6 +89,10 @@ jobs:
           grep -q 'name="_username"' "$RUNNER_TEMP/admin.html" || { echo "::error::no login form on /admin/login"; fail=1; }
           exit $fail
 
+      - name: Stored files survive a cache clear
+        working-directory: ${{ runner.temp }}/starter
+        run: php .github/scripts/default_filesystem.php
+
       - name: Logs
         if: failure()
         run: |
