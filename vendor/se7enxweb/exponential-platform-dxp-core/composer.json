@@ -40,8 +40,8 @@
         "oneup/flysystem-bundle": "^4.4.2",
         "pagerfanta/pagerfanta": "^3.6.2",
         "psr/event-dispatcher": "^1.0",
-        "se7enxweb/doctrine-migrations": "^5.0.11.1",
-        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.2",
+        "se7enxweb/doctrine-schema": "^5.0.11.4",
         "se7enxweb/jms-translation-bundle": "^2.6.2.1",
         "se7enxweb/synergy": "~7.4.29",
         "symfony-cmf/routing": "^3.0",
@@ -65,7 +65,7 @@
         "phpunit/phpunit": "^9.6",
         "se7enxweb/code-style": "^2.3.1.1",
         "se7enxweb/rector": "^5.0.11.1",
-        "se7enxweb/test-core": "^5.0.11.1",
+        "se7enxweb/test-core": "^5.0.11.2",
         "symfony/phpunit-bridge": "^7.4",
         "symfony/runtime": "^7.4",
         "webmozart/assert": "^2.3"
@@ -79,7 +79,8 @@
         "phpunit/phpunit": "8.4.0",
         "symfony/dependency-injection": "5.3.7",
         "symfony/security-core": "5.3.0",
-        "symfony/finder": "7.3.10 || 7.4.4"
+        "symfony/finder": "7.3.10 || 7.4.4",
+        "se7enxweb/tagsbundle": "<6.0.4"
     },
     "autoload": {
         "psr-4": {

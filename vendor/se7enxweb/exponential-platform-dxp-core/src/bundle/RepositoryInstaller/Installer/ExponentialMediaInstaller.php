@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\RepositoryInstaller\Installer;
 
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
 use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
@@ -29,6 +30,12 @@ class ExponentialMediaInstaller extends CoreInstaller
     private const MEDIA_SITE_DATA_PACKAGES = [
         'netgen/media-site-data',
         'se7enxweb/media-site-data',
+    ];
+
+    /** What visitors sent in forms. It is not part of the demo, so a repeated installation keeps it */
+    private const TABLES_TO_KEEP = [
+        'ezinfocollection',
+        'ezinfocollection_attribute',
     ];
 
     private string $projectDir;
@@ -54,6 +61,7 @@ class ExponentialMediaInstaller extends CoreInstaller
      *
      * @throws \Doctrine\DBAL\Exception
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws RuntimeException before the first change of the database, if Exponential uses it or Layouts is missing
      */
     public function importSchema(): void
     {
@@ -68,6 +76,7 @@ class ExponentialMediaInstaller extends CoreInstaller
             );
         }
 
+        $this->checkSchemaFiles();
         $mediaSchemaFile = $this->getKernelSQLFileForDBMS('media_schema.sql');
         // The migrations rename the tables of a site of version 4.6, and can refuse to: nothing is dropped before that
         $hasTablesOfOldVersion = ExponentialDatabase::hasTables($this->db, ['ezcontentobject'])
@@ -90,18 +99,41 @@ class ExponentialMediaInstaller extends CoreInstaller
      * media_schema.sql uses CREATE TABLE IF NOT EXISTS, and the Platform schema drop only
      * covers the tables the schema builder knows. Without this, running the install a second
      * time kept the old rows of these tables and the seed data failed on a duplicate key
-     * (novaseo_meta). Dropping them first gives a repeated install the state of a fresh one.
+     * (novaseo_meta). Dropping them first gives a repeated install the state of a fresh one,
+     * except for {@see self::TABLES_TO_KEEP}.
      */
     private function dropMediaSchemaTables(string $mediaSchemaFile): void
     {
         \preg_match_all('/CREATE TABLE IF NOT EXISTS\s+[`"]?(\w+)[`"]?/i', (string) \file_get_contents($mediaSchemaFile), $matches);
         $platform = $this->db->getDatabasePlatform();
-        $schemaManager = $this->db->createSchemaManager();
-        foreach (\array_unique($matches[1]) as $table) {
-            if ($schemaManager->tablesExist([$table])) {
+        foreach (\array_diff(\array_unique($matches[1]), self::TABLES_TO_KEEP) as $table) {
+            if (ExponentialDatabase::hasTables($this->db, [$table])) {
                 $this->db->executeStatement('DROP TABLE ' . $platform->quoteIdentifier($table));
             }
         }
+    }
+
+    /**
+     * The schema files of Exponential Platform Layouts for MySQL and SQLite drop their tables first, the one for
+     * PostgreSQL keeps them. The demo data has the same layouts every time, and would fail on a duplicate key.
+     */
+    protected function prepareLayoutsTables(string $schemaFile): void
+    {
+        $platform = $this->db->getDatabasePlatform();
+        if (!$platform instanceof PostgreSQLPlatform) {
+            return;
+        }
+
+        \preg_match_all('/CREATE TABLE IF NOT EXISTS\s+"?(\w+)"?/i', (string) \file_get_contents($schemaFile), $matches);
+        if ($matches[1] === []) {
+            return;
+        }
+
+        // In one statement, because the tables reference each other. A project can hide them from Doctrine, so the
+        // database is asked with IF EXISTS
+        $this->db->executeStatement(
+            'DROP TABLE IF EXISTS ' . \implode(', ', \array_map($platform->quoteIdentifier(...), $matches[1]))
+        );
     }
 
     public function importData(): void

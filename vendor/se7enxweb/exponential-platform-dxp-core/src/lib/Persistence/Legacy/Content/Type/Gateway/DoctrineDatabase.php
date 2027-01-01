@@ -265,6 +265,23 @@ final class DoctrineDatabase extends Gateway
     }
 
     /**
+     * Returns the names or descriptions of a type as they are stored, with the always available language.
+     *
+     * @param array<string, string>|null $texts
+     *
+     * @return array<string, string>|null
+     */
+    private function getStoredTexts(
+        Type $type,
+        ?array $texts
+    ): ?array {
+        return $this->languageMaskGenerator->addAlwaysAvailableLanguage(
+            $texts,
+            $this->languageMaskGenerator->getLanguageCode((int)$type->initialLanguageId)
+        );
+    }
+
+    /**
      * @param string[] $languages
      *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException if at least one of the used languages does not exist
@@ -280,6 +297,15 @@ final class DoctrineDatabase extends Gateway
         }
 
         foreach ($tmpLanguages as $language => $name) {
+            $languageId = $this->languageMaskGenerator->generateLanguageIndicator(
+                $language,
+                $this->languageMaskGenerator->isLanguageAlwaysAvailable($language, $languages)
+            );
+            if ($languageId === 0) {
+                // A language without a bit, saved by the handler
+                continue;
+            }
+
             $query = $this->connection->createQueryBuilder();
             $query
                 ->insert(self::CONTENT_TYPE_NAME_TABLE)
@@ -294,13 +320,7 @@ final class DoctrineDatabase extends Gateway
                             ParameterType::INTEGER
                         ),
                         'language_id' => $query->createPositionalParameter(
-                            $this->languageMaskGenerator->generateLanguageIndicator(
-                                $language,
-                                $this->languageMaskGenerator->isLanguageAlwaysAvailable(
-                                    $language,
-                                    $languages
-                                )
-                            ),
+                            $languageId,
                             ParameterType::INTEGER
                         ),
                         'language_locale' => $query->createPositionalParameter(
@@ -398,7 +418,7 @@ final class DoctrineDatabase extends Gateway
             $typeId = $this->sharedGateway->getLastInsertedId(self::CONTENT_TYPE_SEQ);
         }
 
-        $this->insertTypeNameData($typeId, $type->status, $type->name);
+        $this->insertTypeNameData($typeId, $type->status, $this->getStoredTexts($type, $type->name) ?? []);
 
         // $typeId passed as the argument could still be non-int
         return (int)$typeId;
@@ -411,9 +431,14 @@ final class DoctrineDatabase extends Gateway
      */
     private function mapCommonContentTypeColumnsToQueryValuesAndTypes(Type $type): array
     {
+        $names = $this->getStoredTexts($type, $type->name);
+
         return [
-            'serialized_name_list' => [serialize($type->name), ParameterType::STRING],
-            'serialized_description_list' => [serialize($type->description), ParameterType::STRING],
+            'serialized_name_list' => [serialize($names), ParameterType::STRING],
+            'serialized_description_list' => [
+                serialize($this->getStoredTexts($type, $type->description)),
+                ParameterType::STRING,
+            ],
             'identifier' => [$type->identifier, ParameterType::STRING],
             'modified' => [$type->modified, ParameterType::INTEGER],
             'modifier_id' => [$type->modifierId, ParameterType::INTEGER],
@@ -424,7 +449,7 @@ final class DoctrineDatabase extends Gateway
             'language_mask' => [
                 $this->languageMaskGenerator->generateLanguageMaskFromLanguageCodes(
                     $type->languageCodes,
-                    array_key_exists('always-available', $type->name)
+                    isset($names['always-available'])
                 ),
                 ParameterType::INTEGER,
             ],
@@ -623,6 +648,11 @@ final class DoctrineDatabase extends Gateway
         );
 
         foreach ($storageFieldDef->multilingualData as $multilingualData) {
+            if ($multilingualData->languageId === 0) {
+                // A language without a bit: its name and description are in the lists of the field definition
+                continue;
+            }
+
             $this->insertFieldDefinitionMultilingualData(
                 $fieldDefinitionId,
                 $multilingualData,
@@ -672,10 +702,17 @@ final class DoctrineDatabase extends Gateway
         FieldDefinition $fieldDefinition,
         StorageFieldDefinition $storageFieldDef
     ): array {
+        $mainLanguageCode = $fieldDefinition->mainLanguageCode;
+        $names = $this->languageMaskGenerator->addAlwaysAvailableLanguage($fieldDefinition->name, $mainLanguageCode);
+        $descriptions = $this->languageMaskGenerator->addAlwaysAvailableLanguage(
+            $fieldDefinition->description,
+            $mainLanguageCode
+        );
+
         return [
-            'serialized_name_list' => [serialize($fieldDefinition->name), ParameterType::STRING],
+            'serialized_name_list' => [serialize($names), ParameterType::STRING],
             'serialized_description_list' => [
-                serialize($fieldDefinition->description),
+                serialize($descriptions),
                 ParameterType::STRING,
             ],
             'serialized_data_text' => [
@@ -834,6 +871,11 @@ final class DoctrineDatabase extends Gateway
         $query->executeStatement();
 
         foreach ($storageFieldDef->multilingualData as $data) {
+            if ($data->languageId === 0) {
+                // A language without a bit: its name and description are in the lists of the field definition
+                continue;
+            }
+
             $dataExists = $this->fieldDefinitionMultilingualDataExist(
                 $fieldDefinition,
                 $data->languageId,
@@ -965,7 +1007,7 @@ final class DoctrineDatabase extends Gateway
         $query->executeStatement();
 
         $this->deleteTypeNameData($typeId, $status);
-        $this->insertTypeNameData($typeId, $status, $type->name);
+        $this->insertTypeNameData($typeId, $status, $this->getStoredTexts($type, $type->name) ?? []);
     }
 
     public function loadTypesListData(array $typeIds): array

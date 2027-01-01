@@ -1,15 +1,24 @@
 <?php return array(
     'root' => array(
-        'name' => 'se7enxweb/exponential-platform-dxp-skeleton',
-        'pretty_version' => 'v2.0.0.10',
-        'version' => '2.0.0.10',
-        'reference' => null,
+        'name' => '__root__',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '72f8d35100bbbff382c9624a070b0baf865c6b3b',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
         'dev' => true,
     ),
     'versions' => array(
+        '__root__' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '72f8d35100bbbff382c9624a070b0baf865c6b3b',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'api-platform/core' => array(
             'pretty_version' => 'v4.4.13',
             'version' => '4.4.13.0',
@@ -562,7 +571,7 @@
         'ibexa/doctrine-migrations' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.11.1',
+                0 => 'v5.0.11.2',
             ),
         ),
         'ibexa/doctrine-schema' => array(
@@ -737,9 +746,9 @@
             'dev_requirement' => false,
         ),
         'lcobucci/jwt' => array(
-            'pretty_version' => '5.6.2',
-            'version' => '5.6.2.0',
-            'reference' => '5e82acfd2b5944dd9a43c59690fb3dc3563d1c87',
+            'pretty_version' => '5.6.3',
+            'version' => '5.6.3.0',
+            'reference' => '75295473b38fdd815435ed60558d79e2ca8600a5',
             'type' => 'library',
             'install_path' => __DIR__ . '/../lcobucci/jwt',
             'aliases' => array(),
@@ -1328,9 +1337,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/doctrine-migrations' => array(
-            'pretty_version' => 'v5.0.11.1',
-            'version' => '5.0.11.1',
-            'reference' => 'd7e5a2d09af8582332f755aa5ed88099625583db',
+            'pretty_version' => 'v5.0.11.2',
+            'version' => '5.0.11.2',
+            'reference' => '490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/doctrine-migrations',
             'aliases' => array(),
@@ -1355,20 +1364,11 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
-            'pretty_version' => 'v5.1.6',
-            'version' => '5.1.6.0',
-            'reference' => '1b46377a913b8771942c5c7c96acde098369a9fe',
+            'pretty_version' => 'v5.1.7',
+            'version' => '5.1.7.0',
+            'reference' => '0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'se7enxweb/exponential-platform-dxp-skeleton' => array(
-            'pretty_version' => 'v2.0.0.10',
-            'version' => '2.0.0.10',
-            'reference' => null,
-            'type' => 'project',
-            'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),

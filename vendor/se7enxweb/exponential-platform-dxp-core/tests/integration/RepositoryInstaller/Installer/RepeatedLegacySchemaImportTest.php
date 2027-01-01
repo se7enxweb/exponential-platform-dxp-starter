@@ -9,12 +9,15 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Integration\RepositoryInstaller\Installer;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Ibexa\Bundle\RepositoryInstaller\Installer\CoreInstaller;
 use Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface;
 use Ibexa\Tests\Integration\RepositoryInstaller\TestCase;
 use ReflectionMethod;
+use RuntimeException;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -54,6 +57,11 @@ final class RepeatedLegacySchemaImportTest extends TestCase
 
         ALTER TABLE ONLY exprepeat_item
             ADD CONSTRAINT exprepeat_item_pkey PRIMARY KEY (id);
+
+        -- The full text column has a statement of its own
+        ALTER TABLE exprepeat_item ADD COLUMN search_tsv tsvector GENERATED ALWAYS AS (to_tsvector('simple', coalesce(search_text, ''))) STORED;
+
+        CREATE INDEX exprepeat_item_tsv ON exprepeat_item USING GIN (search_tsv);
         SQL;
 
     private const string SQLITE_SCHEMA = <<<'SQL'
@@ -66,6 +74,10 @@ final class RepeatedLegacySchemaImportTest extends TestCase
         CREATE INDEX exprepeat_item_name ON exprepeat_item (name);
 
         CREATE UNIQUE INDEX exprepeat_item_id ON exprepeat_item (id);
+
+        CREATE  INDEX exprepeat_item_text ON exprepeat_item  ( search_text );
+
+        CREATE  UNIQUE INDEX exprepeat_item_id_name ON exprepeat_item  ( id, name );
 
         CREATE VIRTUAL TABLE exprepeat_item_fts USING fts4(search_text);
         SQL;
@@ -98,8 +110,30 @@ final class RepeatedLegacySchemaImportTest extends TestCase
         parent::tearDown();
     }
 
+    public function testADatabaseWithoutASchemaOfTheKernelIsRefusedBeforeAnyChange(): void
+    {
+        if ($this->hasSchemaOfTheKernel()) {
+            self::markTestSkipped('The legacy kernel has a schema for this database.');
+        }
+
+        $schemaBuilder = $this->createMock(SchemaBuilderInterface::class);
+        $schemaBuilder->expects(self::never())->method(self::anything());
+        $numberOfRows = $this->getNumberOfRowsByTable();
+
+        $reason = '';
+        try {
+            $this->getInstaller($schemaBuilder)->importSchema();
+        } catch (RuntimeException $e) {
+            $reason = $e->getMessage();
+        }
+
+        self::assertStringStartsWith('This installer has no schema of the legacy kernel for the database', $reason);
+        self::assertSame($numberOfRows, $this->getNumberOfRowsByTable());
+    }
+
     public function testTheTablesOfExponentialAreKeptWithTheirRows(): void
     {
+        $this->skipWithoutSchemaOfTheKernel();
         $this->importLegacySchema();
         $this->connection->insert('exprepeat_item', ['name' => 'Kept']);
 
@@ -117,6 +151,7 @@ final class RepeatedLegacySchemaImportTest extends TestCase
 
     public function testATableRemovedInBetweenIsCreatedAgainWithItsIndexes(): void
     {
+        $this->skipWithoutSchemaOfTheKernel();
         $this->importLegacySchema();
         $expected = $this->getIndexNames();
         self::assertContains('exprepeat_item_name', $expected);
@@ -127,9 +162,56 @@ final class RepeatedLegacySchemaImportTest extends TestCase
         self::assertSame($expected, $this->getIndexNames());
     }
 
+    public function testAColumnWithAnotherDefinitionStopsTheImport(): void
+    {
+        if (!$this->connection->getDatabasePlatform() instanceof PostgreSQLPlatform) {
+            self::markTestSkipped('Only the schema for PostgreSQL adds a column with a statement of its own.');
+        }
+        $this->importLegacySchema();
+        $this->connection->executeStatement('ALTER TABLE exprepeat_item DROP COLUMN search_tsv');
+        $this->connection->executeStatement(
+            'ALTER TABLE exprepeat_item ADD COLUMN search_tsv tsvector '
+            . "GENERATED ALWAYS AS (to_tsvector('simple', name)) STORED"
+        );
+
+        $reason = '';
+        $this->connection->beginTransaction();
+        try {
+            $this->importLegacySchema();
+        } catch (DriverException $e) {
+            $reason = $e->getMessage();
+        } finally {
+            $this->connection->rollBack();
+        }
+
+        self::assertStringContainsString('column "search_tsv" of relation "exprepeat_item" already exists', $reason);
+    }
+
+    private function hasSchemaOfTheKernel(): bool
+    {
+        $platform = $this->connection->getDatabasePlatform();
+
+        return $platform instanceof AbstractMySQLPlatform
+            || $platform instanceof PostgreSQLPlatform
+            || $platform instanceof SqlitePlatform;
+    }
+
+    private function skipWithoutSchemaOfTheKernel(): void
+    {
+        if (!$this->hasSchemaOfTheKernel()) {
+            self::markTestSkipped('The legacy kernel has no schema for this database.');
+        }
+    }
+
     private function importLegacySchema(): void
     {
-        $installer = new class($this->connection, $this->createMock(SchemaBuilderInterface::class), false) extends CoreInstaller {
+        $installer = $this->getInstaller($this->createMock(SchemaBuilderInterface::class));
+        (new ReflectionMethod(CoreInstaller::class, 'importLegacySchema'))->invoke($installer);
+    }
+
+    private function getInstaller(SchemaBuilderInterface $schemaBuilder): CoreInstaller
+    {
+        $installer = new class($this->connection, $schemaBuilder, false) extends CoreInstaller {
             public string $projectDirectory = '';
 
             protected function getProjectDirectory(): string
@@ -139,7 +221,23 @@ final class RepeatedLegacySchemaImportTest extends TestCase
         };
         $installer->projectDirectory = $this->projectDir;
         $installer->setOutput(new BufferedOutput());
-        (new ReflectionMethod(CoreInstaller::class, 'importLegacySchema'))->invoke($installer);
+
+        return $installer;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function getNumberOfRowsByTable(): array
+    {
+        $numbers = [];
+        foreach ($this->connection->createSchemaManager()->listTables() as $table) {
+            $name = $table->getQuotedName($this->connection->getDatabasePlatform());
+            $numbers[$name] = (int)$this->connection->fetchOne("SELECT COUNT(*) FROM $name");
+        }
+        ksort($numbers);
+
+        return $numbers;
     }
 
     /**
@@ -158,6 +256,10 @@ final class RepeatedLegacySchemaImportTest extends TestCase
 
     private function dropTestTables(): void
     {
+        if (!$this->hasSchemaOfTheKernel()) {
+            return;
+        }
+
         $this->connection->executeStatement('DROP TABLE IF EXISTS exprepeat_item');
         if ($this->connection->getDatabasePlatform() instanceof PostgreSQLPlatform) {
             $this->connection->executeStatement('DROP SEQUENCE IF EXISTS exprepeat_item_s');

@@ -26,6 +26,7 @@
       <exclude>tests/integration/Core/Repository/ContentTypeService/FindContentTypesTest.php</exclude>
       <exclude>tests/integration/Core/Repository/ContentService/CopyNonTranslatableFieldsFromPublishedVersionTest.php</exclude>
       <exclude>tests/integration/Core/IO/ClusterTableTest.php</exclude>
+      <exclude>tests/integration/Core/Persistence/Cache/DeleteContentTest.php</exclude>
       <exclude>tests/integration/Core/Persistence/Cache/EmptyTrashTest.php</exclude>
       <exclude>tests/integration/Core/Persistence/Legacy/BookmarkHandlerTest.php</exclude>
       <exclude>tests/integration/Core/Persistence/Legacy/UrlAliasGatewayTest.php</exclude>
@@ -42,13 +43,19 @@
       <exclude>tests/integration/Core/Repository/SearchServiceBookmarkTest.php</exclude>
       <exclude>tests/integration/Core/Repository/SearchServiceContentNameTest.php</exclude>
       <exclude>tests/integration/Core/Repository/SearchServiceImageTest.php</exclude>
+      <exclude>tests/integration/Core/Repository/FourByteCharactersTest.php</exclude>
+      <exclude>tests/integration/Core/Repository/PrioritizedLanguagesTest.php</exclude>
       <exclude>tests/integration/Core/Repository/SearchedTextWithWildcardsTest.php</exclude>
       <exclude>tests/integration/Core/Repository/Filtering/LegacyContentFilteringTest.php</exclude>
       <exclude>tests/integration/Core/Repository/KeywordFieldCriterionTest.php</exclude>
       <exclude>tests/integration/Core/Repository/ExtraLanguagesGuardTest.php</exclude>
+      <exclude>tests/integration/Core/Repository/ExtraLanguagesReadingTest.php</exclude>
+      <exclude>tests/integration/Core/Repository/ExtraLanguages/SavingTest.php</exclude>
+      <exclude>tests/integration/Core/Repository/ExtraLanguages/UrlAliasesTest.php</exclude>
       <exclude>tests/integration/Core/Repository/UserService/FindUserGroupsTest.php</exclude>
       <exclude>tests/integration/Core/Repository/UserService/FindUsersTest.php</exclude>
       <exclude>tests/integration/Core/SchemaAlignmentTest.php</exclude>
+      <exclude>tests/integration/Core/Doctrine/PlatformTablesCommandsTest.php</exclude>
       <exclude>tests/integration/Core/Repository/Permission/PermissionResolverResetTest.php</exclude>
       <exclude>tests/integration/Core/MVC/Symfony/SiteAccess/RouterResetTest.php</exclude>
       <exclude>tests/integration/Core/MVC/Symfony/SiteAccess/SiteAccessServiceResetTest.php</exclude>
@@ -70,6 +77,7 @@
     </testsuite>
     <testsuite name="integration_repository_installer">
       <directory>tests/integration/RepositoryInstaller</directory>
+      <exclude>tests/integration/RepositoryInstaller/NewInstallation</exclude>
     </testsuite>
   </testsuites>
 </phpunit>

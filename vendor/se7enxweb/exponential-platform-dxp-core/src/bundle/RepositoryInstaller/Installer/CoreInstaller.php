@@ -16,6 +16,7 @@ use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\Query\Query;
 use Ibexa\Bundle\RepositoryInstaller\Event\Subscriber\BuildSchemaSubscriber;
+use Ibexa\Bundle\RepositoryInstaller\Migration\CurrentSchemaData;
 use Ibexa\Bundle\RepositoryInstaller\Migration\Exception\MigrationFailedException;
 use Ibexa\Bundle\RepositoryInstaller\Migration\ImportDataMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\InstallSchemaMigration;
@@ -24,7 +25,10 @@ use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaOnlyDependencyFactory;
 use Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface;
+use Ibexa\Contracts\DoctrineSchema\Database\Capabilities\DatabaseCapabilitiesResolver;
+use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformName;
 use Ibexa\Contracts\DoctrineSchema\Event\SchemaBuilderEvent;
+use Ibexa\DoctrineSchema\Database\DbPlatform\OracleDbPlatform;
 use Ibexa\DoctrineSchema\Database\DbPlatform\SqliteDbPlatform;
 use RuntimeException;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -45,6 +49,16 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     ];
 
     private const string LEGACY_COLUMN_PROBE_TABLE = 'exp_legacy_column_probe';
+
+    /** The first one that is installed is used. */
+    private const array LAYOUTS_PACKAGES = ['se7enxweb/layouts-core', 'netgen/layouts-core'];
+
+    /** The core data, the legacy kernel and Exponential Layouts have SQL files for these databases. */
+    private const array DATABASES_WITH_OWN_FILES = [
+        DatabasePlatformName::MySQL,
+        DatabasePlatformName::PostgreSQL,
+        DatabasePlatformName::SQLite,
+    ];
 
     /** @var SchemaBuilderInterface */
     protected $schemaBuilder;
@@ -117,6 +131,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     public function importSchema()
     {
         $this->stopIfUsedByExponential();
+        $this->checkSchemaFiles();
 
         if (!$this->doctrineMigrationsEnabled) {
             $this->triggerSchemaBuilderEventInstallDeprecation();
@@ -134,6 +149,18 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         }
 
         $this->reportExecutedQueries($this->taggedMigrationsRunner->run());
+    }
+
+    /**
+     * Has to come before the first change of the database: an installation that cannot be finished must not remove the
+     * tables of the one before.
+     *
+     * @throws RuntimeException if the project has a part without tables for this database
+     */
+    protected function checkSchemaFiles(): void
+    {
+        $this->findLayoutsSchemaFile();
+        $this->findLegacySchemaFile();
     }
 
     private function triggerSchemaBuilderEventInstallDeprecation(): void
@@ -239,6 +266,20 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             }
         }
 
+        $platformName = DatabaseCapabilitiesResolver::resolve($this->db->getDatabasePlatform())->getName();
+        if (!\in_array($platformName, self::DATABASES_WITH_OWN_FILES, true)) {
+            foreach (self::LAYOUTS_PACKAGES as $package) {
+                if (\is_dir($this->getVendorDirectory() . '/' . $package)) {
+                    throw new RuntimeException(\sprintf(
+                        'This installer has no schema of Exponential Layouts for the database "%s" (expected as %s in %s).',
+                        $platformName->value,
+                        $this->getLayoutsSchemaFileName($platformName),
+                        $package
+                    ));
+                }
+            }
+        }
+
         return null;
     }
 
@@ -247,21 +288,24 @@ class CoreInstaller extends DbBasedInstaller implements Installer
      */
     private function getLayoutsSchemaCandidates(): array
     {
-        $platform = $this->db->getDatabasePlatform();
-        $vendorDir = \dirname(__DIR__, 6);
+        $relativeSchemaFile = $this->getLayoutsSchemaFileName(
+            DatabaseCapabilitiesResolver::resolve($this->db->getDatabasePlatform())->getName()
+        );
 
-        if ($platform instanceof SqlitePlatform) {
-            $relativeSchemaFile = 'tests/_fixtures/schema/schema.sqlite.sql';
-        } elseif ($platform instanceof PostgreSQLPlatform) {
-            $relativeSchemaFile = 'resources/data/schema.pgsql.sql';
-        } else {
-            $relativeSchemaFile = 'resources/data/schema.mysql.sql';
-        }
+        return \array_map(
+            fn (string $package): string => $this->getVendorDirectory() . '/' . $package . '/' . $relativeSchemaFile,
+            self::LAYOUTS_PACKAGES
+        );
+    }
 
-        return [
-            $vendorDir . '/se7enxweb/layouts-core/' . $relativeSchemaFile,
-            $vendorDir . '/netgen/layouts-core/' . $relativeSchemaFile,
-        ];
+    private function getLayoutsSchemaFileName(DatabasePlatformName $platformName): string
+    {
+        return match ($platformName) {
+            DatabasePlatformName::MySQL => 'resources/data/schema.mysql.sql',
+            DatabasePlatformName::PostgreSQL => 'resources/data/schema.pgsql.sql',
+            DatabasePlatformName::SQLite => 'tests/_fixtures/schema/schema.sqlite.sql',
+            default => 'resources/data/schema.' . $platformName->value . '.sql',
+        };
     }
 
     /**
@@ -271,6 +315,11 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     protected function getProjectDirectory(): string
     {
         return \dirname(__DIR__, 7);
+    }
+
+    private function getVendorDirectory(): string
+    {
+        return \dirname(__DIR__, 6);
     }
 
     /**
@@ -306,6 +355,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             )
         );
 
+        $this->prepareLayoutsTables($schemaFile);
         $this->runQueriesFromFile($schemaFile);
 
         if ($platform instanceof SqlitePlatform) {
@@ -315,6 +365,14 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             }
         }
     }
+
+    /**
+     * Called before the schema file of Exponential Platform Layouts runs. Its tables can exist from an earlier
+     * installation.
+     *
+     * @throws Exception
+     */
+    protected function prepareLayoutsTables(string $schemaFile): void {}
 
     /**
      * Load the DBMS-specific eZ Publish legacy kernel SQL schema.
@@ -335,27 +393,16 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     private function importLegacySchema(): void
     {
         $platform = $this->db->getDatabasePlatform();
-        $projectDir = $this->getProjectDirectory();
-
-        if ($platform instanceof SqlitePlatform) {
-            $schemaFile = $projectDir . '/ezpublish_legacy/kernel/sql/sqlite/schema.sql';
-        } elseif ($platform instanceof PostgreSQLPlatform) {
-            $schemaFile = $projectDir . '/ezpublish_legacy/kernel/sql/postgresql/kernel_schema.sql';
-        } else {
-            $schemaFile = $projectDir . '/ezpublish_legacy/kernel/sql/mysql/kernel_schema.sql';
-        }
-
-        if (!\is_readable($schemaFile)) {
+        $schemaFile = $this->findLegacySchemaFile();
+        if ($schemaFile === null) {
             return;
         }
-
-        $schemaFile = \realpath($schemaFile) ?: $schemaFile;
 
         // Rewrite every CREATE TABLE → CREATE TABLE IF NOT EXISTS so that
         // re-running the installer does not fail on existing tables.
         // A statement that already says IF NOT EXISTS keeps it once.
         $sql = (string)\preg_replace(
-            '/\bCREATE (VIRTUAL )?TABLE (?!IF NOT EXISTS )/i',
+            '/\bCREATE\s+(VIRTUAL\s+)?TABLE\s++(?!IF\s+NOT\s+EXISTS\b)/i',
             'CREATE $1TABLE IF NOT EXISTS ',
             (string)\file_get_contents($schemaFile)
         );
@@ -367,7 +414,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         // MySQL has its indexes in the CREATE TABLE statements, and knows no IF NOT EXISTS for the others.
         if ($platform instanceof PostgreSQLPlatform || $platform instanceof SqlitePlatform) {
             $sql = (string)\preg_replace(
-                '/\bCREATE (UNIQUE INDEX|INDEX|SEQUENCE) (?!IF NOT EXISTS )/i',
+                '/\bCREATE\s+(UNIQUE\s+INDEX|INDEX|SEQUENCE)\s++(?!IF\s+NOT\s+EXISTS\b)/i',
                 'CREATE $1 IF NOT EXISTS ',
                 $sql
             );
@@ -394,10 +441,10 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             );
         }
 
-        $tablesBeforeImport = \array_map('strtolower', $this->db->createSchemaManager()->listTableNames());
+        $tablesBeforeImport = $this->listAllTableNames();
 
         foreach ($queries as $query) {
-            if ($this->addsWhatExists($query)) {
+            if ($this->addsWhatExists($query) || $this->addsColumnThatExists($query)) {
                 continue;
             }
             $this->db->executeStatement($query);
@@ -405,6 +452,32 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         }
 
         $this->importLegacyExtensionSchema();
+    }
+
+    /**
+     * The file with the tables of the legacy kernel for the current database, or null when the project has none.
+     */
+    private function findLegacySchemaFile(): ?string
+    {
+        $legacyDirectory = $this->getProjectDirectory() . '/ezpublish_legacy';
+        if (!\is_dir($legacyDirectory)) {
+            return null;
+        }
+
+        $platformName = DatabaseCapabilitiesResolver::resolve($this->db->getDatabasePlatform())->getName();
+        $schemaDirectory = $legacyDirectory . '/kernel/sql/';
+        $schemaFile = $schemaDirectory . match ($platformName) {
+            DatabasePlatformName::MySQL => 'mysql/kernel_schema.sql',
+            DatabasePlatformName::PostgreSQL => 'postgresql/kernel_schema.sql',
+            DatabasePlatformName::SQLite => 'sqlite/schema.sql',
+            default => throw new RuntimeException(\sprintf(
+                'This installer has no schema of the legacy kernel for the database "%s" (expected as %s).',
+                $platformName->value,
+                $schemaDirectory . $platformName->value . '/kernel_schema.sql'
+            )),
+        };
+
+        return \is_readable($schemaFile) ? (\realpath($schemaFile) ?: $schemaFile) : null;
     }
 
     /**
@@ -441,6 +514,68 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             . ($isPrimaryKey ? "c.contype = 'p'" : 'c.conname = ?'),
             $isPrimaryKey ? [$match['table']] : [$match['table'], $match['name']]
         ) > 0;
+    }
+
+    /**
+     * Whether the statement is an ALTER TABLE that adds a column the table has already, with the same definition. The
+     * statement runs on an empty copy of the table, and PostgreSQL tells the definition of both columns. A column
+     * with another definition is not left out: the database refuses the statement, and the installation stops.
+     *
+     * @throws Exception
+     */
+    private function addsColumnThatExists(string $query): bool
+    {
+        if (
+            !$this->db->getDatabasePlatform() instanceof PostgreSQLPlatform
+            || !\preg_match(
+                '/^(?:\s|--[^\n]*\n)*ALTER\s+TABLE\s+(?:ONLY\s+)?(?<table>\w+)\s+ADD\s+COLUMN\s+(?<column>\w+)\s/i',
+                $query,
+                $match,
+                PREG_OFFSET_CAPTURE
+            )
+        ) {
+            return false;
+        }
+
+        [$table, $position] = $match['table'];
+        $column = \strtolower($match['column'][0]);
+        $definition = $this->getPostgreSqlColumnDefinition($table, $column);
+        if ($definition === null) {
+            return false;
+        }
+
+        $probe = self::LEGACY_COLUMN_PROBE_TABLE;
+        $this->db->executeStatement("DROP TABLE IF EXISTS $probe");
+        $this->db->executeStatement("CREATE TABLE $probe (LIKE $table)");
+        try {
+            $this->db->executeStatement("ALTER TABLE $probe DROP COLUMN $column");
+            $this->db->executeStatement(\substr_replace($query, $probe, $position, \strlen($table)));
+
+            return $this->getPostgreSqlColumnDefinition($probe, $column) === $definition;
+        } finally {
+            $this->db->executeStatement("DROP TABLE $probe");
+        }
+    }
+
+    /**
+     * Type, NOT NULL, identity, generated, collation, and the default or the expression. Null when there is no such
+     * column.
+     *
+     * @return list<mixed>|null
+     *
+     * @throws Exception
+     */
+    private function getPostgreSqlColumnDefinition(
+        string $table,
+        string $column
+    ): ?array {
+        return $this->db->fetchNumeric(
+            'SELECT format_type(a.atttypid, a.atttypmod), a.attnotnull, a.attidentity, a.attgenerated, '
+            . 'a.attcollation, pg_get_expr(d.adbin, d.adrelid) FROM pg_attribute a '
+            . 'LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum '
+            . 'WHERE a.attrelid = to_regclass(CAST(? AS text)) AND a.attname = ? AND NOT a.attisdropped',
+            [$table, $column]
+        ) ?: null;
     }
 
     /**
@@ -490,7 +625,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         $platform = $this->db->getDatabasePlatform();
         $schemaManager = $this->db->createSchemaManager();
         $probe = self::LEGACY_COLUMN_PROBE_TABLE;
-        if ($schemaManager->tablesExist([$probe])) {
+        if (\in_array($probe, $this->listAllTableNames(), true)) {
             $schemaManager->dropTable($probe);
         }
 
@@ -554,7 +689,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     private function importLegacyExtensionSchema(): void
     {
         $platform = $this->db->getDatabasePlatform();
-        if ($platform instanceof SqlitePlatform || $platform instanceof PostgreSQLPlatform) {
+        if (DatabaseCapabilitiesResolver::resolve($platform)->getName() !== DatabasePlatformName::MySQL) {
             return;
         }
 
@@ -620,9 +755,29 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         $this->stopIfUsedByExponential();
 
         if (!$this->doctrineMigrationsEnabled) {
-            $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('cleandata.sql'));
+            $this->importCoreData();
         }
         $this->resetPostgreSqlSequences();
+    }
+
+    /**
+     * Databases without an SQL file of their own get the rows of the file that is the same for every database.
+     *
+     * @throws Exception
+     */
+    private function importCoreData(): void
+    {
+        $platform = $this->db->getDatabasePlatform();
+        $platformName = DatabaseCapabilitiesResolver::resolve($platform)->getName();
+        if (\in_array($platformName, self::DATABASES_WITH_OWN_FILES, true)) {
+            $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('cleandata.sql'));
+
+            return;
+        }
+
+        foreach (CurrentSchemaData::getStatements($platform) as [$statement, $values, $types]) {
+            $this->db->executeStatement($statement, $values, $types);
+        }
     }
 
     /**
@@ -634,14 +789,26 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         Schema $newSchema,
         AbstractPlatform $databasePlatform
     ): array {
-        $existingSchema = $this->db->getSchemaManager()->createSchema();
+        // Also the tables the project hides from Doctrine, which would be created a second time
+        $configuration = $this->db->getConfiguration();
+        $filter = $configuration->getSchemaAssetsFilter();
+        $configuration->setSchemaAssetsFilter(null);
+        try {
+            $existingSchema = $this->db->getSchemaManager()->createSchema();
+        } finally {
+            $configuration->setSchemaAssetsFilter($filter);
+        }
         $statements = [];
         // reverse table order for clean-up (due to FKs)
         $tables = array_reverse($newSchema->getTables());
         // cleanup pre-existing database
         foreach ($tables as $table) {
             if ($existingSchema->hasTable($table->getName())) {
-                $statements[] = $databasePlatform->getDropTableSQL($table);
+                // the plain statement of Oracle leaves the table in the recycle bin, and is refused while another table
+                // points to this one
+                $statements[] = $databasePlatform instanceof OracleDbPlatform
+                    ? $databasePlatform->getDropTableForReinstallationSQL($table)
+                    : $databasePlatform->getDropTableSQL($table);
             }
         }
 

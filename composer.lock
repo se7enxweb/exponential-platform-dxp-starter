@@ -2749,16 +2749,16 @@
         },
         {
             "name": "lcobucci/jwt",
-            "version": "5.6.2",
+            "version": "5.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lcobucci/jwt.git",
-                "reference": "5e82acfd2b5944dd9a43c59690fb3dc3563d1c87"
+                "reference": "75295473b38fdd815435ed60558d79e2ca8600a5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/5e82acfd2b5944dd9a43c59690fb3dc3563d1c87",
-                "reference": "5e82acfd2b5944dd9a43c59690fb3dc3563d1c87",
+                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/75295473b38fdd815435ed60558d79e2ca8600a5",
+                "reference": "75295473b38fdd815435ed60558d79e2ca8600a5",
                 "shasum": ""
             },
             "require": {
@@ -2806,7 +2806,7 @@
             ],
             "support": {
                 "issues": "https://github.com/lcobucci/jwt/issues",
-                "source": "https://github.com/lcobucci/jwt/tree/5.6.2"
+                "source": "https://github.com/lcobucci/jwt/tree/5.6.3"
             },
             "funding": [
                 {
@@ -2818,8 +2818,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-19T17:12:02+00:00",
-            "published-time": "2026-11-19T19:43:04+00:00"
+            "time": "2026-12-30T08:58:22+00:00",
+            "published-time": "2026-12-30T09:01:42+00:00"
         },
         {
             "name": "league/flysystem",
@@ -6051,39 +6051,39 @@
         },
         {
             "name": "se7enxweb/doctrine-migrations",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-migrations.git",
-                "reference": "d7e5a2d09af8582332f755aa5ed88099625583db"
+                "reference": "490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-migrations/zipball/d7e5a2d09af8582332f755aa5ed88099625583db",
-                "reference": "d7e5a2d09af8582332f755aa5ed88099625583db",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-migrations/zipball/490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c",
+                "reference": "490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c",
                 "shasum": ""
             },
             "require": {
                 "doctrine/dbal": "^3.9",
-                "doctrine/migrations": "^3.1",
-                "php": ">=8.3 <8.8",
-                "psr/log": "^3.0",
-                "se7enxweb/doctrine-schema": "^5.0.11.1",
-                "se7enxweb/synergy": "~7.4.29"
+                "doctrine/doctrine-migrations-bundle": "^3.2",
+                "doctrine/migrations": "^3.9",
+                "php": ">=8.3",
+                "psr/log": "^2.0 || ^3.0",
+                "symfony/config": "^7.0",
+                "symfony/console": "^7.0",
+                "symfony/dependency-injection": "^7.0",
+                "symfony/http-kernel": "^7.0"
             },
             "replace": {
                 "ibexa/doctrine-migrations": "self.version"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
+                "doctrine/doctrine-bundle": "^2.13",
+                "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^11.0",
-                "se7enxweb/code-style": "^2.3.1.1",
-                "se7enxweb/phpstan": "^5.0.11.1",
-                "se7enxweb/test-core": "^5.0.11.1",
-                "symfony/phpunit-bridge": "^8.1"
+                "phpunit/phpunit": "^11.5 || ^12.0",
+                "symfony/framework-bundle": "^7.0",
+                "symfony/yaml": "^7.0"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -6093,24 +6093,33 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Ibexa\\DoctrineMigrations\\": "src/lib/",
                     "Ibexa\\Bundle\\DoctrineMigrations\\": "src/bundle/",
                     "Ibexa\\Contracts\\DoctrineMigrations\\": "src/contracts/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "proprietary"
+                "GPL-2.0-or-later"
             ],
-            "description": "Symfony Bundle providing service-based Doctrine Migrations infrastructure for Ibexa packages",
+            "authors": [
+                {
+                    "name": "7x",
+                    "homepage": "https://se7enx.com"
+                }
+            ],
+            "description": "Database schema migrations of Exponential Platform packages, run by Doctrine Migrations apart from the project's own migrations",
             "keywords": [
-                "ibexa-dxp"
+                "Exponential Platform",
+                "database",
+                "doctrine",
+                "exponential",
+                "migrations"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-migrations/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/doctrine-migrations/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:39:55+00:00",
-            "published-time": "2026-12-19T15:42:23+00:00"
+            "time": "2026-12-31T05:18:16+00:00",
+            "published-time": "2026-12-31T06:51:57+00:00"
         },
         {
             "name": "se7enxweb/doctrine-schema",
@@ -6167,7 +6176,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
-            "homepage": "",
             "support": {
                 "source": "https://github.com/se7enxweb/doctrine-schema/tree/v5.0.11.5"
             },
@@ -6255,16 +6263,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.6",
+            "version": "v5.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe"
+                "reference": "0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/1b46377a913b8771942c5c7c96acde098369a9fe",
-                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9",
+                "reference": "0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9",
                 "shasum": ""
             },
             "require": {
@@ -6298,8 +6306,8 @@
                 "pagerfanta/pagerfanta": "^3.6.2",
                 "php": ">=8.3 <8.8",
                 "psr/event-dispatcher": "^1.0",
-                "se7enxweb/doctrine-migrations": "^5.0.11.1",
-                "se7enxweb/doctrine-schema": "^5.0.11.1",
+                "se7enxweb/doctrine-migrations": "^5.0.11.2",
+                "se7enxweb/doctrine-schema": "^5.0.11.4",
                 "se7enxweb/jms-translation-bundle": "^2.6.2.1",
                 "se7enxweb/synergy": "~7.4.29",
                 "symfony-cmf/routing": "^3.0",
@@ -6315,6 +6323,7 @@
                 "ezsystems/ezpublish-legacy": "*",
                 "friendsofphp/php-cs-fixer": "3.5.0",
                 "phpunit/phpunit": "8.4.0",
+                "se7enxweb/tagsbundle": "<6.0.4",
                 "symfony/dependency-injection": "5.3.7",
                 "symfony/finder": "7.3.10 || 7.4.4",
                 "symfony/security-core": "5.3.0"
@@ -6337,7 +6346,7 @@
                 "phpunit/phpunit": "^9.6",
                 "se7enxweb/code-style": "^2.3.1.1",
                 "se7enxweb/rector": "^5.0.11.1",
-                "se7enxweb/test-core": "^5.0.11.1",
+                "se7enxweb/test-core": "^5.0.11.2",
                 "symfony/phpunit-bridge": "^7.4",
                 "symfony/runtime": "^7.4",
                 "webmozart/assert": "^2.3"
@@ -6373,10 +6382,10 @@
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.6"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.7"
             },
-            "time": "2026-12-31T05:09:26+00:00",
-            "published-time": "2026-12-31T08:35:53+00:00"
+            "time": "2027-01-01T21:23:08+00:00",
+            "published-time": "2027-01-01T23:10:37+00:00"
         },
         {
             "name": "se7enxweb/fieldtype-matrix",

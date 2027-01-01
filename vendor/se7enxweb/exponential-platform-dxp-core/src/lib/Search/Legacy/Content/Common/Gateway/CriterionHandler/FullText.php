@@ -128,7 +128,7 @@ class FullText extends CriterionHandler
         if ($this->configuration['enableWildcards'] && $token[0] === '*') {
             return $query->expr()->like(
                 'word',
-                $query->createNamedParameter('%' . LikePattern::escape(substr($token, 1))),
+                $query->createNamedParameter('%' . LikePattern::escape(substr($token, 1), $this->getDatabasePlatform())),
                 LikePattern::ESCAPE
             );
         }
@@ -136,7 +136,7 @@ class FullText extends CriterionHandler
         if ($this->configuration['enableWildcards'] && $token[strlen($token) - 1] === '*') {
             return $query->expr()->like(
                 'word',
-                $query->createNamedParameter(LikePattern::escape(substr($token, 0, -1)) . '%'),
+                $query->createNamedParameter(LikePattern::escape(substr($token, 0, -1), $this->getDatabasePlatform()) . '%'),
                 LikePattern::ESCAPE
             );
         }
@@ -221,18 +221,22 @@ class FullText extends CriterionHandler
             );
 
         if (!empty($languageSettings['languages'])) {
-            $languageMask = $this->languageMaskGenerator->generateLanguageMaskFromLanguageCodes(
+            $languageMask = $this->languageMaskGenerator->generateLanguageMaskOfExistingLanguages(
                 $languageSettings['languages'],
                 $languageSettings['useAlwaysAvailable'] ?? true
             );
 
             $subSelect->andWhere(
-                $expr->gt(
-                    $this->getDatabasePlatform()->getBitAndComparisonExpression(
-                        'ibexa_search_object_word_link.language_mask',
-                        $queryBuilder->createNamedParameter($languageMask, ParameterType::INTEGER)
+                (string)$expr->or(
+                    $expr->gt(
+                        $this->getDatabasePlatform()->getBitAndComparisonExpression(
+                            'ibexa_search_object_word_link.language_mask',
+                            $queryBuilder->createNamedParameter($languageMask, ParameterType::INTEGER)
+                        ),
+                        $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)
                     ),
-                    $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)
+                    // Words without a language: indexed by Exponential, or in a language beyond the 62 of the mask
+                    'ibexa_search_object_word_link.language_mask = 0'
                 )
             );
         }

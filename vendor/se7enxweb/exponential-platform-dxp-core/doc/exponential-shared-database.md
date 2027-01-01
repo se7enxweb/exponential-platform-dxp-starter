@@ -38,9 +38,41 @@ ibexa:
 The migrations, the installer and the commands above then stop as long as the database has tables only Exponential creates. The setting
 changes nothing else. Remove it when that Exponential does not use the database any more.
 
+Without the setting, `exponential:install` still looks for the entry `ezpublish-version`. The installer never writes it, so
+a website with that entry was made in Exponential or is shared with it. As long as the database holds content items,
+`exponential:install` stops with exit code 8 and changes nothing; `--delete-existing-content` installs all the same, and
+the content is lost.
+
+A project the platform installed itself has no such entry, and can be installed again without the option. If a separate
+Exponential works on the database of such a project, nothing in the database tells. Add the setting there.
+
 A project that comes from version 4.6 with `ibexa.shared_database.exponential_root` gets an error about an unknown option.
 This version cannot read the settings of an Exponential installation, as Exponential cannot use its tables. Replace the
 line by `used_by_exponential: true` as long as that Exponential uses the database, otherwise remove it.
+
+## The right to read ibexa_site_data
+
+The platform reads in the table `ibexa_site_data` (`ezsite_data` on a database of Exponential) whether the website has more
+than 62 content languages. While it cannot read that, nothing is saved, because translations could get lost. The message
+says so. The user of an ordinary installation has the right.
+
+On MySQL and MariaDB, a user who has rights only on single tables may get this message although the table does not exist:
+the server answers both cases in the same way. Give the user the right to read the whole database:
+
+```sql
+GRANT SELECT ON `database`.* TO 'user'@'host';
+```
+
+How a website gets more than 62 languages: [More than 62 content languages](content-languages.md).
+
+## Drafts made in Exponential
+
+A draft made in Exponential holds only the language that is edited. When the platform publishes such a draft, for example
+through REST or GraphQL, it adds the other languages of the published version, as Exponential itself does. A language
+that was removed on purpose from a draft made in the platform stays removed.
+
+The platform recognizes the draft by the locations Exponential stores with it. Content without a location has none, so
+publish a draft of such content in Exponential, or name the languages when the platform publishes it.
 
 ## Upgrading a site of version 4.6
 
@@ -64,9 +96,9 @@ php bin/console exponential:database:convert --apply
 php bin/console ibexa:doctrine:migrations:migrate
 ```
 
-`exponential:database:convert` adds the release entry of the platform, and an index and two foreign keys that Exponential
-does not have and the migrations need. It refuses when other parts of version 4.6 are missing, and when the database has
-bookmarks of system pages of Exponential, which the platform cannot keep yet. In a script, add
+`exponential:database:convert` adds the release entry of the platform, and an index and a foreign key that Exponential does
+not have and the migrations need. It refuses when other parts of version 4.6 are missing. Bookmarks of system pages of
+Exponential stay in the database, and the platform does not list them. In a script, add
 `--backup-exists --no-interaction`.
 
 Every other Exponential installation on the database stops working with the migrations, and there is no way back except

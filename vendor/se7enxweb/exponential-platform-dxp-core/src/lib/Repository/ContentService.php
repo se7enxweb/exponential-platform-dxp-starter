@@ -66,6 +66,7 @@ use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\FieldType\FieldTypeRegistry;
+use Ibexa\Core\Persistence\ExponentialDraftDetection;
 use Ibexa\Core\Repository\Collector\ContentCollector;
 use Ibexa\Core\Repository\Helper\RelationProcessor;
 use Ibexa\Core\Repository\Mapper\ContentDomainMapper;
@@ -1591,6 +1592,10 @@ class ContentService implements ContentServiceInterface
             )
                 ? $field->getValue()
                 : $publishedContentFieldsInMainLanguage[$field->fieldDefIdentifier]->getValue();
+            // The field became required later, or Exponential published it: an empty value would stop the publication
+            if ($fieldDefinition?->isRequired && $fieldType->isEmptyValue($newValue)) {
+                $newValue = $field->getValue();
+            }
             $fieldValues[$fieldDefinition->identifier][$field->languageCode] = $newValue;
 
             $persistenceFields[] = new SPIField(
@@ -1653,9 +1658,16 @@ class ContentService implements ContentServiceInterface
 
         // Copying occurs only if:
         // - There is published Version
-        // - Published version is older than the currently published one unless specific translations are provided.
-        if (!$currentVersionInfo->isPublished() ||
-            ($versionInfo->versionNo >= $currentVersionInfo->versionNo && empty($translations))) {
+        // - Published version is older than the currently published one unless specific translations are provided,
+        //   or unless the draft was made in Exponential, which leaves the other languages out until it is published.
+        if (!$currentVersionInfo->isPublished()) {
+            return;
+        }
+        if (
+            $versionInfo->versionNo >= $currentVersionInfo->versionNo
+            && empty($translations)
+            && !$this->isDraftMadeInExponential($versionInfo)
+        ) {
             return;
         }
 
@@ -1669,6 +1681,14 @@ class ContentService implements ContentServiceInterface
                 $currentVersionInfo->languageCodes,
                 $translations
             );
+            // What a draft made in Exponential does not have cannot be published from it, also when it is asked for
+            $missingLanguages = array_diff(
+                array_intersect($currentVersionInfo->languageCodes, $translations),
+                $versionInfo->languageCodes
+            );
+            if ($missingLanguages !== [] && $this->isDraftMadeInExponential($versionInfo)) {
+                $languagesToCopy = [...$languagesToCopy, ...$missingLanguages];
+            }
         }
 
         if (empty($languagesToCopy)) {
@@ -1679,7 +1699,12 @@ class ContentService implements ContentServiceInterface
             $currentVersionInfo->contentInfo->contentTypeId
         );
 
-        // Find only translatable fields to update with selected languages
+        // Fields that are not translatable are stored in the main language, which a draft made in Exponential for a
+        // translation does not have. They get the value of the published version, also in the language of the draft.
+        $mainLanguageCode = $currentVersionInfo->contentInfo->mainLanguageCode;
+        $isMainLanguageMissing = !\in_array($mainLanguageCode, $versionInfo->languageCodes);
+
+        // Find the fields to update with selected languages
         $updateStruct = $this->newContentUpdateStruct();
         $updateStruct->initialLanguageCode = $versionInfo->initialLanguageCode;
 
@@ -1689,7 +1714,13 @@ class ContentService implements ContentServiceInterface
         foreach ($currentContent->getFields() as $field) {
             $fieldDefinition = $contentType->getFieldDefinition($field->fieldDefIdentifier);
 
-            if (!$fieldDefinition->isTranslatable || !\in_array($field->languageCode, $languagesToCopy)) {
+            if (!\in_array($field->languageCode, $languagesToCopy)) {
+                continue;
+            }
+            if (
+                !$fieldDefinition->isTranslatable
+                && (!$isMainLanguageMissing || $field->languageCode !== $mainLanguageCode)
+            ) {
                 continue;
             }
 
@@ -1738,6 +1769,14 @@ class ContentService implements ContentServiceInterface
         }
 
         $this->internalUpdateContent($versionInfo, $updateStruct, null, true);
+    }
+
+    private function isDraftMadeInExponential(APIVersionInfo $versionInfo): bool
+    {
+        $locationHandler = $this->persistenceHandler->locationHandler();
+
+        return $locationHandler instanceof ExponentialDraftDetection
+            && $locationHandler->isDraftMadeInExponential($versionInfo->contentInfo->id, $versionInfo->versionNo);
     }
 
     protected function fieldValuesAreEqual(

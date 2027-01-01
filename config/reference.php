@@ -2040,6 +2040,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             dir?: scalar|Param|null,
  *             prefix?: scalar|Param|null,
  *         }>,
+ *         hide_platform_tables?: bool|Param, // Whether "doctrine:migrations:diff", "doctrine:schema:update" and "doctrine:schema:validate" leave out the tables of the platform. No entity describes these tables, so the commands would drop them. Recommended for new projects. // Default: false
  *     },
  *     ui?: array{
  *         translations?: array{
@@ -2050,6 +2051,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine_migrations?: bool|array{ // Whether "ibexa:install" installs the database schema and the core bootstrap data by running the Doctrine Migrations tagged with Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag (requires "ibexa/doctrine-migrations"), instead of dispatching the legacy, event-driven Ibexa\Contracts\DoctrineSchema\Event\SchemaBuilderEvent. Leaving it disabled is deprecated since 5.0.12 and won't be possible in 6.0.
  *             enabled?: bool|Param, // Default: false
  *         },
+ *     },
+ *     shared_database?: array{
+ *         used_by_exponential?: bool|Param, // Whether an Exponential outside the project uses the database as well. Commands and migrations that would change or remove its tables then stop. Nothing else changes. // Default: false
  *     },
  *     system?: array<array{ // Default: []
  *         fieldtypes?: array{
@@ -2514,6 +2518,22 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type IbexaDoctrineSchemaConfig = array{
  *     tables?: array{
  *         options?: list<scalar|Param|null>,
+ *     },
+ *     connection?: array{
+ *         reconnect?: bool|Param, // Open a lost connection again and repeat the read that failed, outside transactions. What was set on the old connection is lost. // Default: false
+ *         deadlock_retries?: int|Param, // How often a single statement is sent again after a deadlock, outside transactions. 0: never. // Default: 0
+ *         deadlock_retry_wait?: int|Param, // Milliseconds between two tries. // Default: 50
+ *         slow_query_threshold?: int|Param, // Log statements that take this many milliseconds or more, without their values. 0 logs none. // Default: 0
+ *     },
+ *     sqlite?: array{
+ *         enabled?: bool|Param, // false: SQLite files get Doctrine's own driver. The environment variable EXP_SQLITE_DRIVER=off does the same. // Default: true
+ *         wal?: "auto"|"on"|"off"|Param, // auto: change a database on a local disk to WAL mode; on: on any disk; off: never change the mode // Default: "auto"
+ *         lock_directory?: scalar|Param|null, // Absolute path of the directory for the lock files; empty: next to the database. With Exponential on the same database, the directory its SQLiteLockDirectory names. // Default: ""
+ *         foreign_keys?: bool|Param, // true: SQLite checks the foreign keys of the tables. Look for rows without a counterpart first, see the README. // Default: false
+ *         transaction_wait?: int|Param, // Seconds the start of a transaction waits for other writers, in a web request // Default: 25
+ *         cli_transaction_wait?: int|Param, // The same on the command line // Default: 300
+ *         statement_wait?: int|Param, // Milliseconds a single statement waits for a lock, in a web request // Default: 5000
+ *         cli_statement_wait?: int|Param, // The same on the command line // Default: 30000
  *     },
  * }
  * @psalm-type IbexaDesignEngineConfig = array{

@@ -13,6 +13,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\AbstractSqlMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationInterface;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\SqlPlatform;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
 
 /**
  * Renames the legacy eZ Publish-style core database schema (ez*) to the Ibexa naming
@@ -22,6 +23,7 @@ use Ibexa\Contracts\DoctrineMigrations\Migrations\SqlPlatform;
  */
 final class RenameSchemaTo5_0Migration extends AbstractSqlMigration implements IbexaMigrationInterface
 {
+    use BookmarkLocationForeignKeyTrait;
     use ExponentialDatabaseTrait;
 
     public function getDescription(): string
@@ -41,15 +43,15 @@ final class RenameSchemaTo5_0Migration extends AbstractSqlMigration implements I
 
     public function up(Schema $schema): void
     {
-        $this->abortIfUnsupportedPlatform(SqlPlatform::MYSQL, SqlPlatform::MARIADB, SqlPlatform::POSTGRESQL, SqlPlatform::SQLITE);
+        $this->abortIfUnsupportedPlatform(...SqlPlatform::all());
         $this->abortIfUsedByExponential();
 
-        if ($schema->hasTable('ibexa_content')) {
+        if ($this->hasTable($schema, 'ibexa_content')) {
             return;
         }
 
         // Without the tables there is nothing to check: they are only planned, by a migration that has not run
-        $missing = $schema->hasTable('ezcontentobject') ? SchemaRenaming::getMissing($this->connection) : [];
+        $missing = $this->hasTable($schema, 'ezcontentobject') ? SchemaRenaming::getMissing($this->connection) : [];
         $this->abortIf(
             $missing !== [],
             sprintf(
@@ -59,6 +61,17 @@ final class RenameSchemaTo5_0Migration extends AbstractSqlMigration implements I
             )
         );
 
+        $this->dropBookmarkLocationForeignKey();
         $this->addSqlFile(SchemaRenaming::getFile($this->connection));
+    }
+
+    /**
+     * The schema has planned tables as well, but not those a "schema_filter" of the project hides.
+     */
+    private function hasTable(
+        Schema $schema,
+        string $name
+    ): bool {
+        return $schema->hasTable($name) || ExponentialDatabase::hasTables($this->connection, [$name]);
     }
 }

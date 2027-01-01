@@ -1,61 +1,52 @@
 {
     "name": "se7enxweb/doctrine-migrations",
-    "description": "Symfony Bundle providing service-based Doctrine Migrations infrastructure for Ibexa packages",
-    "license": "proprietary",
+    "description": "Database schema migrations of Exponential Platform packages, run by Doctrine Migrations apart from the project's own migrations",
+    "license": "GPL-2.0-or-later",
     "type": "ibexa-bundle",
-    "keywords": [
-        "ibexa-dxp"
+    "keywords": ["exponential", "exponential platform", "doctrine", "migrations", "database"],
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
     ],
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "require": {
-        "php": ">=8.3 <8.8",
+        "php": ">=8.3",
         "doctrine/dbal": "^3.9",
-        "doctrine/migrations": "^3.1",
-        "psr/log": "^3.0",
-        "se7enxweb/doctrine-schema": "^5.0.11.1",
-        "se7enxweb/synergy": "~7.4.29"
+        "doctrine/doctrine-migrations-bundle": "^3.2",
+        "doctrine/migrations": "^3.9",
+        "psr/log": "^2.0 || ^3.0",
+        "symfony/config": "^7.0",
+        "symfony/console": "^7.0",
+        "symfony/dependency-injection": "^7.0",
+        "symfony/http-kernel": "^7.0"
     },
     "require-dev": {
-        "phpstan/phpstan": "^2.0",
+        "doctrine/doctrine-bundle": "^2.13",
+        "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-strict-rules": "^2.0",
-        "phpstan/phpstan-symfony": "^2.0",
-        "phpunit/phpunit": "^11.0",
-        "se7enxweb/code-style": "^2.3.1.1",
-        "se7enxweb/phpstan": "^5.0.11.1",
-        "se7enxweb/test-core": "^5.0.11.1",
-        "symfony/phpunit-bridge": "^8.1"
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "symfony/framework-bundle": "^7.0",
+        "symfony/yaml": "^7.0"
+    },
+    "replace": {
+        "ibexa/doctrine-migrations": "self.version"
     },
     "autoload": {
         "psr-4": {
-            "Ibexa\\DoctrineMigrations\\": "src/lib/",
             "Ibexa\\Bundle\\DoctrineMigrations\\": "src/bundle/",
             "Ibexa\\Contracts\\DoctrineMigrations\\": "src/contracts/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Ibexa\\Tests\\Bundle\\DoctrineMigrations\\": "tests/bundle/",
-            "Ibexa\\Tests\\Integration\\DoctrineMigrations\\": "tests/integration/",
-            "Ibexa\\Tests\\DoctrineMigrations\\": "tests/lib/"
+            "Ibexa\\Tests\\DoctrineMigrations\\Integration\\": "tests/integration/",
+            "Ibexa\\Tests\\DoctrineMigrations\\Unit\\": "tests/unit/"
         }
     },
     "scripts": {
-        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
-        "check-cs": "@fix-cs --dry-run",
-        "test": "phpunit -c phpunit.xml.dist",
-        "test-integration": "phpunit -c phpunit.integration.xml",
-        "phpstan": "phpstan analyse -c phpstan.neon",
-        "deptrac": "php vendor/bin/deptrac analyse"
-    },
-    "scripts-descriptions": {
-        "fix-cs": "Automatically fixes code style in all files",
-        "check-cs": "Run code style checker for all files",
-        "test": "Run automatic tests",
-        "test-integration": "Run integration tests",
-        "phpstan": "Run static code analysis",
-        "deptrac": "Run Deptrac architecture testing"
+        "phpstan": "phpstan analyse",
+        "test": "phpunit"
     },
     "extra": {
         "branch-alias": {
@@ -63,10 +54,6 @@
         }
     },
     "config": {
-        "sort-packages": true,
-        "allow-plugins": false
-    },
-    "replace": {
-        "ibexa/doctrine-migrations": "self.version"
+        "sort-packages": true
     }
 }

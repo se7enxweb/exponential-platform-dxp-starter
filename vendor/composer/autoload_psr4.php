@@ -112,7 +112,6 @@ return array(
     'Ibexa\\FieldTypeQuery\\' => array($vendorDir . '/se7enxweb/fieldtype-query/src/lib'),
     'Ibexa\\FieldTypeMatrix\\' => array($vendorDir . '/se7enxweb/fieldtype-matrix/src/lib'),
     'Ibexa\\DoctrineSchema\\' => array($vendorDir . '/se7enxweb/doctrine-schema/src/lib'),
-    'Ibexa\\DoctrineMigrations\\' => array($vendorDir . '/se7enxweb/doctrine-migrations/src/lib'),
     'Ibexa\\DesignEngine\\' => array($vendorDir . '/se7enxweb/design-engine/src/lib'),
     'Ibexa\\Cron\\' => array($vendorDir . '/se7enxweb/cron/src/lib'),
     'Ibexa\\Core\\' => array($vendorDir . '/se7enxweb/exponential-platform-dxp-core/src/lib'),

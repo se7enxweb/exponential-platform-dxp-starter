@@ -10,6 +10,7 @@ namespace Ibexa\Core\Persistence\Legacy\Content\Language;
 use Ibexa\Contracts\Core\Persistence\Content\Field;
 use Ibexa\Contracts\Core\Persistence\Content\Language\Handler as LanguageHandler;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
+use Ibexa\Core\Persistence\Legacy\Content\Language\ExtraLanguage\LanguageSet;
 
 /**
  * Language MaskGenerator.
@@ -49,7 +50,7 @@ class MaskGenerator
         $languageMask = $alwaysAvailable ? 1 : 0;
 
         foreach ($languageIds as $languageId) {
-            $languageMask |= $languageId;
+            $languageMask |= LanguageSet::isExtraId((int)$languageId) ? 0 : $languageId;
         }
 
         return $languageMask;
@@ -69,7 +70,9 @@ class MaskGenerator
         $languageCode,
         $alwaysAvailable
     ): int {
-        return $this->languageHandler->loadByLanguageCode($languageCode)->id | ($alwaysAvailable ? 1 : 0);
+        $languageId = (int)$this->languageHandler->loadByLanguageCode($languageCode)->id;
+
+        return (LanguageSet::isExtraId($languageId) ? 0 : $languageId) | ($alwaysAvailable ? 1 : 0);
     }
 
     /**
@@ -159,6 +162,43 @@ class MaskGenerator
     }
 
     /**
+     * Returns the code of the language with the given id, or null if there is none.
+     */
+    public function getLanguageCode(int $languageId): ?string
+    {
+        return $this->extractLanguageCodesFromMask($languageId)[0] ?? null;
+    }
+
+    /**
+     * Names the main language as the always available one, as Exponential does in the texts of its classes.
+     *
+     * Exponential shows this text when a siteaccess has none of the languages. An entry that is there stays.
+     *
+     * @param array<string, string>|null $texts Language code => text
+     *
+     * @return array<string, string>|null
+     */
+    public function addAlwaysAvailableLanguage(
+        ?array $texts,
+        ?string $mainLanguageCode
+    ): ?array {
+        if ($texts === null || $mainLanguageCode === null || array_key_exists('always-available', $texts)) {
+            return $texts;
+        }
+
+        // Exponential writes it behind the main language, with which it creates a class
+        $result = [];
+        foreach ($texts as $languageCode => $text) {
+            $result[$languageCode] = $text;
+            if ($languageCode === $mainLanguageCode) {
+                $result['always-available'] = $mainLanguageCode;
+            }
+        }
+
+        return $result + ['always-available' => $mainLanguageCode];
+    }
+
+    /**
      * Checks if given $languageMask consists of multiple languages.
      *
      * @param int $languageMask
@@ -197,7 +237,7 @@ class MaskGenerator
 
         $languageList = $this->languageHandler->loadListByLanguageCodes($languageCodes);
         foreach ($languageList as $language) {
-            $mask |= $language->id;
+            $mask |= LanguageSet::isExtraId((int)$language->id) ? 0 : $language->id;
         }
 
         if ($missing = array_diff($languageCodes, array_keys($languageList))) {
@@ -205,6 +245,24 @@ class MaskGenerator
         }
 
         return $mask;
+    }
+
+    /**
+     * The mask of a search: as generateLanguageMaskFromLanguageCodes(), but without the languages the database does not
+     * have, as no content can be in them. The settings of a siteaccess may name one.
+     *
+     * @param string[] $languageCodes
+     */
+    public function generateLanguageMaskOfExistingLanguages(
+        array $languageCodes,
+        bool $isAlwaysAvailable
+    ): int {
+        $languageIds = [];
+        foreach ($this->languageHandler->loadListByLanguageCodes($languageCodes) as $language) {
+            $languageIds[] = (int)$language->id;
+        }
+
+        return $this->generateLanguageMaskFromLanguageIds($languageIds, $isAlwaysAvailable);
     }
 
     /**

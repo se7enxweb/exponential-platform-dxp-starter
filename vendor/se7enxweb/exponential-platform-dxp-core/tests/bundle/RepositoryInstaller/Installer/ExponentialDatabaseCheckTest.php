@@ -42,7 +42,7 @@ final class ExponentialDatabaseCheckTest extends TestCase
         array $versionEntries,
         bool $isUsedByExponential
     ): void {
-        $connection = $this->createDatabase($versionEntries, ['ezcontentobject', 'ezworkflow', 'eztags']);
+        $connection = $this->createDatabase($versionEntries, ['ezcontentobject', 'ezworkflow', 'eztags', 'nglayouts_layout']);
         // The project may hide the tables of Exponential from Doctrine
         $connection->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => false);
         $installer = $this->createInstaller($class, $connection);
@@ -105,6 +105,40 @@ final class ExponentialDatabaseCheckTest extends TestCase
         yield 'installed before' => [['ibexa-release'], ['ibexa_content'], false];
         yield 'with an own Exponential' => [[], ['ibexa_content', 'ezcontentobject', 'ezworkflow'], false];
         yield 'upgraded from Exponential' => [['ezpublish-version', 'ibexa-release'], ['ezworkflow'], false];
+    }
+
+    /**
+     * @param list<string> $versionEntries
+     *
+     * @dataProvider provideDatabasesWithContent
+     */
+    public function testCountsTheContentItemsOfAWebsiteExponentialRecordedItsVersionIn(
+        array $versionEntries,
+        string $siteDataTable,
+        string $contentTable,
+        int $expected
+    ): void {
+        $connection = $this->createDatabase($versionEntries, [$contentTable]);
+        if ($versionEntries !== [] && $siteDataTable !== 'ezsite_data') {
+            $connection->executeStatement("ALTER TABLE ezsite_data RENAME TO $siteDataTable");
+        }
+        $connection->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => false);
+
+        self::assertSame($expected, ExponentialDatabaseCheck::countContentItemsOfExponential($connection));
+    }
+
+    /**
+     * @return iterable<string, array{list<string>, string, string, int}>
+     */
+    public static function provideDatabasesWithContent(): iterable
+    {
+        $both = ['ezpublish-version', 'ibexa-release'];
+        yield 'both entries, names of Exponential' => [$both, 'ezsite_data', 'ezcontentobject', 1];
+        yield 'both entries, names of the platform' => [$both, 'ibexa_site_data', 'ibexa_content', 1];
+        yield 'both entries, no content' => [$both, 'ibexa_site_data', 'ibexa_url', 0];
+        yield 'installed by the platform' => [['ibexa-release'], 'ibexa_site_data', 'ibexa_content', 0];
+        yield 'installed by the platform 4.6' => [['ibexa-release'], 'ezsite_data', 'ezcontentobject', 0];
+        yield 'no version entries' => [[], 'ibexa_site_data', 'ibexa_content', 0];
     }
 
     /**
